@@ -4196,15 +4196,57 @@ function closeSalesInvoices() {
     toggleCustomerDebtItemsMaximize();
   }
 }
-  function startCustomerDebtItemsDrag(event) {
-      if (event.target.closest("button") || event.detail > 1) return;
-
+  
+function startCustomerDebtItemsDrag(event) {
   const win = $("customerDebtItemsWindow");
+
+  if (!win || win.dataset.maximized === "true") return;
+
+  // منع السحب عند التفاعل مع العناصر أو مناطق التمرير
+  if (
+    event.button !== 0 ||
+    event.detail > 1 ||
+    event.target.closest(`
+      button,
+      input,
+      textarea,
+      select,
+      option,
+      a,
+      table,
+      th,
+      td,
+      tr,
+      .appResizeHandle,
+      [contenteditable="true"]
+    `)
+  ) return;
+
+  // منع السحب من أي منطقة قابلة للتمرير
+  let current = event.target;
+
+  while (current && current !== win) {
+    const style = getComputedStyle(current);
+
+    if (
+      /(auto|scroll)/.test(style.overflowY) &&
+      current.scrollHeight > current.clientHeight
+    ) return;
+
+    if (
+      /(auto|scroll)/.test(style.overflowX) &&
+      current.scrollWidth > current.clientWidth
+    ) return;
+
+    current = current.parentElement;
+  }
+
+  event.preventDefault();
+
   const rect = win.getBoundingClientRect();
 
   const startX = event.clientX;
   const startY = event.clientY;
-
   const startLeft = rect.left;
   const startTop = rect.top;
 
@@ -4218,14 +4260,18 @@ function closeSalesInvoices() {
   function move(e) {
     win.style.left = Math.max(
       0,
-      Math.min(window.innerWidth - win.offsetWidth,
-        startLeft + e.clientX - startX)
+      Math.min(
+        window.innerWidth - win.offsetWidth,
+        startLeft + e.clientX - startX
+      )
     ) + "px";
 
     win.style.top = Math.max(
       0,
-      Math.min(window.innerHeight - win.offsetHeight,
-        startTop + e.clientY - startY)
+      Math.min(
+        window.innerHeight - win.offsetHeight,
+        startTop + e.clientY - startY
+      )
     ) + "px";
   }
 
