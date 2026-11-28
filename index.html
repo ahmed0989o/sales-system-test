@@ -13980,212 +13980,328 @@ select {
     menu.style.top = Math.max(5, y) + "px";
   }
 
-  function openCustomizeToolWindow(toolName) {
-    const layer = document.getElementById("appCustomizeToolsLayer");
-const sectionId = menu.dataset.sectionId || "salesPanel";
-const existingWindow = Array.from(
-  layer.querySelectorAll(".appCustomizeToolWindow")
-).find(function (win) {
-  return win.dataset.toolName === toolName &&
-         win.dataset.sectionId === sectionId;
-});
+  
+function openCustomizeToolWindow(toolName) {
+  const layer = document.getElementById("appCustomizeToolsLayer");
+  const sectionId = menu.dataset.sectionId || "salesPanel";
 
-if (existingWindow) {
-  if (toolName === "بحث عن زبون") {
-    const invoiceForm = document.getElementById("salesInvoiceForm");
-
-    existingWindow.style.display =
-      invoiceForm && !invoiceForm.classList.contains("hidden")
-        ? "block"
-        : "none";
-  } else {
-    existingWindow.style.display = "block";
-  }
-
-  existingWindow.style.zIndex = 1000;
-  return;
-}
-    const win = document.createElement("div");
-    win.className = "appCustomizeToolWindow";
-win.dataset.toolName = toolName;
-win.dataset.sectionId = sectionId;
-    win.style.left = "50%";
-    win.style.top = "120px";
-    win.style.transform = "translateX(-50%)";
-
-    const header = document.createElement("div");
-    header.className = "appCustomizeToolHeader";
-
-    const titleText = document.createElement("span");
-    titleText.textContent = toolName;
-
-    const closeButton = document.createElement("button");
-    closeButton.type = "button";
-    closeButton.textContent = "×";
-    closeButton.style.cssText =
-      "float:left;border:0;background:transparent;font-size:20px;cursor:pointer;";
-
-    closeButton.addEventListener("click", function () {
-      win.remove();
-    });
-
-    header.appendChild(titleText);
-    header.appendChild(closeButton);
-
-    const content = document.createElement("div");
-    content.style.cssText =
-      "padding:15px;text-align:center;font-size:13px;color:#555;";
-
-if (toolName === "بحث عن زبون") {
-  const originalInput =
-    document.getElementById("customerSearchInput");
-
-  const originalList =
-    document.getElementById("customerSearchList");
-
-  console.log("فحص أداة بحث الزبون:", {
-    input: !!originalInput,
-    list: !!originalList
+  const existingWindow = Array.from(
+    layer.querySelectorAll(".appCustomizeToolWindow")
+  ).find(function (win) {
+    return win.dataset.toolName === toolName &&
+           win.dataset.sectionId === sectionId;
   });
 
-  if (originalInput && originalList) {
-    const label = document.createElement("label");
-    label.textContent = "ابحث عن الزبون";
-    label.style.cssText =
-      "display:block;text-align:center;margin-bottom:8px;";
+  if (existingWindow) {
+    if (toolName === "بحث عن زبون") {
+      const invoiceForm = document.getElementById("salesInvoiceForm");
 
-    content.style.padding = "15px";
+      existingWindow.style.display =
+        invoiceForm && !invoiceForm.classList.contains("hidden")
+          ? "block"
+          : "none";
+    } else {
+      existingWindow.style.display = "block";
+    }
 
-    content.appendChild(label);
-    content.appendChild(originalInput);
-    content.appendChild(originalList);
-
-    originalInput.style.cssText =
-      "width:100%;padding:10px;box-sizing:border-box;text-align:center;";
+    existingWindow.style.zIndex = 1000;
+    return;
   }
-} else {
-  content.textContent =
-    "مساحة الأداة — سيتم ربط وظيفتها لاحقاً.";
-}
 
-    win.appendChild(header);
-    win.appendChild(content);
-    layer.appendChild(win);
-console.log("تم إنشاء نافذة الأداة:", {
-  tool: win.dataset.toolName,
-  section: win.dataset.sectionId,
-  display: getComputedStyle(win).display,
-  width: win.getBoundingClientRect().width,
-  height: win.getBoundingClientRect().height
-});
-    const resizeDirections = [
-      "n", "s", "e", "w", "ne", "nw", "se", "sw"
-    ];
+  const win = document.createElement("div");
+  win.className = "appCustomizeToolWindow";
+  win.dataset.toolName = toolName;
+  win.dataset.sectionId = sectionId;
 
-    resizeDirections.forEach(function (direction) {
-      const handle = document.createElement("div");
-      handle.className = "appResizeHandle " + direction;
-      win.appendChild(handle);
+  win.style.left = "50%";
+  win.style.top = "120px";
+  win.style.transform = "translateX(-50%)";
 
-      let startX, startY, startWidth, startHeight;
-      let startLeft, startTop;
+  // شريط العنوان
+  const header = document.createElement("div");
+  header.className = "appCustomizeToolHeader";
 
-      handle.addEventListener("pointerdown", function (event) {
-        event.preventDefault();
-        event.stopPropagation();
+  header.style.display = "flex";
+  header.style.alignItems = "center";
+  header.style.justifyContent = "space-between";
+  header.style.gap = "8px";
 
-        const rect = win.getBoundingClientRect();
+  const titleText = document.createElement("span");
+  titleText.textContent = toolName;
+  titleText.style.flex = "1";
+  titleText.style.textAlign = "right";
 
-        startX = event.clientX;
-        startY = event.clientY;
-        startWidth = rect.width;
-        startHeight = rect.height;
-        startLeft = rect.left;
-        startTop = rect.top;
+  // مجموعة الأزرار
+  const controls = document.createElement("div");
 
-        handle.setPointerCapture(event.pointerId);
+  controls.style.cssText =
+    "display:flex;align-items:center;gap:6px;flex-shrink:0;";
+
+  // زر التكبير والاستعادة
+  const maximizeButton = document.createElement("button");
+
+  maximizeButton.type = "button";
+  maximizeButton.title = "تكبير / استعادة";
+  maximizeButton.innerHTML =
+    '<span style="position:relative;display:block;width:15px;height:15px;">' +
+      '<span style="position:absolute;top:0;right:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>' +
+      '<span style="position:absolute;bottom:0;left:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>' +
+    '</span>';
+
+  maximizeButton.style.cssText =
+    "width:27px;height:27px;padding:0;border:0;border-radius:5px;" +
+    "background:#2563eb;color:white;cursor:pointer;" +
+    "display:flex;align-items:center;justify-content:center;";
+
+  // زر الإغلاق
+  const closeButton = document.createElement("button");
+
+  closeButton.type = "button";
+  closeButton.textContent = "×";
+  closeButton.title = "إغلاق";
+
+  closeButton.style.cssText =
+    "width:27px;height:27px;padding:0;border:0;border-radius:50%;" +
+    "background:#dc2626;color:white;font-size:19px;font-weight:bold;" +
+    "cursor:pointer;display:flex;align-items:center;justify-content:center;";
+
+  closeButton.addEventListener("click", function () {
+    win.remove();
+  });
+
+  // التكبير والاستعادة
+  maximizeButton.addEventListener("click", function () {
+    if (win.dataset.maximized === "true") {
+      win.style.cssText = win._previousCssText;
+      win.dataset.maximized = "false";
+
+      resizeHandles.forEach(function (handle) {
+        handle.style.display = "block";
       });
 
-      handle.addEventListener("pointermove", function (event) {
-        if (!handle.hasPointerCapture(event.pointerId)) return;
+      maximizeButton.title = "تكبير";
+      return;
+    }
 
-        const dx = event.clientX - startX;
-        const dy = event.clientY - startY;
+    win._previousCssText = win.style.cssText;
+    win.dataset.maximized = "true";
 
-        let width = startWidth;
-        let height = startHeight;
-        let left = startLeft;
-        let top = startTop;
-
-        if (direction.includes("e")) width += dx;
-        if (direction.includes("w")) {
-          width -= dx;
-          left += dx;
-        }
-
-        if (direction.includes("s")) height += dy;
-        if (direction.includes("n")) {
-          height -= dy;
-          top += dy;
-        }
-
-        if (width < 180) {
-          if (direction.includes("w")) left -= 180 - width;
-          width = 180;
-        }
-
-        if (height < 120) {
-          if (direction.includes("n")) top -= 120 - height;
-          height = 120;
-        }
-
-        win.style.width = width + "px";
-        win.style.height = height + "px";
-        win.style.left = left + "px";
-        win.style.top = top + "px";
-        win.style.transform = "none";
-      });
+    Object.assign(win.style, {
+      position: "fixed",
+      inset: "0",
+      left: "0",
+      top: "0",
+      right: "0",
+      bottom: "0",
+      width: "100vw",
+      height: "100vh",
+      maxWidth: "none",
+      maxHeight: "none",
+      minWidth: "0",
+      minHeight: "0",
+      margin: "0",
+      borderRadius: "0",
+      transform: "none",
+      resize: "none",
+      zIndex: "99999"
     });
 
-    let dragging = false;
-    let startX = 0;
-    let startY = 0;
-    let startLeft = 0;
-    let startTop = 0;
+    resizeHandles.forEach(function (handle) {
+      handle.style.display = "none";
+    });
 
-    header.addEventListener("pointerdown", function (event) {
-      if (event.target === closeButton) return;
+    maximizeButton.title = "استعادة";
+  });
 
-      dragging = true;
-      header.setPointerCapture(event.pointerId);
+  controls.appendChild(maximizeButton);
+  controls.appendChild(closeButton);
+
+  header.appendChild(titleText);
+  header.appendChild(controls);
+
+  // محتوى النافذة
+  const content = document.createElement("div");
+
+  content.style.cssText =
+    "padding:15px;text-align:center;font-size:13px;color:#555;";
+
+  if (toolName === "بحث عن زبون") {
+    const originalInput =
+      document.getElementById("customerSearchInput");
+
+    const originalList =
+      document.getElementById("customerSearchList");
+
+    console.log("فحص أداة بحث الزبون:", {
+      input: !!originalInput,
+      list: !!originalList
+    });
+
+    if (originalInput && originalList) {
+      const label = document.createElement("label");
+      label.textContent = "ابحث عن الزبون";
+
+      label.style.cssText =
+        "display:block;text-align:center;margin-bottom:8px;";
+
+      content.style.padding = "15px";
+
+      content.appendChild(label);
+      content.appendChild(originalInput);
+      content.appendChild(originalList);
+
+      originalInput.style.cssText =
+        "width:100%;padding:10px;box-sizing:border-box;text-align:center;";
+    }
+  } else {
+    content.textContent =
+      "مساحة الأداة — سيتم ربط وظيفتها لاحقاً.";
+  }
+
+  win.appendChild(header);
+  win.appendChild(content);
+  layer.appendChild(win);
+
+  console.log("تم إنشاء نافذة الأداة:", {
+    tool: win.dataset.toolName,
+    section: win.dataset.sectionId,
+    display: getComputedStyle(win).display,
+    width: win.getBoundingClientRect().width,
+    height: win.getBoundingClientRect().height
+  });
+
+  // مقابض تغيير الحجم من الجهات الأربع فقط
+  const resizeDirections = ["n", "s", "e", "w"];
+  const resizeHandles = [];
+
+  resizeDirections.forEach(function (direction) {
+    const handle = document.createElement("div");
+
+    handle.className = "appResizeHandle " + direction;
+    handle.style.display = "block";
+
+    win.appendChild(handle);
+    resizeHandles.push(handle);
+
+    let startX, startY;
+    let startWidth, startHeight;
+    let startLeft, startTop;
+
+    handle.addEventListener("pointerdown", function (event) {
+      if (win.dataset.maximized === "true") return;
+
+      event.preventDefault();
+      event.stopPropagation();
 
       const rect = win.getBoundingClientRect();
+
       startX = event.clientX;
       startY = event.clientY;
+      startWidth = rect.width;
+      startHeight = rect.height;
       startLeft = rect.left;
       startTop = rect.top;
 
+      handle.setPointerCapture(event.pointerId);
+    });
+
+    handle.addEventListener("pointermove", function (event) {
+      if (!handle.hasPointerCapture(event.pointerId)) return;
+
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+
+      let width = startWidth;
+      let height = startHeight;
+      let left = startLeft;
+      let top = startTop;
+
+      if (direction === "e") {
+        width += dx;
+      }
+
+      if (direction === "w") {
+        width -= dx;
+        left += dx;
+      }
+
+      if (direction === "s") {
+        height += dy;
+      }
+
+      if (direction === "n") {
+        height -= dy;
+        top += dy;
+      }
+
+      if (width < 180) {
+        if (direction === "w") {
+          left -= 180 - width;
+        }
+
+        width = 180;
+      }
+
+      if (height < 120) {
+        if (direction === "n") {
+          top -= 120 - height;
+        }
+
+        height = 120;
+      }
+
+      win.style.width = width + "px";
+      win.style.height = height + "px";
+      win.style.left = left + "px";
+      win.style.top = top + "px";
       win.style.transform = "none";
     });
+  });
 
-    header.addEventListener("pointermove", function (event) {
-      if (!dragging) return;
+  // سحب النافذة من شريط العنوان
+  let dragging = false;
 
-      win.style.left =
-        Math.max(0, startLeft + event.clientX - startX) + "px";
+  let startX = 0;
+  let startY = 0;
+  let startLeft = 0;
+  let startTop = 0;
 
-      win.style.top =
-        Math.max(0, startTop + event.clientY - startY) + "px";
-    });
+  header.addEventListener("pointerdown", function (event) {
+    if (event.target.closest("button")) return;
+    if (win.dataset.maximized === "true") return;
 
-    header.addEventListener("pointerup", function () {
-      dragging = false;
-    });
+    dragging = true;
 
-    header.addEventListener("pointercancel", function () {
-      dragging = false;
-    });
-  }
+    header.setPointerCapture(event.pointerId);
+
+    const rect = win.getBoundingClientRect();
+
+    startX = event.clientX;
+    startY = event.clientY;
+    startLeft = rect.left;
+    startTop = rect.top;
+
+    win.style.transform = "none";
+  });
+
+  header.addEventListener("pointermove", function (event) {
+    if (!dragging) return;
+
+    win.style.left =
+      Math.max(0, startLeft + event.clientX - startX) + "px";
+
+    win.style.top =
+      Math.max(0, startTop + event.clientY - startY) + "px";
+  });
+
+  header.addEventListener("pointerup", function () {
+    dragging = false;
+  });
+
+  header.addEventListener("pointercancel", function () {
+    dragging = false;
+  });
+}
 window.saveAppCustomizeLayout = async function () {
   const windows = Array.from(
     document.querySelectorAll(
