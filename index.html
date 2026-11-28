@@ -4380,6 +4380,40 @@ function closeSalesInvoices() {
   document.addEventListener("pointerup", stop);
   document.addEventListener("pointercancel", stop);
 }
+  function togglePurchaseHistoryMaximize() {
+  const win = document.getElementById("purchaseHistoryModal");
+
+  if (!win) return;
+
+  if (win.classList.contains("purchase-history-maximized")) {
+    win.classList.remove("purchase-history-maximized");
+
+    if (win.dataset.previousStyle !== undefined) {
+      win.style.cssText = win.dataset.previousStyle;
+      delete win.dataset.previousStyle;
+    }
+
+    return;
+  }
+
+  win.dataset.previousStyle = win.style.cssText;
+
+  win.classList.add("purchase-history-maximized");
+
+  Object.assign(win.style, {
+    position: "fixed",
+    inset: "0",
+    width: "100vw",
+    height: "100vh",
+    maxWidth: "100vw",
+    maxHeight: "100vh",
+    minWidth: "0",
+    minHeight: "0",
+    margin: "0",
+    borderRadius: "0",
+    resize: "none"
+  });
+}
   async function editCustomerInvoice(saleId) {
   const content = $("customerInvoiceDetailsContent");
 
