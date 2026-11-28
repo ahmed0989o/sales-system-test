@@ -1620,25 +1620,143 @@ font-size:16px;
 
   <h3>فاتورة مشتريات جديدة</h3>
 
-  <div class="purchase-fields-grid">
-    <div>
-      <label>رقم الفاتورة</label>
-      <input id="purchaseInvoiceNumber" type="text" readonly>
-    </div>
+  
+<div class="purchase-fields-grid">
 
-    <div>
-      <label>تاريخ الفاتورة</label>
-      <input id="purchaseInvoiceDate" type="date">
-    </div>
-
-    <div>
-    <div>
-      <label>رقم فاتورة المورد</label>
-      <input id="purchaseSupplierInvoiceNumber" type="text">
-    </div>
+  <div>
+    <label>رقم الفاتورة</label>
+    <input id="purchaseInvoiceNumber" type="text" readonly>
   </div>
 
-  <hr>
+  <div>
+    <label>تاريخ الفاتورة</label>
+    <input id="purchaseInvoiceDate" type="date">
+  </div>
+
+  <!-- المورد والأزرار -->
+  <div style="min-width:0; width:100%; grid-column:span 2;">
+
+    <label for="purchaseSupplierSearch">المورد</label>
+
+    <div style="
+      display:flex;
+      align-items:flex-end;
+      gap:8px;
+      width:100%;
+      min-width:0;
+    ">
+
+      <!-- حقل المورد -->
+      <div style="
+        display:flex;
+        flex-direction:column;
+        gap:6px;
+        flex:1;
+        min-width:0;
+      ">
+
+        <div style="
+          position:relative;
+          width:100%;
+          min-width:0;
+        ">
+
+          <input
+            id="purchaseSupplierSearch"
+            type="text"
+            placeholder="اكتب اسم المورد للبحث..."
+            autocomplete="off"
+            style="
+              display:block;
+              width:100%;
+              min-width:0;
+              box-sizing:border-box;
+            "
+          >
+
+          <div
+            id="purchaseSupplierResults"
+            style="
+              display:none;
+              position:absolute;
+              top:100%;
+              right:0;
+              left:0;
+              z-index:10000;
+              background:var(--panel-bg, white);
+              border:1px solid #ccc;
+              border-radius:8px;
+              max-height:220px;
+              overflow-y:auto;
+              box-shadow:0 4px 12px rgba(0,0,0,.15);
+            "
+          ></div>
+
+        </div>
+
+        <button
+          type="button"
+          id="openSupplierModalButton"
+          class="secondary"
+          style="width:100%; box-sizing:border-box;"
+        >
+          ＋ مورد جديد
+        </button>
+
+      </div>
+
+      <!-- أزرار العمليات -->
+      <div style="
+        display:flex;
+        flex-direction:row;
+        flex-wrap:nowrap;
+        align-items:center;
+        gap:4px;
+        flex:0 0 auto;
+      ">
+
+        <button
+          type="button"
+          id="purchaseBarcodeButton"
+          style="padding:6px 8px; font-size:12px; white-space:nowrap;"
+        >
+          باركود
+        </button>
+
+        <button
+          type="button"
+          id="quickPurchaseEntryButton"
+          style="padding:6px 8px; font-size:12px; white-space:nowrap;"
+        >
+          إدخال سريع
+        </button>
+
+        <button
+          type="button"
+          id="addPurchaseInvoiceItemButton"
+          style="padding:6px 8px; font-size:12px; white-space:nowrap;"
+        >
+          إضافة مادة
+        </button>
+
+      </div>
+
+    </div>
+
+    <select id="purchaseSupplier" style="display:none;">
+      <option value="">اختر المورد</option>
+    </select>
+
+  </div>
+
+  <div>
+    <label>رقم فاتورة المورد</label>
+    <input id="purchaseSupplierInvoiceNumber" type="text">
+  </div>
+
+</div>
+
+<hr>
 </div>
   <div class="tablewrap">
     <table id="purchaseInvoiceItemsTable">
