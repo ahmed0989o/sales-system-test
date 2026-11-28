@@ -1916,15 +1916,20 @@ font-size:16px;
 
 <style>
   #purchaseHistoryModal {
-    width: min(1100px, calc(100% - 32px));
-    max-width: none;
-    max-height: 85vh;
-    overflow: auto;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 12px;
-    box-sizing: border-box;
-  }
+  position: fixed;
+  width: min(1100px, calc(100% - 32px));
+  height: 75vh;
+  max-width: none;
+  max-height: 85vh;
+  min-width: 320px;
+  min-height: 250px;
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  box-sizing: border-box;
+  resize: none;
+}
 
   #purchaseHistoryModal::backdrop {
     background: rgba(0, 0, 0, 0.55);
