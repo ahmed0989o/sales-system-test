@@ -1879,25 +1879,28 @@ font-size:16px;
 >
 
   <div class="purchase-history-toolbar">
+
     <h3>📋 سجل المشتريات</h3>
 
     <div class="purchase-history-controls">
+
       <button
         type="button"
         title="تكبير واستعادة"
         onclick="togglePurchaseHistoryMaximize()"
-        □
-      </button>
+        style="background:#1976d2;color:white;border:none;border-radius:6px;width:36px;height:34px;font-size:21px;cursor:pointer;"
+      >□</button>
 
       <button
         type="button"
         title="إغلاق"
-        onclick="document.getElementById('purchaseHistoryModal').close()">
-        ×
-      </button>
+        onclick="document.getElementById('purchaseHistoryModal').close()"
+        style="background:#e53935;color:white;border:none;border-radius:6px;width:36px;height:34px;font-size:23px;font-weight:bold;cursor:pointer;"
+      >×</button>
+
     </div>
   </div>
-     <div class="appResizeHandle n"
+  <div class="appResizeHandle n"
        onpointerdown="startPurchaseHistoryResize(event, 'n')"></div>
 
   <div class="appResizeHandle s"
