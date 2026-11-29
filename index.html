@@ -4099,9 +4099,18 @@ content.appendChild(actions);
 }
   function closeCustomerDebtItems() {
   const page = $("customerDebtItemsPage");
+  const win = $("customerDebtItemsWindow");
 
-  page.classList.add("hidden");
-  page.style.display = "none";
+  // إعادة النافذة إلى مكانها الأصلي
+  if (page && win && win.parentElement !== page) {
+    page.appendChild(win);
+  }
+
+  // إخفاء الصفحة
+  if (page) {
+    page.classList.add("hidden");
+    page.style.display = "none";
+  }
 }
   async function deleteCustomerInvoice(saleId, customerId) {
   const confirmed = confirm(
