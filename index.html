@@ -1888,21 +1888,54 @@ font-size:16px;
 
     <h3>📋 سجل المشتريات</h3>
 
-    <div class="purchase-history-controls">
+<button
+  type="button"
+  title="تكبير واستعادة"
+  onclick="togglePurchaseHistoryMaximize()"
+  style="
+    position:relative;
+    width:27px;
+    height:27px;
+    padding:0;
+    border:0;
+    border-radius:5px;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  "
+>
+  <span style="position:relative;display:block;width:15px;height:15px;">
+    <span style="position:absolute;top:0;right:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>
+    <span style="position:absolute;bottom:0;left:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>
+  </span>
+</button>
 
-      <button
-        type="button"
-        title="تكبير واستعادة"
-        onclick="togglePurchaseHistoryMaximize()"
-        style="background:#1976d2;color:white;border:none;border-radius:6px;width:36px;height:34px;font-size:21px;cursor:pointer;"
-      >□</button>
+<button
+  type="button"
+  title="إغلاق"
+  onclick="document.getElementById('purchaseHistoryModal').close()"
+  style="
+    position:relative;
+    width:27px;
+    height:27px;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:#dc2626;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  "
+>✕</button>
 
-      <button
-        type="button"
-        title="إغلاق"
-        onclick="document.getElementById('purchaseHistoryModal').close()"
-        style="background:#e53935;color:white;border:none;border-radius:6px;width:36px;height:34px;font-size:23px;font-weight:bold;cursor:pointer;"
-      >×</button>
 
     </div>
   </div>
