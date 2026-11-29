@@ -4601,6 +4601,10 @@ function startCustomerDebtItemsDrag(event) {
 
   Object.assign(win.style, {
     position: "fixed",
+    left: "0",
+    right: "0",
+    top: "0",
+    bottom: "0",
     inset: "0",
     width: "100vw",
     height: "100vh",
@@ -4610,7 +4614,8 @@ function startCustomerDebtItemsDrag(event) {
     minHeight: "0",
     margin: "0",
     borderRadius: "0",
-    resize: "none"
+    resize: "none",
+    overflow: "hidden"
   });
 }
   async function editCustomerInvoice(saleId) {
