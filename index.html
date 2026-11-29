@@ -1298,7 +1298,9 @@ min-height:100vh;
        box-sizing:border-box;
      ">
 
-  <div id="customerDebtItemsWindow" ondblclick="if(event.target===this) toggleCustomerDebtItemsMaximize()"
+  <div id="customerDebtItemsWindow"
+     onpointerdown="startCustomerDebtItemsDrag(event)"
+     ondblclick="if(event.target===this) toggleCustomerDebtItemsMaximize()"
      style="
        position:relative;
        width: min(90vw, 1000px);
