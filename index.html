@@ -4408,8 +4408,14 @@ function startCustomerDebtItemsDrag(event) {
   const startLeft = rect.left;
   const startTop = rect.top;
 
+  // نقل النافذة إلى BODY
+  if (win.parentElement !== document.body) {
+    document.body.appendChild(win);
+  }
+
   win.style.position = "fixed";
   win.style.margin = "0";
+  win.style.zIndex = "2147483647";
   win.style.left = startLeft + "px";
   win.style.top = startTop + "px";
   win.style.width = startWidth + "px";
