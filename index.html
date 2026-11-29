@@ -1301,12 +1301,12 @@ min-height:100vh;
   <div id="customerDebtItemsWindow" ondblclick="if(event.target===this) toggleCustomerDebtItemsMaximize()"
      style="
        position:relative;
-       width:90%;
-       max-width:1000px;
-       height:85%;
-       max-height:850px;
-       min-width:280px;
-       min-height:250px;
+       width: min(90vw, 1000px);
+       max-width: 1000px;
+       height: min(85vh, 850px);
+       max-height: 850px;
+       min-width: min(280px, 90vw);
+       min-height: 250px;
        margin:auto;
        background:white;
        padding:18px;
