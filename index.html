@@ -14183,6 +14183,21 @@ select {
 #localDeviceInfo .device-info-value {
   text-align: center !important;
 }
+  /* ترتيب أزرار نافذة سجل المشتريات */
+#purchaseHistoryModal .purchase-history-toolbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#purchaseHistoryModal .purchase-history-controls {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: center;
+  order: -1;
+}
 </style>
 
 <div id="appCustomizeMenu">
