@@ -4624,6 +4624,26 @@ function startCustomerDebtItemsDrag(event) {
     overflow: "hidden"
   });
 }
+  function openPurchaseHistoryCentered() {
+  const win = document.getElementById("purchaseHistoryModal");
+
+  if (!win) return;
+
+  if (win.parentElement !== document.body) {
+    document.body.appendChild(win);
+  }
+
+  if (!win.open) {
+    win.showModal();
+  }
+
+  win.style.position = "fixed";
+  win.style.margin = "0";
+  win.style.left = "50%";
+  win.style.top = "50%";
+  win.style.right = "auto";
+  win.style.transform = "translate(-50%, -50%)";
+}
   async function editCustomerInvoice(saleId) {
   const content = $("customerInvoiceDetailsContent");
 
