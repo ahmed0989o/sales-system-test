@@ -4487,7 +4487,8 @@ function startCustomerDebtItemsDrag(event) {
   document.addEventListener("pointerup", stop);
   document.addEventListener("pointercancel", stop);
 }
-  function startPurchaseHistoryDrag(event) {
+  
+function startPurchaseHistoryDrag(event) {
   const win = document.getElementById("purchaseHistoryModal");
 
   if (!win || win.classList.contains("purchase-history-maximized")) return;
@@ -4551,12 +4552,13 @@ function startCustomerDebtItemsDrag(event) {
     left: startLeft + "px",
     right: "auto",
     top: startTop + "px",
+    transform: "none",
     overflow: "hidden"
   });
 
   function move(e) {
-    const width = win.getBoundingClientRect().width;
-    const height = win.getBoundingClientRect().height;
+    const width = win.offsetWidth;
+    const height = win.offsetHeight;
 
     const visibleX = Math.min(visiblePart, width);
     const visibleY = Math.min(visiblePart, height);
