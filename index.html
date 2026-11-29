@@ -4513,24 +4513,41 @@ function startCustomerDebtItemsDrag(event) {
 
   const visiblePart = 60;
 
+  // نقل النافذة إلى BODY حتى تتحرر من حدود القسم
+  if (win.parentElement !== document.body) {
+    document.body.appendChild(win);
+  }
+
+  win.style.position = "fixed";
+  win.style.margin = "0";
+  win.style.zIndex = "2147483647";
+  win.style.left = startLeft + "px";
+  win.style.top = startTop + "px";
+
   function move(e) {
     const width = win.getBoundingClientRect().width;
     const height = win.getBoundingClientRect().height;
 
-    const minLeft = Math.min(visiblePart, width) - width;
-    const maxLeft = window.innerWidth - Math.min(visiblePart, width);
+    const visibleX = Math.min(visiblePart, width);
+    const visibleY = Math.min(visiblePart, height);
 
-    const minTop = Math.min(visiblePart, height) - height;
-    const maxTop = window.innerHeight - Math.min(visiblePart, height);
+    const minLeft = visibleX - width;
+    const maxLeft = window.innerWidth - visibleX;
+
+    const minTop = visibleY - height;
+    const maxTop = window.innerHeight - visibleY;
+
+    const newLeft = startLeft + e.clientX - startX;
+    const newTop = startTop + e.clientY - startY;
 
     win.style.left = Math.max(
       minLeft,
-      Math.min(maxLeft, startLeft + e.clientX - startX)
+      Math.min(maxLeft, newLeft)
     ) + "px";
 
     win.style.top = Math.max(
       minTop,
-      Math.min(maxTop, startTop + e.clientY - startY)
+      Math.min(maxTop, newTop)
     ) + "px";
   }
 
