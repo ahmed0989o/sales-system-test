@@ -1872,7 +1872,11 @@ font-size:16px;
 </div>
 
 <!-- نافذة سجل المشتريات -->
-<dialog id="purchaseHistoryModal" dir="rtl">
+<dialog
+  id="purchaseHistoryModal"
+  onpointerdown="startPurchaseHistoryDrag(event)"
+  dir="rtl"
+>
 
   <div class="purchase-history-toolbar">
     <h3>📋 سجل المشتريات</h3>
