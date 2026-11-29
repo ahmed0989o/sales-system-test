@@ -1869,12 +1869,18 @@ font-size:16px;
     بحث
   </button>
 
-</div>
-
 <!-- نافذة سجل المشتريات -->
 <dialog
   id="purchaseHistoryModal"
   onpointerdown="startPurchaseHistoryDrag(event)"
+  ondblclick="
+    if (
+      event.target.closest(
+        'button, input, textarea, select, option, a, table, th, td, tr, .appResizeHandle, [contenteditable=true]'
+      )
+    ) return;
+    togglePurchaseHistoryMaximize();
+  "
   dir="rtl"
 >
 
