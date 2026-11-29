@@ -4624,7 +4624,8 @@ function startPurchaseHistoryDrag(event) {
   document.addEventListener("pointerup", stop);
   document.addEventListener("pointercancel", stop);
 }
-  function togglePurchaseHistoryMaximize() {
+  
+function togglePurchaseHistoryMaximize() {
   const win = document.getElementById("purchaseHistoryModal");
 
   if (!win) return;
@@ -4651,6 +4652,7 @@ function startPurchaseHistoryDrag(event) {
     top: "0",
     bottom: "0",
     inset: "0",
+    transform: "none",
     width: "100vw",
     height: "100vh",
     maxWidth: "100vw",
@@ -4663,6 +4665,7 @@ function startPurchaseHistoryDrag(event) {
     overflow: "hidden"
   });
 }
+
   function openPurchaseHistoryCentered() {
   const win = document.getElementById("purchaseHistoryModal");
 
