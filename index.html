@@ -1884,61 +1884,65 @@ font-size:16px;
   dir="rtl"
 >
 
-  <div class="purchase-history-toolbar">
+  
+<div class="purchase-history-toolbar">
 
-    <h3>📋 سجل المشتريات</h3>
+  <h3>📋 سجل المشتريات</h3>
 
-<button
-  type="button"
-  title="تكبير واستعادة"
-  onclick="togglePurchaseHistoryMaximize()"
-  style="
-    position:relative;
-    width:27px;
-    height:27px;
-    padding:0;
-    border:0;
-    border-radius:5px;
-    background:#2563eb;
-    color:white;
-    font-size:18px;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  "
->
-  <span style="position:relative;display:block;width:15px;height:15px;">
-    <span style="position:absolute;top:0;right:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>
-    <span style="position:absolute;bottom:0;left:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>
-  </span>
-</button>
+  <div class="purchase-history-controls">
 
-<button
-  type="button"
-  title="إغلاق"
-  onclick="document.getElementById('purchaseHistoryModal').close()"
-  style="
-    position:relative;
-    width:27px;
-    height:27px;
-    padding:0;
-    border:0;
-    border-radius:50%;
-    background:#dc2626;
-    color:white;
-    font-size:16px;
-    font-weight:bold;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  "
->✕</button>
+    <!-- زر التكبير -->
+    <button
+      type="button"
+      title="تكبير واستعادة"
+      onclick="togglePurchaseHistoryMaximize()"
+      style="
+        position:relative;
+        width:27px;
+        height:27px;
+        padding:0;
+        border:0;
+        border-radius:5px;
+        background:#2563eb;
+        color:white;
+        font-size:18px;
+        cursor:pointer;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      "
+    >
+      <span style="position:relative;display:block;width:15px;height:15px;">
+        <span style="position:absolute;top:0;right:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>
+        <span style="position:absolute;bottom:0;left:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>
+      </span>
+    </button>
 
+    <!-- زر الإغلاق -->
+    <button
+      type="button"
+      title="إغلاق"
+      onclick="document.getElementById('purchaseHistoryModal').close()"
+      style="
+        position:relative;
+        width:27px;
+        height:27px;
+        padding:0;
+        border:0;
+        border-radius:50%;
+        background:#dc2626;
+        color:white;
+        font-size:16px;
+        font-weight:bold;
+        cursor:pointer;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      "
+    >✕</button>
 
-    </div>
   </div>
+</div>
   <div class="appResizeHandle n"
        onpointerdown="startPurchaseHistoryResize(event, 'n')"></div>
 
