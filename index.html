@@ -1970,7 +1970,19 @@ font-size:16px;
     margin: 0;
     font-size: 20px;
   }
+/* إخفاء أشرطة التمرير في نافذة سجل المشتريات */
+#purchaseHistoryModal {
+  overflow: hidden !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  left: auto;
+  right: auto;
+}
 
+/* إبقاء تمرير جدول المشتريات */
+#purchaseHistoryModal #purchaseDetails {
+  overflow: auto !important;
+}
   #purchaseHistoryModal.purchase-history-maximized {
   position: fixed;
   inset: 0;
