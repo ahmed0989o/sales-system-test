@@ -12427,6 +12427,7 @@ async function searchPurchaseInvoice() {
   calculatePurchaseInvoiceTotals();
 }
 
+
 async function clearPurchaseInvoice() {
   if (window.purchaseInvoiceSaving) {
     alert("انتظر حتى تنتهي عملية حفظ الفاتورة.");
@@ -12448,7 +12449,6 @@ async function clearPurchaseInvoice() {
   $("purchaseInvoicePaymentMethod").disabled = false;
   $("purchaseInvoiceNotes").readOnly = false;
 
-  // إعادة تفعيل البحث عن المورد
   const supplierSearch = $("purchaseSupplierSearch");
   const supplierResults = $("purchaseSupplierResults");
 
@@ -12489,6 +12489,9 @@ async function clearPurchaseInvoice() {
   calculatePurchaseInvoiceTotals();
 
   await initializePurchaseInvoiceNumber(true);
+
+  // إعادة تثبيت موضع اختيار طريقة الدفع
+  positionPurchaseInvoicePayment();
 }
 
 function openCashbox() {
