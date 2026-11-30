@@ -12427,6 +12427,7 @@ async function searchPurchaseInvoice() {
   calculatePurchaseInvoiceTotals();
 }
 
+
 function positionPurchaseInvoicePayment() {
   const payment = document.getElementById("purchaseInvoicePaymentMethod");
   const save = document.getElementById("savePurchaseInvoiceButton");
@@ -12439,29 +12440,27 @@ function positionPurchaseInvoicePayment() {
 
   const paymentBox = payment.parentElement;
 
+  // نقل قائمة الدفع بجانب زر الحفظ
   toolbar.prepend(paymentBox);
 
+  // حذف عنوان طريقة الدفع
+  paymentBox.querySelector("label")?.remove();
+
+  // تنسيق الحاوية
   Object.assign(paymentBox.style, {
     display: "flex",
-    flexDirection: "column",
+    flexDirection: "row",
+    alignItems: "center",
     flex: "1",
     minWidth: "0",
-    gap: "4px",
+    height: "33px",
+    gap: "6px",
     margin: "0"
   });
 
-  const label = paymentBox.querySelector("label");
-
-  if (label) {
-    Object.assign(label.style, {
-      margin: "0",
-      fontSize: "13px",
-      whiteSpace: "nowrap"
-    });
-  }
-
+  // تنسيق قائمة الاختيار
   Object.assign(payment.style, {
-    width: "100%",
+    width: "160px",
     height: "33px",
     minWidth: "0",
     boxSizing: "border-box",
@@ -12469,11 +12468,16 @@ function positionPurchaseInvoicePayment() {
     fontSize: "13px"
   });
 
+  // توحيد ارتفاع شريط الأزرار
+  toolbar.style.alignItems = "flex-end";
+
+  // توحيد ارتفاع زر الحفظ
   Object.assign(save.style, {
     height: "33px",
     boxSizing: "border-box"
   });
 }
+
 async function clearPurchaseInvoice() {
   if (window.purchaseInvoiceSaving) {
     alert("انتظر حتى تنتهي عملية حفظ الفاتورة.");
