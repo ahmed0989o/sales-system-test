@@ -1788,51 +1788,58 @@ font-size:16px;
 
   <hr>
 
-  <div class="purchase-fields-grid">
-    <div>
-      <label>المجموع</label>
-      <input id="purchaseInvoiceSubtotal" type="number" readonly>
-    </div>
+<div class="purchase-fields-grid purchase-invoice-totals-grid">
 
-    <div>
-      <label>الخصم</label>
-      <input id="purchaseInvoiceDiscount" type="number" value="0">
-    </div>
-
-    <div>
-      <label>المصاريف</label>
-      <input id="purchaseInvoiceExpenses" type="number" value="0">
-    </div>
-
-    <div>
-      <label>الإجمالي النهائي</label>
-      <input id="purchaseInvoiceTotal" type="number" readonly>
-    </div>
-
-    <div>
-      <label>المدفوع</label>
-      <input id="purchaseInvoicePaid" type="number" value="0">
-    </div>
-
-    <div>
-      <label>المتبقي</label>
-      <input id="purchaseInvoiceRemaining" type="number" readonly>
-    </div>
-
-    <div>
-      <select id="purchaseInvoicePaymentMethod">
-  <option value="">اختر طريقة الدفع</option>
-  <option value="نقدي">نقدي</option>
-  <option value="آجل">آجل</option>
-  <option value="واصل جزئي">واصل جزئي</option>
-</select>
-    </div>
-
-    <div>
-      <label>حالة التسديد</label>
-      <input id="purchaseInvoicePaymentStatus" type="text" readonly>
-    </div>
+  <div>
+    <label>المجموع</label>
+    <input id="purchaseInvoiceSubtotal" type="number" readonly>
   </div>
+
+  <div>
+    <label>الخصم الإجمالي</label>
+    <input id="purchaseInvoiceDiscount" type="number" value="0">
+  </div>
+
+  <div>
+    <label>المصاريف</label>
+    <input id="purchaseInvoiceExpenses" type="number" value="0">
+  </div>
+
+  <div>
+    <label>النهائي</label>
+    <input id="purchaseInvoiceTotal" type="number" readonly>
+  </div>
+
+  <div>
+    <label>المدفوع</label>
+    <input id="purchaseInvoicePaid" type="number" value="0">
+  </div>
+
+  <div>
+    <label>المتبقي</label>
+    <input id="purchaseInvoiceRemaining" type="number" readonly>
+  </div>
+
+  <div>
+    <select id="purchaseInvoicePaymentMethod">
+      <option value="">اختر طريقة الدفع</option>
+      <option value="نقدي">نقدي</option>
+      <option value="آجل">آجل</option>
+      <option value="واصل جزئي">واصل جزئي</option>
+    </select>
+  </div>
+
+  <div>
+    <label>حالة التسديد</label>
+    <input id="purchaseInvoicePaymentStatus" type="text" readonly>
+  </div>
+
+  <div>
+    <label>ملاحظات</label>
+    <textarea id="purchaseInvoiceNotes"></textarea>
+  </div>
+
+</div>
 
   <label>ملاحظات</label>
   <textarea id="purchaseInvoiceNotes"></textarea>
