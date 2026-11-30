@@ -13055,11 +13055,11 @@ floatingWindowIds.forEach(id => {
   resizeObserver.observe(win);
 });
 
-// تحريك النوافذ العائمة
+
+// تحريك النوافذ العائمة من المساحات الفارغة
 document.querySelectorAll(
   "#salesPanel, #returnsPanel, #customerPaymentsPanel, #purchasePanel, #cashboxPanel, #rentPanel, #userManagementPanel"
 ).forEach(win => {
- const handle = win;
 
   let dragging = false;
   let startX = 0;
@@ -13067,9 +13067,26 @@ document.querySelectorAll(
   let startLeft = 0;
   let startTop = 0;
 
-  handle.addEventListener("pointerdown", function (e) {
-   if (e.target.closest("button, input, select, textarea, a, label")) return;
+  win.addEventListener("pointerdown", function (e) {
+
+    if (e.button !== 0) return;
+
+    if (e.target.closest(
+      "button, input, select, textarea, a, label, " +
+      "table, th, td, [contenteditable='true'], " +
+      ".appResizeHandle"
+    )) return;
+
+    if (win.classList.contains("maximized")) return;
+
+    const scrollArea = e.target.closest(
+      "[style*='overflow'], [class*='scroll']"
+    );
+
+    if (scrollArea && scrollArea !== win) return;
+
     dragging = true;
+
     const rect = win.getBoundingClientRect();
 
     startX = e.clientX;
@@ -13081,31 +13098,31 @@ document.querySelectorAll(
     win.style.left = startLeft + "px";
     win.style.top = startTop + "px";
 
-   win.setPointerCapture(e.pointerId);
+    win.setPointerCapture(e.pointerId);
+    e.preventDefault();
   });
 
- win.addEventListener("pointermove", function (e) {
+  win.addEventListener("pointermove", function (e) {
     if (!dragging) return;
 
-   const rect = win.getBoundingClientRect();
+    win.style.left =
+      startLeft + e.clientX - startX + "px";
 
-const newLeft = startLeft + e.clientX - startX;
-const newTop = startTop + e.clientY - startY;
-
-win.style.left = newLeft + "px";
-win.style.top = newTop + "px";
+    win.style.top =
+      startTop + e.clientY - startY + "px";
   });
 
- win.addEventListener("pointerup", function () {
+  function stopDragging() {
+    if (!dragging) return;
+
     dragging = false;
     saveWindowState(win);
-  });
+  }
 
- win.addEventListener("pointercancel", function () {
-    dragging = false;
-    saveWindowState(win);
-  });
+  win.addEventListener("pointerup", stopDragging);
+  win.addEventListener("pointercancel", stopDragging);
 });
+
   // تكبير النافذة واستعادة حجمها السابق
 
 function toggleMaximizeSection(sectionId) {
