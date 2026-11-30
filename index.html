@@ -14233,6 +14233,44 @@ select {
   font-weight: 600;
 }
 
+/* تنسيق إجماليات فاتورة المشتريات */
+#purchasePanel .purchase-invoice-totals-grid {
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  align-items: end;
+  width: 100%;
+}
+
+#purchasePanel .purchase-invoice-totals-grid > div {
+  min-width: 0;
+  text-align: center;
+}
+
+#purchasePanel .purchase-invoice-totals-grid label {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  margin-bottom: 5px;
+  white-space: nowrap;
+}
+
+#purchasePanel .purchase-invoice-totals-grid input,
+#purchasePanel .purchase-invoice-totals-grid textarea {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  min-height: 34px;
+  box-sizing: border-box;
+  padding: 4px;
+  text-align: center;
+  font-size: 12px;
+}
+
+#purchasePanel .purchase-invoice-totals-grid textarea {
+  resize: none;
+}
+
 #newPurchaseInvoice input,
 #newPurchaseInvoice select,
 #newPurchaseInvoice textarea {
