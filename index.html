@@ -12427,7 +12427,53 @@ async function searchPurchaseInvoice() {
   calculatePurchaseInvoiceTotals();
 }
 
+function positionPurchaseInvoicePayment() {
+  const payment = document.getElementById("purchaseInvoicePaymentMethod");
+  const save = document.getElementById("savePurchaseInvoiceButton");
+  const toolbar = document.querySelector(".purchase-invoice-bottom-toolbar");
 
+  if (!payment || !save || !toolbar) {
+    console.warn("تعذر تحديد عناصر طريقة الدفع أو شريط الأزرار");
+    return;
+  }
+
+  const paymentBox = payment.parentElement;
+
+  toolbar.prepend(paymentBox);
+
+  Object.assign(paymentBox.style, {
+    display: "flex",
+    flexDirection: "column",
+    flex: "1",
+    minWidth: "0",
+    gap: "4px",
+    margin: "0"
+  });
+
+  const label = paymentBox.querySelector("label");
+
+  if (label) {
+    Object.assign(label.style, {
+      margin: "0",
+      fontSize: "13px",
+      whiteSpace: "nowrap"
+    });
+  }
+
+  Object.assign(payment.style, {
+    width: "100%",
+    height: "33px",
+    minWidth: "0",
+    boxSizing: "border-box",
+    margin: "0",
+    fontSize: "13px"
+  });
+
+  Object.assign(save.style, {
+    height: "33px",
+    boxSizing: "border-box"
+  });
+}
 async function clearPurchaseInvoice() {
   if (window.purchaseInvoiceSaving) {
     alert("انتظر حتى تنتهي عملية حفظ الفاتورة.");
