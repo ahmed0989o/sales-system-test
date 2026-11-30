@@ -2281,16 +2281,31 @@ font-size:16px;
 </section>
 <section id="rentPanel">
   <div class="section-window-controls">
-    <button type="button" onclick="minimizeSection('rentPanel','إدارة الإيجار')" title="تصغير">−</button>
-    <button type="button" onclick="toggleMaximizeSection('rentPanel')" title="تكبير واستعادة">□</button>
-    <button type="button" onclick="resetSingleWindow('rentPanel')" title="إعادة ضبط النافذة">↩️</button>
-    <button type="button" onclick="closeSection('rentPanel')" title="إغلاق">×</button>
+
+    <button type="button"
+      onclick="closeSection('rentPanel')"
+      title="إغلاق">×</button>
+
+    <button type="button"
+      onclick="toggleMaximizeSection('rentPanel')"
+      title="تكبير واستعادة">
+      <span style="position:relative;display:block;width:15px;height:15px;">
+        <span style="position:absolute;top:0;right:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>
+        <span style="position:absolute;bottom:0;left:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>
+      </span>
+    </button>
+
+    <button type="button"
+      onclick="minimizeSection('rentPanel','إدارة الإيجار')"
+      title="تصغير">−</button>
+
+    <h2 class="unified-window-title">🏠 إدارة الإيجار السنوي</h2>
+
   </div>
-  
+
 <div id="rentPaymentsPanel">
   <hr>
   <h3>💵 تسجيل دفعة إيجار</h3>
-
   <label for="rentPaymentContract">عقد الإيجار</label>
   <select id="rentPaymentContract">
     <option value="">اختر عقد الإيجار</option>
