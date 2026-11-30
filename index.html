@@ -14496,6 +14496,96 @@ select {
   align-items: center;
   order: -1;
 }
+  /* =====================================
+   تصميم أشرطة النوافذ الموحد
+===================================== */
+
+#devicesMonitorPanel .section-window-controls,
+#salesPanel .section-window-controls,
+#returnsPanel .section-window-controls,
+#customerPaymentsPanel .section-window-controls,
+#purchasePanel .section-window-controls,
+#cashboxPanel .section-window-controls,
+#rentPanel .section-window-controls,
+#userManagementPanel .section-window-controls {
+  position: relative;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 99999;
+  display: flex;
+  gap: 0;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: row;
+  direction: rtl;
+  background: #f5f5f5;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* أزرار الشريط */
+#devicesMonitorPanel .section-window-controls > button,
+#salesPanel .section-window-controls > button,
+#returnsPanel .section-window-controls > button,
+#customerPaymentsPanel .section-window-controls > button,
+#purchasePanel .section-window-controls > button,
+#cashboxPanel .section-window-controls > button,
+#rentPanel .section-window-controls > button,
+#userManagementPanel .section-window-controls > button {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  max-width: 24px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* زر الإغلاق */
+.section-window-controls > button:nth-of-type(1) {
+  background: #dc2626 !important;
+}
+
+/* زر التكبير والاستعادة */
+.section-window-controls > button:nth-of-type(2) {
+  background: #2563eb !important;
+}
+
+/* زر التصغير */
+.section-window-controls > button:nth-of-type(3) {
+  background: #9ca3af !important;
+}
+
+/* عنوان النافذة */
+.section-window-controls > .unified-window-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto 0 0;
+  padding: 5px 9px;
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #aaa;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  height: 28px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
 </style>
 
 <div id="appCustomizeMenu">
