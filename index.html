@@ -1661,13 +1661,28 @@ font-size:16px;
 </section>
 <section id="customerPaymentsPanel" class="hidden">
   <div class="section-window-controls">
-    <button type="button" onclick="minimizeSection('customerPaymentsPanel','تسديد الديون')" title="تصغير">−</button>
-    <button type="button" onclick="toggleMaximizeSection('customerPaymentsPanel')" title="تكبير واستعادة">□</button>
-    <button type="button" onclick="resetSingleWindow('customerPaymentsPanel')" title="إعادة ضبط النافذة">↩️</button>
-    <button type="button" onclick="closeSection('customerPaymentsPanel')" title="إغلاق">×</button>
+
+    <button type="button"
+      onclick="closeSection('customerPaymentsPanel')"
+      title="إغلاق">×</button>
+
+    <button type="button"
+      onclick="toggleMaximizeSection('customerPaymentsPanel')"
+      title="تكبير واستعادة">
+      <span style="position:relative;display:block;width:15px;height:15px;">
+        <span style="position:absolute;top:0;right:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>
+        <span style="position:absolute;bottom:0;left:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>
+      </span>
+    </button>
+
+    <button type="button"
+      onclick="minimizeSection('customerPaymentsPanel','تسديد الديون')"
+      title="تصغير">−</button>
+
+    <h2 class="unified-window-title">💰 تسديد ديون الزبائن</h2>
+
   </div>
-<hr>
-<h2>💰 تسديد ديون الزبائن</h2>
+  <hr>
 <label for="paymentCustomer">اختر الزبون</label>
 <select id="paymentCustomer">
 <option value="">اختر الزبون</option>
