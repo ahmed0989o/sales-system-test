@@ -2258,14 +2258,28 @@ font-size:16px;
 <section id="ownerPanel" class="hidden">
 <section id="cashboxPanel">
   <div class="section-window-controls">
-    <button type="button" onclick="minimizeSection('cashboxPanel','حركة الصندوق')" title="تصغير">−</button>
-    <button type="button" onclick="toggleMaximizeSection('cashboxPanel')" title="تكبير واستعادة">□</button>
-    <button type="button" onclick="resetSingleWindow('cashboxPanel')" title="إعادة ضبط النافذة">↩️</button>
-    <button type="button" onclick="closeSection('cashboxPanel')" title="إغلاق">×</button>
+
+    <button type="button"
+      onclick="closeSection('cashboxPanel')"
+      title="إغلاق">×</button>
+
+    <button type="button"
+      onclick="toggleMaximizeSection('cashboxPanel')"
+      title="تكبير واستعادة">
+      <span style="position:relative;display:block;width:15px;height:15px;">
+        <span style="position:absolute;top:0;right:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>
+        <span style="position:absolute;bottom:0;left:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>
+      </span>
+    </button>
+
+    <button type="button"
+      onclick="minimizeSection('cashboxPanel','حركة الصندوق')"
+      title="تصغير">−</button>
+
+    <h2 class="unified-window-title">💰 حركة الصندوق — المالك فقط</h2>
+
   </div>
   <hr>
-  <h2>💰 حركة الصندوق — المالك فقط</h2>
-
   <div class="summary">
     <p>الرصيد الحالي: <strong id="cashboxBalance">—</strong> د.ع</p>
     <p>إجمالي المقبوضات: <strong id="cashboxIncome">—</strong> د.ع</p>
