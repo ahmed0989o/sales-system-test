@@ -2361,7 +2361,6 @@ font-size:16px;
   <button id="saveRentButton" type="button" onclick="saveRentChange()">
     حفظ تغيير الإيجار
   </button>
-
   <button type="button" class="secondary" onclick="loadRentHistory()">
     تحديث سجل الإيجارات
   </button>
@@ -2373,13 +2372,27 @@ font-size:16px;
 <hr>
 <section id="userManagementPanel" class="hidden">
   <div class="section-window-controls">
-    <button type="button" onclick="minimizeSection('userManagementPanel','إدارة المستخدمين')" title="تصغير">−</button>
-    <button type="button" onclick="toggleMaximizeSection('userManagementPanel')" title="تكبير واستعادة">□</button>
-    <button type="button" onclick="resetSingleWindow('userManagementPanel')" title="إعادة ضبط النافذة">↩️</button>
-    <button type="button" onclick="closeSection('userManagementPanel')" title="إغلاق">×</button>
-  </div>
-  <h2>👥 إدارة المستخدمين</h2>
 
+    <button type="button"
+      onclick="closeSection('userManagementPanel')"
+      title="إغلاق">×</button>
+
+    <button type="button"
+      onclick="toggleMaximizeSection('userManagementPanel')"
+      title="تكبير واستعادة">
+      <span style="position:relative;display:block;width:15px;height:15px;">
+        <span style="position:absolute;top:0;right:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>
+        <span style="position:absolute;bottom:0;left:0;width:9px;height:9px;border:1.5px solid white;border-radius:1px;"></span>
+      </span>
+    </button>
+
+    <button type="button"
+      onclick="minimizeSection('userManagementPanel','إدارة المستخدمين')"
+      title="تصغير">−</button>
+
+    <h2 class="unified-window-title">👥 إدارة المستخدمين</h2>
+
+  </div>
   <label for="newEmployeeName">اسم الموظف</label>
   <input id="newEmployeeName" type="text" placeholder="اسم الموظف">
 
