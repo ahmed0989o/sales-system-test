@@ -13263,7 +13263,25 @@ document.querySelectorAll(
   win.addEventListener("pointerup", stopDragging);
   win.addEventListener("pointercancel", stopDragging);
 });
+// النقر المزدوج على الفراغ لتكبير فاتورة المشتريات فقط
+const purchaseWin = document.getElementById("purchasePanel");
 
+purchaseWin.addEventListener("dblclick", function (e) {
+  if (e.target.closest(
+    "button, input, select, textarea, a, label, " +
+    "table, th, td, [contenteditable='true'], " +
+    ".section-window-controls, .appResizeHandle"
+  )) return;
+
+  const scrollArea = e.target.closest(
+    "[style*='overflow'], [class*='scroll']"
+  );
+
+  if (scrollArea && scrollArea !== purchaseWin) return;
+
+  e.preventDefault();
+  toggleMaximizeSection("purchasePanel");
+});
   // تكبير النافذة واستعادة حجمها السابق
 
 function toggleMaximizeSection(sectionId) {
