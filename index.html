@@ -10812,7 +10812,11 @@ async function openPurchases(restore = false) {
 
   $("appUserToolbar").classList.remove("hidden");
   $("purchasePanel").classList.remove("hidden");
+  const purchaseWin = $("purchasePanel");
 
+  if (!purchaseWin.classList.contains("maximized")) {
+  toggleMaximizeSection("purchasePanel");
+}
   localStorage.setItem("lastActiveSection", "purchasePanel");
 
   await loadPurchases();
