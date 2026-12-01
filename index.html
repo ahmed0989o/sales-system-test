@@ -10817,7 +10817,6 @@ function openDailyReport() {
 }
   // فتح حركة الصندوق
  
-
 async function openPurchases(restore = false) {
   const allowed = await checkPurchasePermission();
 
@@ -10830,12 +10829,15 @@ async function openPurchases(restore = false) {
   $("salesMenu").classList.add("hidden");
 
   $("appUserToolbar").classList.remove("hidden");
-  $("purchasePanel").classList.remove("hidden");
-  const purchaseWin = $("purchasePanel");
 
+  const purchaseWin = $("purchasePanel");
+  purchaseWin.classList.remove("hidden");
+
+  // فتح فاتورة المشتريات بكامل مساحة الشاشة المتاحة
   if (!purchaseWin.classList.contains("maximized")) {
-  toggleMaximizeSection("purchasePanel");
-}
+    toggleMaximizeSection("purchasePanel");
+  }
+
   localStorage.setItem("lastActiveSection", "purchasePanel");
 
   await loadPurchases();
@@ -10854,7 +10856,8 @@ async function openPurchases(restore = false) {
   }
 
   saveAppLayoutState();
-}  
+}
+
 async function loadPurchaseInvoiceSuppliers() {
   const select = document.getElementById("purchaseSupplier");
   const searchInput = document.getElementById("purchaseSupplierSearch");
