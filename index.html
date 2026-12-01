@@ -13030,31 +13030,172 @@ floatingWindowIds.forEach(id => {
 
   restoreWindowState(win);
 
-
-   win.addEventListener("transitionend", function () {
+  win.addEventListener("transitionend", function () {
     if (!win.classList.contains("hidden")) {
       positionFloatingWindow(win);
     }
   });
 
-    win.addEventListener("pointerdown", function () {
+  win.addEventListener("pointerdown", function () {
     highestWindowZ++;
     win.style.zIndex = highestWindowZ;
   });
 
+  // إنشاء مقابض تغيير الحجم الأربعة
+  // إزالة مقابض الاختبار القديمة إن وجدت
+  win.querySelectorAll(".mainWindowResizeHandle").forEach(handle => {
+    handle.remove();
+  });
+
+  const controls = win.querySelector(".section-window-controls");
+  const controlsHeight = controls ? controls.offsetHeight : 0;
+
+  const directions = ["n", "s", "e", "w"];
+
+  directions.forEach(direction => {
+    const handle = document.createElement("div");
+
+    handle.className =
+      "appResizeHandle mainWindowResizeHandle " + direction;
+
+    Object.assign(handle.style, {
+      position: "absolute",
+      zIndex: "1001",
+      background: "transparent",
+      touchAction: "none",
+      userSelect: "none"
+    });
+
+    if (direction === "n") {
+      Object.assign(handle.style, {
+        top: (controlsHeight + 2) + "px",
+        left: "10px",
+        right: "10px",
+        height: "12px",
+        cursor: "ns-resize"
+      });
+    }
+
+    if (direction === "s") {
+      Object.assign(handle.style, {
+        bottom: "0",
+        left: "10px",
+        right: "10px",
+        height: "12px",
+        cursor: "ns-resize"
+      });
+    }
+
+    if (direction === "e") {
+      Object.assign(handle.style, {
+        top: "10px",
+        bottom: "10px",
+        right: "0",
+        width: "12px",
+        cursor: "ew-resize"
+      });
+    }
+
+    if (direction === "w") {
+      Object.assign(handle.style, {
+        top: "10px",
+        bottom: "10px",
+        left: "0",
+        width: "12px",
+        cursor: "ew-resize"
+      });
+    }
+
+    let resizing = false;
+    let startX = 0;
+    let startY = 0;
+    let startLeft = 0;
+    let startTop = 0;
+    let startWidth = 0;
+    let startHeight = 0;
+
+    handle.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      if (win.classList.contains("maximized")) return;
+
+      resizing = true;
+
+      const rect = win.getBoundingClientRect();
+
+      startX = e.clientX;
+      startY = e.clientY;
+      startLeft = rect.left;
+      startTop = rect.top;
+      startWidth = rect.width;
+      startHeight = rect.height;
+
+      win.style.right = "auto";
+      win.style.transform = "none";
+
+      handle.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+
+    handle.addEventListener("pointermove", function (e) {
+      if (!resizing) return;
+
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      let width = startWidth;
+      let height = startHeight;
+      let left = startLeft;
+      let top = startTop;
+
+      if (direction === "e") {
+        width = Math.max(320, startWidth + dx);
+      }
+
+      if (direction === "w") {
+        width = Math.max(320, startWidth - dx);
+        left = startLeft + startWidth - width;
+      }
+
+      if (direction === "s") {
+        height = Math.max(220, startHeight + dy);
+      }
+
+      if (direction === "n") {
+        height = Math.max(220, startHeight - dy);
+        top = startTop + startHeight - height;
+      }
+
+      win.style.width = width + "px";
+      win.style.height = height + "px";
+      win.style.left = left + "px";
+      win.style.top = top + "px";
+    });
+
+    function stopResizing() {
+      if (!resizing) return;
+
+      resizing = false;
+      saveWindowState(win);
+    }
+
+    handle.addEventListener("pointerup", stopResizing);
+    handle.addEventListener("pointercancel", stopResizing);
+
+    win.appendChild(handle);
+  });
+
   // مراقبة تغيير حجم النافذة وحفظ الحجم تلقائياً
   const resizeObserver = new ResizeObserver(function () {
-  if (
-    !win.classList.contains("hidden") &&
-    !win.classList.contains("maximized")
-  ) {
-    saveWindowState(win);
-  }
-});
+    if (
+      !win.classList.contains("hidden") &&
+      !win.classList.contains("maximized")
+    ) {
+      saveWindowState(win);
+    }
+  });
 
   resizeObserver.observe(win);
 });
-
 
 // تحريك النوافذ العائمة من المساحات الفارغة
 document.querySelectorAll(
