@@ -8330,6 +8330,15 @@ function removeHeldInvoice(id) {
   }
 }
 function cancelCurrentInvoice() {
+    // الخروج من تعديل فاتورة محفوظة دون إلغاء الفاتورة الأصلية
+  if (currentInvoiceEditId) {
+    if (!confirm("هل تريد الخروج من تعديل الفاتورة والعودة إلى الفاتورة السابقة؟")) {
+      return;
+    }
+
+    restoreInvoiceAfterEdit();
+    return;
+  }
   const confirmed = window.confirm(
     "هل تريد إلغاء الفاتورة الحالية؟ سيتم مسح المنتجات غير المحفوظة فقط، ولن تتأثر الفواتير المحفوظة أو المخزون."
   );
