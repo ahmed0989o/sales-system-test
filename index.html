@@ -2552,7 +2552,9 @@ let currentUser = null;
 let products = [];
 let customers = [];
 let appLoading = false;
-
+// حالة تعديل فاتورة بيع محفوظة
+let currentInvoiceEditId = null;
+let invoiceEditSnapshot = null;
 const $ = id => document.getElementById(id);
 const money = value => Number(value || 0).toLocaleString("de-DE");
 function updateCreditCustomerDetails() {
