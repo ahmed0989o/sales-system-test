@@ -13645,6 +13645,57 @@ function closeSection(sectionId) {
   const section = document.getElementById(sectionId);
   if (!section) return;
 
+  // عند إغلاق نافذة المبيعات أثناء تعديل فاتورة محفوظة
+  // يتم الخروج دون استعادة الفاتورة السابقة
+  if (sectionId === "salesPanel" && currentInvoiceEditId) {
+    invoiceCart = [];
+
+    currentInvoiceEditId = null;
+    currentInvoiceOriginalSale = null;
+    invoiceEditSnapshot = null;
+
+    // تصفير بيانات الفاتورة
+    $("invoiceNumber").value = "";
+    $("customerSearchInput").value = "";
+    $("customerSelect").value = "";
+    $("invoiceCustomerPhone").value = "";
+    $("paymentMethod").value = "نقدي";
+    $("amountReceived").value = "0";
+
+    // تصفير حقول المنتج
+    if ($("product")) $("product").value = "";
+    if ($("quantity")) $("quantity").value = "1";
+    if ($("unitPrice")) $("unitPrice").value = "";
+    if ($("total")) $("total").textContent = "0";
+
+    // تصفير بحث المنتجات
+    if ($("productSearch")) {
+      $("productSearch").value = "";
+    }
+
+    if ($("productSearchResults")) {
+      $("productSearchResults").replaceChildren();
+    }
+
+    // إعادة أسماء الأزرار الأصلية
+    resetInvoiceEditButtonLabels();
+
+    // إعادة عرض الفاتورة الفارغة
+    renderInvoiceItems();
+
+    // إخفاء سجل المبيعات أيضاً
+    const historySection = $("salesInvoicesSection");
+    if (historySection) {
+      historySection.classList.add("hidden");
+
+      if (historySection.open) {
+        historySection.close();
+      }
+    }
+
+    console.log("تم الخروج من تعديل الفاتورة وتصفير واجهة البيع دون استعادة الفاتورة السابقة.");
+  }
+
   section.classList.add("hidden");
 
   const restoreButton = document.getElementById("restore-" + sectionId);
@@ -13652,9 +13703,6 @@ function closeSection(sectionId) {
 
   document.getElementById("mainMenu").classList.remove("hidden");
 }
-  // إدارة ترتيب النوافذ العائمة
-let highestWindowZ = 1000;
-let windowPositionIndex = 0;
   // توزيع النوافذ في أماكن مختلفة
 function positionFloatingWindow(win) {
   if (!win || win.dataset.positionAssigned === "true") return;
