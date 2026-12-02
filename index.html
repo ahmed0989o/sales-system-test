@@ -8511,7 +8511,16 @@ async function openSavedInvoiceInOriginalForm(saleId) {
     if (!details || !details.length) {
       throw new Error("لم يتم العثور على منتجات هذه الفاتورة.");
     }
+// التأكد من تحميل قائمة المنتجات قبل فتح الفاتورة
+if (!Array.isArray(products) || products.length === 0) {
+  await loadProducts();
+}
 
+if (!Array.isArray(products) || products.length === 0) {
+  throw new Error(
+    "تعذر تحميل قائمة المنتجات. تحقق من الاتصال بالإنترنت ثم حاول مجدداً."
+  );
+}
     // تجهيز المنتجات قبل تغيير واجهة البيع
     const loadedItems = details.map(detail => {
       const product = products.find(
