@@ -8456,6 +8456,146 @@ async function openSavedInvoiceInOriginalForm(saleId) {
   }
 }
 
+async function saveEditedSale() {
+  if (!currentInvoiceEditId || !currentInvoiceOriginalSale) {
+    alert("لا توجد فاتورة محفوظة مفتوحة للتعديل.");
+    return;
+  }
+
+  if (!navigator.onLine) {
+    alert("تعديل الفواتير المحفوظة يتطلب الاتصال بالإنترنت.");
+    return;
+  }
+
+  const button = $("saveSaleButton");
+  if (button) button.disabled = true;
+
+  try {
+    const sale = currentInvoiceOriginalSale;
+
+    const customerName = $("customerSearchInput").value.trim();
+    const customerPhone = $("invoiceCustomerPhone").value.trim();
+    const paymentMethod = $("paymentMethod").value;
+
+    if (!customerName) {
+      throw new Error("اسم الزبون مطلوب.");
+    }
+
+    if (!["نقدي", "آجل", "واصل جزئي"].includes(paymentMethod)) {
+      throw new Error("طريقة الدفع غير صحيحة.");
+    }
+
+    if (!invoiceCart.length) {
+      throw new Error("أضف منتجاً واحداً على الأقل.");
+    }
+
+    const seenProducts = new Set();
+
+    const items = invoiceCart.map(item => {
+      const productId = Number(item.productId);
+      const quantity = Number(item.quantity);
+      const unitPrice = Number(item.price);
+
+      if (!Number.isInteger(productId) || productId <= 0) {
+        throw new Error("يوجد منتج بمعرّف غير صحيح.");
+      }
+
+      if (seenProducts.has(productId)) {
+        throw new Error("لا يمكن تكرار المنتج نفسه في الفاتورة.");
+      }
+      seenProducts.add(productId);
+
+      if (!Number.isFinite(quantity) || quantity <= 0) {
+        throw new Error("تأكد من كميات المنتجات.");
+      }
+
+      if (!Number.isFinite(unitPrice) || unitPrice < 0) {
+        throw new Error("تأكد من أسعار المنتجات.");
+      }
+
+      const product = products.find(
+        p => Number(p.id) === productId
+      );
+
+      if (!product) {
+        throw new Error("أحد المنتجات غير موجود في قائمة المنتجات.");
+      }
+
+      return {
+        product_id: productId,
+        quantity,
+        unit_price: unitPrice,
+        price_type: item.priceType || "retail_price",
+        ...(item.saleDetailId
+          ? { sale_detail_id: item.saleDetailId }
+          : {})
+      };
+    });
+
+    const total = items.reduce(
+      (sum, item) => sum + item.quantity * item.unit_price,
+      0
+    );
+
+    const amountReceived = Number($("amountReceived").value || 0);
+
+    if (
+      paymentMethod === "واصل جزئي" &&
+      (!Number.isFinite(amountReceived) ||
+        amountReceived <= 0 ||
+        amountReceived >= total)
+    ) {
+      throw new Error("المبلغ الواصل يجب أن يكون أكبر من صفر وأقل من الإجمالي.");
+    }
+
+    if (paymentMethod === "نقدي" && amountReceived !== 0 && amountReceived !== total) {
+      $("amountReceived").value = total;
+    }
+
+    const { data, error } = await db.rpc("update_customer_invoice", {
+      p_sale_id: currentInvoiceEditId,
+      p_invoice_number: sale.invoice_number,
+      p_customer_name: customerName,
+      p_customer_phone: customerPhone,
+      p_payment_method: paymentMethod,
+      p_amount_received:
+        paymentMethod === "نقدي"
+          ? total
+          : paymentMethod === "آجل"
+            ? 0
+            : amountReceived,
+      p_items: items
+    });
+
+    if (error) throw error;
+    if (data?.success === false) {
+      throw new Error(data.message || "رفضت قاعدة البيانات تعديل الفاتورة.");
+    }
+
+    alert("تم تعديل الفاتورة بنجاح.");
+
+    currentInvoiceEditId = null;
+    currentInvoiceOriginalSale = null;
+    invoiceEditSnapshot = null;
+
+    if (typeof loadProducts === "function") {
+      await loadProducts();
+    }
+
+    if (typeof viewSalesInvoices === "function") {
+      await viewSalesInvoices();
+    }
+
+    console.log("نتيجة تعديل الفاتورة:", data);
+
+  } catch (error) {
+    console.error("حفظ تعديل الفاتورة:", error);
+    alert("تعذر تعديل الفاتورة: " + error.message);
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
   async function viewSalesInvoices() {
   const button = $("viewSalesInvoicesButton");
   const container = $("salesInvoicesList");
