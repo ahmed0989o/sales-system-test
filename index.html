@@ -5021,7 +5021,26 @@ row.dataset.priceType = priceType || "retail_price";
   priceInput.placeholder = "سعر الوحدة";
   priceInput.style.cssText =
     "width:100%;padding:8px;margin-top:8px;";
+  const priceTypeSelect = document.createElement("select");
+priceTypeSelect.style.cssText =
+  "width:100%;padding:8px;margin-top:8px;";
 
+[
+  ["retail_price", "مفرد"],
+  ["wholesale_price", "جملة"],
+  ["agent_price", "وكيل"],
+  ["list_price", "قوائم"]
+].forEach(([value, label]) => {
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = label;
+  priceTypeSelect.appendChild(option);
+});
+
+priceTypeSelect.value = priceType || "retail_price";
+priceTypeSelect.onchange = () => {
+  row.dataset.priceType = priceTypeSelect.value;
+};
   const removeButton = document.createElement("button");
   removeButton.type = "button";
   removeButton.textContent = "🗑️ حذف المنتج";
