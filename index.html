@@ -7407,7 +7407,9 @@ $("productSearch")?.addEventListener("input", searchProducts);
 function addProductToInvoice() {
   const productId = $("productSearch").dataset.selectedProductId;
   const quantity = Number($("quantity").value);
-  const product = products.find(p => String(p.id) === String(productId));
+  const product = products.find(
+    p => String(p.id) === String(productId)
+  );
 
   if (!product) {
     alert("ابحث عن المنتج وحدده أولاً");
@@ -7419,19 +7421,28 @@ function addProductToInvoice() {
     return;
   }
 
+  const priceType = $("salePriceType").value;
+  const price = Number($("unitPrice").value);
+
+  if (!Number.isFinite(price) || price < 0) {
+    alert("سعر المنتج غير صحيح");
+    return;
+  }
+
   const existing = invoiceCart.find(
-    item => String(item.productId) === String(product.id)
+    item =>
+      String(item.productId) === String(product.id) &&
+      item.priceType === priceType
   );
 
-  const newQuantity = (existing ? existing.quantity : 0) + quantity;
-
   if (existing) {
-    existing.quantity = newQuantity;
+    existing.quantity += quantity;
   } else {
     invoiceCart.push({
       productId: product.id,
       name: product.name,
-      price: Number(product.price),
+      price: price,
+      priceType: priceType,
       quantity: quantity
     });
   }
@@ -7440,6 +7451,7 @@ function addProductToInvoice() {
 
   delete $("productSearch").dataset.selectedProductId;
   $("productSearch").value = "";
+  $("product").value = "";
   $("quantity").value = "1";
   $("unitPrice").value = "";
   $("total").textContent = "0";
