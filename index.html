@@ -7625,7 +7625,8 @@ window.saleDebugStage = "وصل إلى فحص محتويات الفاتورة";
 
   const items = invoiceCart.map(item => ({
     product_id: Number(item.productId),
-    quantity: Number(item.quantity)
+    quantity: Number(item.quantity),
+    price_type: item.priceType || "retail_price"
   }));
 
   for (const item of items) {
