@@ -8362,6 +8362,99 @@ $("cashCustomerButton").textContent = "💵 زبون نقدي";
     "تم إلغاء الفاتورة الحالية غير المحفوظة. لم تُحذف أي فاتورة محفوظة ولم يتغير المخزون."
   );
 }
+  
+async function openSavedInvoiceInOriginalForm(saleId) {
+  if (!db || !currentUser) {
+    alert("يجب تسجيل الدخول أولاً.");
+    return;
+  }
+
+  if (currentInvoiceEditId) {
+    alert("أنت بالفعل في وضع تعديل فاتورة محفوظة.");
+    return;
+  }
+
+  try {
+    const { data: sale, error: saleError } = await db
+      .from("sales")
+      .select("*")
+      .eq("id", saleId)
+      .single();
+
+    if (saleError) throw saleError;
+
+    const { data: details, error: detailsError } = await db
+      .from("sale_details")
+      .select("id, product_id, quantity, unit_price, unit_cost, total, price_type")
+      .eq("sale_id", saleId);
+
+    if (detailsError) throw detailsError;
+
+    if (!details || !details.length) {
+      throw new Error("لم يتم العثور على منتجات هذه الفاتورة.");
+    }
+
+    // الاحتفاظ بالفاتورة الجديدة الحالية قبل فتح القديمة
+    invoiceEditSnapshot = {
+      invoiceCart: JSON.parse(JSON.stringify(invoiceCart)),
+      invoiceNumber: $("invoiceNumber")?.value || "",
+      customerSearchInput: $("customerSearchInput")?.value || "",
+      customerSelect: $("customerSelect")?.value || "",
+      invoiceCustomerPhone: $("invoiceCustomerPhone")?.value || "",
+      paymentMethod: $("paymentMethod")?.value || "",
+      amountReceived: $("amountReceived")?.value || ""
+    };
+
+    const loadedItems = details.map(detail => {
+      const product = products.find(
+        p => Number(p.id) === Number(detail.product_id)
+      );
+
+      return {
+        productId: detail.product_id,
+        name: product?.name || "منتج غير موجود في قائمة المنتجات",
+        price: Number(detail.unit_price || 0),
+        priceType: detail.price_type || "retail_price",
+        quantity: Number(detail.quantity || 0),
+        saleDetailId: detail.id,
+        originalUnitCost: Number(detail.unit_cost || 0)
+      };
+    });
+
+    invoiceCart = loadedItems;
+
+    $("invoiceNumber").value = sale.invoice_number || "";
+    $("customerSearchInput").value = sale.customer_name || "";
+    $("invoiceCustomerPhone").value = sale.customer_phone || "";
+    $("paymentMethod").value = sale.payment_method || "";
+    $("amountReceived").value = sale.amount_received ?? "";
+
+    const customerOption = Array.from($("customerSelect").options)
+      .find(option => option.textContent.trim() === (sale.customer_name || "").trim());
+
+    $("customerSelect").value = customerOption ? customerOption.value : "";
+
+    if (customerOption) {
+      $("customerSelect").dispatchEvent(
+        new Event("change", { bubbles: true })
+      );
+    }
+
+    currentInvoiceEditId = sale.id;
+
+    renderInvoiceItems();
+
+    console.log("تم تحميل الفاتورة في واجهة البيع الأصلية:", {
+      invoice: sale.invoice_number,
+      items: invoiceCart.length
+    });
+
+  } catch (error) {
+    console.error("فتح الفاتورة القديمة:", error);
+    alert("تعذر فتح الفاتورة: " + error.message);
+  }
+}
+
   async function viewSalesInvoices() {
   const button = $("viewSalesInvoicesButton");
   const container = $("salesInvoicesList");
