@@ -8394,7 +8394,7 @@ async function openSavedInvoiceInOriginalForm(saleId) {
     if (!details || !details.length) {
       throw new Error("لم يتم العثور على منتجات هذه الفاتورة.");
     }
-
+    currentInvoiceOriginalSale = { ...sale };
     // الاحتفاظ بالفاتورة الجديدة الحالية قبل فتح القديمة
     invoiceEditSnapshot = {
       invoiceCart: JSON.parse(JSON.stringify(invoiceCart)),
