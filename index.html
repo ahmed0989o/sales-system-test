@@ -5065,11 +5065,12 @@ priceTypeSelect.onchange = () => {
 }
  (details || []).forEach(item => {
   addProductRow(
-    item.product_id,
-    item.quantity,
-    item.unit_price,
-    item.id
-  );
+  item.product_id,
+  item.quantity,
+  item.unit_price,
+  item.id,
+  item.price_type || "retail_price"
+);
 });
 
   function updateTotal() {
