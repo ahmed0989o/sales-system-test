@@ -8470,7 +8470,6 @@ $("cashCustomerButton").textContent = "💵 زبون نقدي";
   );
 }
   
-
 async function openSavedInvoiceInOriginalForm(saleId) {
   if (!db || !currentUser) {
     alert("يجب تسجيل الدخول أولاً.");
@@ -8594,6 +8593,19 @@ async function openSavedInvoiceInOriginalForm(saleId) {
     // عرض المنتجات والإجمالي
     renderInvoiceItems();
 
+    // رفع نافذة البيع أمام سجل المبيعات
+    const salesPanel = $("salesPanel");
+    const historySection = $("salesInvoicesSection");
+
+    if (salesPanel) {
+      salesPanel.classList.remove("hidden");
+      salesPanel.style.zIndex = "1005";
+    }
+
+    if (historySection) {
+      historySection.style.zIndex = "1000";
+    }
+
     // الانتقال إلى واجهة البيع الأصلية
     const salesForm = $("salesInvoiceForm");
 
@@ -8622,7 +8634,6 @@ async function openSavedInvoiceInOriginalForm(saleId) {
     alert("تعذر فتح الفاتورة: " + error.message);
   }
 }
-
 
 async function saveEditedSale() {
   if (!currentInvoiceEditId || !currentInvoiceOriginalSale) {
