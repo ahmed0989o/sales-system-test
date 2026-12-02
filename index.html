@@ -8618,6 +8618,17 @@ async function saveEditedSale() {
   }
 }
 
+function resetInvoiceEditButtonLabels() {
+  const saveButton = $("saveSaleButton");
+  if (saveButton) saveButton.textContent = "حفظ الفاتورة";
+
+  const printButton = $("saveAndPrintSaleButton");
+  if (printButton) printButton.textContent = "حفظ وطباعة";
+
+  const cancelButton = $("cancelCurrentInvoiceButton");
+  if (cancelButton) cancelButton.textContent = "إلغاء الفاتورة";
+}
+
 function restoreInvoiceAfterEdit() {
   if (!invoiceEditSnapshot) return;
 
