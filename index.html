@@ -8600,6 +8600,34 @@ async function saveEditedSale() {
   }
 }
 
+function restoreInvoiceAfterEdit() {
+  if (!invoiceEditSnapshot) return;
+
+  invoiceCart = JSON.parse(
+    JSON.stringify(invoiceEditSnapshot.invoiceCart || [])
+  );
+
+  $("invoiceNumber").value = invoiceEditSnapshot.invoiceNumber || "";
+  $("customerSearchInput").value =
+    invoiceEditSnapshot.customerSearchInput || "";
+  $("customerSelect").value =
+    invoiceEditSnapshot.customerSelect || "";
+  $("invoiceCustomerPhone").value =
+    invoiceEditSnapshot.invoiceCustomerPhone || "";
+  $("paymentMethod").value =
+    invoiceEditSnapshot.paymentMethod || "";
+  $("amountReceived").value =
+    invoiceEditSnapshot.amountReceived || "";
+
+  currentInvoiceEditId = null;
+  currentInvoiceOriginalSale = null;
+  invoiceEditSnapshot = null;
+
+  renderInvoiceItems();
+
+  console.log("تمت استعادة الفاتورة التي كانت مفتوحة قبل التعديل.");
+}
+
   async function viewSalesInvoices() {
   const button = $("viewSalesInvoicesButton");
   const container = $("salesInvoicesList");
