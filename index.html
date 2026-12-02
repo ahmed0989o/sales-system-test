@@ -5054,11 +5054,12 @@ priceTypeSelect.onchange = () => {
   priceInput.oninput = updateTotal;
 
   row.append(
-    name,
-    quantityInput,
-    priceInput,
-    removeButton
-  );
+  name,
+  quantityInput,
+  priceInput,
+  priceTypeSelect,
+  removeButton
+);
 
   itemsContainer.appendChild(row);
 }
