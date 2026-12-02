@@ -8458,6 +8458,7 @@ $("cashCustomerButton").textContent = "💵 زبون نقدي";
   );
 }
   
+
 async function openSavedInvoiceInOriginalForm(saleId) {
   if (!db || !currentUser) {
     alert("يجب تسجيل الدخول أولاً.");
@@ -8469,7 +8470,13 @@ async function openSavedInvoiceInOriginalForm(saleId) {
     return;
   }
 
+  if (invoiceEditSnapshot) {
+    alert("توجد عملية تعديل سابقة لم يتم إنهاؤها.");
+    return;
+  }
+
   try {
+    // جلب بيانات الفاتورة
     const { data: sale, error: saleError } = await db
       .from("sales")
       .select("*")
@@ -8478,6 +8485,11 @@ async function openSavedInvoiceInOriginalForm(saleId) {
 
     if (saleError) throw saleError;
 
+    if (!sale) {
+      throw new Error("الفاتورة غير موجودة.");
+    }
+
+    // جلب تفاصيل المنتجات
     const { data: details, error: detailsError } = await db
       .from("sale_details")
       .select("id, product_id, quantity, unit_price, unit_cost, total, price_type")
@@ -8488,18 +8500,8 @@ async function openSavedInvoiceInOriginalForm(saleId) {
     if (!details || !details.length) {
       throw new Error("لم يتم العثور على منتجات هذه الفاتورة.");
     }
-    currentInvoiceOriginalSale = { ...sale };
-    // الاحتفاظ بالفاتورة الجديدة الحالية قبل فتح القديمة
-    invoiceEditSnapshot = {
-      invoiceCart: JSON.parse(JSON.stringify(invoiceCart)),
-      invoiceNumber: $("invoiceNumber")?.value || "",
-      customerSearchInput: $("customerSearchInput")?.value || "",
-      customerSelect: $("customerSelect")?.value || "",
-      invoiceCustomerPhone: $("invoiceCustomerPhone")?.value || "",
-      paymentMethod: $("paymentMethod")?.value || "",
-      amountReceived: $("amountReceived")?.value || ""
-    };
 
+    // تجهيز المنتجات قبل تغيير واجهة البيع
     const loadedItems = details.map(detail => {
       const product = products.find(
         p => Number(p.id) === Number(detail.product_id)
@@ -8516,6 +8518,24 @@ async function openSavedInvoiceInOriginalForm(saleId) {
       };
     });
 
+    // حفظ الفاتورة الجديدة الحالية لاستعادتها لاحقاً
+    const snapshot = {
+      invoiceCart: JSON.parse(JSON.stringify(invoiceCart)),
+      invoiceNumber: $("invoiceNumber")?.value || "",
+      customerSearchInput: $("customerSearchInput")?.value || "",
+      customerSelect: $("customerSelect")?.value || "",
+      invoiceCustomerPhone: $("invoiceCustomerPhone")?.value || "",
+      paymentMethod: $("paymentMethod")?.value || "",
+      amountReceived: $("amountReceived")?.value || ""
+    };
+
+    invoiceEditSnapshot = snapshot;
+    currentInvoiceOriginalSale = { ...sale };
+
+    // تفعيل وضع تعديل الفاتورة المحفوظة
+    currentInvoiceEditId = sale.id;
+
+    // تحميل بيانات الفاتورة في واجهة البيع الأصلية
     invoiceCart = loadedItems;
 
     $("invoiceNumber").value = sale.invoice_number || "";
@@ -8524,41 +8544,72 @@ async function openSavedInvoiceInOriginalForm(saleId) {
     $("paymentMethod").value = sale.payment_method || "";
     $("amountReceived").value = sale.amount_received ?? "";
 
-    const customerOption = Array.from($("customerSelect").options)
-      .find(option => option.textContent.trim() === (sale.customer_name || "").trim());
+    // تحديد الزبون في القائمة الأصلية
+    const customerSelect = $("customerSelect");
 
-    $("customerSelect").value = customerOption ? customerOption.value : "";
+    const customerOption = Array.from(customerSelect.options)
+      .find(option =>
+        option.textContent.trim() ===
+        String(sale.customer_name || "").trim()
+      );
+
+    customerSelect.value = customerOption
+      ? customerOption.value
+      : "";
 
     if (customerOption) {
-      $("customerSelect").dispatchEvent(
+      customerSelect.dispatchEvent(
         new Event("change", { bubbles: true })
       );
     }
 
-    currentInvoiceEditId = sale.id;
+    // تغيير أسماء الأزرار لتوضيح وضع التعديل
     const saveButton = $("saveSaleButton");
-if (saveButton) saveButton.textContent = "حفظ تعديل الفاتورة";
+    if (saveButton) {
+      saveButton.textContent = "حفظ تعديل الفاتورة";
+    }
 
-const printButton = $("saveAndPrintSaleButton");
-if (printButton) printButton.textContent = "حفظ التعديل والطباعة";
+    const printButton = $("saveAndPrintSaleButton");
+    if (printButton) {
+      printButton.textContent = "حفظ التعديل والطباعة";
+    }
 
-const cancelButton = $("cancelCurrentInvoiceButton");
-if (cancelButton) cancelButton.textContent = "الخروج من التعديل";
+    const cancelButton = $("cancelCurrentInvoiceButton");
+    if (cancelButton) {
+      cancelButton.textContent = "الخروج من التعديل";
+    }
 
-console.log("وضع التعديل مفعل للفاتورة:", sale.invoice_number);
+    // عرض المنتجات والإجمالي
     renderInvoiceItems();
 
-    console.log("تم تحميل الفاتورة في واجهة البيع الأصلية:", {
+    // الانتقال إلى واجهة البيع الأصلية
+    const salesForm = $("salesInvoiceForm");
+
+    if (salesForm) {
+      salesForm.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
+    console.log("تم فتح الفاتورة في واجهة البيع الأصلية:", {
       invoice: sale.invoice_number,
+      saleId: sale.id,
+      customer: sale.customer_name,
       items: invoiceCart.length
     });
 
   } catch (error) {
     console.error("فتح الفاتورة القديمة:", error);
+
+    // استعادة الفاتورة الجديدة إذا حدث خطأ بعد بدء التحميل
+    if (invoiceEditSnapshot) {
+      restoreInvoiceAfterEdit();
+    }
+
     alert("تعذر فتح الفاتورة: " + error.message);
   }
 }
-
 
 async function saveEditedSale() {
   if (!currentInvoiceEditId || !currentInvoiceOriginalSale) {
