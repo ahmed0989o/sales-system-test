@@ -7311,28 +7311,11 @@ function stopBarcodeCamera() {
   if (area) area.classList.add("hidden");
 }
 
-  
-
 function calculateTotal() {
-  const product = products.find(
-    p => String(p.id) === String($("product").value)
-  );
+  const price = Number($("unitPrice").value || 0);
+  const quantity = Number($("quantity").value || 0);
 
-  const price = product ? Number(product.price || 0) : 0;
-
-  $("total").textContent = money(
-    Number($("quantity").value || 0) * price
-  );
-}
-
-
-let invoiceCart = [];
-let lastSavedInvoice = null;
-function getInvoiceTotal() {
-  return invoiceCart.reduce(
-    (sum, item) => sum + Number(item.price) * Number(item.quantity),
-    0
-  );
+  $("total").textContent = money(quantity * price);
 }
 
 function updatePartialPayment() {
