@@ -8559,6 +8559,7 @@ console.log("وضع التعديل مفعل للفاتورة:", sale.invoice_num
   }
 }
 
+
 async function saveEditedSale() {
   if (!currentInvoiceEditId || !currentInvoiceOriginalSale) {
     alert("لا توجد فاتورة محفوظة مفتوحة للتعديل.");
@@ -8578,15 +8579,18 @@ async function saveEditedSale() {
 
     const customerName = $("customerSearchInput").value.trim();
     const customerPhone = $("invoiceCustomerPhone").value.trim();
-    const paymentMethod = $("paymentMethod").value;
+    let paymentMethod = $("paymentMethod").value;
+
+    // منع تغيير هوية الزبون حفاظاً على ارتباط الديون
     if (
-  customerName !==
-  String(currentInvoiceOriginalSale.customer_name || "").trim()
-) {
-  throw new Error(
-    "لا يمكن تغيير الزبون حالياً؛ حفاظاً على ارتباط الفاتورة بحسابه وديونه."
-  );
-}
+      customerName !==
+      String(sale.customer_name || "").trim()
+    ) {
+      throw new Error(
+        "لا يمكن تغيير الزبون حالياً؛ حفاظاً على ارتباط الفاتورة بحسابه وديونه."
+      );
+    }
+
     if (!customerName) {
       throw new Error("اسم الزبون مطلوب.");
     }
@@ -8611,8 +8615,11 @@ async function saveEditedSale() {
       }
 
       if (seenProducts.has(productId)) {
-        throw new Error("لا يمكن تكرار المنتج نفسه في الفاتورة.");
+        throw new Error(
+          "لا يمكن تكرار المنتج نفسه في الفاتورة."
+        );
       }
+
       seenProducts.add(productId);
 
       if (!Number.isFinite(quantity) || quantity <= 0) {
@@ -8628,7 +8635,9 @@ async function saveEditedSale() {
       );
 
       if (!product) {
-        throw new Error("أحد المنتجات غير موجود في قائمة المنتجات.");
+        throw new Error(
+          "أحد المنتجات غير موجود في قائمة المنتجات."
+        );
       }
 
       return {
@@ -8643,50 +8652,94 @@ async function saveEditedSale() {
     });
 
     const total = items.reduce(
-      (sum, item) => sum + item.quantity * item.unit_price,
+      (sum, item) =>
+        sum + item.quantity * item.unit_price,
       0
     );
 
-    const amountReceived = Number($("amountReceived").value || 0);
+    let amountReceived = Number(
+      $("amountReceived").value || 0
+    );
 
-    if (
-      paymentMethod === "واصل جزئي" &&
-      (!Number.isFinite(amountReceived) ||
-        amountReceived <= 0 ||
-        amountReceived >= total)
-    ) {
-      throw new Error("المبلغ الواصل يجب أن يكون أكبر من صفر وأقل من الإجمالي.");
+    if (!Number.isFinite(amountReceived) || amountReceived < 0) {
+      throw new Error("قيمة المبلغ الواصل غير صحيحة.");
     }
 
-    if (paymentMethod === "نقدي" && amountReceived !== 0 && amountReceived !== total) {
+    if (paymentMethod === "نقدي") {
+      amountReceived = total;
       $("amountReceived").value = total;
+    } else if (paymentMethod === "آجل") {
+      amountReceived = 0;
+      $("amountReceived").value = 0;
+    } else {
+      if (
+        amountReceived <= 0 ||
+        amountReceived >= total
+      ) {
+        throw new Error(
+          "المبلغ الواصل يجب أن يكون أكبر من صفر وأقل من إجمالي الفاتورة."
+        );
+      }
     }
 
-    const { data, error } = await db.rpc("update_customer_invoice", {
-      p_sale_id: currentInvoiceEditId,
-      p_invoice_number: sale.invoice_number,
-      p_customer_name: customerName,
-      p_customer_phone: customerPhone,
-      p_payment_method: paymentMethod,
-      p_amount_received:
-        paymentMethod === "نقدي"
-          ? total
-          : paymentMethod === "آجل"
-            ? 0
-            : amountReceived,
-      p_items: items
-    });
+    const { data, error } = await db.rpc(
+      "update_customer_invoice",
+      {
+        p_sale_id: currentInvoiceEditId,
+        p_invoice_number: sale.invoice_number,
+        p_customer_name: customerName,
+        p_customer_phone: customerPhone,
+        p_payment_method: paymentMethod,
+        p_amount_received: amountReceived,
+        p_items: items
+      }
+    );
 
     if (error) throw error;
+
     if (data?.success === false) {
-      throw new Error(data.message || "رفضت قاعدة البيانات تعديل الفاتورة.");
+      throw new Error(
+        data.message || "رفضت قاعدة البيانات تعديل الفاتورة."
+      );
     }
+
+    // تجهيز بيانات الفاتورة المعدّلة للطباعة
+    const creditUsed = Number(sale.credit_used || 0);
+
+    lastSavedInvoice = {
+      invoiceNumber: sale.invoice_number,
+      customerName: customerName,
+      customerPhone: customerPhone,
+      createdAt: sale.created_at,
+      paymentMethod: paymentMethod,
+
+      items: invoiceCart.map(item => ({
+        name: item.name,
+        price: Number(item.price),
+        quantity: Number(item.quantity)
+      })),
+
+      total: total,
+      amountReceived: amountReceived,
+      creditUsed: creditUsed,
+
+      remaining: Math.max(
+        0,
+        total - amountReceived - creditUsed
+      )
+    };
 
     alert("تم تعديل الفاتورة بنجاح.");
 
-    currentInvoiceEditId = null;
-    currentInvoiceOriginalSale = null;
-    invoiceEditSnapshot = null;
+    console.log("تم تعديل الفاتورة:", {
+      invoiceNumber: sale.invoice_number,
+      total: total,
+      amountReceived: amountReceived,
+      items: items
+    });
+
+    // استعادة الفاتورة الجديدة التي كانت مفتوحة قبل التعديل
+    restoreInvoiceAfterEdit();
 
     if (typeof loadProducts === "function") {
       await loadProducts();
@@ -8695,8 +8748,6 @@ async function saveEditedSale() {
     if (typeof viewSalesInvoices === "function") {
       await viewSalesInvoices();
     }
-
-    console.log("نتيجة تعديل الفاتورة:", data);
 
   } catch (error) {
     console.error("حفظ تعديل الفاتورة:", error);
