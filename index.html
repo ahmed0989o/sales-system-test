@@ -2555,6 +2555,7 @@ let appLoading = false;
 // حالة تعديل فاتورة بيع محفوظة
 let currentInvoiceEditId = null;
 let invoiceEditSnapshot = null;
+let currentInvoiceOriginalSale = null;
 const $ = id => document.getElementById(id);
 const money = value => Number(value || 0).toLocaleString("de-DE");
 function updateCreditCustomerDetails() {
