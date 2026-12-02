@@ -7173,12 +7173,15 @@ function updateUnitPrice() {
     p => String(p.id) === String(productId)
   );
 
-$("unitPrice").value = product ? Number(product.price) : "";
+  const priceType = $("salePriceType")?.value || "retail_price";
+
+  const price = product
+    ? Number(product[priceType] ?? product.price ?? 0)
+    : "";
+
+  $("unitPrice").value = price;
   calculateTotal();
 }
-
-$("product").addEventListener("change", updateUnitPrice);
-$("quantity").addEventListener("input", calculateTotal);
 
 
 function findProductByBarcode(barcode) {
