@@ -8743,7 +8743,7 @@ viewButton.innerHTML = `
 viewButton.title = "عرض تفاصيل الفاتورة";
 viewButton.style.marginTop = "0";
 
-viewButton.onclick = () => viewSaleDetails(sale.id, sale.invoice_number);
+viewButton.onclick = () => openSavedInvoiceInOriginalForm(sale.id);
 
 actionCell.appendChild(viewButton);
 row.appendChild(actionCell);
