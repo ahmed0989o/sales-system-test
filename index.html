@@ -4896,7 +4896,7 @@ function togglePurchaseHistoryMaximize() {
 
   const { data: details, error: detailsError } = await db
     .from("sale_details")
-   .select("id, product_id, quantity, unit_price, unit_cost, total")
+   .select("id, product_id, quantity, unit_price, unit_cost, total, price_type")
     .eq("sale_id", saleId);
 
   if (detailsError) {
