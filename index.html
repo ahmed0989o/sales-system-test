@@ -7612,6 +7612,10 @@ function renderInvoiceItems() {
 }
 
 async function saveSale() {
+    // إذا كانت هناك فاتورة محفوظة قيد التعديل، لا تنشئ فاتورة جديدة
+  if (currentInvoiceEditId) {
+    return await saveEditedSale();
+  }
   window.saleDebugStage = "بدأ تنفيذ saveSale";
   const button = $("saveSaleButton");
 console.log("Current user:", currentUser);
