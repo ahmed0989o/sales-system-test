@@ -11087,6 +11087,7 @@ returnProcessing = true;
   }
 }
   
+
 async function saveSaleAndPrint() {
   const button = $("saveAndPrintSaleButton");
 
@@ -11112,12 +11113,20 @@ async function saveSaleAndPrint() {
     if (isEditingSavedInvoice) {
       await saveEditedSale();
 
-      // نغلق نافذة الطباعة مؤقتاً حتى نجهز بيانات
-      // الفاتورة المعدلة بنفس البنية التي تعتمد عليها printInvoice.
-      printWindow.close();
+      // إذا نجح التعديل وأُنشئت بيانات الطباعة الجديدة
+      if (
+        lastSavedInvoice &&
+        lastSavedInvoice !== previousInvoice
+      ) {
+        printInvoice(printWindow);
+      } else {
+        printWindow.close();
+      }
+
       return;
     }
 
+    // المسار الأصلي لحفظ الفاتورة الجديدة
     await saveSale();
 
     if (
@@ -11128,9 +11137,14 @@ async function saveSaleAndPrint() {
     } else {
       printWindow.close();
     }
+
   } catch (error) {
-    printWindow.close();
+    if (!printWindow.closed) {
+      printWindow.close();
+    }
+
     console.error("Save and print sale:", error);
+
   } finally {
     button.disabled = false;
   }
