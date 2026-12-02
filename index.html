@@ -7811,6 +7811,7 @@ customerName: isCashCustomer ? cashCustomerName : (customer ? customer.name : "Ø
   items: invoiceCart.map(item => ({
     name: String(item.name || ""),
     price: Number(item.price || 0),
+    priceType: item.priceType || "retail_price",
     quantity: Number(item.quantity || 0)
   }))
 };
