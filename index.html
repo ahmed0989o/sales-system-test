@@ -7466,18 +7466,27 @@ function renderInvoiceItems() {
 
   container.replaceChildren();
 
- if (!invoiceCart.length) {
-  container.textContent = "ما تمت إضافة منتجات للفاتورة بعد";
-  grandTotalElement.textContent = "0";
-  updatePartialPayment();
-  return;
-}
+  if (!invoiceCart.length) {
+    container.textContent = "ما تمت إضافة منتجات للفاتورة بعد";
+    grandTotalElement.textContent = "0";
+    updatePartialPayment();
+    return;
+  }
+
+  const priceTypes = [
+    { value: "retail_price", label: "مفرد" },
+    { value: "wholesale_price", label: "جملة" },
+    { value: "agent_price", label: "وكيل" },
+    { value: "list_price", label: "قوائم" }
+  ];
 
   const table = document.createElement("table");
+
   table.innerHTML = `
     <thead>
       <tr>
         <th>المنتج</th>
+        <th>نوع السعر</th>
         <th>السعر</th>
         <th>الكمية</th>
         <th>المجموع</th>
@@ -7498,8 +7507,39 @@ function renderInvoiceItems() {
     const nameCell = document.createElement("td");
     nameCell.textContent = item.name;
 
+    const typeCell = document.createElement("td");
+    const typeSelect = document.createElement("select");
+
+    priceTypes.forEach(type => {
+      const option = document.createElement("option");
+      option.value = type.value;
+      option.textContent = type.label;
+      typeSelect.appendChild(option);
+    });
+
+    typeSelect.value = item.priceType || "retail_price";
+
+    typeSelect.addEventListener("change", function () {
+      const product = products.find(
+        p => String(p.id) === String(item.productId)
+      );
+
+      if (!product) return;
+
+      const newPrice = Number(
+        product[this.value] ?? product.price ?? 0
+      );
+
+      item.priceType = this.value;
+      item.price = newPrice;
+
+      renderInvoiceItems();
+    });
+
+    typeCell.appendChild(typeSelect);
+
     const priceCell = document.createElement("td");
-    priceCell.textContent = item.price.toLocaleString();
+    priceCell.textContent = Number(item.price).toLocaleString();
 
     const quantityCell = document.createElement("td");
     quantityCell.textContent = item.quantity;
@@ -7509,6 +7549,7 @@ function renderInvoiceItems() {
 
     const actionCell = document.createElement("td");
     const removeButton = document.createElement("button");
+
     removeButton.type = "button";
     removeButton.textContent = "حذف";
 
@@ -7518,14 +7559,25 @@ function renderInvoiceItems() {
     });
 
     actionCell.appendChild(removeButton);
-    tr.append(nameCell, priceCell, quantityCell, subtotalCell, actionCell);
+
+    tr.append(
+      nameCell,
+      typeCell,
+      priceCell,
+      quantityCell,
+      subtotalCell,
+      actionCell
+    );
+
     tbody.appendChild(tr);
   });
 
-table.appendChild(tbody);
-container.appendChild(table);
-grandTotalElement.textContent = grandTotal.toLocaleString();
-updatePartialPayment();
+  table.appendChild(tbody);
+  container.appendChild(table);
+
+  grandTotalElement.textContent = grandTotal.toLocaleString();
+
+  updatePartialPayment();
 }
 
 async function saveSale() {
