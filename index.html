@@ -10956,7 +10956,8 @@ returnProcessing = true;
     updateReturnTotal();
   }
 }
-  async function saveSaleAndPrint() {
+  
+async function saveSaleAndPrint() {
   const button = $("saveAndPrintSaleButton");
 
   if (!button || button.disabled) return;
@@ -10972,10 +10973,21 @@ returnProcessing = true;
     return;
   }
 
+  const isEditingSavedInvoice = Boolean(currentInvoiceEditId);
   const previousInvoice = lastSavedInvoice;
+
   button.disabled = true;
 
   try {
+    if (isEditingSavedInvoice) {
+      await saveEditedSale();
+
+      // نغلق نافذة الطباعة مؤقتاً حتى نجهز بيانات
+      // الفاتورة المعدلة بنفس البنية التي تعتمد عليها printInvoice.
+      printWindow.close();
+      return;
+    }
+
     await saveSale();
 
     if (
@@ -10993,6 +11005,7 @@ returnProcessing = true;
     button.disabled = false;
   }
 }
+
 function printInvoice(existingWindow = null) {
   const invoice = lastSavedInvoice;
 
