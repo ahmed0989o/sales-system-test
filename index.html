@@ -6964,12 +6964,19 @@ function setupPurchaseProductSearch() {
       button.addEventListener("click", function () {
         search.dataset.selectedProductId = p.id;
         search.value = p.name;
+
+        $("product").value = String(p.id);
+
+        updateUnitPrice();
+
         results.replaceChildren();
       });
 
       results.appendChild(button);
     });
   });
+
+  $("salePriceType").addEventListener("change", updateUnitPrice);
 }
 
 setupPurchaseProductSearch();
