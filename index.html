@@ -5115,7 +5115,13 @@ priceTypeSelect.onchange = () => {
       return;
     }
 
-   addProductRow(product.id, 1, product.price, null);
+   addProductRow(
+  product.id,
+  1,
+  product.retail_price ?? product.price,
+  null,
+  "retail_price"
+);
     updateTotal();
   };
 
