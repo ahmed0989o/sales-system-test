@@ -8651,7 +8651,7 @@ function restoreInvoiceAfterEdit() {
   currentInvoiceEditId = null;
   currentInvoiceOriginalSale = null;
   invoiceEditSnapshot = null;
-
+  resetInvoiceEditButtonLabels();
   renderInvoiceItems();
 
   console.log("تمت استعادة الفاتورة التي كانت مفتوحة قبل التعديل.");
