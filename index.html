@@ -4988,7 +4988,7 @@ function togglePurchaseHistoryMaximize() {
 $("editInvoiceCustomerPhone").addEventListener("input", function () {
   this.value = this.value.replace(/[^0-9]/g, "").slice(0, 11);
 });
-  function addProductRow(productId, quantity, unitPrice, saleDetailId = null) {
+  function addProductRow(productId, quantity, unitPrice, saleDetailId = null, priceType = "retail_price") {
   const product = productMap.get(String(productId));
 
   if (!product) return;
