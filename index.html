@@ -4994,9 +4994,9 @@ $("editInvoiceCustomerPhone").addEventListener("input", function () {
   if (!product) return;
 
   const row = document.createElement("div");
-
-  row.dataset.productId = product.id;
-  row.dataset.saleDetailId = saleDetailId || "";
+row.dataset.productId = product.id;
+row.dataset.saleDetailId = saleDetailId || "";
+row.dataset.priceType = priceType || "retail_price";
 
   row.style.cssText =
     "border:1px solid #ddd;border-radius:8px;padding:10px;margin:8px 0;";
