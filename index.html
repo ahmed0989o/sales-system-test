@@ -5129,7 +5129,8 @@ $("editSaveInvoiceButton").onclick = async () => {
       ? Number(row.dataset.saleDetailId)
       : null,
     quantity: Number(row.children[1].value),
-    unit_price: Number(row.children[2].value)
+    unit_price: Number(row.children[2].value),
+    price_type: row.dataset.priceType || "retail_price"
   }));
 
   if (items.length === 0) {
