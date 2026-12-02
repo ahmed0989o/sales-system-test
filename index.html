@@ -7489,6 +7489,7 @@ function addProductToInvoice() {
   $("productSearchResults").replaceChildren();
 }
 
+
 function renderInvoiceItems() {
   const container = $("invoiceItems");
   const grandTotalElement = $("invoiceGrandTotal");
@@ -7503,6 +7504,8 @@ function renderInvoiceItems() {
     updatePartialPayment();
     return;
   }
+
+  const isEditingSavedInvoice = Boolean(currentInvoiceEditId);
 
   const priceTypes = [
     { value: "retail_price", label: "مفرد" },
@@ -7529,8 +7532,34 @@ function renderInvoiceItems() {
   const tbody = document.createElement("tbody");
   let grandTotal = 0;
 
+  function refreshTotals() {
+    let total = 0;
+
+    invoiceCart.forEach((cartItem, itemIndex) => {
+      const row = tbody.children[itemIndex];
+      if (!row) return;
+
+      const subtotal =
+        Number(cartItem.price || 0) *
+        Number(cartItem.quantity || 0);
+
+      total += subtotal;
+
+      const subtotalCell = row.children[4];
+      if (subtotalCell) {
+        subtotalCell.textContent = subtotal.toLocaleString();
+      }
+    });
+
+    grandTotalElement.textContent = total.toLocaleString();
+    updatePartialPayment();
+  }
+
   invoiceCart.forEach((item, index) => {
-    const subtotal = item.price * item.quantity;
+    const subtotal =
+      Number(item.price || 0) *
+      Number(item.quantity || 0);
+
     grandTotal += subtotal;
 
     const tr = document.createElement("tr");
@@ -7570,10 +7599,62 @@ function renderInvoiceItems() {
     typeCell.appendChild(typeSelect);
 
     const priceCell = document.createElement("td");
-    priceCell.textContent = Number(item.price).toLocaleString();
+
+    if (isEditingSavedInvoice) {
+      const priceInput = document.createElement("input");
+
+      priceInput.type = "number";
+      priceInput.min = "0";
+      priceInput.step = "any";
+      priceInput.value = item.price;
+      priceInput.style.width = "90px";
+
+      priceInput.addEventListener("input", function () {
+        const value = Number(this.value);
+
+        if (this.value.trim() === "" || !Number.isFinite(value) || value < 0) {
+          return;
+        }
+
+        item.price = value;
+        refreshTotals();
+      });
+
+      priceCell.appendChild(priceInput);
+    } else {
+      priceCell.textContent = Number(item.price).toLocaleString();
+    }
 
     const quantityCell = document.createElement("td");
-    quantityCell.textContent = item.quantity;
+
+    if (isEditingSavedInvoice) {
+      const quantityInput = document.createElement("input");
+
+      quantityInput.type = "number";
+      quantityInput.min = "0.001";
+      quantityInput.step = "any";
+      quantityInput.value = item.quantity;
+      quantityInput.style.width = "75px";
+
+      quantityInput.addEventListener("input", function () {
+        const value = Number(this.value);
+
+        if (
+          this.value.trim() === "" ||
+          !Number.isFinite(value) ||
+          value <= 0
+        ) {
+          return;
+        }
+
+        item.quantity = value;
+        refreshTotals();
+      });
+
+      quantityCell.appendChild(quantityInput);
+    } else {
+      quantityCell.textContent = item.quantity;
+    }
 
     const subtotalCell = document.createElement("td");
     subtotalCell.textContent = subtotal.toLocaleString();
