@@ -8611,6 +8611,7 @@ async function openSavedInvoiceInOriginalForm(saleId) {
   }
 }
 
+
 async function saveEditedSale() {
   if (!currentInvoiceEditId || !currentInvoiceOriginalSale) {
     alert("لا توجد فاتورة محفوظة مفتوحة للتعديل.");
@@ -8630,9 +8631,8 @@ async function saveEditedSale() {
 
     const customerName = $("customerSearchInput").value.trim();
     const customerPhone = $("invoiceCustomerPhone").value.trim();
-    let paymentMethod = $("paymentMethod").value;
+    const paymentMethod = $("paymentMethod").value;
 
-    // منع تغيير هوية الزبون حفاظاً على ارتباط الديون
     if (
       customerName !==
       String(sale.customer_name || "").trim()
@@ -8719,9 +8719,11 @@ async function saveEditedSale() {
     if (paymentMethod === "نقدي") {
       amountReceived = total;
       $("amountReceived").value = total;
+
     } else if (paymentMethod === "آجل") {
       amountReceived = 0;
       $("amountReceived").value = 0;
+
     } else {
       if (
         amountReceived <= 0 ||
@@ -8748,15 +8750,41 @@ async function saveEditedSale() {
 
     if (error) throw error;
 
-    if (data?.success === false) {
+    if (
+      !data ||
+      data.success !== true ||
+      Number(data.sale_id) !== Number(currentInvoiceEditId)
+    ) {
       throw new Error(
-        data.message || "رفضت قاعدة البيانات تعديل الفاتورة."
+        data?.message || "لم تؤكد قاعدة البيانات نجاح تعديل الفاتورة."
       );
     }
 
-    // تجهيز بيانات الفاتورة المعدّلة للطباعة
-    const creditUsed = Number(sale.credit_used || 0);
+    // اعتماد القيم المحاسبية الجديدة من قاعدة البيانات
+    const savedTotal = Number(data.total_amount);
+    const savedAmountReceived = Number(data.amount_received);
+    const creditUsed = Number(data.credit_used);
 
+    if (
+      !Number.isFinite(savedTotal) ||
+      !Number.isFinite(savedAmountReceived) ||
+      !Number.isFinite(creditUsed)
+    ) {
+      throw new Error(
+        "استجابة قاعدة البيانات لا تحتوي على القيم المحاسبية الصحيحة."
+      );
+    }
+
+    const remaining = Number.isFinite(
+      Number(data.remaining_amount)
+    )
+      ? Number(data.remaining_amount)
+      : Math.max(
+          0,
+          savedTotal - savedAmountReceived - creditUsed
+        );
+
+    // تجهيز بيانات الفاتورة المعدّلة للطباعة
     lastSavedInvoice = {
       invoiceNumber: sale.invoice_number,
       customerName: customerName,
@@ -8770,24 +8798,23 @@ async function saveEditedSale() {
         quantity: Number(item.quantity)
       })),
 
-      total: total,
-      amountReceived: amountReceived,
+      total: savedTotal,
+      amountReceived: savedAmountReceived,
       creditUsed: creditUsed,
-
-      remaining: Math.max(
-        0,
-        total - amountReceived - creditUsed
-      )
+      remaining: remaining
     };
-
-    alert("تم تعديل الفاتورة بنجاح.");
 
     console.log("تم تعديل الفاتورة:", {
       invoiceNumber: sale.invoice_number,
-      total: total,
-      amountReceived: amountReceived,
+      saleId: data.sale_id,
+      total: savedTotal,
+      amountReceived: savedAmountReceived,
+      creditUsed: creditUsed,
+      remaining: remaining,
       items: items
     });
+
+    alert("تم تعديل الفاتورة بنجاح.");
 
     // استعادة الفاتورة الجديدة التي كانت مفتوحة قبل التعديل
     restoreInvoiceAfterEdit();
@@ -8803,6 +8830,7 @@ async function saveEditedSale() {
   } catch (error) {
     console.error("حفظ تعديل الفاتورة:", error);
     alert("تعذر تعديل الفاتورة: " + error.message);
+
   } finally {
     if (button) button.disabled = false;
   }
