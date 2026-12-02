@@ -11420,19 +11420,22 @@ function openSalesHistory() {
     toolWindow.style.display = "none";
   });
 
-  // نقل النافذة إلى جسم الصفحة
   if (section.parentElement !== document.body) {
     document.body.appendChild(section);
   }
 
   section.classList.remove("hidden");
 
-  // فتح سجل المبيعات كنافذة غير حاجبة
+  // تحويل السجل إلى نافذة عادية إذا كان مفتوحاً كنافذة حاجبة
+  if (section.open && section.matches(":modal")) {
+    section.close();
+  }
+
   if (!section.open) {
     section.show();
   }
 
-  // إبقاء السجل في الخلفية
+  // إظهار سجل المبيعات أمام واجهة الفاتورة
   Object.assign(section.style, {
     position: "fixed",
     margin: "0",
@@ -11441,10 +11444,10 @@ function openSalesHistory() {
     top: "50%",
     bottom: "auto",
     transform: "translate(-50%, -50%)",
-    zIndex: "1000"
+    zIndex: "1003"
   });
 
-  // إظهار واجهة البيع فوق سجل المبيعات
+  // إبقاء واجهة البيع خلف السجل
   const salesPanel = $("salesPanel");
 
   salesPanel.classList.remove("hidden");
