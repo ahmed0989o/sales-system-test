@@ -8455,7 +8455,16 @@ async function openSavedInvoiceInOriginalForm(saleId) {
     }
 
     currentInvoiceEditId = sale.id;
+    const saveButton = $("saveSaleButton");
+if (saveButton) saveButton.textContent = "حفظ تعديل الفاتورة";
 
+const printButton = $("saveAndPrintSaleButton");
+if (printButton) printButton.textContent = "حفظ التعديل والطباعة";
+
+const cancelButton = $("cancelCurrentInvoiceButton");
+if (cancelButton) cancelButton.textContent = "الخروج من التعديل";
+
+console.log("وضع التعديل مفعل للفاتورة:", sale.invoice_number);
     renderInvoiceItems();
 
     console.log("تم تحميل الفاتورة في واجهة البيع الأصلية:", {
