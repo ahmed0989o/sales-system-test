@@ -8498,7 +8498,14 @@ async function saveEditedSale() {
     const customerName = $("customerSearchInput").value.trim();
     const customerPhone = $("invoiceCustomerPhone").value.trim();
     const paymentMethod = $("paymentMethod").value;
-
+    if (
+  customerName !==
+  String(currentInvoiceOriginalSale.customer_name || "").trim()
+) {
+  throw new Error(
+    "لا يمكن تغيير الزبون حالياً؛ حفاظاً على ارتباط الفاتورة بحسابه وديونه."
+  );
+}
     if (!customerName) {
       throw new Error("اسم الزبون مطلوب.");
     }
