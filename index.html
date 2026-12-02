@@ -8686,6 +8686,31 @@ async function saveEditedSale() {
       throw new Error("أضف منتجاً واحداً على الأقل.");
     }
 
+    // جلب معرّفات البنود الصحيحة مباشرة من قاعدة البيانات
+    const { data: existingDetails, error: detailsError } = await db
+      .from("sale_details")
+      .select("id, product_id")
+      .eq("sale_id", currentInvoiceEditId);
+
+    if (detailsError) throw detailsError;
+
+    const existingDetailByProduct = new Map();
+
+    (existingDetails || []).forEach(detail => {
+      const productKey = String(detail.product_id);
+
+      if (existingDetailByProduct.has(productKey)) {
+        throw new Error(
+          "توجد بنود مكررة للمنتج نفسه في الفاتورة الأصلية. يلزم مراجعتها قبل التعديل."
+        );
+      }
+
+      existingDetailByProduct.set(
+        productKey,
+        detail.id
+      );
+    });
+
     const seenProducts = new Set();
 
     const items = invoiceCart.map(item => {
@@ -8723,13 +8748,18 @@ async function saveEditedSale() {
         );
       }
 
+      // استخدام معرّف البند الصحيح من قاعدة البيانات
+      const actualDetailId = existingDetailByProduct.get(
+        String(productId)
+      );
+
       return {
         product_id: productId,
         quantity,
         unit_price: unitPrice,
         price_type: item.priceType || "retail_price",
-        ...(item.saleDetailId
-          ? { sale_detail_id: item.saleDetailId }
+        ...(actualDetailId
+          ? { sale_detail_id: Number(actualDetailId) }
           : {})
       };
     });
@@ -8767,6 +8797,8 @@ async function saveEditedSale() {
       }
     }
 
+    console.log("معرّفات البنود التي سترسل للحفظ:", items);
+
     const { data, error } = await db.rpc(
       "update_customer_invoice",
       {
@@ -8792,7 +8824,6 @@ async function saveEditedSale() {
       );
     }
 
-    // اعتماد القيم المحاسبية الجديدة من قاعدة البيانات
     const savedTotal = Number(data.total_amount);
     const savedAmountReceived = Number(data.amount_received);
     const creditUsed = Number(data.credit_used);
@@ -8816,7 +8847,6 @@ async function saveEditedSale() {
           savedTotal - savedAmountReceived - creditUsed
         );
 
-    // تجهيز بيانات الفاتورة المعدّلة للطباعة
     lastSavedInvoice = {
       invoiceNumber: sale.invoice_number,
       customerName: customerName,
@@ -8848,7 +8878,6 @@ async function saveEditedSale() {
 
     alert("تم تعديل الفاتورة بنجاح.");
 
-    // استعادة الفاتورة الجديدة التي كانت مفتوحة قبل التعديل
     restoreInvoiceAfterEdit();
 
     if (typeof loadProducts === "function") {
