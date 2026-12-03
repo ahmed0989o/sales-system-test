@@ -11680,8 +11680,71 @@ async function openProductsManagement() {
     list.textContent = error.message;
   }
 }
-document.getElementById("productsManagementSearch")
-  ?.addEventListener("input", renderManagedProductsList);
+  function openNewManagedProductEditor() {
+  const editor = document.getElementById("managedProductEditor");
+  if (!editor) return;
+
+  window.currentManagedProduct = null;
+  window.currentManagedProductUnits = [];
+
+  editor.classList.remove("hidden");
+
+  editor.innerHTML = `
+    <h3>إضافة مادة جديدة</h3>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+      <label>
+        اسم المادة
+        <input id="newProductName" type="text" required>
+      </label>
+
+      <label>
+        الباركود
+        <input id="newProductBarcode" type="text">
+      </label>
+
+      <label>
+        وحدة المخزون الأساسية
+        <input id="newProductBaseUnit" type="text" placeholder="مثلاً: قطعة أو كيلو أو متر" required>
+      </label>
+
+      <label>
+        سعر الشراء
+        <input id="newProductPurchasePrice" type="number" min="0" step="any" value="0" required>
+      </label>
+
+      <label>
+        سعر المفرد
+        <input id="newProductRetailPrice" type="number" min="0" step="any">
+      </label>
+
+      <label>
+        سعر الجملة
+        <input id="newProductWholesalePrice" type="number" min="0" step="any">
+      </label>
+
+      <label>
+        سعر الوكيل
+        <input id="newProductAgentPrice" type="number" min="0" step="any">
+      </label>
+
+      <label>
+        سعر القوائم
+        <input id="newProductListPrice" type="number" min="0" step="any">
+      </label>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button type="button" id="saveNewManagedProductButton">حفظ المادة</button>
+      <button type="button" id="cancelNewManagedProductButton">إلغاء</button>
+    </div>
+  `;
+    
+       document.getElementById("cancelNewManagedProductButton")
+    .addEventListener("click", () => editor.classList.add("hidden"));
+}
+document.getElementById("newManagedProductButton")
+  ?.addEventListener("click", openNewManagedProductEditor);
 function renderManagedProductsList() {
   const list = document.getElementById("productsManagementList");
   const search = document.getElementById("productsManagementSearch");
