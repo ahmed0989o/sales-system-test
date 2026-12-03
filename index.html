@@ -12035,6 +12035,148 @@ document.getElementById("newManagedProductButton")
 
   list.appendChild(addButton);
 }
+  async function saveEditedManagedProduct() {
+  const product = window.currentManagedProduct;
+  const editor = document.getElementById("managedProductEditor");
+  const status = document.getElementById("productsManagementStatus");
+  const button = document.getElementById("saveEditedManagedProductButton");
+
+  if (!product || !editor || !button) return;
+
+  const name = document.getElementById("editProductName").value.trim();
+  const barcode = document.getElementById("editProductBarcode").value.trim();
+  const baseUnit = document.getElementById("editProductBaseUnit").value.trim();
+
+  const readNumber = id => {
+    const value = document.getElementById(id).value.trim();
+    if (value === "") return null;
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0 ? number : NaN;
+  };
+
+  const purchasePrice = readNumber("editProductPurchasePrice");
+  const retailPrice = readNumber("editProductRetailPrice");
+  const wholesalePrice = readNumber("editProductWholesalePrice");
+  const agentPrice = readNumber("editProductAgentPrice");
+  const listPrice = readNumber("editProductListPrice");
+
+  if (!name || !baseUnit || purchasePrice === null ||
+      [purchasePrice, retailPrice, wholesalePrice, agentPrice, listPrice]
+        .some(value => Number.isNaN(value))) {
+    alert("تحقق من اسم المادة ووحدة المخزون والأسعار.");
+    return;
+  }
+
+  if (product.base_unit && product.base_unit !== baseUnit) {
+    alert("لا يمكن تغيير وحدة المخزون الأساسية بعد تعيينها.");
+    return;
+  }
+
+  const unitsList = document.getElementById("managedProductUnitsList");
+  const rows = [...unitsList.children].filter(
+    element => element.querySelector('[data-field="unit_name"]')
+  );
+
+  const units = [];
+
+  for (const row of rows) {
+    const get = field => row.querySelector(`[data-field="${field}"]`);
+
+    const unitName = get("unit_name").value.trim();
+    const factor = Number(get("conversion_factor").value);
+
+    if (!unitName || !Number.isFinite(factor) || factor <= 0) {
+      alert("تحقق من أسماء الوحدات ومعاملات التحويل.");
+      return;
+    }
+
+    const unit = {
+      unit_name: unitName,
+      conversion_factor: factor,
+      is_default: get("is_default").checked,
+      is_sellable: get("is_sellable").checked,
+      is_purchasable: get("is_purchasable").checked
+    };
+
+    for (const field of [
+      "purchase_price",
+      "retail_price",
+      "wholesale_price",
+      "agent_price",
+      "list_price"
+    ]) {
+      const value = get(field).value.trim();
+      const number = value === "" ? null : Number(value);
+
+      if (number !== null && (!Number.isFinite(number) || number < 0)) {
+        alert("يوجد سعر غير صحيح في إحدى الوحدات.");
+        return;
+      }
+
+      unit[field] = number;
+    }
+
+    units.push(unit);
+  }
+
+  if (!units.length) {
+    alert("يجب إضافة وحدة المخزون الأساسية على الأقل.");
+    return;
+  }
+
+  if (units.filter(unit => unit.is_default).length !== 1) {
+    alert("حدد وحدة افتراضية واحدة فقط.");
+    return;
+  }
+
+  const baseRow = units.find(unit => unit.unit_name === baseUnit);
+
+  if (!baseRow || baseRow.conversion_factor !== 1) {
+    alert("يجب أن تكون وحدة المخزون الأساسية موجودة ومعامل تحويلها 1.");
+    return;
+  }
+
+  button.disabled = true;
+
+  try {
+    const { error: productError } = await db.rpc("update_product", {
+      p_product_id: product.id,
+      p_name: name,
+      p_barcode: barcode || null,
+      p_price: retailPrice,
+      p_purchase_price: purchasePrice,
+      p_retail_price: retailPrice,
+      p_wholesale_price: wholesalePrice,
+      p_agent_price: agentPrice,
+      p_list_price: listPrice
+    });
+
+    if (productError) throw productError;
+
+    const { error: unitsError } = await db.rpc("save_product_units", {
+      p_product_id: product.id,
+      p_base_unit: baseUnit,
+      p_units: units
+    });
+
+    if (unitsError) {
+      console.error("تم تحديث بيانات المادة لكن تعذر حفظ الوحدات:", unitsError);
+      alert("تم تحديث بيانات المادة، لكن تعذر حفظ الوحدات: " + unitsError.message);
+      return;
+    }
+
+    editor.classList.add("hidden");
+    await openProductsManagement();
+
+    status.textContent = "تم تحديث المادة ووحداتها بنجاح.";
+
+  } catch (error) {
+    console.error("تعذر تحديث المادة:", error);
+    alert("تعذر تحديث المادة: " + (error.message || error));
+  } finally {
+    button.disabled = false;
+  }
+}
 function renderManagedProductsList() {
   const list = document.getElementById("productsManagementList");
   const search = document.getElementById("productsManagementSearch");
