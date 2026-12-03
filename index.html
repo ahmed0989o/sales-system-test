@@ -11746,7 +11746,96 @@ async function openProductsManagement() {
 document.getElementById("newManagedProductButton")
   ?.addEventListener("click", openNewManagedProductEditor);
   async function saveNewManagedProduct() {
-  // سنضع كود الحفظ الكامل هنا.
+  const editor = document.getElementById("managedProductEditor");
+  const status = document.getElementById("productsManagementStatus");
+
+  const name = document.getElementById("newProductName").value.trim();
+  const barcode = document.getElementById("newProductBarcode").value.trim();
+  const baseUnit = document.getElementById("newProductBaseUnit").value.trim();
+  const purchasePrice = Number(document.getElementById("newProductPurchasePrice").value);
+
+  if (!name || !baseUnit || !Number.isFinite(purchasePrice) || purchasePrice < 0) {
+    alert("أدخل اسم المادة ووحدة المخزون وسعر شراء صحيح.");
+    return;
+  }
+
+  const getPrice = id => {
+    const value = document.getElementById(id).value.trim();
+    if (value === "") return null;
+
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0 ? number : NaN;
+  };
+
+  const retailPrice = getPrice("newProductRetailPrice");
+  const wholesalePrice = getPrice("newProductWholesalePrice");
+  const agentPrice = getPrice("newProductAgentPrice");
+  const listPrice = getPrice("newProductListPrice");
+
+  if ([retailPrice, wholesalePrice, agentPrice, listPrice].some(
+    value => Number.isNaN(value)
+  )) {
+    alert("تأكد من أن جميع الأسعار أرقام صحيحة غير سالبة.");
+    return;
+  }
+
+  const button = document.getElementById("saveNewManagedProductButton");
+  button.disabled = true;
+
+  try {
+    const { data, error } = await db.rpc("create_product", {
+      p_name: name,
+      p_base_unit: baseUnit,
+      p_purchase_price: purchasePrice,
+      p_price: retailPrice,
+      p_retail_price: retailPrice,
+      p_wholesale_price: wholesalePrice,
+      p_agent_price: agentPrice,
+      p_list_price: listPrice,
+      p_barcode: barcode || null
+    });
+
+    if (error) throw error;
+    if (!data?.success || !data?.product_id) {
+      throw new Error(data?.message || "لم يتم إنشاء المادة.");
+    }
+
+    const productId = data.product_id;
+
+    const { error: unitsError } = await db.rpc("save_product_units", {
+      p_product_id: productId,
+      p_base_unit: baseUnit,
+      p_units: [{
+        unit_name: baseUnit,
+        conversion_factor: 1,
+        purchase_price: purchasePrice,
+        retail_price: retailPrice,
+        wholesale_price: wholesalePrice,
+        agent_price: agentPrice,
+        list_price: listPrice,
+        is_default: true,
+        is_sellable: true,
+        is_purchasable: true
+      }]
+    });
+
+    if (unitsError) {
+      console.error("تم إنشاء المادة لكن تعذر حفظ وحدتها الأساسية:", unitsError);
+      alert("تم إنشاء المادة، لكن تعذر إعداد وحدتها الأساسية. لا تعاود إنشاء المادة؛ أخبرني بالخطأ.");
+      return;
+    }
+
+    editor.classList.add("hidden");
+    await openProductsManagement();
+
+    status.textContent = "تم إنشاء المادة وحفظ وحدتها الأساسية بنجاح.";
+
+  } catch (error) {
+    console.error("تعذر حفظ المادة:", error);
+    alert("تعذر حفظ المادة: " + (error.message || error));
+  } finally {
+    button.disabled = false;
+  }
 }
 function renderManagedProductsList() {
   const list = document.getElementById("productsManagementList");
