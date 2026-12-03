@@ -5731,6 +5731,23 @@ async function prepareNextInvoiceNumber() {
 
   return cachedPermission?.allowed === true;
 }
+  async function checkProductsPermission() {
+  if (isOwner(currentUser)) return true;
+  if (!navigator.onLine) return false;
+
+  try {
+    const { data, error } = await db.rpc(
+      "has_app_permission",
+      { p_permission_key: "products.manage" }
+    );
+
+    if (error) throw error;
+    return data === true;
+  } catch (error) {
+    console.error("تعذر التحقق من صلاحية إدارة المواد:", error);
+    return false;
+  }
+}
   async function checkPaymentPermission() {
   if (!currentUser || !window.OfflineStore) {
     return false;
