@@ -2198,7 +2198,48 @@ font-size:16px;
 </style>
 
 </section>
+<section id="productsPanel" class="hidden">
+  <div class="section-window-controls">
+    <button type="button"
+      onclick="closeSection('productsPanel')"
+      title="إغلاق">×</button>
 
+    <button type="button"
+      onclick="toggleMaximizeSection('productsPanel')"
+      title="تكبير واستعادة">□</button>
+
+    <button type="button"
+      onclick="minimizeSection('productsPanel','المواد')"
+      title="تصغير">−</button>
+
+    <h2 class="unified-window-title">المواد</h2>
+  </div>
+
+  <hr>
+
+  <div style="padding:12px">
+    <div id="productsManagementStatus" class="status"></div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input
+        id="productsManagementSearch"
+        type="search"
+        placeholder="بحث باسم المادة أو الباركود..."
+        style="flex:1;min-width:180px"
+      >
+
+      <button type="button" id="newManagedProductButton">
+        إضافة مادة جديدة
+      </button>
+    </div>
+
+    <div id="productsManagementList" style="margin-top:12px;overflow:auto">
+      جاري تجهيز قائمة المواد...
+    </div>
+
+    <div id="managedProductEditor" class="hidden" style="margin-top:16px"></div>
+  </div>
+</section>
 <!-- نافذة إضافة مورد جديد -->
 <dialog id="supplierModal" dir="rtl">
 
