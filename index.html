@@ -5970,9 +5970,10 @@ async function restoreAppLayoutState(
   ];
 
   const permissionRules = {
-    purchasePanel: canManagePurchases === true,
-    devicesMonitorPanel: canMonitorDevices === true
-  };
+  purchasePanel: canManagePurchases === true,
+  productsPanel: canManageProducts === true,
+  devicesMonitorPanel: canMonitorDevices === true
+};
 
   // إخفاء جميع النوافذ أولاً
   getAppLayoutElements().forEach(el => {
