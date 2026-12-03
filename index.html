@@ -6126,6 +6126,7 @@ async function showApp() {
 
     // التحقق من صلاحية المشتريات
     const canManagePurchases = await checkPurchasePermission();
+const canManageProducts = await checkProductsPermission();
 
     // =====================================
     // استعادة الواجهة مبكراً
