@@ -5935,7 +5935,10 @@ function getSavedAppLayoutState() {
 // استعادة حالة واجهة النظام
 // ========================================
 
-async function restoreAppLayoutState(canManagePurchases) {
+async function restoreAppLayoutState(
+  canManagePurchases,
+  canManageProducts
+) {
   const state = getSavedAppLayoutState();
 
   if (!state) return false;
