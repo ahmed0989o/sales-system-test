@@ -11837,6 +11837,109 @@ document.getElementById("newManagedProductButton")
     button.disabled = false;
   }
 }
+  async function openManagedProductEditor(productId) {
+  const editor = document.getElementById("managedProductEditor");
+  const status = document.getElementById("productsManagementStatus");
+
+  if (!editor) return;
+
+  const product = (window.managedProducts || []).find(
+    item => String(item.id) === String(productId)
+  );
+
+  if (!product) {
+    alert("لم يتم العثور على المادة.");
+    return;
+  }
+
+  window.currentManagedProduct = product;
+  editor.classList.remove("hidden");
+  editor.textContent = "جاري تحميل بيانات المادة ووحداتها...";
+
+  try {
+    const { data: units, error } = await db
+      .from("product_units")
+      .select("*")
+      .eq("product_id", product.id)
+      .order("id");
+
+    if (error) throw error;
+
+    window.currentManagedProductUnits = units || [];
+
+    editor.innerHTML = `
+      <h3>تعديل المادة: ${product.name}</h3>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+        <label>اسم المادة
+          <input id="editProductName" type="text">
+        </label>
+
+        <label>الباركود
+          <input id="editProductBarcode" type="text">
+        </label>
+
+        <label>وحدة المخزون الأساسية
+          <input id="editProductBaseUnit" type="text">
+        </label>
+
+        <label>سعر الشراء
+          <input id="editProductPurchasePrice" type="number" min="0" step="any">
+        </label>
+
+        <label>سعر المفرد
+          <input id="editProductRetailPrice" type="number" min="0" step="any">
+        </label>
+
+        <label>سعر الجملة
+          <input id="editProductWholesalePrice" type="number" min="0" step="any">
+        </label>
+
+        <label>سعر الوكيل
+          <input id="editProductAgentPrice" type="number" min="0" step="any">
+        </label>
+
+        <label>سعر القوائم
+          <input id="editProductListPrice" type="number" min="0" step="any">
+        </label>
+      </div>
+
+      <div style="margin-top:12px">
+        <button type="button" id="saveEditedManagedProductButton">حفظ التعديلات</button>
+        <button type="button" id="cancelEditedManagedProductButton">إلغاء</button>
+      </div>
+
+      <hr>
+      <h4>وحدات المادة</h4>
+      <div id="managedProductUnitsList"></div>
+    `;
+
+    const setValue = (id, value) => {
+      document.getElementById(id).value = value ?? "";
+    };
+
+    setValue("editProductName", product.name);
+    setValue("editProductBarcode", product.barcode);
+    setValue("editProductBaseUnit", product.base_unit);
+    setValue("editProductPurchasePrice", product.purchase_price);
+    setValue("editProductRetailPrice", product.retail_price);
+    setValue("editProductWholesalePrice", product.wholesale_price);
+    setValue("editProductAgentPrice", product.agent_price);
+    setValue("editProductListPrice", product.list_price);
+
+    document.getElementById("cancelEditedManagedProductButton")
+      .addEventListener("click", () => editor.classList.add("hidden"));
+
+    document.getElementById("saveEditedManagedProductButton")
+      .addEventListener("click", saveEditedManagedProduct);
+
+    renderManagedProductUnits();
+
+  } catch (error) {
+    console.error("تعذر تحميل محرر المادة:", error);
+    editor.textContent = "تعذر تحميل بيانات المادة: " + error.message;
+  }
+}
 function renderManagedProductsList() {
   const list = document.getElementById("productsManagementList");
   const search = document.getElementById("productsManagementSearch");
