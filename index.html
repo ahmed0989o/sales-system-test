@@ -11630,7 +11630,98 @@ async function openPurchases(restore = false) {
 
   saveAppLayoutState();
 }
+async function openProductsManagement() {
+  const allowed = await checkProductsPermission();
 
+  if (!allowed) {
+    alert("ليس لديك صلاحية إدارة المواد.");
+    return;
+  }
+
+  const win = document.getElementById("productsPanel");
+  const list = document.getElementById("productsManagementList");
+  const status = document.getElementById("productsManagementStatus");
+
+  if (!win || !list || !status) return;
+
+  document.getElementById("mainMenu").classList.add("hidden");
+  document.getElementById("salesMenu").classList.add("hidden");
+  document.getElementById("appUserToolbar").classList.remove("hidden");
+
+  win.classList.remove("hidden");
+
+  localStorage.setItem("lastActiveSection", "productsPanel");
+
+  status.textContent = "جاري تحميل المواد...";
+  list.textContent = "جاري التحميل...";
+
+  try {
+    const { data, error } = await db
+      .from("products")
+      .select(
+        "id,name,barcode,base_unit,quantity,purchase_price,price,retail_price,wholesale_price,agent_price,list_price,is_active"
+      )
+      .order("id", { ascending: false });
+
+    if (error) throw error;
+
+    window.managedProducts = data || [];
+
+    renderManagedProductsList();
+
+    status.textContent =
+      `عدد المواد: ${window.managedProducts.length}`;
+
+    saveAppLayoutState();
+
+  } catch (error) {
+    console.error("تعذر تحميل المواد:", error);
+    status.textContent = "تعذر تحميل المواد.";
+    list.textContent = error.message;
+  }
+}
+
+function renderManagedProductsList() {
+  const list = document.getElementById("productsManagementList");
+  const search = document.getElementById("productsManagementSearch");
+
+  if (!list) return;
+
+  const term = (search?.value || "").trim().toLowerCase();
+
+  const products = (window.managedProducts || []).filter(product =>
+    String(product.name || "").toLowerCase().includes(term) ||
+    String(product.barcode || "").toLowerCase().includes(term)
+  );
+
+  list.replaceChildren();
+
+  if (!products.length) {
+    list.textContent = "لا توجد مواد مطابقة.";
+    return;
+  }
+
+  products.forEach(product => {
+    const item = document.createElement("div");
+    item.style.cssText =
+      "display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #ddd;flex-wrap:wrap";
+
+    const details = document.createElement("div");
+    details.textContent =
+      `${product.name} — المخزون: ${product.quantity} ${product.base_unit || ""}`;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "تعديل";
+
+    button.addEventListener("click", () => {
+      openManagedProductEditor(product.id);
+    });
+
+    item.append(details, button);
+    list.appendChild(item);
+  });
+}
 async function loadPurchaseInvoiceSuppliers() {
   const select = document.getElementById("purchaseSupplier");
   const searchInput = document.getElementById("purchaseSupplierSearch");
