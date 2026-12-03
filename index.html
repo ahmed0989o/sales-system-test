@@ -11740,8 +11740,11 @@ async function openProductsManagement() {
     </div>
   `;
     
-       document.getElementById("cancelNewManagedProductButton")
+     document.getElementById("cancelNewManagedProductButton")
     .addEventListener("click", () => editor.classList.add("hidden"));
+
+  document.getElementById("saveNewManagedProductButton")
+    .addEventListener("click", saveNewManagedProduct);
 }
 document.getElementById("newManagedProductButton")
   ?.addEventListener("click", openNewManagedProductEditor);
