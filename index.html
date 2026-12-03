@@ -12199,22 +12199,63 @@ function renderManagedProductsList() {
 
   products.forEach(product => {
     const item = document.createElement("div");
+
     item.style.cssText =
       "display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #ddd;flex-wrap:wrap";
 
     const details = document.createElement("div");
+
     details.textContent =
-      `${product.name} — المخزون: ${product.quantity} ${product.base_unit || ""}`;
+      `${product.name} — المخزون: ${product.quantity} ${product.base_unit || ""} — ${product.is_active ? "نشطة" : "معطلة"}`;
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = "تعديل";
+    const controls = document.createElement("div");
+    controls.style.cssText = "display:flex;gap:6px;flex-wrap:wrap";
 
-    button.addEventListener("click", () => {
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.textContent = "تعديل";
+
+    editButton.addEventListener("click", () => {
       openManagedProductEditor(product.id);
     });
 
-    item.append(details, button);
+    const toggleButton = document.createElement("button");
+    toggleButton.type = "button";
+    toggleButton.textContent = product.is_active ? "تعطيل" : "تفعيل";
+
+    toggleButton.addEventListener("click", async () => {
+      const newState = !product.is_active;
+
+      if (!confirm(
+        `هل تريد ${newState ? "تفعيل" : "تعطيل"} المادة "${product.name}"؟`
+      )) return;
+
+      toggleButton.disabled = true;
+
+      try {
+        const { data, error } = await db.rpc("set_product_active", {
+          p_product_id: product.id,
+          p_is_active: newState
+        });
+
+        if (error) throw error;
+
+        if (data?.success !== true) {
+          throw new Error(data?.message || "لم يتم تغيير حالة المادة.");
+        }
+
+        product.is_active = newState;
+        renderManagedProductsList();
+
+      } catch (error) {
+        console.error("تعذر تغيير حالة المادة:", error);
+        alert("تعذر تغيير حالة المادة: " + error.message);
+        toggleButton.disabled = false;
+      }
+    });
+
+    controls.append(editButton, toggleButton);
+    item.append(details, controls);
     list.appendChild(item);
   });
 }
