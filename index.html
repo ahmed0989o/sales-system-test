@@ -11680,7 +11680,8 @@ async function openProductsManagement() {
     list.textContent = error.message;
   }
 }
-
+document.getElementById("productsManagementSearch")
+  ?.addEventListener("input", renderManagedProductsList);
 function renderManagedProductsList() {
   const list = document.getElementById("productsManagementList");
   const search = document.getElementById("productsManagementSearch");
