@@ -9967,7 +9967,8 @@ async function init() {
     showLogin("تعذر تشغيل النظام: " + error.message);
   }
 }
-
+let saleSyncRunning = false;
+  
 async function syncPendingSales() {
   if (saleSyncRunning) return;
   if (!navigator.onLine) return;
