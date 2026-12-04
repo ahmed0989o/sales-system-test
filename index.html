@@ -14419,12 +14419,12 @@ function minimizeSection(sectionId, title) {
   container.appendChild(button);
 }
 
+
 function closeSection(sectionId) {
   const section = document.getElementById(sectionId);
   if (!section) return;
 
   // عند إغلاق نافذة المبيعات أثناء تعديل فاتورة محفوظة
-  // يتم الخروج دون استعادة الفاتورة السابقة
   if (sectionId === "salesPanel" && currentInvoiceEditId) {
     invoiceCart = [];
 
@@ -14461,7 +14461,7 @@ function closeSection(sectionId) {
     // إعادة عرض الفاتورة الفارغة
     renderInvoiceItems();
 
-    // إخفاء سجل المبيعات أيضاً
+    // إخفاء سجل المبيعات
     const historySection = $("salesInvoicesSection");
     if (historySection) {
       historySection.classList.add("hidden");
@@ -14471,7 +14471,23 @@ function closeSection(sectionId) {
       }
     }
 
-    console.log("تم الخروج من تعديل الفاتورة وتصفير واجهة البيع دون استعادة الفاتورة السابقة.");
+    console.log("تم الخروج من تعديل الفاتورة وتصفير واجهة البيع.");
+  }
+
+  // إغلاق صفحة المبيعات وحذف التقرير من DOM مع الاحتفاظ بعنصريه
+  if (sectionId === "salesPanel") {
+    const controls = document.getElementById("dailyReportControls");
+    const report = document.getElementById("dailyReportPrint");
+
+    if (controls) {
+      window.dailyReportControlsNode = controls;
+      controls.remove();
+    }
+
+    if (report) {
+      window.dailyReportPrintNode = report;
+      report.remove();
+    }
   }
 
   section.classList.add("hidden");
