@@ -14606,6 +14606,7 @@ function restoreWindowState(win) {
     console.error("تعذر استعادة إعدادات النافذة:", error);
   }
 }
+let highestWindowZ = 10000;
 const floatingWindowIds = [
   "salesPanel",
   "returnsPanel",
