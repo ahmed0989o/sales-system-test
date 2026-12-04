@@ -6195,9 +6195,17 @@ async function showApp() {
       el.classList.add("hidden");
     });
 
-    $("userInfo").textContent =
-      "الحساب: " + (currentUser.email || "مستخدم") +
-      (isOwner(currentUser) ? " — مسؤول" : "");
+    const accountLabel =
+  "الحساب: " + (currentUser.email || "مستخدم") +
+  (isOwner(currentUser) ? " — مسؤول" : "");
+
+$("userInfo").textContent = accountLabel;
+
+const mainMenuUserInfo = $("mainMenuUserInfo");
+
+if (mainMenuUserInfo) {
+  mainMenuUserInfo.textContent = accountLabel;
+}
 
     setMessage(
       "loginStatus",
