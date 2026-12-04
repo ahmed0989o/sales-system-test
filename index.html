@@ -14785,8 +14785,8 @@ function toggleMaximizeSection(sectionId) {
     win.style.width = win.dataset.oldWidth;
     win.style.height = win.dataset.oldHeight;
     win.style.right = win.dataset.oldRight;
+    win.style.transform = win.dataset.oldTransform || "";
 
-    saveWindowState(win);
   } else {
     const rect = win.getBoundingClientRect();
 
@@ -14795,10 +14795,21 @@ function toggleMaximizeSection(sectionId) {
     win.dataset.oldWidth = rect.width + "px";
     win.dataset.oldHeight = rect.height + "px";
     win.dataset.oldRight = win.style.right || "auto";
+    win.dataset.oldTransform = win.style.transform || "";
 
     win.classList.add("maximized");
+
+    win.style.position = "fixed";
+    win.style.top = "0";
+    win.style.left = "0";
+    win.style.right = "auto";
+    win.style.bottom = "auto";
+    win.style.width = "100vw";
+    win.style.height = "100vh";
+    win.style.transform = "none";
   }
 
+  saveWindowState(win);
   saveAppLayoutState();
 }
   // إعادة ضبط نافذة واحدة
