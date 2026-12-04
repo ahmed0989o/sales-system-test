@@ -11708,6 +11708,12 @@ win.removeAttribute("style");
     list.textContent = error.message;
   }
 }
+  function toggleProductsPageSize() {
+  const page = document.getElementById("productsPanel");
+  if (!page) return;
+
+  page.classList.toggle("products-page-restored");
+}
   function openNewManagedProductEditor() {
   const editor = document.getElementById("managedProductEditor");
   if (!editor) return;
