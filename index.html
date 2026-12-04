@@ -11522,7 +11522,15 @@ function openSalesInvoice() {
     win.classList.remove("hidden");
   }
 
+  // إعادة عنوان النافذة إلى فاتورة بيع
+  $("salesPanelTitle").textContent = "🧾 فاتورة بيع";
+
+  // إظهار نموذج الفاتورة
   $("salesInvoiceForm").classList.remove("hidden");
+
+  // إخفاء التقرير اليومي عند فتح الفاتورة
+  $("dailyReportControls").classList.add("hidden");
+  $("dailyReportPrint").classList.add("hidden");
 
   prepareNextInvoiceNumber();
 
