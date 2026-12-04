@@ -6188,7 +6188,11 @@ async function showApp() {
   "الحساب: " + (currentUser.email || "مستخدم") +
   (isOwner(currentUser) ? " — مسؤول" : "");
 
-$("userInfo").textContent = accountLabel;
+const userInfo = $("userInfo");
+
+if (userInfo) {
+  userInfo.textContent = accountLabel;
+}
 
 const mainMenuUserInfo = $("mainMenuUserInfo");
 
