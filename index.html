@@ -330,13 +330,14 @@ hr{margin-top:28px}
   z-index: 100;
 }
   #productsPanel.products-page-restored {
-  position: relative;
-  top: auto;
-  right: auto;
-  left: auto;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
   width: 100%;
-  height: auto;
-  min-height: calc(100vh - 120px);
+  height: calc(100% - 40px);
+  min-height: 0;
+  box-sizing: border-box;
 }
 .section-window-controls {
   display: flex;
