@@ -11608,11 +11608,17 @@ function openSalesHistory() {
 }
 
 // فتح التقرير اليومي
+  
 function openDailyReport() {
   $("mainMenu").classList.add("hidden");
   $("salesMenu").classList.add("hidden");
   $("returnsPanel").classList.add("hidden");
   $("salesPanel").classList.remove("hidden");
+
+  // تغيير عنوان النافذة إلى التقرير اليومي
+  $("salesPanelTitle").textContent = "📊 التقرير اليومي";
+
+  // إزالة نموذج الفاتورة من الصفحة أثناء عرض التقرير
   $("salesInvoiceForm").classList.add("hidden");
 
   document.querySelectorAll(
@@ -11621,7 +11627,6 @@ function openDailyReport() {
     win.style.display = "none";
   });
 
-  // استعادة عنصري التقرير إذا كانا قد حُذفا من الصفحة
   const sales = $("salesPanel");
 
   if (
@@ -11638,7 +11643,6 @@ function openDailyReport() {
     sales.appendChild(window.dailyReportPrintNode);
   }
 
-  // إظهار التقرير
   $("dailyReportControls").classList.remove("hidden");
   $("dailyReportPrint").classList.remove("hidden");
 
