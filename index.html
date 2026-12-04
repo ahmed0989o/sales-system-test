@@ -11654,6 +11654,11 @@ async function openProductsManagement() {
 
   win.classList.remove("hidden");
 
+  // فتح صفحة المواد بكامل مساحة الشاشة
+  if (!win.classList.contains("maximized")) {
+    toggleMaximizeSection("productsPanel");
+  }
+
   localStorage.setItem("lastActiveSection", "productsPanel");
 
   status.textContent = "جاري تحميل المواد...";
