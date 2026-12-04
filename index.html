@@ -16496,6 +16496,50 @@ select {
     max-width: 260px;
   }
 }
+  /* تنسيق زري الأجهزة وتسجيل الخروج */
+#mainMenuBottomButtons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 5px;
+}
+
+#mainMenuBottomButtons > button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: calc(50% - 12px) !important;
+  min-width: 135px;
+  max-width: 210px;
+  min-height: 43px;
+  margin: 5px !important;
+  padding: 9px 7px !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 7px !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  font-size: 16px !important;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+#mainMenuBottomButtons > button:hover {
+  background: #dbeafe !important;
+  border-color: #93c5fd !important;
+  color: #1e40af !important;
+  -webkit-text-fill-color: #1e40af !important;
+}
+
+@media (max-width: 480px) {
+  #mainMenuBottomButtons > button {
+    width: calc(50% - 12px) !important;
+    min-width: 0;
+  }
+}
 </style>
 
 <div id="appCustomizeMenu">
