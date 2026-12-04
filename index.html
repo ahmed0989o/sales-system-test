@@ -5847,7 +5847,7 @@ let appLayoutSaveTimer = null;
 function getAppLayoutElements() {
   return [
     ...document.querySelectorAll(
-      '#appPanel [id$="Panel"], #appPanel [id$="Section"], #appPanel dialog'
+      '#appPanel [id$="Panel"]:not(#productsPanel), #appPanel [id$="Section"], #appPanel dialog'
     ),
     document.getElementById("mainMenu"),
     document.getElementById("salesMenu"),
@@ -5859,8 +5859,6 @@ function getAppLayoutElements() {
     el && el.id && arr.indexOf(el) === index
   );
 }
-
-
 function saveAppLayoutState() {
   if (appLoading) return;
   try {
