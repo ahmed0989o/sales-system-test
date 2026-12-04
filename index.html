@@ -11659,11 +11659,8 @@ async function openProductsManagement() {
   document.getElementById("appUserToolbar").classList.remove("hidden");
 
   win.classList.remove("hidden");
-
-  // فتح صفحة المواد بكامل مساحة الشاشة
-  if (!win.classList.contains("maximized")) {
-    toggleMaximizeSection("productsPanel");
-  }
+win.classList.remove("maximized");
+win.removeAttribute("style");
 
   localStorage.setItem("lastActiveSection", "productsPanel");
 
