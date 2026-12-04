@@ -11650,6 +11650,14 @@ async function openProductsManagement() {
 
   win.classList.remove("hidden");
 
+  // توسيط نافذة المواد
+  win.style.position = "fixed";
+  win.style.left = "50%";
+  win.style.top = "50%";
+  win.style.right = "auto";
+  win.style.transform = "translate(-50%, -50%)";
+  win.style.margin = "0";
+
   localStorage.setItem("lastActiveSection", "productsPanel");
 
   status.textContent = "جاري تحميل المواد...";
