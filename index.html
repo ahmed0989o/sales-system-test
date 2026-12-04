@@ -924,11 +924,18 @@ hr{margin-top:28px}
   <button type="button" onclick="openCashbox()">💰 حركة الصندوق</button>
   <button type="button" onclick="openRent()">🏠 إدارة الإيجار</button>
   <button type="button" onclick="openUserManagement()">👥 إدارة المستخدمين</button>
+  <div id="mainMenuBottomButtons">
   <button type="button" id="devicesMonitorMenuButton"
-        class="hidden"
-        onclick="openDevicesMonitor()">
-  🖥️ مراقبة الأجهزة والفحص
-</button>
+          class="hidden"
+          onclick="openDevicesMonitor()">
+    🖥️ مراقبة الأجهزة والفحص
+  </button>
+
+  <button type="button" id="mainMenuLogoutButton"
+          onclick="logout()">
+    🚪 تسجيل الخروج
+  </button>
+</div>
 </div>
 
 <div id="minimizedSections" class="minimized-sections"></div>
