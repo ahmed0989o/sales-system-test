@@ -11614,16 +11614,36 @@ function openDailyReport() {
   $("returnsPanel").classList.add("hidden");
   $("salesPanel").classList.remove("hidden");
   $("salesInvoiceForm").classList.add("hidden");
+
   document.querySelectorAll(
-  '#appCustomizeToolsLayer .appCustomizeToolWindow[data-tool-name="بحث عن زبون"][data-section-id="salesPanel"]'
-).forEach(function (win) {
-  win.style.display = "none";
-});
+    '#appCustomizeToolsLayer .appCustomizeToolWindow[data-tool-name="بحث عن زبون"][data-section-id="salesPanel"]'
+  ).forEach(function (win) {
+    win.style.display = "none";
+  });
+
+  // استعادة عنصري التقرير إذا كانا قد حُذفا من الصفحة
+  const sales = $("salesPanel");
+
+  if (
+    window.dailyReportControlsNode &&
+    !document.getElementById("dailyReportControls")
+  ) {
+    sales.appendChild(window.dailyReportControlsNode);
+  }
+
+  if (
+    window.dailyReportPrintNode &&
+    !document.getElementById("dailyReportPrint")
+  ) {
+    sales.appendChild(window.dailyReportPrintNode);
+  }
+
+  // إظهار التقرير
   $("dailyReportControls").classList.remove("hidden");
   $("dailyReportPrint").classList.remove("hidden");
+
   loadDailyReport();
 }
-  // فتح حركة الصندوق
  
 async function openPurchases(restore = false) {
   const allowed = await checkPurchasePermission();
