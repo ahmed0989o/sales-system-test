@@ -6163,8 +6163,6 @@ if (floatingIds.includes(el.id)) {
   return true;
 }
 
-
-
 async function showApp() {
   if (!currentUser || appLoading) return;
 
@@ -6185,20 +6183,20 @@ async function showApp() {
     });
 
     const accountLabel =
-  "الحساب: " + (currentUser.email || "مستخدم") +
-  (isOwner(currentUser) ? " — مسؤول" : "");
+      "الحساب: " + (currentUser.email || "مستخدم") +
+      (isOwner(currentUser) ? " — مسؤول" : "");
 
-const userInfo = $("userInfo");
+    const userInfo = $("userInfo");
 
-if (userInfo) {
-  userInfo.textContent = accountLabel;
-}
+    if (userInfo) {
+      userInfo.textContent = accountLabel;
+    }
 
-const mainMenuUserInfo = $("mainMenuUserInfo");
+    const mainMenuUserInfo = $("mainMenuUserInfo");
 
-if (mainMenuUserInfo) {
-  mainMenuUserInfo.textContent = accountLabel;
-}
+    if (mainMenuUserInfo) {
+      mainMenuUserInfo.textContent = accountLabel;
+    }
 
     setMessage(
       "loginStatus",
@@ -6236,7 +6234,7 @@ if (mainMenuUserInfo) {
 
     // التحقق من صلاحية المشتريات
     const canManagePurchases = await checkPurchasePermission();
-const canManageProducts = await checkProductsPermission();
+    const canManageProducts = await checkProductsPermission();
 
     // =====================================
     // استعادة الواجهة مبكراً
@@ -6252,7 +6250,6 @@ const canManageProducts = await checkProductsPermission();
         savedSection === "purchasePanel" &&
         canManagePurchases === true
       ) {
-        // فتح المشتريات فوراً حسب آخر قسم محفوظ
         await openPurchases(true);
         purchasesOpenedEarly = true;
 
@@ -6269,7 +6266,6 @@ const canManageProducts = await checkProductsPermission();
       ) {
         $("mainMenu").classList.add("hidden");
         $("salesMenu").classList.remove("hidden");
-        $("appUserToolbar").classList.remove("hidden");
       }
 
     } else {
@@ -6279,7 +6275,6 @@ const canManageProducts = await checkProductsPermission();
       } else if (savedSection === "salesMenu") {
         $("mainMenu").classList.add("hidden");
         $("salesMenu").classList.remove("hidden");
-        $("appUserToolbar").classList.remove("hidden");
 
       } else if (
         savedSection === "purchasePanel" &&
@@ -6290,7 +6285,6 @@ const canManageProducts = await checkProductsPermission();
 
       } else {
         showMainMenu();
-        $("appUserToolbar").classList.remove("hidden");
       }
     }
 
@@ -6303,15 +6297,19 @@ const canManageProducts = await checkProductsPermission();
     const currentDeviceId =
       await OfflineStore.getDeviceId();
 
-    $("userInfo").textContent +=
-      " — معرّف الجهاز: " + currentDeviceId;
+    if (userInfo) {
+      userInfo.textContent +=
+        " — معرّف الجهاز: " + currentDeviceId;
+    }
 
     const invoiceReservation =
       await OfflineStore.getInvoiceNumberReservation();
 
-    $("userInfo").textContent += invoiceReservation
-      ? ` — حجز الفواتير: ${invoiceReservation.range_start} إلى ${invoiceReservation.range_end} — التالي: ${invoiceReservation.next_number}`
-      : " — لا يوجد حجز فواتير";
+    if (userInfo) {
+      userInfo.textContent += invoiceReservation
+        ? ` — حجز الفواتير: ${invoiceReservation.range_start} إلى ${invoiceReservation.range_end} — التالي: ${invoiceReservation.next_number}`
+        : " — لا يوجد حجز فواتير";
+    }
 
     await reportCurrentDevice();
     await OfflineStore.recoverSyncingOperations();
