@@ -6053,7 +6053,11 @@ async function restoreAppLayoutState(
       permissionRules[el.id] !== true
     ) return;
 
-    el.classList.toggle("hidden", saved.hidden === true);
+    if (el.id === "mainMenu") {
+  el.classList.remove("hidden");
+} else {
+  el.classList.toggle("hidden", saved.hidden === true);
+}
 el.style.display = saved.display || "";
 el.style.zIndex = saved.zIndex || "";
 
