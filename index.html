@@ -17195,6 +17195,305 @@ if ("serviceWorker" in navigator) {
       .catch(error => console.error("خطأ في Service Worker:", error));
   });
 }
+  
+/* =====================================================
+   نافذة سجل فواتير البيع
+   السحب + تغيير الحجم + التكبير والاستعادة
+   ===================================================== */
+
+(function initSalesInvoicesWindow() {
+  const win = document.getElementById("salesInvoicesSection");
+
+  if (!win || win.dataset.finalWindowSetup === "1") return;
+
+  win.dataset.finalWindowSetup = "1";
+
+  let dragging = false;
+  let resizing = false;
+
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let dragStartLeft = 0;
+  let dragStartTop = 0;
+
+  let resizeSide = "";
+  let resizeStartX = 0;
+  let resizeStartY = 0;
+  let resizeStartLeft = 0;
+  let resizeStartTop = 0;
+  let resizeStartWidth = 0;
+  let resizeStartHeight = 0;
+
+  const excludedSelector = [
+    "button",
+    "input",
+    "select",
+    "textarea",
+    "a",
+    "table",
+    "th",
+    "td",
+    ".tablewrap",
+    ".sales-invoice-resize",
+    "[contenteditable='true']",
+    "[data-no-drag]"
+  ].join(",");
+
+  /* التكبير والاستعادة الخاصة بهذه النافذة فقط */
+
+  window.toggleSalesInvoicesWindow = function () {
+    if (!win.classList.contains("maximized")) {
+      const rect = win.getBoundingClientRect();
+
+      win.__normalWindowRect = {
+        left: rect.left,
+        top: rect.top,
+        width: rect.width,
+        height: rect.height
+      };
+
+      win.classList.add("maximized");
+
+      Object.assign(win.style, {
+        position: "fixed",
+        top: "0",
+        left: "0",
+        right: "0",
+        bottom: "0",
+        width: "100vw",
+        height: "100vh",
+        maxWidth: "none",
+        maxHeight: "none",
+        transform: "none",
+        margin: "0",
+        boxSizing: "border-box"
+      });
+
+    } else {
+      win.classList.remove("maximized");
+
+      const rect = win.__normalWindowRect;
+
+      if (rect) {
+        Object.assign(win.style, {
+          position: "fixed",
+          top: rect.top + "px",
+          left: rect.left + "px",
+          right: "auto",
+          bottom: "auto",
+          width: rect.width + "px",
+          height: rect.height + "px",
+          transform: "none",
+          margin: "0",
+          boxSizing: "border-box"
+        });
+      } else {
+        Object.assign(win.style, {
+          position: "fixed",
+          top: "50%",
+          left: "50%",
+          right: "auto",
+          bottom: "auto",
+          width: "95%",
+          height: "90%",
+          transform: "translate(-50%, -50%)",
+          margin: "0"
+        });
+      }
+    }
+
+    if (typeof saveWindowState === "function") {
+      saveWindowState(win);
+    }
+
+    if (typeof saveAppLayoutState === "function") {
+      saveAppLayoutState();
+    }
+  };
+
+  /* النقر المزدوج على المساحات الفارغة */
+
+  win.addEventListener("dblclick", function (e) {
+    if (e.target.closest(excludedSelector)) return;
+
+    e.preventDefault();
+    toggleSalesInvoicesWindow();
+  });
+
+  /* السحب من جميع المساحات الفارغة */
+
+  win.addEventListener("mousedown", function (e) {
+    if (e.button !== 0) return;
+    if (win.classList.contains("maximized")) return;
+    if (e.target.closest(excludedSelector)) return;
+
+    const rect = win.getBoundingClientRect();
+
+    dragging = true;
+
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    dragStartLeft = rect.left;
+    dragStartTop = rect.top;
+
+    Object.assign(win.style, {
+      transform: "none",
+      left: rect.left + "px",
+      top: rect.top + "px",
+      right: "auto",
+      bottom: "auto"
+    });
+
+    e.preventDefault();
+  });
+
+  /* مقابض تغيير الحجم من الجهات الأربع */
+
+  ["n", "s", "e", "w"].forEach(function (side) {
+    const handle = document.createElement("div");
+
+    handle.className = "sales-invoice-resize " + side;
+
+    Object.assign(handle.style, {
+      position: "absolute",
+      zIndex: "100000",
+      background: "transparent"
+    });
+
+    if (side === "n") {
+      Object.assign(handle.style, {
+        top: "0",
+        left: "80px",
+        right: "80px",
+        height: "7px",
+        cursor: "ns-resize"
+      });
+    }
+
+    if (side === "s") {
+      Object.assign(handle.style, {
+        bottom: "0",
+        left: "8px",
+        right: "8px",
+        height: "7px",
+        cursor: "ns-resize"
+      });
+    }
+
+    if (side === "e") {
+      Object.assign(handle.style, {
+        top: "35px",
+        bottom: "8px",
+        right: "0",
+        width: "7px",
+        cursor: "ew-resize"
+      });
+    }
+
+    if (side === "w") {
+      Object.assign(handle.style, {
+        top: "35px",
+        bottom: "8px",
+        left: "0",
+        width: "7px",
+        cursor: "ew-resize"
+      });
+    }
+
+    win.appendChild(handle);
+
+    handle.addEventListener("mousedown", function (e) {
+      if (e.button !== 0) return;
+      if (win.classList.contains("maximized")) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const rect = win.getBoundingClientRect();
+
+      resizing = true;
+      resizeSide = side;
+
+      resizeStartX = e.clientX;
+      resizeStartY = e.clientY;
+
+      resizeStartLeft = rect.left;
+      resizeStartTop = rect.top;
+      resizeStartWidth = rect.width;
+      resizeStartHeight = rect.height;
+
+      win.style.transform = "none";
+    });
+  });
+
+  /* تحريك النافذة وتغيير حجمها */
+
+  document.addEventListener("mousemove", function (e) {
+
+    if (dragging) {
+      win.style.left =
+        dragStartLeft + e.clientX - dragStartX + "px";
+
+      win.style.top =
+        dragStartTop + e.clientY - dragStartY + "px";
+    }
+
+    if (resizing) {
+      let left = resizeStartLeft;
+      let top = resizeStartTop;
+      let width = resizeStartWidth;
+      let height = resizeStartHeight;
+
+      const dx = e.clientX - resizeStartX;
+      const dy = e.clientY - resizeStartY;
+
+      if (resizeSide === "e") {
+        width = Math.max(320, resizeStartWidth + dx);
+      }
+
+      if (resizeSide === "w") {
+        width = Math.max(320, resizeStartWidth - dx);
+        left = resizeStartLeft + resizeStartWidth - width;
+      }
+
+      if (resizeSide === "s") {
+        height = Math.max(220, resizeStartHeight + dy);
+      }
+
+      if (resizeSide === "n") {
+        height = Math.max(220, resizeStartHeight - dy);
+        top = resizeStartTop + resizeStartHeight - height;
+      }
+
+      Object.assign(win.style, {
+        left: left + "px",
+        top: top + "px",
+        right: "auto",
+        bottom: "auto",
+        width: width + "px",
+        height: height + "px",
+        transform: "none"
+      });
+    }
+  });
+
+  document.addEventListener("mouseup", function () {
+    dragging = false;
+    resizing = false;
+    resizeSide = "";
+  });
+
+  /* منع ظهور مؤشر الأسهم المتقاطعة على شريط العنوان */
+
+  const bar = win.querySelector(".section-window-controls");
+
+  if (bar) {
+    bar.style.cursor = "default";
+  }
+
+  console.log("تم إعداد نافذة سجل فواتير البيع نهائياً");
+})();
+  
 </script> 
 </body>
 </html>
