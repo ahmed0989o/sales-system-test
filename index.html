@@ -2201,7 +2201,11 @@ font-size:16px;
   left: auto;
   right: auto;
 }
-
+/* إبقاء مقبض تغيير الارتفاع العلوي فوق الشريط */
+#purchaseHistoryModal > .appResizeHandle.n {
+  z-index: 100000 !important;
+  pointer-events: auto !important;
+}
 /* إبقاء تمرير جدول المشتريات */
 #purchaseHistoryModal #purchaseDetails {
   overflow: auto !important;
