@@ -9402,28 +9402,20 @@ async function viewSalesInvoices() {
 
     container.replaceChildren(table);
 
-// تثبيت صف عناوين الأعمدة
-const headerRow = thead.rows[0];
-
-Array.from(headerRow.cells).forEach(cell => {
-  Object.assign(cell.style, {
-    position: "sticky",
-    top: "0px",
-    zIndex: "5",
-    background: "#f1f5f9"
-  });
+// تثبيت العناوين والفلاتر كوحدة واحدة
+Object.assign(thead.style, {
+  position: "sticky",
+  top: "0px",
+  zIndex: "10"
 });
 
-// تثبيت صف الفلاتر أسفل عناوين الأعمدة
-const stickyFilterRow = thead.rows[1];
-const headerHeight = headerRow.offsetHeight;
-
-Array.from(stickyFilterRow.cells).forEach(cell => {
-  Object.assign(cell.style, {
-    position: "sticky",
-    top: `${headerHeight}px`,
-    zIndex: "4",
-    background: "#ffffff"
+// خلفية ثابتة لكل خلايا العناوين والفلاتر
+Array.from(thead.rows).forEach((row, index) => {
+  Array.from(row.cells).forEach(cell => {
+    Object.assign(cell.style, {
+      background: index === 0 ? "#f1f5f9" : "#ffffff",
+      position: "static"
+    });
   });
 });
 
@@ -9431,7 +9423,6 @@ Array.from(stickyFilterRow.cells).forEach(cell => {
 paymentCell.style.minWidth = "145px";
 paymentFilter.style.minWidth = "135px";
 paymentFilter.style.width = "100%";
-
     console.log("تم عرض جدول الفواتير مع الفلاتر");
 
   } catch (error) {
