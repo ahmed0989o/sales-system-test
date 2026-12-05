@@ -9402,6 +9402,36 @@ async function viewSalesInvoices() {
 
     container.replaceChildren(table);
 
+// تثبيت صف عناوين الأعمدة
+const headerRow = thead.rows[0];
+
+Array.from(headerRow.cells).forEach(cell => {
+  Object.assign(cell.style, {
+    position: "sticky",
+    top: "0px",
+    zIndex: "5",
+    background: "#f1f5f9"
+  });
+});
+
+// تثبيت صف الفلاتر أسفل عناوين الأعمدة
+const filterRow = thead.rows[1];
+const headerHeight = headerRow.getBoundingClientRect().height;
+
+Array.from(filterRow.cells).forEach(cell => {
+  Object.assign(cell.style, {
+    position: "sticky",
+    top: `${headerHeight}px`,
+    zIndex: "4",
+    background: "#ffffff"
+  });
+});
+
+// تحسين عرض قائمة طريقة الدفع
+paymentCell.style.minWidth = "145px";
+paymentFilter.style.minWidth = "135px";
+paymentFilter.style.width = "100%";
+
     console.log("تم عرض جدول الفواتير مع الفلاتر");
 
   } catch (error) {
