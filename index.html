@@ -9418,7 +9418,7 @@ Array.from(headerRow.cells).forEach(cell => {
 const stickyFilterRow = thead.rows[1];
 const headerHeight = headerRow.getBoundingClientRect().height;
 
-Array.from(filterRow.cells).forEach(cell => {
+Array.from(stickyFilterRow.cells).forEach(cell => {
   Object.assign(cell.style, {
     position: "sticky",
     top: `${headerHeight}px`,
