@@ -9416,7 +9416,7 @@ Array.from(headerRow.cells).forEach(cell => {
 
 // تثبيت صف الفلاتر أسفل عناوين الأعمدة
 const stickyFilterRow = thead.rows[1];
-const headerHeight = headerRow.getBoundingClientRect().height;
+const headerHeight = headerRow.offsetHeight;
 
 Array.from(stickyFilterRow.cells).forEach(cell => {
   Object.assign(cell.style, {
