@@ -12144,8 +12144,9 @@ if (!win.classList.contains("maximized")) {
   // إعادة عنوان النافذة إلى فاتورة بيع
   $("salesPanelTitle").textContent = "🧾 فاتورة بيع";
 
-  // إظهار نموذج الفاتورة
-  $("salesInvoiceForm").classList.remove("hidden");
+  // إظهار واجهة فاتورة البيع بالكامل
+$("salesInvoiceWorkspace").classList.remove("hidden");
+$("salesInvoiceForm").classList.remove("hidden");
 
   // إخفاء التقرير اليومي عند فتح الفاتورة
   $("dailyReportControls").classList.add("hidden");
