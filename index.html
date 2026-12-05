@@ -11537,7 +11537,9 @@ function openSalesInvoice() {
   $("salesMenu").classList.add("hidden");
 
   const win = $("salesPanel");
-
+if (!win.classList.contains("maximized")) {
+  toggleMaximizeSection("salesPanel");
+}
   if (!win.classList.contains("hidden")) {
     highestWindowZ++;
     win.style.zIndex = highestWindowZ;
