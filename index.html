@@ -12242,11 +12242,11 @@ function openDailyReport() {
   $("returnsPanel").classList.add("hidden");
   $("salesPanel").classList.remove("hidden");
 
-  // تغيير عنوان النافذة إلى التقرير اليومي
+  // عنوان نافذة التقرير
   $("salesPanelTitle").textContent = "📊 التقرير اليومي";
 
-  // إزالة نموذج الفاتورة من الصفحة أثناء عرض التقرير
-  $("salesInvoiceForm").classList.add("hidden");
+  // إخفاء واجهة الفاتورة بالكامل
+  $("salesInvoiceWorkspace").classList.add("hidden");
 
   document.querySelectorAll(
     '#appCustomizeToolsLayer .appCustomizeToolWindow[data-tool-name="بحث عن زبون"][data-section-id="salesPanel"]'
