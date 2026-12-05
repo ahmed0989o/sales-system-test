@@ -9463,7 +9463,17 @@ if (!filtered.length) {
     container.style.overflowY = "auto";
 
     // إظهار الملخص أسفل جدول الفواتير
-    container.insertAdjacentElement("afterend", salesSummary);
+container.insertAdjacentElement("afterend", salesSummary);
+
+// تثبيت ملخص الفواتير أسفل النافذة
+Object.assign(salesSummary.style, {
+  position: "absolute",
+  bottom: "0px",
+  left: "15px",
+  right: "15px",
+  marginTop: "0"
+});
+
 // تثبيت العناوين والفلاتر كوحدة واحدة
 Object.assign(thead.style, {
   position: "sticky",
