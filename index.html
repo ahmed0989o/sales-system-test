@@ -9454,11 +9454,16 @@ if (!filtered.length) {
       input.addEventListener("change", renderInvoices);
     });
 
-    renderInvoices();
+        renderInvoices();
 
     container.replaceChildren(table);
-// إظهار الملخص أسفل جدول الفواتير
-container.insertAdjacentElement("afterend", salesSummary);
+
+    // ضبط ارتفاع سجل الفواتير حتى قرب نهاية النافذة
+    container.style.maxHeight = "90vh";
+    container.style.overflowY = "auto";
+
+    // إظهار الملخص أسفل جدول الفواتير
+    container.insertAdjacentElement("afterend", salesSummary);
 // تثبيت العناوين والفلاتر كوحدة واحدة
 Object.assign(thead.style, {
   position: "sticky",
