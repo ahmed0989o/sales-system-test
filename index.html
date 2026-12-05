@@ -4722,184 +4722,229 @@ function startCustomerDebtItemsDrag(event) {
   document.addEventListener("pointerup", stop);
   document.addEventListener("pointercancel", stop);
 }
-  function startPurchaseHistoryResize(event, direction) {
-  event.preventDefault();
-  event.stopPropagation();
-
-  const win = document.getElementById("purchaseHistoryModal");
-
-  if (!win || win.classList.contains("purchase-history-maximized")) return;
-
-  const rect = win.getBoundingClientRect();
-
-  const startX = event.clientX;
-  const startY = event.clientY;
-
-  const startWidth = rect.width;
-  const startHeight = rect.height;
-  const startLeft = rect.left;
-  const startTop = rect.top;
-
-  // نقل النافذة إلى BODY
-  if (win.parentElement !== document.body) {
-    document.body.appendChild(win);
-  }
-
-  win.style.position = "fixed";
-  win.style.margin = "0";
-  win.style.transform = "none";
-  win.style.zIndex = "2147483647";
-  win.style.left = startLeft + "px";
-  win.style.top = startTop + "px";
-  win.style.width = startWidth + "px";
-  win.style.height = startHeight + "px";
-  win.style.maxWidth = "none";
-  win.style.maxHeight = "none";
-
-  function resize(e) {
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-
-    let width = startWidth;
-    let height = startHeight;
-    let left = startLeft;
-    let top = startTop;
-
-    if (direction === "e") {
-      width = Math.min(startWidth + dx, window.innerWidth - startLeft);
-    }
-
-    if (direction === "w") {
-      width = Math.max(320, startWidth - dx);
-      left = startLeft + startWidth - width;
-    }
-
-    if (direction === "s") {
-      height = Math.min(startHeight + dy, window.innerHeight - startTop);
-    }
-
-    if (direction === "n") {
-      height = Math.max(250, startHeight - dy);
-      top = startTop + startHeight - height;
-    }
-
-    win.style.width = width + "px";
-    win.style.height = height + "px";
-    win.style.left = Math.max(0, left) + "px";
-    win.style.top = Math.max(0, top) + "px";
-  }
-
-  function stop() {
-    document.removeEventListener("pointermove", resize);
-    document.removeEventListener("pointerup", stop);
-    document.removeEventListener("pointercancel", stop);
-  }
-
-  document.addEventListener("pointermove", resize);
-  document.addEventListener("pointerup", stop);
-  document.addEventListener("pointercancel", stop);
-}
   
-function startPurchaseHistoryDrag(event) {
+function initPurchaseHistoryWindow() {
   const win = document.getElementById("purchaseHistoryModal");
 
-  if (!win || win.classList.contains("purchase-history-maximized")) return;
+  if (!win || win.dataset.purchaseInteractionSetup === "1") return;
 
-  if (
-    event.button !== 0 ||
-    event.detail > 1 ||
-    event.target.closest(`
-      button,
-      input,
-      textarea,
-      select,
-      option,
-      a,
-      table,
-      th,
-      td,
-      tr,
-      .appResizeHandle,
-      [contenteditable="true"]
-    `)
-  ) return;
+  win.dataset.purchaseInteractionSetup = "1";
 
-  let current = event.target;
+  let dragging = false;
+  let resizing = false;
 
-  while (current && current !== win) {
-    const style = getComputedStyle(current);
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let dragStartLeft = 0;
+  let dragStartTop = 0;
 
-    if (
-      /(auto|scroll)/.test(style.overflowY) &&
-      current.scrollHeight > current.clientHeight
-    ) return;
+  let resizeSide = "";
+  let resizeStartX = 0;
+  let resizeStartY = 0;
+  let resizeStartLeft = 0;
+  let resizeStartTop = 0;
+  let resizeStartWidth = 0;
+  let resizeStartHeight = 0;
 
-    if (
-      /(auto|scroll)/.test(style.overflowX) &&
-      current.scrollWidth > current.clientWidth
-    ) return;
+  const excludedSelector = [
+    "button",
+    "input",
+    "select",
+    "textarea",
+    "a",
+    "table",
+    "th",
+    "td",
+    "tr",
+    ".appResizeHandle",
+    "[contenteditable='true']",
+    "[data-no-drag]"
+  ].join(",");
 
-    current = current.parentElement;
-  }
+  // السحب من المساحات الفارغة
+  win.addEventListener("mousedown", function(e) {
+    if (e.button !== 0) return;
+    if (e.detail > 1) return;
+    if (win.classList.contains("purchase-history-maximized")) return;
+    if (e.target.closest(excludedSelector)) return;
 
-  event.preventDefault();
+    let current = e.target;
 
-  const rect = win.getBoundingClientRect();
+    while (current && current !== win) {
+      const style = getComputedStyle(current);
 
-  const startX = event.clientX;
-  const startY = event.clientY;
-  const startLeft = rect.left;
-  const startTop = rect.top;
+      if (
+        /(auto|scroll)/.test(style.overflowY) &&
+        current.scrollHeight > current.clientHeight
+      ) return;
 
-  const visiblePart = 60;
+      if (
+        /(auto|scroll)/.test(style.overflowX) &&
+        current.scrollWidth > current.clientWidth
+      ) return;
 
-  if (win.parentElement !== document.body) {
-    document.body.appendChild(win);
-  }
+      current = current.parentElement;
+    }
 
-  Object.assign(win.style, {
-    position: "fixed",
-    margin: "0",
-    zIndex: "2147483647",
-    left: startLeft + "px",
-    right: "auto",
-    top: startTop + "px",
-    transform: "none",
-    overflow: "hidden"
+    const rect = win.getBoundingClientRect();
+
+    dragging = true;
+
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    dragStartLeft = rect.left;
+    dragStartTop = rect.top;
+
+    if (win.parentElement !== document.body) {
+      document.body.appendChild(win);
+    }
+
+    Object.assign(win.style, {
+      position: "fixed",
+      transform: "none",
+      margin: "0",
+      left: rect.left + "px",
+      top: rect.top + "px",
+      right: "auto",
+      bottom: "auto",
+      zIndex: "2147483647"
+    });
+
+    e.preventDefault();
   });
 
-  function move(e) {
-    const width = win.offsetWidth;
-    const height = win.offsetHeight;
+  // تغيير الحجم من الجهات الأربع
+  ["n", "s", "e", "w"].forEach(side => {
+    const handle = win.querySelector(".appResizeHandle." + side);
 
-    const visibleX = Math.min(visiblePart, width);
-    const visibleY = Math.min(visiblePart, height);
+    if (!handle) return;
 
-    const newLeft = startLeft + e.clientX - startX;
-    const newTop = startTop + e.clientY - startY;
+    handle.removeAttribute("onpointerdown");
 
-    win.style.left = Math.max(
-      visibleX - width,
-      Math.min(window.innerWidth - visibleX, newLeft)
-    ) + "px";
+    handle.addEventListener("mousedown", function(e) {
+      if (e.button !== 0) return;
+      if (win.classList.contains("purchase-history-maximized")) return;
 
-    win.style.top = Math.max(
-      visibleY - height,
-      Math.min(window.innerHeight - visibleY, newTop)
-    ) + "px";
+      e.preventDefault();
+      e.stopPropagation();
+
+      const rect = win.getBoundingClientRect();
+
+      resizing = true;
+      resizeSide = side;
+
+      resizeStartX = e.clientX;
+      resizeStartY = e.clientY;
+      resizeStartLeft = rect.left;
+      resizeStartTop = rect.top;
+      resizeStartWidth = rect.width;
+      resizeStartHeight = rect.height;
+
+      if (win.parentElement !== document.body) {
+        document.body.appendChild(win);
+      }
+
+      Object.assign(win.style, {
+        position: "fixed",
+        margin: "0",
+        transform: "none",
+        right: "auto",
+        bottom: "auto",
+        zIndex: "2147483647"
+      });
+    });
+  });
+
+  // تنفيذ السحب وتغيير الحجم
+  document.addEventListener("mousemove", function(e) {
+    if (dragging) {
+      const width = win.offsetWidth;
+      const height = win.offsetHeight;
+      const visiblePart = 60;
+
+      const visibleX = Math.min(visiblePart, width);
+      const visibleY = Math.min(visiblePart, height);
+
+      const newLeft = dragStartLeft + e.clientX - dragStartX;
+      const newTop = dragStartTop + e.clientY - dragStartY;
+
+      win.style.left = Math.max(
+        visibleX - width,
+        Math.min(window.innerWidth - visibleX, newLeft)
+      ) + "px";
+
+      win.style.top = Math.max(
+        visibleY - height,
+        Math.min(window.innerHeight - visibleY, newTop)
+      ) + "px";
+    }
+
+    if (resizing) {
+      let left = resizeStartLeft;
+      let top = resizeStartTop;
+      let width = resizeStartWidth;
+      let height = resizeStartHeight;
+
+      const dx = e.clientX - resizeStartX;
+      const dy = e.clientY - resizeStartY;
+
+      if (resizeSide === "e") {
+        width = Math.max(320, resizeStartWidth + dx);
+      }
+
+      if (resizeSide === "w") {
+        width = Math.max(320, resizeStartWidth - dx);
+        left = resizeStartLeft + resizeStartWidth - width;
+      }
+
+      if (resizeSide === "s") {
+        height = Math.max(250, resizeStartHeight + dy);
+      }
+
+      if (resizeSide === "n") {
+        height = Math.max(250, resizeStartHeight - dy);
+        top = resizeStartTop + resizeStartHeight - height;
+      }
+
+      Object.assign(win.style, {
+        left: left + "px",
+        top: top + "px",
+        right: "auto",
+        bottom: "auto",
+        width: width + "px",
+        height: height + "px",
+        transform: "none"
+      });
+    }
+  });
+
+  // إنهاء السحب أو تغيير الحجم
+  document.addEventListener("mouseup", function() {
+    dragging = false;
+    resizing = false;
+    resizeSide = "";
+  });
+
+  const bar = win.querySelector(".section-window-controls");
+
+  if (bar) {
+    bar.style.cursor = "default";
   }
 
-  function stop() {
-    document.removeEventListener("pointermove", move);
-    document.removeEventListener("pointerup", stop);
-    document.removeEventListener("pointercancel", stop);
-  }
-
-  document.addEventListener("pointermove", move);
-  document.addEventListener("pointerup", stop);
-  document.addEventListener("pointercancel", stop);
+  console.log("تم تفعيل السحب وتغيير الحجم لسجل المشتريات");
 }
-  
+
+// تشغيل التهيئة بعد جاهزية عناصر الصفحة
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initPurchaseHistoryWindow,
+    { once: true }
+  );
+} else {
+  initPurchaseHistoryWindow();
+}
+
 function togglePurchaseHistoryMaximize() {
   const win = document.getElementById("purchaseHistoryModal");
 
