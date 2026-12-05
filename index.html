@@ -9457,7 +9457,8 @@ if (!filtered.length) {
     renderInvoices();
 
     container.replaceChildren(table);
-
+// إظهار الملخص أسفل جدول الفواتير
+container.insertAdjacentElement("afterend", salesSummary);
 // تثبيت العناوين والفلاتر كوحدة واحدة
 Object.assign(thead.style, {
   position: "sticky",
