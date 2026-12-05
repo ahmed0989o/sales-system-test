@@ -10382,7 +10382,10 @@ async function loadPurchases() {
 
     container.replaceChildren(table);
 
-    container.style.maxHeight = "calc(90vh - 150px)";
+    container.style.maxHeight = "none";
+    container.style.flex = "1 1 0";
+    container.style.minHeight = "0";
+    container.style.height = "auto";
     container.style.overflowY = "auto";
     container.style.overflowX = "auto";
 
