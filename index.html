@@ -9036,16 +9036,16 @@ function restoreInvoiceAfterEdit() {
   console.log("تمت استعادة الفاتورة التي كانت مفتوحة قبل التعديل.");
 }
 
-  async function viewSalesInvoices() {
+async function viewSalesInvoices() {
   const button = $("viewSalesInvoicesButton");
   const container = $("salesInvoicesList");
-    
+
   if (!db || !currentUser) {
     container.textContent = "سجّل الدخول أولاً.";
     return;
   }
 
- if (button) button.disabled = true;
+  if (button) button.disabled = true;
   container.textContent = "جارٍ تحميل فواتير البيع...";
 
   try {
@@ -9055,11 +9055,11 @@ function restoreInvoiceAfterEdit() {
         "id,created_at,invoice_number,customer_name,total_amount,payment_method,amount_received"
       )
       .order("created_at", { ascending: false })
-     .limit(100);
+      .limit(100);
 
-console.log("نتيجة تحميل الفواتير:", { sales, error });
+    console.log("نتيجة تحميل الفواتير:", { sales, error });
 
-if (error) throw error;
+    if (error) throw error;
 
     const invoices = sales || [];
 
@@ -9070,30 +9070,161 @@ if (error) throw error;
 
     const table = document.createElement("table");
     const thead = document.createElement("thead");
+
+    /* عناوين الأعمدة */
+
     const header = document.createElement("tr");
 
-  [
-  "رقم الفاتورة",
-  "الزبون",
-  "التاريخ",
-  "الإجمالي",
-  "الواصل",
-  "المتبقي",
-  "طريقة الدفع",
-  "التفاصيل"
-].forEach(label => {
-  const th = document.createElement("th");
-  th.textContent = label;
-  header.appendChild(th);
-});
+    [
+      "رقم الفاتورة",
+      "الزبون",
+      "التاريخ",
+      "الإجمالي",
+      "الواصل",
+      "المتبقي",
+      "طريقة الدفع",
+      "التفاصيل"
+    ].forEach(label => {
+      const th = document.createElement("th");
+      th.textContent = label;
+      header.appendChild(th);
+    });
 
     thead.appendChild(header);
+
+    /* صف الفلاتر */
+
+    const filterRow = document.createElement("tr");
+    filterRow.className = "sales-invoice-filter-row";
+
+    function createFilterCell() {
+      const td = document.createElement("td");
+      td.style.padding = "5px";
+      return td;
+    }
+
+    function createInput(type, placeholder) {
+      const input = document.createElement("input");
+      input.type = type;
+      input.placeholder = placeholder;
+      input.style.cssText =
+        "width:100%;min-width:0;box-sizing:border-box;" +
+        "padding:5px;font-size:12px;border:1px solid #ccc;" +
+        "border-radius:4px;";
+      return input;
+    }
+
+    /* رقم الفاتورة */
+
+    const invoiceFilter = createInput("text", "بحث...");
+    const invoiceCell = createFilterCell();
+    invoiceCell.appendChild(invoiceFilter);
+    filterRow.appendChild(invoiceCell);
+
+    /* الزبون */
+
+    const customerFilter = createInput("text", "بحث...");
+    const customerCell = createFilterCell();
+    customerCell.appendChild(customerFilter);
+    filterRow.appendChild(customerCell);
+
+    /* التاريخ */
+
+    const dateFilter = createInput("date", "");
+    const dateCell = createFilterCell();
+    dateCell.appendChild(dateFilter);
+    filterRow.appendChild(dateCell);
+
+    /* فلاتر المبالغ: من وإلى */
+
+    function createRangeFilter() {
+      const wrapper = document.createElement("div");
+      wrapper.style.cssText =
+        "display:flex;flex-direction:column;gap:3px;";
+
+      const min = createInput("number", "من");
+      const max = createInput("number", "إلى");
+
+      min.min = "0";
+      max.min = "0";
+      min.step = "any";
+      max.step = "any";
+
+      wrapper.append(min, max);
+
+      return { wrapper, min, max };
+    }
+
+    const totalFilter = createRangeFilter();
+    const totalCell = createFilterCell();
+    totalCell.appendChild(totalFilter.wrapper);
+    filterRow.appendChild(totalCell);
+
+    const receivedFilter = createRangeFilter();
+    const receivedCell = createFilterCell();
+    receivedCell.appendChild(receivedFilter.wrapper);
+    filterRow.appendChild(receivedCell);
+
+    const remainingFilter = createRangeFilter();
+    const remainingCell = createFilterCell();
+    remainingCell.appendChild(remainingFilter.wrapper);
+    filterRow.appendChild(remainingCell);
+
+    /* طريقة الدفع */
+
+    const paymentFilter = document.createElement("select");
+    paymentFilter.style.cssText =
+      "width:100%;min-width:0;box-sizing:border-box;" +
+      "padding:5px;font-size:12px;border:1px solid #ccc;" +
+      "border-radius:4px;";
+
+    [
+      ["", "الكل"],
+      ["نقدي", "نقدي"],
+      ["آجل", "آجل"],
+      ["واصل جزئي", "واصل جزئي"]
+    ].forEach(([value, label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      paymentFilter.appendChild(option);
+    });
+
+    const paymentCell = createFilterCell();
+    paymentCell.appendChild(paymentFilter);
+    filterRow.appendChild(paymentCell);
+
+    /* التفاصيل: بدون فلتر */
+
+    filterRow.appendChild(createFilterCell());
+
+    thead.appendChild(filterRow);
     table.appendChild(thead);
 
-    const tbody = document.createElement("tbody");
+    /* جسم الجدول */
 
-    invoices.forEach(sale => {
+    const tbody = document.createElement("tbody");
+    table.appendChild(tbody);
+
+    function getBaghdadDate(dateValue) {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Baghdad",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date(dateValue));
+
+      const values = {};
+      parts.forEach(part => {
+        values[part.type] = part.value;
+      });
+
+      return `${values.year}-${values.month}-${values.day}`;
+    }
+
+    function getSaleAmounts(sale) {
       const total = Number(sale.total_amount || 0);
+
       const received =
         sale.payment_method === "نقدي"
           ? total
@@ -9101,63 +9232,186 @@ if (error) throw error;
             ? Number(sale.amount_received || 0)
             : 0;
 
-      const remaining = Math.max(0, total - received);
+      return {
+        total,
+        received,
+        remaining: Math.max(0, total - received)
+      };
+    }
 
-      const date = new Date(sale.created_at).toLocaleString(
-        "en-GB",
-        { timeZone: "Asia/Baghdad" }
-      );
+    function matchesRange(value, min, max) {
+      const minimum = min.value.trim() === ""
+        ? null
+        : Number(min.value);
 
-      const row = document.createElement("tr");
+      const maximum = max.value.trim() === ""
+        ? null
+        : Number(max.value);
 
-      [
-        sale.invoice_number || "",
-        sale.customer_name || "بدون تحديد زبون",
-        date,
-        money(total),
-        money(received),
-        money(remaining),
-        sale.payment_method || ""
-      ].forEach(value => {
-        const td = document.createElement("td");
-        td.textContent = String(value);
-        row.appendChild(td);
+      if (minimum !== null && value < minimum) return false;
+      if (maximum !== null && value > maximum) return false;
+
+      return true;
+    }
+
+    function renderInvoices() {
+      const invoiceQuery = invoiceFilter.value.trim().toLowerCase();
+      const customerQuery = customerFilter.value.trim().toLowerCase();
+      const selectedDate = dateFilter.value;
+      const selectedPayment = paymentFilter.value;
+
+      const filtered = invoices.filter(sale => {
+        const amounts = getSaleAmounts(sale);
+
+        const invoiceNumber = String(sale.invoice_number || "")
+          .toLowerCase();
+
+        const customerName = String(
+          sale.customer_name || "بدون تحديد زبون"
+        ).toLowerCase();
+
+        if (
+          invoiceQuery &&
+          !invoiceNumber.includes(invoiceQuery)
+        ) return false;
+
+        if (
+          customerQuery &&
+          !customerName.includes(customerQuery)
+        ) return false;
+
+        if (
+          selectedDate &&
+          getBaghdadDate(sale.created_at) !== selectedDate
+        ) return false;
+
+        if (
+          selectedPayment &&
+          sale.payment_method !== selectedPayment
+        ) return false;
+
+        if (!matchesRange(
+          amounts.total,
+          totalFilter.min,
+          totalFilter.max
+        )) return false;
+
+        if (!matchesRange(
+          amounts.received,
+          receivedFilter.min,
+          receivedFilter.max
+        )) return false;
+
+        if (!matchesRange(
+          amounts.remaining,
+          remainingFilter.min,
+          remainingFilter.max
+        )) return false;
+
+        return true;
       });
 
-      const actionCell = document.createElement("td");
-const viewButton = document.createElement("button");
+      tbody.replaceChildren();
 
-viewButton.type = "button";
-viewButton.className = "sales-invoice-view-btn";
+      if (!filtered.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
 
-viewButton.innerHTML = `
-  <img
-    src="./blue-eye.png.png"
-    alt="عرض الفاتورة"
-    width="24"
-    height="24"
-    style="object-fit:contain;display:block;margin:auto;"
-  >
-`;
-viewButton.title = "عرض تفاصيل الفاتورة";
-viewButton.style.marginTop = "0";
+        cell.colSpan = 8;
+        cell.textContent = "لا توجد فواتير مطابقة للفلاتر.";
+        cell.style.textAlign = "center";
+        cell.style.padding = "15px";
 
-viewButton.onclick = () => openSavedInvoiceInOriginalForm(sale.id);
+        row.appendChild(cell);
+        tbody.appendChild(row);
+        return;
+      }
 
-actionCell.appendChild(viewButton);
-row.appendChild(actionCell);
-tbody.appendChild(row);
-});
+      filtered.forEach(sale => {
+        const amounts = getSaleAmounts(sale);
 
-    table.appendChild(tbody);
+        const date = new Date(sale.created_at).toLocaleString(
+          "en-GB",
+          { timeZone: "Asia/Baghdad" }
+        );
+
+        const row = document.createElement("tr");
+
+        [
+          sale.invoice_number || "",
+          sale.customer_name || "بدون تحديد زبون",
+          date,
+          money(amounts.total),
+          money(amounts.received),
+          money(amounts.remaining),
+          sale.payment_method || ""
+        ].forEach(value => {
+          const td = document.createElement("td");
+          td.textContent = String(value);
+          row.appendChild(td);
+        });
+
+        const actionCell = document.createElement("td");
+        const viewButton = document.createElement("button");
+
+        viewButton.type = "button";
+        viewButton.className = "sales-invoice-view-btn";
+
+        viewButton.innerHTML = `
+          <img
+            src="./blue-eye.png.png"
+            alt="عرض الفاتورة"
+            width="24"
+            height="24"
+            style="object-fit:contain;display:block;margin:auto;"
+          >
+        `;
+
+        viewButton.title = "عرض تفاصيل الفاتورة";
+        viewButton.style.marginTop = "0";
+
+        viewButton.onclick = () =>
+          openSavedInvoiceInOriginalForm(sale.id);
+
+        actionCell.appendChild(viewButton);
+        row.appendChild(actionCell);
+
+        tbody.appendChild(row);
+      });
+    }
+
+    /* تشغيل الفلاتر عند تغيير أي قيمة */
+
+    [
+      invoiceFilter,
+      customerFilter,
+      dateFilter,
+      totalFilter.min,
+      totalFilter.max,
+      receivedFilter.min,
+      receivedFilter.max,
+      remainingFilter.min,
+      remainingFilter.max,
+      paymentFilter
+    ].forEach(input => {
+      input.addEventListener("input", renderInvoices);
+      input.addEventListener("change", renderInvoices);
+    });
+
+    renderInvoices();
+
     container.replaceChildren(table);
-    console.log("تم عرض جدول الفواتير داخل الصفحة");
+
+    console.log("تم عرض جدول الفواتير مع الفلاتر");
+
   } catch (error) {
     console.error("عرض فواتير البيع:", error);
+
     container.textContent =
       "تعذر تحميل الفواتير: " + error.message;
+
   } finally {
-if (button) button.disabled = false;
+    if (button) button.disabled = false;
   }
 }
   
