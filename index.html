@@ -12192,7 +12192,14 @@ function openSalesHistory() {
 
   $("salesPanel").classList.remove("hidden");
   $("salesInvoiceWorkspace").classList.add("hidden");
+// إخفاء شريط نافذة الفاتورة ومقابض تغيير الحجم
+const salesPanel = $("salesPanel");
 
+salesPanel.querySelector(".section-window-controls").classList.add("hidden");
+
+salesPanel.querySelectorAll(".mainWindowResizeHandle").forEach(function (handle) {
+  handle.classList.add("hidden");
+});
   document.querySelectorAll(
     '#appCustomizeToolsLayer .appCustomizeToolWindow[data-tool-name="بحث عن زبون"][data-section-id="salesPanel"]'
   ).forEach(function (toolWindow) {
