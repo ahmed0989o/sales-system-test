@@ -1647,10 +1647,12 @@ font-size:16px;
 
   </div>
 
-  <button type="button" class="secondary" onclick="viewSalesInvoices()">
+    <button type="button" class="secondary" onclick="viewSalesInvoices()">
     عرض فواتير البيع
   </button>
-     style="max-height:calc(90vh - 180px); overflow-y:auto; overflow-x:hidden;"></div>
+
+  <div id="salesInvoicesList" class="tablewrap"
+    style="max-height:calc(90vh - 180px); overflow-y:auto; overflow-x:hidden;"></div>
 
 </dialog> <!-- نهاية salesInvoicesSection -->
 <section id="returnsPanel" class="hidden">
