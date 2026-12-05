@@ -10069,92 +10069,311 @@ try {
 }
 
 async function loadPurchases() {
- if (!currentUser) return;
+  if (!currentUser) return;
 
-const allowed = await checkPurchasePermission();
+  const allowed = await checkPurchasePermission();
 
-if (!allowed) {
-  if ($("purchaseStatus")) {
-    setMessage("purchaseStatus", "غير مصرح لك بإدارة المشتريات.");
+  if (!allowed) {
+    if ($("purchaseStatus")) {
+      setMessage("purchaseStatus", "غير مصرح لك بإدارة المشتريات.");
+    }
+    return;
   }
-  return;
-}
 
-if (!navigator.onLine) {
-  $("purchaseDetails").textContent =
-    "أنت تعمل دون إنترنت. سجل المشتريات السابق غير متاح حالياً.";
+  if (!navigator.onLine) {
+    $("purchaseDetails").textContent =
+      "أنت تعمل دون إنترنت. سجل المشتريات السابق غير متاح حالياً.";
+
+    if ($("purchaseStatus")) {
+      setMessage("purchaseStatus", "يمكنك تجهيز مشتريات جديدة للحفظ المحلي.");
+    }
+    return;
+  }
+
+  const container = $("purchaseDetails");
+
   if ($("purchaseStatus")) {
-  setMessage("purchaseStatus", "يمكنك تجهيز مشتريات جديدة للحفظ المحلي.");
-}
-  return;
-}
-  if ($("purchaseStatus")) {
-  setMessage("purchaseStatus", "جارٍ تحميل سجل المشتريات...");
-}
+    setMessage("purchaseStatus", "جارٍ تحميل سجل المشتريات...");
+  }
 
   try {
     const { data, error } = await db.rpc("get_stock_purchases");
-
     if (error) throw error;
+
     const rows = data || [];
 
     if (!rows.length) {
-  $("purchaseDetails").textContent = "لا توجد سجلات مشتريات.";
-  if ($("purchaseStatus")) {
-    setMessage("purchaseStatus", "");
-  }
-  return;
-}
+      container.textContent = "لا توجد سجلات مشتريات.";
+      document.getElementById("purchaseHistorySummary")?.remove();
+
+      if ($("purchaseStatus")) {
+        setMessage("purchaseStatus", "");
+      }
+      return;
+    }
+
+    const getProductName = purchase => {
+      const product = products.find(
+        p => String(p.id) === String(purchase.product_id)
+      );
+      return product ? product.name : `منتج #${purchase.product_id}`;
+    };
+
+    const formatDate = value =>
+      new Date(value).toLocaleString("en-GB", {
+        timeZone: "Asia/Baghdad",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+
+    const makeInput = (placeholder, type = "number") => {
+      const input = document.createElement("input");
+      input.type = type;
+      input.placeholder = placeholder;
+      input.style.cssText =
+        "width:100%;min-width:0;box-sizing:border-box;padding:6px;font-size:12px;border:1px solid #ccc;border-radius:4px;";
+      return input;
+    };
+
+    const makeRange = label => {
+      const wrapper = document.createElement("div");
+      wrapper.style.cssText =
+        "display:flex;flex-direction:column;gap:4px;min-width:0;";
+
+      const min = makeInput("من " + label);
+      const max = makeInput("إلى " + label);
+
+      wrapper.append(min, max);
+      return { wrapper, min, max };
+    };
 
     const table = document.createElement("table");
+    table.style.width = "100%";
+
     const thead = document.createElement("thead");
+
     const header = document.createElement("tr");
 
     ["التاريخ", "المنتج", "الكمية", "تكلفة الوحدة", "الإجمالي"].forEach(label => {
       const th = document.createElement("th");
       th.textContent = label;
+      th.style.textAlign = "center";
       header.appendChild(th);
     });
-    thead.appendChild(header);
-    table.appendChild(thead);
 
-    const tbody = document.createElement("tbody");
-    rows.forEach(purchase => {
-      const product = products.find(p => String(p.id) === String(purchase.product_id));
-      const row = document.createElement("tr");
-      [
-        new Date(purchase.created_at).toLocaleString("en-GB", {
-  timeZone: "Asia/Baghdad",
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hour12: true
-}),
-        product ? product.name : `منتج #${purchase.product_id}`,
-        purchase.quantity,
-        money(purchase.unit_cost),
-        money(purchase.total_cost)
-      ].forEach(value => {
-        const td = document.createElement("td");
-        td.textContent = value;
-        row.appendChild(td);
-      });
-      tbody.appendChild(row);
+    thead.appendChild(header);
+
+    const filterRow = document.createElement("tr");
+
+    const dateCell = document.createElement("td");
+    const dateFilter = makeInput("", "date");
+    dateCell.appendChild(dateFilter);
+
+    const productCell = document.createElement("td");
+    const productFilter = makeInput("بحث عن منتج...", "text");
+    productCell.appendChild(productFilter);
+
+    const quantityCell = document.createElement("td");
+    const quantityFilter = makeRange("الكمية");
+    quantityCell.appendChild(quantityFilter.wrapper);
+
+    const unitCostCell = document.createElement("td");
+    const unitCostFilter = makeRange("التكلفة");
+    unitCostCell.appendChild(unitCostFilter.wrapper);
+
+    const totalCostCell = document.createElement("td");
+    const totalCostFilter = makeRange("الإجمالي");
+    totalCostCell.appendChild(totalCostFilter.wrapper);
+
+    [
+      dateCell,
+      productCell,
+      quantityCell,
+      unitCostCell,
+      totalCostCell
+    ].forEach(cell => {
+      cell.style.cssText =
+        "padding:5px;background:#fff;vertical-align:top;";
+      filterRow.appendChild(cell);
     });
 
+    thead.appendChild(filterRow);
+    table.append(thead);
+
+    const tbody = document.createElement("tbody");
     table.appendChild(tbody);
-    $("purchaseDetails").replaceChildren(table);
+
+    let summary = document.getElementById("purchaseHistorySummary");
+
+    if (!summary) {
+      summary = document.createElement("div");
+      summary.id = "purchaseHistorySummary";
+    }
+
+    summary.style.cssText = `
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-around;
+      align-items:center;
+      gap:12px;
+      padding:12px;
+      border:1px solid #ddd;
+      border-radius:8px;
+      background:#f8fafc;
+      font-weight:bold;
+      text-align:center;
+      z-index:20;
+    `;
+
+    const matchesRange = (value, min, max) => {
+      if (min.value !== "" && value < Number(min.value)) return false;
+      if (max.value !== "" && value > Number(max.value)) return false;
+      return true;
+    };
+
+    function renderPurchases() {
+      const query = productFilter.value.trim().toLowerCase();
+
+      const filtered = rows.filter(purchase => {
+        if (
+          query &&
+          !getProductName(purchase).toLowerCase().includes(query)
+        ) return false;
+
+        if (dateFilter.value) {
+          const purchaseDate = new Date(purchase.created_at)
+            .toLocaleDateString("en-CA", {
+              timeZone: "Asia/Baghdad"
+            });
+
+          if (purchaseDate !== dateFilter.value) return false;
+        }
+
+        if (!matchesRange(
+          Number(purchase.quantity || 0),
+          quantityFilter.min,
+          quantityFilter.max
+        )) return false;
+
+        if (!matchesRange(
+          Number(purchase.unit_cost || 0),
+          unitCostFilter.min,
+          unitCostFilter.max
+        )) return false;
+
+        if (!matchesRange(
+          Number(purchase.total_cost || 0),
+          totalCostFilter.min,
+          totalCostFilter.max
+        )) return false;
+
+        return true;
+      });
+
+      const totals = filtered.reduce((result, purchase) => {
+        result.quantity += Number(purchase.quantity || 0);
+        result.total += Number(purchase.total_cost || 0);
+        return result;
+      }, { quantity: 0, total: 0 });
+
+      summary.innerHTML = `
+        <div>عدد السجلات: ${filtered.length}</div>
+        <div>مجموع الكميات: ${money(totals.quantity)}</div>
+        <div>إجمالي المشتريات: ${money(totals.total)} د.ع</div>
+      `;
+
+      tbody.replaceChildren();
+
+      if (!filtered.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 5;
+        cell.textContent = "لا توجد مشتريات مطابقة للفلاتر.";
+        cell.style.textAlign = "center";
+        cell.style.padding = "15px";
+        row.appendChild(cell);
+        tbody.appendChild(row);
+        return;
+      }
+
+      filtered.forEach(purchase => {
+        const row = document.createElement("tr");
+
+        [
+          formatDate(purchase.created_at),
+          getProductName(purchase),
+          purchase.quantity,
+          money(purchase.unit_cost),
+          money(purchase.total_cost)
+        ].forEach(value => {
+          const td = document.createElement("td");
+          td.textContent = String(value);
+          row.appendChild(td);
+        });
+
+        tbody.appendChild(row);
+      });
+    }
+
+    [
+      dateFilter,
+      productFilter,
+      quantityFilter.min,
+      quantityFilter.max,
+      unitCostFilter.min,
+      unitCostFilter.max,
+      totalCostFilter.min,
+      totalCostFilter.max
+    ].forEach(input => {
+      input.addEventListener("input", renderPurchases);
+      input.addEventListener("change", renderPurchases);
+    });
+
+    renderPurchases();
+
+    container.replaceChildren(table);
+
+    container.style.maxHeight = "calc(90vh - 150px)";
+    container.style.overflowY = "auto";
+    container.style.overflowX = "auto";
+
+    container.insertAdjacentElement("afterend", summary);
+
+    Object.assign(thead.style, {
+      position: "sticky",
+      top: "0px",
+      zIndex: "10"
+    });
+
+    Array.from(thead.rows).forEach((row, index) => {
+      Array.from(row.cells).forEach(cell => {
+        cell.style.background = index === 0 ? "#f1f5f9" : "#fff";
+      });
+    });
+
+    Object.assign(summary.style, {
+      position: "absolute",
+      bottom: "0px",
+      left: "15px",
+      right: "15px",
+      marginTop: "0"
+    });
+
     if ($("purchaseStatus")) {
-  setMessage("purchaseStatus", "تم تحميل سجل المشتريات.");
-}
+      setMessage("purchaseStatus", "تم تحميل سجل المشتريات.");
+    }
+
   } catch (error) {
     console.error("Load purchases:", error);
+
     if ($("purchaseStatus")) {
-  setMessage("purchaseStatus", "تعذر تحميل المشتريات: " + error.message);
-}
+      setMessage("purchaseStatus", "تعذر تحميل المشتريات: " + error.message);
+    }
   }
 }
   
