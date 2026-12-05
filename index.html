@@ -9331,22 +9331,58 @@ salesSummary.style.cssText = `
         return true;
       });
 
-      tbody.replaceChildren();
+      // حساب ملخص الفواتير المطابقة للفلاتر
+const summaryTotals = filtered.reduce((totals, sale) => {
+  const amounts = getSaleAmounts(sale);
 
-      if (!filtered.length) {
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
+  totals.total += amounts.total;
+  totals.received += amounts.received;
+  totals.remaining += amounts.remaining;
 
-        cell.colSpan = 8;
-        cell.textContent = "لا توجد فواتير مطابقة للفلاتر.";
-        cell.style.textAlign = "center";
-        cell.style.padding = "15px";
+  return totals;
+}, {
+  total: 0,
+  received: 0,
+  remaining: 0
+});
 
-        row.appendChild(cell);
-        tbody.appendChild(row);
-        return;
-      }
+salesSummary.innerHTML = `
+  <div>
+    عدد الفواتير:
+    <span>${filtered.length}</span>
+  </div>
 
+  <div>
+    إجمالي المبيعات:
+    <span>${money(summaryTotals.total)} د.ع</span>
+  </div>
+
+  <div>
+    الواصل:
+    <span>${money(summaryTotals.received)} د.ع</span>
+  </div>
+
+  <div>
+    المتبقي:
+    <span>${money(summaryTotals.remaining)} د.ع</span>
+  </div>
+`;
+
+tbody.replaceChildren();
+
+if (!filtered.length) {
+  const row = document.createElement("tr");
+  const cell = document.createElement("td");
+
+  cell.colSpan = 8;
+  cell.textContent = "لا توجد فواتير مطابقة للفلاتر.";
+  cell.style.textAlign = "center";
+  cell.style.padding = "15px";
+
+  row.appendChild(cell);
+  tbody.appendChild(row);
+  return;
+}
       filtered.forEach(sale => {
         const amounts = getSaleAmounts(sale);
 
