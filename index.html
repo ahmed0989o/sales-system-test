@@ -12444,16 +12444,19 @@ function openSalesInvoice() {
   $("salesInvoiceForm")?.classList.remove("hidden");
 
   // إخفاء التقرير اليومي إذا كانت عناصره موجودة
-  $("dailyReportControls")?.classList.add("hidden");
-  $("dailyReportPrint")?.classList.add("hidden");
+$("dailyReportControls")?.classList.add("hidden");
+$("dailyReportPrint")?.classList.add("hidden");
 
-  prepareNextInvoiceNumber();
+prepareNextInvoiceNumber();
 
-  document.querySelectorAll(
-    '#appCustomizeToolsLayer .appCustomizeToolWindow[data-tool-name="بحث عن زبون"][data-section-id="salesPanel"]'
-  ).forEach(toolWindow => {
-    toolWindow.style.display = "block";
-  });
+// إظهار جدول المنتجات الجديد
+renderInvoiceItems();
+
+document.querySelectorAll(
+  '#appCustomizeToolsLayer .appCustomizeToolWindow[data-tool-name="بحث عن زبون"][data-section-id="salesPanel"]'
+).forEach(toolWindow => {
+  toolWindow.style.display = "block";
+});
 }
   
   // فتح المرتجعات
