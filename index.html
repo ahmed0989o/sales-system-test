@@ -4541,12 +4541,17 @@ function closeSalesInvoices() {
   if (win && win.open) {
     win.close();
   }
-}
-  function handleCustomerDebtItemsDoubleClick(event) {
-  if (event.detail === 2) {
-    event.preventDefault();
-    toggleCustomerDebtItemsMaximize();
+
+  if (win) {
+    win.classList.add("hidden");
   }
+
+  // إخفاء واجهة الفاتورة والقائمة الرئيسية
+  $("salesPanel")?.classList.add("hidden");
+  $("mainMenu")?.classList.add("hidden");
+
+  // العودة إلى قائمة المبيعات
+  $("salesMenu")?.classList.remove("hidden");
 }
   
 function startCustomerDebtItemsDrag(event) {
