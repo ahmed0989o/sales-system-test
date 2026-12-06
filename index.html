@@ -17263,6 +17263,32 @@ select {
   #salesPanel #salesInvoiceForm {
   padding-top: 28px !important;
 }
+  
+/* القائمة الرئيسية بملء الشاشة */
+#mainMenu {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+#mainMenu::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* إخفاء شريط تمرير الصفحة */
+html,
+body {
+  overflow: hidden !important;
+}
 </style>
 
 <div id="appCustomizeMenu">
