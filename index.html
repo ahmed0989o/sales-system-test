@@ -12235,11 +12235,8 @@ $("salesPanel")
     zIndex: "1003"
   });
 
-  // إبقاء واجهة البيع خلف السجل
-  const salesPanel = $("salesPanel");
-
-  salesPanel.classList.remove("hidden");
-  salesPanel.style.zIndex = "1002";
+ // إخفاء نافذة البيع بالكامل أثناء عرض سجل المبيعات
+$("salesPanel").classList.add("hidden");
 
   viewSalesInvoices();
 }
