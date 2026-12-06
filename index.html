@@ -1253,60 +1253,60 @@ hr{margin-top:28px}
 
 <div id="barcodeStatus" class="status" aria-live="polite"></div>
 
-
-<label for="productSearch">ابحث عن المنتج بالاسم</label>
-<input
-  id="productSearch"
-  type="text"
-  placeholder="اكتب اسم المنتج..."
-  autocomplete="off"
->
-
-<div id="productSearchResults" class="tablewrap"></div>
-<label for="salePriceType">نوع سعر البيع</label>
-<select id="salePriceType">
-  <option value="retail_price">مفرد</option>
-  <option value="wholesale_price">جملة</option>
-  <option value="agent_price">وكيل</option>
-  <option value="list_price">قوائم</option>
-</select>
-<label for="product">المنتج المحدد</label>
-<select id="product">
-  <option value="">اختر المنتج</option>
-</select>
-
-<button
-  type="button"
-  id="addProductButton"
-  onclick="addProductToInvoice()"
->
-  ➕ إضافة المنتج إلى الفاتورة
-</button>
-
-<div id="invoiceItems" class="tablewrap"></div>
-<div class="total">
-  إجمالي الفاتورة: <span id="invoiceGrandTotal">0</span> د.ع
+<!-- نوع سعر البيع يبقى مستقلاً عن نوع وحدة القياس -->
+<div class="sales-price-type-control">
+  <label for="salePriceType">نوع سعر البيع</label>
+  <select id="salePriceType">
+    <option value="retail_price">مفرد</option>
+    <option value="wholesale_price">جملة</option>
+    <option value="agent_price">وكيل</option>
+    <option value="list_price">قوائم</option>
+  </select>
 </div>
 
+<!-- جدول مواد فاتورة المبيعات -->
+<div id="invoiceItems" class="tablewrap sales-invoice-items-wrap">
+  <div class="sales-invoice-empty">
+    أضف المنتجات إلى الفاتورة
+  </div>
+</div>
 
+<div class="total">
+  إجمالي الفاتورة:
+  <span id="invoiceGrandTotal">0</span> د.ع
+</div>
+
+<!-- تبقى كاميرا الباركود كما هي -->
 <div id="barcodeCameraArea" class="hidden">
   <video
     id="barcodeVideo"
     playsinline
     style="width:100%;max-width:400px;border-radius:8px"
   ></video>
-  <button type="button" class="secondary" onclick="stopBarcodeCamera()">
+
+  <button
+    type="button"
+    class="secondary"
+    onclick="stopBarcodeCamera()"
+  >
     إيقاف الكاميرا
   </button>
 </div>
 
-
-<label for="quantity">الكمية</label>
-<input id="quantity" type="number" min="1" step="1" value="1">
-
-<label for="unitPrice">سعر الوحدة</label>
-<input id="unitPrice" type="number" readonly>
-<div class="total">الإجمالي: <span id="total">0</span></div>
+<!-- عناصر توافق مؤقتة مع الدوال القديمة -->
+<div id="legacySalesInputs" class="hidden" aria-hidden="true">
+  <input id="productSearch" type="text">
+  <div id="productSearchResults" class="tablewrap"></div>
+  <select id="product"></select>
+  <button type="button" id="addProductButton">
+    إضافة المنتج
+  </button>
+  <input id="quantity" type="number" value="1" step="any">
+  <input id="unitPrice" type="number">
+  <div class="total">
+    الإجمالي: <span id="total">0</span>
+  </div>
+</div>
 
 <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:start;text-align:center;direction:rtl;">
 
