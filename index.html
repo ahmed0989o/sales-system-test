@@ -7949,16 +7949,21 @@ function renderInvoiceItems() {
             return;
           }
 
-          invoiceCart.push({
-            productId: product.id,
-            name: product.name,
-            price: 0,
-            priceType,
-            quantity: 1,
-            unitName: null,
-            conversionFactor: null,
-            notes: ""
-          });
+          const defaultUnit =
+  units.find(unit =>
+    String(unit.unit_name).trim() === "قطعة"
+  ) || units[0];
+
+invoiceCart.push({
+  productId: product.id,
+  name: product.name,
+  price: getUnitPrice(product, defaultUnit),
+  priceType,
+  quantity: 1,
+  unitName: defaultUnit.unit_name,
+  conversionFactor: Number(defaultUnit.conversion_factor),
+  notes: ""
+});
 
           renderInvoiceItems();
         });
