@@ -4546,14 +4546,14 @@ function closeSalesInvoices() {
     win.classList.add("hidden");
   }
 
-  // إخفاء واجهة الفاتورة والقائمة الرئيسية
-  $("salesPanel")?.classList.add("hidden");
+  // إخفاء القوائم
   $("mainMenu")?.classList.add("hidden");
+  $("salesMenu")?.classList.add("hidden");
 
-  // العودة إلى قائمة المبيعات
-  $("salesMenu")?.classList.remove("hidden");
+  // العودة إلى نافذة فاتورة البيع
+  openSalesInvoice();
 }
-  
+
 function startCustomerDebtItemsDrag(event) {
   const win = $("customerDebtItemsWindow");
 
