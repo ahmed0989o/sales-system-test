@@ -12136,6 +12136,14 @@ function openSalesInvoice() {
   $("salesMenu").classList.add("hidden");
 
   const win = $("salesPanel");
+  // إعادة إظهار الشريط العلوي ومقابض تغيير الحجم
+win.querySelector(".section-window-controls")
+  ?.classList.remove("hidden");
+
+win.querySelectorAll(".mainWindowResizeHandle")
+  .forEach(function (handle) {
+    handle.classList.remove("hidden");
+  });
 if (!win.classList.contains("maximized")) {
   toggleMaximizeSection("salesPanel");
 }
