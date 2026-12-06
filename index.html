@@ -7014,19 +7014,82 @@ async function loadProducts() {
     await OfflineStore.open();
 
     try {
-      const { data, error } = await db
+      // تحميل المنتجات مع الوحدة الأساسية
+      const { data: productData, error: productError } = await db
         .from("products")
-        .select("id,name,price,retail_price,wholesale_price,agent_price,list_price,quantity,purchase_price,barcode")
+        .select(
+          "id,name,price,retail_price,wholesale_price,agent_price,list_price,quantity,purchase_price,barcode,base_unit"
+        )
         .order("name", { ascending: true });
 
-      if (error) throw error;
+      if (productError) throw productError;
 
-      products = data || [];
+      const loadedProducts = productData || [];
 
+      // تحميل وحدات المنتجات
+      const { data: unitData, error: unitError } = await db
+        .from("product_units")
+        .select(
+          "id,product_id,unit_name,conversion_factor,retail_price,wholesale_price,agent_price,list_price,purchase_price,is_default,is_sellable,is_purchasable"
+        )
+        .order("id", { ascending: true });
+
+      if (unitError) throw unitError;
+
+      const allUnits = unitData || [];
+
+      // ربط الوحدات بكل منتج
+      products = loadedProducts.map(product => {
+        const productUnits = allUnits
+          .filter(unit =>
+            String(unit.product_id) === String(product.id)
+          )
+          .map(unit => ({
+            ...unit,
+            conversion_factor: Number(unit.conversion_factor || 1)
+          }));
+
+        const baseUnitName = String(
+          product.base_unit || "قطعة"
+        ).trim();
+
+        // إضافة الوحدة الأساسية تلقائياً إذا لم يكن لها سجل
+        const hasBaseUnit = productUnits.some(unit =>
+          String(unit.unit_name).trim() === baseUnitName
+        );
+
+        if (!hasBaseUnit) {
+          productUnits.unshift({
+            id: null,
+            product_id: product.id,
+            unit_name: baseUnitName,
+            conversion_factor: 1,
+            purchase_price: product.purchase_price,
+            retail_price: product.retail_price ?? product.price,
+            wholesale_price: product.wholesale_price,
+            agent_price: product.agent_price,
+            list_price: product.list_price,
+            is_default: true,
+            is_sellable: true,
+            is_purchasable: true
+          });
+        }
+
+        return {
+          ...product,
+          base_unit: baseUnitName,
+          units: productUnits
+        };
+      });
+
+      // حفظ المنتجات مع الوحدات محلياً
       try {
         await OfflineStore.cacheRows("products", products);
       } catch (cacheError) {
-        console.error("تعذر تحديث نسخة المنتجات المحلية:", cacheError);
+        console.error(
+          "تعذر تحديث نسخة المنتجات المحلية:",
+          cacheError
+        );
       }
 
       setMessage(
@@ -7037,24 +7100,73 @@ async function loadProducts() {
       );
 
     } catch (onlineError) {
-      console.warn("تعذر تحميل المنتجات من الإنترنت:", onlineError);
+      console.warn(
+        "تعذر تحميل المنتجات من الإنترنت:",
+        onlineError
+      );
 
+      // استخدام المنتجات المحفوظة محلياً
       products = await OfflineStore.getCachedRows("products");
-      
+
       if (products.length) {
+        products = products.map(product => {
+          const baseUnitName = String(
+            product.base_unit || "قطعة"
+          ).trim();
+
+          let productUnits = Array.isArray(product.units)
+            ? product.units
+            : [];
+
+          const hasBaseUnit = productUnits.some(unit =>
+            String(unit.unit_name).trim() === baseUnitName
+          );
+
+          if (!hasBaseUnit) {
+            productUnits.unshift({
+              id: null,
+              product_id: product.id,
+              unit_name: baseUnitName,
+              conversion_factor: 1,
+              purchase_price: product.purchase_price,
+              retail_price: product.retail_price ?? product.price,
+              wholesale_price: product.wholesale_price,
+              agent_price: product.agent_price,
+              list_price: product.list_price,
+              is_default: true,
+              is_sellable: true,
+              is_purchasable: true
+            });
+          }
+
+          return {
+            ...product,
+            base_unit: baseUnitName,
+            units: productUnits
+          };
+        });
+
         products.sort((a, b) =>
-          String(a.name || "").localeCompare(String(b.name || ""))
+          String(a.name || "").localeCompare(
+            String(b.name || "")
+          )
         );
 
         setMessage(
           "status",
           `تم تحميل ${products.length} منتج من التخزين المحلي.`
         );
+
       } else {
-        throw new Error("لا يوجد اتصال بالإنترنت ولا توجد منتجات محفوظة محلياً.");
+        throw new Error(
+          "لا يوجد اتصال بالإنترنت ولا توجد منتجات محفوظة محلياً."
+        );
       }
     }
-        const localOperations = await OfflineStore.listOperations();
+
+    // إعادة احتساب العمليات المحلية المعلقة
+    const localOperations =
+      await OfflineStore.listOperations();
 
     const pendingOperations = localOperations.filter(op =>
       op.user_id === currentUser.id &&
@@ -7062,9 +7174,11 @@ async function loadProducts() {
     );
 
     pendingOperations.forEach(op => {
+      // المشتريات القديمة: تبقى بوحدة القطعة الأساسية
       if (op.type === "purchase.create") {
         const product = products.find(
-          p => String(p.id) === String(op.payload.p_product_id)
+          p => String(p.id) ===
+            String(op.payload.p_product_id)
         );
 
         if (product) {
@@ -7074,6 +7188,7 @@ async function loadProducts() {
         }
       }
 
+      // المبيعات القديمة: تبقى بالمعنى القديم نفسه
       if (op.type === "sale.create") {
         const items = op.payload?.p_items;
 
@@ -7092,6 +7207,8 @@ async function loadProducts() {
         });
       }
     });
+
+    // تحديث قوائم المنتجات القديمة
     ["product", "purchaseProduct"].forEach(id => {
       const select = $(id);
       if (!select) return;
@@ -7099,11 +7216,11 @@ async function loadProducts() {
       select.innerHTML =
         '<option value="">اختر المنتج</option>';
 
-      products.forEach(p => {
+      products.forEach(product => {
         const option = document.createElement("option");
-        option.value = p.id;
+        option.value = product.id;
         option.textContent =
-          `${p.name} — السعر: ${money(p.price)} — المتبقي: ${p.quantity}`;
+          `${product.name} — السعر: ${money(product.price)} — المتبقي: ${product.quantity}`;
         select.appendChild(option);
       });
     });
@@ -7114,10 +7231,16 @@ async function loadProducts() {
     $("product").innerHTML =
       '<option value="">تعذر تحميل المنتجات</option>';
 
-    $("purchaseProduct").innerHTML =
-      '<option value="">تعذر تحميل المنتجات</option>';
+    const purchaseSelect = $("purchaseProduct");
+    if (purchaseSelect) {
+      purchaseSelect.innerHTML =
+        '<option value="">تعذر تحميل المنتجات</option>';
+    }
 
-    setMessage("status", "خطأ تحميل المنتجات: " + error.message);
+    setMessage(
+      "status",
+      "خطأ تحميل المنتجات: " + error.message
+    );
   }
 }
 
