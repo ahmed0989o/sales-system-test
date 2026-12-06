@@ -8020,26 +8020,21 @@ invoiceCart.push({
       refreshTotals();
     });
 
-    quantityCell.appendChild(quantityInput);
+  quantityCell.appendChild(quantityInput);
 
-    // النوع: وحدة القياس
-    const unitCell = createCell(row);
-    const unitSelect = document.createElement("select");
+// النوع: وحدة القياس
+const unitCell = createCell(row);
+const unitSelect = document.createElement("select");
 
-    unitSelect.className = "sales-item-unit";
+unitSelect.className = "sales-item-unit";
 
-    const placeholder = document.createElement("option");
-    placeholder.value = "";
-    placeholder.textContent = "اختر النوع";
-    unitSelect.appendChild(placeholder);
+const product = products.find(
+  p => String(p.id) === String(item.productId)
+);
 
-    const product = products.find(
-      p => String(p.id) === String(item.productId)
-    );
+const units = getProductUnits(product);
 
-    const units = getProductUnits(product);
-
-    units.forEach(unit => {
+units.forEach(unit => {
       const option = document.createElement("option");
       option.value = unit.unit_name;
       option.textContent = unit.unit_name;
