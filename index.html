@@ -13909,9 +13909,13 @@ function addPurchaseInvoiceItem() {
       <input type="hidden" class="purchase-item-product">
     </td>
     <td><input class="purchase-item-barcode" readonly></td>
-    <td><input class="purchase-item-unit" value="قطعة"></td>
-    <td><input class="purchase-item-quantity" type="number" min="1" step="1" value="1"></td>
-    <td><input class="purchase-item-free" type="number" min="0" step="1" value="0"></td>
+    <td>
+      <select class="purchase-item-unit">
+        <option value="">اختر الوحدة</option>
+      </select>
+    </td>
+    <td><input class="purchase-item-quantity" type="number" min="0.00000001" step="any" value="1"></td>
+    <td><input class="purchase-item-free" type="number" min="0" step="any" value="0"></td>
     <td><input class="purchase-item-cost" type="number" min="0" step="0.01" value="0"></td>
     <td><input class="purchase-item-discount-percent" type="number" min="0" max="100" step="0.001" value="0"></td>
     <td><input class="purchase-item-discount" type="number" min="0" step="0.01" value="0"></td>
@@ -13921,17 +13925,71 @@ function addPurchaseInvoiceItem() {
     <td><button type="button" class="purchase-item-remove">حذف</button></td>
   `;
 
-  const searchInput = row.querySelector(".purchase-item-search");
-  const searchResults = row.querySelector(".purchase-item-search-results");
-  const productInput = row.querySelector(".purchase-item-product");
+  const searchInput =
+    row.querySelector(".purchase-item-search");
+
+  const searchResults =
+    row.querySelector(".purchase-item-search-results");
+
+  const productInput =
+    row.querySelector(".purchase-item-product");
+
+  const unitSelect =
+    row.querySelector(".purchase-item-unit");
+
+  const costInput =
+    row.querySelector(".purchase-item-cost");
+
+  let selectedProduct = null;
+
+  function updateSelectedUnitPrice() {
+    if (!selectedProduct) return;
+
+    const selectedUnit = (selectedProduct.units || []).find(
+      unit => String(unit.unit_name) === unitSelect.value
+    );
+
+    if (!selectedUnit) return;
+
+    const factor = Number(
+      selectedUnit.conversion_factor || 1
+    );
+
+    if (!Number.isFinite(factor) || factor <= 0) {
+      alert("معامل تحويل الوحدة غير صحيح.");
+      return;
+    }
+
+    // سعر الوحدة المختارة، وليس سعر القطعة الأساسية
+    const unitCost = Number(
+      selectedUnit.purchase_price ??
+      (
+        Number(selectedProduct.purchase_price || 0) * factor
+      )
+    );
+
+    costInput.value = unitCost;
+
+    calculatePurchaseInvoiceTotals();
+  }
 
   searchInput.addEventListener("input", () => {
-    const query = searchInput.value.trim().toLowerCase();
+    const query =
+      searchInput.value.trim().toLowerCase();
 
     searchResults.replaceChildren();
     productInput.value = "";
+    selectedProduct = null;
 
-    if (!query) return;
+    unitSelect.innerHTML =
+      '<option value="">اختر الوحدة</option>';
+
+    costInput.value = 0;
+
+    if (!query) {
+      calculatePurchaseInvoiceTotals();
+      return;
+    }
 
     const matches = availableProducts.filter(product =>
       String(product.name || "").toLowerCase().includes(query) ||
@@ -13947,10 +14005,13 @@ function addPurchaseInvoiceItem() {
       const option = document.createElement("button");
       option.type = "button";
       option.textContent = product.name;
+
       option.style.cssText =
         "display:block;width:100%;padding:8px;text-align:right;";
 
       option.addEventListener("click", () => {
+        selectedProduct = product;
+
         productInput.value = product.id;
         searchInput.value = product.name;
         searchResults.replaceChildren();
@@ -13958,8 +14019,37 @@ function addPurchaseInvoiceItem() {
         row.querySelector(".purchase-item-barcode").value =
           product.barcode || "";
 
-        row.querySelector(".purchase-item-cost").value =
-          product.purchase_price ?? 0;
+        const purchasableUnits =
+          (product.units || []).filter(unit =>
+            unit.is_purchasable !== false
+          );
+
+        unitSelect.innerHTML = "";
+
+        purchasableUnits.forEach(unit => {
+          const unitOption = document.createElement("option");
+
+          unitOption.value = unit.unit_name;
+          unitOption.textContent =
+            `${unit.unit_name} (كل وحدة = ${unit.conversion_factor} ${product.base_unit})`;
+
+          unitSelect.appendChild(unitOption);
+        });
+
+        const defaultUnit =
+          purchasableUnits.find(unit => unit.is_default) ||
+          purchasableUnits.find(unit =>
+            unit.unit_name === product.base_unit
+          ) ||
+          purchasableUnits[0];
+
+        if (defaultUnit) {
+          unitSelect.value = defaultUnit.unit_name;
+          updateSelectedUnitPrice();
+        } else {
+          costInput.value = 0;
+          alert("لا توجد وحدة صالحة للشراء لهذا المنتج.");
+        }
 
         calculatePurchaseInvoiceTotals();
       });
@@ -13968,15 +14058,24 @@ function addPurchaseInvoiceItem() {
     });
   });
 
+  unitSelect.addEventListener(
+    "change",
+    updateSelectedUnitPrice
+  );
+
   row.querySelectorAll("input").forEach(input => {
-    input.addEventListener("input", calculatePurchaseInvoiceTotals);
+    input.addEventListener(
+      "input",
+      calculatePurchaseInvoiceTotals
+    );
   });
 
-  row.querySelector(".purchase-item-remove").addEventListener("click", () => {
-    row.remove();
-    updatePurchaseInvoiceRowNumbers();
-    calculatePurchaseInvoiceTotals();
-  });
+  row.querySelector(".purchase-item-remove")
+    .addEventListener("click", () => {
+      row.remove();
+      updatePurchaseInvoiceRowNumbers();
+      calculatePurchaseInvoiceTotals();
+    });
 
   tbody.appendChild(row);
 
@@ -13984,8 +14083,7 @@ function addPurchaseInvoiceItem() {
   calculatePurchaseInvoiceTotals();
 }
 
-
-function openQuickPurchaseEntry() {
+  function openQuickPurchaseEntry() {
   const products = getPurchaseInvoiceProducts();
 
   if (!products.length) {
