@@ -12411,22 +12411,26 @@ function closeSalesMenu() {
 function openSalesInvoice() {
   localStorage.setItem("lastActiveSection", "salesInvoice");
 
-  $("mainMenu").classList.add("hidden");
-  $("salesInvoicesSection").classList.add("hidden");
-  $("salesMenu").classList.add("hidden");
+  $("mainMenu")?.classList.add("hidden");
+  $("salesInvoicesSection")?.classList.add("hidden");
+  $("salesMenu")?.classList.add("hidden");
 
   const win = $("salesPanel");
-  // إعادة إظهار الشريط العلوي ومقابض تغيير الحجم
-win.querySelector(".section-window-controls")
-  ?.classList.remove("hidden");
+  if (!win) {
+    console.error("نافذة المبيعات salesPanel غير موجودة");
+    return;
+  }
 
-win.querySelectorAll(".mainWindowResizeHandle")
-  .forEach(function (handle) {
-    handle.classList.remove("hidden");
-  });
-if (!win.classList.contains("maximized")) {
-  toggleMaximizeSection("salesPanel");
-}
+  win.querySelector(".section-window-controls")
+    ?.classList.remove("hidden");
+
+  win.querySelectorAll(".mainWindowResizeHandle")
+    .forEach(handle => handle.classList.remove("hidden"));
+
+  if (!win.classList.contains("maximized")) {
+    toggleMaximizeSection("salesPanel");
+  }
+
   if (!win.classList.contains("hidden")) {
     highestWindowZ++;
     win.style.zIndex = highestWindowZ;
@@ -12434,22 +12438,20 @@ if (!win.classList.contains("maximized")) {
     win.classList.remove("hidden");
   }
 
-  // إعادة عنوان النافذة إلى فاتورة بيع
   $("salesPanelTitle").textContent = "🧾 فاتورة بيع";
 
-  // إظهار واجهة فاتورة البيع بالكامل
-$("salesInvoiceWorkspace").classList.remove("hidden");
-$("salesInvoiceForm").classList.remove("hidden");
+  $("salesInvoiceWorkspace")?.classList.remove("hidden");
+  $("salesInvoiceForm")?.classList.remove("hidden");
 
-  // إخفاء التقرير اليومي عند فتح الفاتورة
-  $("dailyReportControls").classList.add("hidden");
-  $("dailyReportPrint").classList.add("hidden");
+  // إخفاء التقرير اليومي إذا كانت عناصره موجودة
+  $("dailyReportControls")?.classList.add("hidden");
+  $("dailyReportPrint")?.classList.add("hidden");
 
   prepareNextInvoiceNumber();
 
   document.querySelectorAll(
     '#appCustomizeToolsLayer .appCustomizeToolWindow[data-tool-name="بحث عن زبون"][data-section-id="salesPanel"]'
-  ).forEach(function (toolWindow) {
+  ).forEach(toolWindow => {
     toolWindow.style.display = "block";
   });
 }
