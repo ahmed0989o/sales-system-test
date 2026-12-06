@@ -13611,6 +13611,7 @@ function getPurchaseInvoiceProducts() {
     typeof product.name === "string"
   );
 }
+
 function collectPurchaseInvoiceItems() {
   const rows = document.querySelectorAll(
     "#purchaseInvoiceItemsBody tr"
@@ -13643,16 +13644,31 @@ function collectPurchaseInvoiceItems() {
       row.querySelector(".purchase-item-discount")?.value || 0
     );
 
+    const unitName =
+      row.querySelector(".purchase-item-unit")?.value?.trim() || "";
+
+    const salePrice1 = Number(
+      row.querySelector(".purchase-item-sale1")?.value || 0
+    );
+
+    const salePrice2 = Number(
+      row.querySelector(".purchase-item-sale2")?.value || 0
+    );
+
     if (!Number.isSafeInteger(productId) || productId <= 0) {
       throw new Error(`يرجى اختيار المادة في السطر ${index + 1}.`);
     }
 
-    if (!Number.isSafeInteger(quantity) || quantity <= 0) {
+    if (!Number.isFinite(quantity) || quantity <= 0) {
       throw new Error(`كمية المادة في السطر ${index + 1} غير صحيحة.`);
     }
 
-    if (!Number.isSafeInteger(freeQuantity) || freeQuantity < 0) {
+    if (!Number.isFinite(freeQuantity) || freeQuantity < 0) {
       throw new Error(`الكمية المجانية في السطر ${index + 1} غير صحيحة.`);
+    }
+
+    if (!unitName) {
+      throw new Error(`يرجى اختيار وحدة المادة في السطر ${index + 1}.`);
     }
 
     if (!Number.isFinite(unitCost) || unitCost < 0) {
@@ -13671,6 +13687,15 @@ function collectPurchaseInvoiceItems() {
       throw new Error(`مبلغ الخصم في السطر ${index + 1} غير صحيح.`);
     }
 
+    if (
+      !Number.isFinite(salePrice1) ||
+      salePrice1 < 0 ||
+      !Number.isFinite(salePrice2) ||
+      salePrice2 < 0
+    ) {
+      throw new Error(`أسعار البيع في السطر ${index + 1} غير صحيحة.`);
+    }
+
     items.push({
       product_id: productId,
       quantity,
@@ -13678,14 +13703,9 @@ function collectPurchaseInvoiceItems() {
       unit_cost: unitCost,
       discount_percent: discountPercent,
       discount_amount: discountAmount,
-      unit_name:
-        row.querySelector(".purchase-item-unit")?.value?.trim() || null,
-      sale_price1: Number(
-        row.querySelector(".purchase-item-sale1")?.value || 0
-      ),
-      sale_price2: Number(
-        row.querySelector(".purchase-item-sale2")?.value || 0
-      )
+      unit_name: unitName,
+      sale_price1: salePrice1,
+      sale_price2: salePrice2
     });
   });
 
@@ -13695,6 +13715,7 @@ function collectPurchaseInvoiceItems() {
 
   return items;
 }
+
   function distributePurchaseInvoiceDiscount(items) {
   const invoiceDiscount = Number(
     $("purchaseInvoiceDiscount")?.value || 0
