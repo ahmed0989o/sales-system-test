@@ -14082,8 +14082,8 @@ function addPurchaseInvoiceItem() {
   updatePurchaseInvoiceRowNumbers();
   calculatePurchaseInvoiceTotals();
 }
-
-  function openQuickPurchaseEntry() {
+  
+function openQuickPurchaseEntry() {
   const products = getPurchaseInvoiceProducts();
 
   if (!products.length) {
@@ -14123,111 +14123,186 @@ function addPurchaseInvoiceItem() {
     <h3 style="margin-top:0">إدخال سريع للمواد</h3>
 
     <label>ابحث عن المادة</label>
-<input
-  id="quickPurchaseProductSearch"
-  type="text"
-  placeholder="اسم المادة أو الباركود..."
-  autocomplete="off"
-  style="width:100%;padding:10px;margin:6px 0 4px;box-sizing:border-box"
->
+    <input
+      id="quickPurchaseProductSearch"
+      type="text"
+      placeholder="اسم المادة أو الباركود..."
+      autocomplete="off"
+      style="width:100%;padding:10px;margin:6px 0 4px;box-sizing:border-box"
+    >
 
-<div
-  id="quickPurchaseProductResults"
-  style="max-height:160px;overflow-y:auto;margin-bottom:12px"
-></div>
+    <div
+      id="quickPurchaseProductResults"
+      style="max-height:160px;overflow-y:auto;margin-bottom:12px"
+    ></div>
 
-<input type="hidden" id="quickPurchaseProduct">
+    <input type="hidden" id="quickPurchaseProduct">
+
+    <label>وحدة الشراء</label>
+    <select
+      id="quickPurchaseUnit"
+      style="width:100%;padding:10px;box-sizing:border-box;margin:6px 0 12px"
+    >
+      <option value="">اختر المادة أولاً</option>
+    </select>
 
     <label>الكمية</label>
-    <input id="quickPurchaseQuantity"
-      type="number" min="1" step="1" value="1"
-      style="width:100%;padding:10px;box-sizing:border-box;margin:6px 0 12px">
+    <input
+      id="quickPurchaseQuantity"
+      type="number"
+      min="0.00000001"
+      step="any"
+      value="1"
+      style="width:100%;padding:10px;box-sizing:border-box;margin:6px 0 12px"
+    >
 
     <label>الكمية المجانية</label>
-    <input id="quickPurchaseFree"
-      type="number" min="0" step="1" value="0"
-      style="width:100%;padding:10px;box-sizing:border-box;margin:6px 0 15px">
+    <input
+      id="quickPurchaseFree"
+      type="number"
+      min="0"
+      step="any"
+      value="0"
+      style="width:100%;padding:10px;box-sizing:border-box;margin:6px 0 15px"
+    >
 
-    <button type="button" id="quickPurchaseAdd"
-      style="width:100%;padding:11px;margin-bottom:8px">
+    <button
+      type="button"
+      id="quickPurchaseAdd"
+      style="width:100%;padding:11px;margin-bottom:8px"
+    >
       إضافة المادة والاستمرار
     </button>
 
-    <button type="button" id="quickPurchaseClose"
-      style="width:100%;padding:10px">
+    <button
+      type="button"
+      id="quickPurchaseClose"
+      style="width:100%;padding:10px"
+    >
       إغلاق
     </button>
 
-    <div id="quickPurchaseStatus"
-      style="margin-top:10px;text-align:center"></div>
+    <div
+      id="quickPurchaseStatus"
+      style="margin-top:10px;text-align:center"
+    ></div>
   `;
 
   overlay.appendChild(panel);
   document.body.appendChild(overlay);
 
-  
-const select = panel.querySelector("#quickPurchaseProduct");
-const quickSearch = panel.querySelector("#quickPurchaseProductSearch");
-const quickResults = panel.querySelector("#quickPurchaseProductResults");
+  const productInput =
+    panel.querySelector("#quickPurchaseProduct");
 
-quickSearch.addEventListener("input", () => {
-  const query = quickSearch.value.trim().toLowerCase();
-  quickResults.replaceChildren();
-  select.value = "";
+  const quickSearch =
+    panel.querySelector("#quickPurchaseProductSearch");
 
-  if (!query) return;
+  const quickResults =
+    panel.querySelector("#quickPurchaseProductResults");
 
-  const matches = products.filter(product =>
-    String(product.name || "").toLowerCase().includes(query) ||
-    String(product.barcode || "").toLowerCase().includes(query)
-  ).slice(0, 15);
+  const unitSelect =
+    panel.querySelector("#quickPurchaseUnit");
 
-  if (!matches.length) {
-    quickResults.textContent = "لا توجد مادة مطابقة";
-    return;
-  }
+  let selectedProduct = null;
 
-  matches.forEach(product => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = product.name;
-    button.style.cssText =
-      "display:block;width:100%;padding:9px;text-align:right;";
+  quickSearch.addEventListener("input", () => {
+    const query = quickSearch.value.trim().toLowerCase();
 
-    button.addEventListener("click", () => {
-      select.value = product.id;
-      quickSearch.value = product.name;
-      quickResults.replaceChildren();
+    quickResults.replaceChildren();
+    productInput.value = "";
+    selectedProduct = null;
+
+    unitSelect.innerHTML =
+      '<option value="">اختر المادة أولاً</option>';
+
+    if (!query) return;
+
+    const matches = products.filter(product =>
+      String(product.name || "").toLowerCase().includes(query) ||
+      String(product.barcode || "").toLowerCase().includes(query)
+    ).slice(0, 15);
+
+    if (!matches.length) {
+      quickResults.textContent = "لا توجد مادة مطابقة";
+      return;
+    }
+
+    matches.forEach(product => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = product.name;
+
+      button.style.cssText =
+        "display:block;width:100%;padding:9px;text-align:right;";
+
+      button.addEventListener("click", () => {
+        selectedProduct = product;
+        productInput.value = product.id;
+        quickSearch.value = product.name;
+        quickResults.replaceChildren();
+
+        const units = (product.units || []).filter(
+          unit => unit.is_purchasable !== false
+        );
+
+        unitSelect.innerHTML = "";
+
+        units.forEach(unit => {
+          const option = document.createElement("option");
+          option.value = unit.unit_name;
+          option.textContent =
+            `${unit.unit_name} (كل وحدة = ${unit.conversion_factor} ${product.base_unit})`;
+
+          unitSelect.appendChild(option);
+        });
+
+        const defaultUnit =
+          units.find(unit => unit.is_default) ||
+          units.find(unit => unit.unit_name === product.base_unit) ||
+          units[0];
+
+        if (defaultUnit) {
+          unitSelect.value = defaultUnit.unit_name;
+        } else {
+          unitSelect.innerHTML =
+            '<option value="">لا توجد وحدة صالحة للشراء</option>';
+        }
+      });
+
+      quickResults.appendChild(button);
     });
-
-    quickResults.appendChild(button);
   });
-});
 
   panel.querySelector("#quickPurchaseClose").onclick = () => {
     overlay.remove();
   };
 
   panel.querySelector("#quickPurchaseAdd").onclick = () => {
-    const productId = select.value;
+    const productId = productInput.value;
     const quantity = Number(
       panel.querySelector("#quickPurchaseQuantity").value
     );
     const freeQuantity = Number(
       panel.querySelector("#quickPurchaseFree").value
     );
+    const unitName = unitSelect.value;
 
-    if (!productId) {
+    if (!selectedProduct || !productId) {
       alert("اختر المادة أولاً.");
       return;
     }
 
-    if (!Number.isSafeInteger(quantity) || quantity < 1) {
-      alert("أدخل كمية صحيحة.");
+    if (!unitName) {
+      alert("اختر وحدة الشراء.");
       return;
     }
 
-    if (!Number.isSafeInteger(freeQuantity) || freeQuantity < 0) {
+    if (!Number.isFinite(quantity) || quantity <= 0) {
+      alert("أدخل كمية صحيحة أكبر من صفر.");
+      return;
+    }
+
+    if (!Number.isFinite(freeQuantity) || freeQuantity < 0) {
       alert("أدخل كمية مجانية صحيحة.");
       return;
     }
@@ -14243,36 +14318,50 @@ quickSearch.addEventListener("input", () => {
 
     const row = tbody.lastElementChild;
 
-const selectedProduct = products.find(
-  product => String(product.id) === String(productId)
-);
+    // اختيار المنتج بالطريقة نفسها المستخدمة في سطر الفاتورة
+    const rowSearch =
+      row.querySelector(".purchase-item-search");
 
-if (!selectedProduct) {
-  row.remove();
-  alert("تعذر العثور على المادة المحددة.");
-  return;
-}
+    rowSearch.value = selectedProduct.name;
+    rowSearch.dispatchEvent(
+      new Event("input", { bubbles: true })
+    );
 
-row.querySelector(".purchase-item-product").value =
-  selectedProduct.id;
+    const matchingButton =
+      row.querySelector(".purchase-item-search-results button");
 
-row.querySelector(".purchase-item-search").value =
-  selectedProduct.name;
+    if (!matchingButton) {
+      row.remove();
+      alert("تعذر تحديد المادة في سطر الفاتورة.");
+      return;
+    }
 
-row.querySelector(".purchase-item-barcode").value =
-  selectedProduct.barcode || "";
+    matchingButton.click();
 
-row.querySelector(".purchase-item-cost").value =
-  selectedProduct.purchase_price ?? 0;
+    const rowUnit =
+      row.querySelector(".purchase-item-unit");
 
-    row.querySelector(".purchase-item-quantity").value = quantity;
-    row.querySelector(".purchase-item-free").value = freeQuantity;
+    rowUnit.value = unitName;
+    rowUnit.dispatchEvent(
+      new Event("change", { bubbles: true })
+    );
+
+    row.querySelector(".purchase-item-quantity").value =
+      quantity;
+
+    row.querySelector(".purchase-item-free").value =
+      freeQuantity;
 
     calculatePurchaseInvoiceTotals();
 
-    select.value = "";
-quickSearch.value = "";
-quickResults.replaceChildren();
+    quickSearch.value = "";
+    productInput.value = "";
+    selectedProduct = null;
+    quickResults.replaceChildren();
+
+    unitSelect.innerHTML =
+      '<option value="">اختر المادة أولاً</option>';
+
     panel.querySelector("#quickPurchaseQuantity").value = "1";
     panel.querySelector("#quickPurchaseFree").value = "0";
 
@@ -14280,7 +14369,8 @@ quickResults.replaceChildren();
       "تمت إضافة المادة. يمكنك اختيار مادة أخرى.";
   };
 }
-function updatePurchaseInvoiceRowNumbers() {
+
+  function updatePurchaseInvoiceRowNumbers() {
   const tbody = $("purchaseInvoiceItemsBody");
   if (!tbody) return;
 
