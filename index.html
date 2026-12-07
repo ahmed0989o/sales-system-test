@@ -7797,10 +7797,19 @@ function updatePartialPayment() {
 $("customerSelect").addEventListener("change", () => {
   if (!$("customerSelect").value) return;
 
+  const button = $("cashCustomerButton");
+
   $("cashCustomerBox").classList.add("hidden");
   $("cashCustomerName").value = "";
   $("cashCustomerName").required = false;
-  $("cashCustomerButton").textContent = "💵 زبون نقدي";
+
+  button.textContent = "💵 زبون نقدي";
+  button.dataset.active = "false";
+  button.contentEditable = "false";
+  button.oninput = null;
+  button.onblur = null;
+  button.onkeydown = null;
+  button.style.cursor = "pointer";
 });
 $("customerSelect").addEventListener("change", updateCreditCustomerDetails);
 
