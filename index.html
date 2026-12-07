@@ -8279,13 +8279,17 @@ console.log("Current user:", currentUser);
     return;
   }
 window.saleDebugStage = "وصل إلى قراءة بيانات الزبون";
- const isCashCustomer = !$("cashCustomerBox").classList.contains("hidden");
-const cashCustomerName = $("cashCustomerName").value.trim();
+ const customerId = $("customerSelect").value;
 
-const customerId = $("customerSelect").value;
-const customer = isCashCustomer
-  ? null
-  : customers.find(c => String(c.id) === String(customerId));
+const customer = customers.find(
+  c => String(c.id) === String(customerId)
+);
+
+const isCashCustomer = !customer;
+
+const cashCustomerName = isCashCustomer
+  ? ($("cashCustomerName").value.trim() || "زبون نقدي")
+  : "";
 
 const paymentMethod = $("paymentMethod").value;
 const customerPhone = $("invoiceCustomerPhone").value.trim();
