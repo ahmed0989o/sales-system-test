@@ -8804,9 +8804,19 @@ const draft = {
   $("total").textContent = "0";
   $("customerSelect").value = "";
   $("cashCustomerBox").classList.add("hidden");
+$("cashCustomerBox").style.display = "";
+
 $("cashCustomerName").value = "";
 $("cashCustomerName").required = false;
-$("cashCustomerButton").textContent = "💵 زبون نقدي";
+
+const cashButton = $("cashCustomerButton");
+cashButton.textContent = "💵 زبون نقدي";
+cashButton.dataset.active = "false";
+cashButton.contentEditable = "false";
+cashButton.oninput = null;
+cashButton.onblur = null;
+cashButton.onkeydown = null;
+cashButton.style.cursor = "pointer";
   $("paymentMethod").value = "نقدي";
   $("amountReceived").value = "0";
 
