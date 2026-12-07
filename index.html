@@ -9009,14 +9009,7 @@ function toggleCashCustomer() {
   const nameInput = $("cashCustomerName");
 
   if (button.dataset.active === "true") {
-    button.focus();
-
-const range = document.createRange();
-range.selectNodeContents(button);
-
-const selection = window.getSelection();
-selection.removeAllRanges();
-selection.addRange(range);
+    setTimeout(() => button.focus(), 0);
     return;
   }
 
@@ -9027,9 +9020,9 @@ selection.addRange(range);
   box.style.display = "none";
 
   nameInput.required = false;
-  nameInput.value = "";
+  nameInput.value = "زبون نقدي";
 
-  button.textContent = "";
+  button.textContent = "زبون نقدي";
   button.contentEditable = "true";
   button.style.cursor = "text";
 
@@ -9067,7 +9060,17 @@ selection.addRange(range);
     }
   };
 
-  button.focus();
+  setTimeout(() => {
+    button.focus();
+
+    const range = document.createRange();
+    range.selectNodeContents(button);
+    range.collapse(false);
+
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }, 0);
 }
   
   function cancelCurrentInvoice() {
