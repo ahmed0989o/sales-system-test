@@ -7452,27 +7452,118 @@ balanceRows.forEach(row => {
       updateCreditCustomerDetails();
     }
 
-    $("customerSearchInput").oninput = function () {
-      const typedName = this.value.trim();
+        const customerInput = $("customerSearchInput");
+    const customerSelect = $("customerSelect");
 
-      const matchedOption = Array.from(
-        $("customerSelect").options
-      ).find(option =>
-        option.textContent.trim() === typedName
+    // إنشاء قائمة اقتراحات البحث إذا لم تكن موجودة
+    let suggestions = $("customerSearchSuggestions");
+
+    if (!suggestions) {
+      suggestions = document.createElement("div");
+      suggestions.id = "customerSearchSuggestions";
+      document.body.appendChild(suggestions);
+    }
+
+    suggestions.style.cssText = `
+      position: fixed;
+      display: none;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.15);
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 2147483647;
+      direction: rtl;
+      text-align: right;
+      box-sizing: border-box;
+    `;
+
+    function positionCustomerSuggestions() {
+      const rect = customerInput.getBoundingClientRect();
+
+      suggestions.style.top = `${rect.bottom}px`;
+      suggestions.style.left = `${rect.left}px`;
+      suggestions.style.width = `${rect.width}px`;
+    }
+
+    customerInput.oninput = function () {
+      const typedName = this.value.trim().toLowerCase();
+
+      suggestions.replaceChildren();
+
+      const matchedOptions = Array.from(customerSelect.options)
+        .filter(option =>
+          option.value &&
+          option.textContent.trim().toLowerCase().includes(typedName)
+        );
+
+      const exactMatch = matchedOptions.find(option =>
+        option.textContent.trim().toLowerCase() === typedName
       );
 
-      const previousId = $("customerSelect").value;
+      const previousId = customerSelect.value;
 
-      $("customerSelect").value = matchedOption
-        ? matchedOption.value
-        : "";
+      customerSelect.value = exactMatch ? exactMatch.value : "";
 
-      if (matchedOption && previousId !== matchedOption.value) {
-        $("customerSelect").dispatchEvent(
+      if (exactMatch && previousId !== exactMatch.value) {
+        customerSelect.dispatchEvent(
           new Event("change", { bubbles: true })
         );
       }
+
+      if (!typedName || !matchedOptions.length) {
+        suggestions.style.display = "none";
+        return;
+      }
+
+      matchedOptions.forEach(option => {
+        const item = document.createElement("div");
+        item.textContent = option.textContent.trim();
+
+        item.style.cssText = `
+          padding: 10px;
+          cursor: pointer;
+          color: #222;
+          border-bottom: 1px solid #eee;
+        `;
+
+        item.addEventListener("mousedown", event => {
+          event.preventDefault();
+
+          customerInput.value = option.textContent.trim();
+          customerSelect.value = option.value;
+
+          customerSelect.dispatchEvent(
+            new Event("change", { bubbles: true })
+          );
+
+          suggestions.style.display = "none";
+        });
+
+        suggestions.appendChild(item);
+      });
+
+      positionCustomerSuggestions();
+      suggestions.style.display = "block";
     };
+
+    window.addEventListener(
+      "resize",
+      positionCustomerSuggestions
+    );
+
+    window.addEventListener(
+      "scroll",
+      positionCustomerSuggestions,
+      true
+    );
+
+    customerInput.addEventListener("blur", () => {
+      setTimeout(() => {
+        suggestions.style.display = "none";
+      }, 150);
+    });
 
     const selectedOption =
       $("customerSelect").selectedOptions[0];
