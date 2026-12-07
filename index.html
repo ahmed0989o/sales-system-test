@@ -8902,10 +8902,16 @@ $("cashCustomerButton").textContent = "💵 زبون نقدي";
 if (draft.isCashCustomer) {
   $("customerSelect").value = "";
   $("cashCustomerBox").classList.remove("hidden");
-  $("cashCustomerName").value =
-    draft.cashCustomerName || draft.customerName || "";
-  $("cashCustomerName").required = true;
-  $("cashCustomerButton").textContent = "✅ زبون نقدي (مفعّل)";
+
+  const cashName =
+    draft.cashCustomerName || draft.customerName || "زبون نقدي";
+
+  $("cashCustomerName").value = cashName;
+  $("cashCustomerName").required = false;
+
+  $("cashCustomerButton").textContent = cashName;
+  $("cashCustomerButton").dataset.active = "true";
+  $("cashCustomerButton").contentEditable = "true";
 } else {
   $("customerSelect").value = customers.some(
     customer => String(customer.id) === String(draft.customerId)
