@@ -9008,9 +9008,11 @@ function toggleCashCustomer() {
   const button = $("cashCustomerButton");
   const nameInput = $("cashCustomerName");
 
-  if (button.dataset.active === "true") return;
+  if (button.dataset.active === "true") {
+    button.focus();
+    return;
+  }
 
-  // تفعيل الكتابة داخل الزر
   button.dataset.active = "true";
   $("customerSelect").value = "";
 
@@ -9024,7 +9026,6 @@ function toggleCashCustomer() {
   button.contentEditable = "true";
   button.style.cursor = "text";
 
-  // تثبيت شكل الزر
   Object.assign(button.style, {
     width: "230px",
     minWidth: "230px",
@@ -9061,7 +9062,7 @@ function toggleCashCustomer() {
 
   button.focus();
 }
-
+  
   function cancelCurrentInvoice() {
     // الخروج من تعديل فاتورة محفوظة دون إلغاء الفاتورة الأصلية
   if (currentInvoiceEditId) {
