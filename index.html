@@ -8981,19 +8981,19 @@ function toggleCashCustomer() {
 
   if (button.dataset.active === "true") return;
 
+  // تفعيل الكتابة داخل الزر
   button.dataset.active = "true";
+  $("customerSelect").value = "";
 
-  // تفعيل الزبون النقدي دون إظهار حقل خارجي
   box.classList.remove("hidden");
   box.style.display = "none";
 
-  $("customerSelect").value = "";
-
   nameInput.required = false;
-  nameInput.value = "زبون نقدي";
+  nameInput.value = "";
 
-  button.textContent = "زبون نقدي";
+  button.textContent = "";
   button.contentEditable = "true";
+  button.style.cursor = "text";
 
   // تثبيت شكل الزر
   Object.assign(button.style, {
@@ -9005,7 +9005,7 @@ function toggleCashCustomer() {
     boxSizing: "border-box",
     display: "inline-block",
     whiteSpace: "nowrap",
-    overflow: "visible",
+    overflow: "hidden",
     backgroundColor: "#ffffff",
     color: "#000000",
     border: "1px solid #777",
