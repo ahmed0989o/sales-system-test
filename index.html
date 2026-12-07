@@ -8523,10 +8523,20 @@ $("invoiceNumber").value = "";
 invoiceCart = [];
 renderInvoiceItems();
 $("cashCustomerBox").classList.add("hidden");
+$("cashCustomerBox").style.display = "";
+
 $("cashCustomerName").value = "";
 $("invoiceCustomerPhone").value = "";
 $("cashCustomerName").required = false;
-$("cashCustomerButton").textContent = "💵 زبون نقدي";
+
+const cashButton = $("cashCustomerButton");
+cashButton.textContent = "💵 زبون نقدي";
+cashButton.dataset.active = "false";
+cashButton.contentEditable = "false";
+cashButton.oninput = null;
+cashButton.onblur = null;
+cashButton.onkeydown = null;
+cashButton.style.cursor = "pointer";
 // تصفير المبلغ الواصل وتجهيز الفاتورة الجديدة
 $("amountReceived").value = "0";
 updatePartialPayment();
