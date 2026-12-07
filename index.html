@@ -17783,6 +17783,47 @@ html,
 body {
   overflow: hidden !important;
 }
+  /* نتائج البحث عن المنتجات في فاتورة المبيعات فقط */
+#invoiceItems .sales-product-search-box {
+  position: relative;
+  width: 100%;
+}
+
+#invoiceItems .sales-row-search-results {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  z-index: 2147483647;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+#invoiceItems .sales-row-search-results.hidden {
+  display: none;
+}
+
+#invoiceItems .sales-row-search-option {
+  display: block;
+  width: 100%;
+  text-align: right;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+  cursor: pointer;
+}
+
+#invoiceItems .sales-row-search-option:hover {
+  background: #f1f5f9;
+}
 </style>
 
 <div id="appCustomizeMenu">
