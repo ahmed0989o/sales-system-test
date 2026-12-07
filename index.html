@@ -8964,27 +8964,67 @@ function removeHeldInvoice(id) {
     setMessage("status", "تعذر حذف المسودة: " + error.message);
   }
 }
-  function toggleCashCustomer() {
+  
+function toggleCashCustomer() {
   const box = $("cashCustomerBox");
   const button = $("cashCustomerButton");
   const nameInput = $("cashCustomerName");
 
-  const activating = box.classList.contains("hidden");
+  if (button.dataset.active === "true") return;
 
-  box.classList.toggle("hidden", !activating);
+  button.dataset.active = "true";
 
-  if (activating) {
-    $("customerSelect").value = "";
-    nameInput.required = true;
-    button.textContent = "✅ زبون نقدي (مفعّل)";
-    nameInput.focus();
-  } else {
-    nameInput.value = "";
-    nameInput.required = false;
-    button.textContent = "💵 زبون نقدي";
-  }
+  // تفعيل الزبون النقدي دون إظهار حقل خارجي
+  box.classList.remove("hidden");
+  box.style.display = "none";
+
+  $("customerSelect").value = "";
+
+  nameInput.required = false;
+  nameInput.value = "زبون نقدي";
+
+  button.textContent = "زبون نقدي";
+  button.contentEditable = "true";
+
+  // تثبيت شكل الزر
+  Object.assign(button.style, {
+    width: "230px",
+    minWidth: "230px",
+    maxWidth: "230px",
+    height: "35px",
+    padding: "4px 10px",
+    boxSizing: "border-box",
+    display: "inline-block",
+    whiteSpace: "nowrap",
+    overflow: "visible",
+    backgroundColor: "#ffffff",
+    color: "#000000",
+    border: "1px solid #777",
+    borderRadius: "6px",
+    caretColor: "#000000"
+  });
+
+  button.oninput = function () {
+    nameInput.value = this.textContent.trim();
+  };
+
+  button.onblur = function () {
+    const name = this.textContent.trim() || "زبون نقدي";
+    this.textContent = name;
+    nameInput.value = name;
+  };
+
+  button.onkeydown = function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      this.blur();
+    }
+  };
+
+  button.focus();
 }
-function cancelCurrentInvoice() {
+
+  function cancelCurrentInvoice() {
     // الخروج من تعديل فاتورة محفوظة دون إلغاء الفاتورة الأصلية
   if (currentInvoiceEditId) {
     if (!confirm("هل تريد الخروج من تعديل الفاتورة والعودة إلى الفاتورة السابقة؟")) {
