@@ -7459,19 +7459,21 @@ balanceRows.forEach(row => {
     }
 
     suggestions.style.cssText = `
-      position: fixed;
-      display: none;
-      background: #fff;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      box-shadow: 0 4px 12px rgba(0,0,0,.15);
-      max-height: 200px;
-      overflow-y: auto;
-      z-index: 2147483647;
-      direction: rtl;
-      text-align: right;
-      box-sizing: border-box;
-    `;
+  position: fixed;
+  display: none;
+  width: 370px;
+  max-width: 90vw;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 2147483647;
+  direction: rtl;
+  text-align: right;
+  box-sizing: border-box;
+`;
 
     function positionCustomerSuggestions() {
       const rect = customerInput.getBoundingClientRect();
