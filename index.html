@@ -7515,14 +7515,51 @@ balanceRows.forEach(row => {
 
       matchedOptions.forEach(option => {
         const item = document.createElement("div");
-        item.textContent = option.textContent.trim();
+        const customerId = String(option.value);
+const name = option.textContent.trim();
 
-        item.style.cssText = `
-          padding: 10px;
-          cursor: pointer;
-          color: #222;
-          border-bottom: 1px solid #eee;
-        `;
+const balance =
+  window.balancesByCustomer?.get(customerId) ?? 0;
+
+item.style.cssText = `
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 10px;
+  width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+  direction: rtl;
+  background: white;
+  border-bottom: 1px solid #eee;
+`;
+
+const nameElement = document.createElement("span");
+nameElement.textContent = name;
+nameElement.style.cssText = `
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  color: #222;
+`;
+
+const balanceElement = document.createElement("span");
+balanceElement.textContent =
+  Number(balance).toLocaleString("en-US") + " د.ع";
+
+balanceElement.style.cssText = `
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-align: left;
+  font-weight: 600;
+  color: ${balance > 0 ? "#dc2626" : "#16a34a"};
+`;
+
+item.replaceChildren(nameElement, balanceElement);
 
         item.addEventListener("mousedown", event => {
           event.preventDefault();
