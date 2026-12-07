@@ -8725,16 +8725,15 @@ function holdCurrentInvoice() {
     return;
   }
 
-  const isCashCustomer =
-  !$("cashCustomerBox").classList.contains("hidden");
+  const selectedCustomer = customers.find(
+  c => String(c.id) === String($("customerSelect").value)
+);
 
-const cashCustomerName = $("cashCustomerName").value.trim();
+const isCashCustomer = !selectedCustomer;
 
-const selectedCustomer = isCashCustomer
-  ? null
-  : customers.find(
-      c => String(c.id) === String($("customerSelect").value)
-    );
+const cashCustomerName = isCashCustomer
+  ? ($("cashCustomerName").value.trim() || "زبون نقدي")
+  : "";
 
 if (isCashCustomer && !cashCustomerName) {
   setMessage("status", "اكتب اسم الزبون النقدي أولاً.");
