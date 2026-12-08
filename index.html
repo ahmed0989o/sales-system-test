@@ -16424,20 +16424,24 @@ select {
 @media (max-width: 768px) {
   .invoice-number-box {
     grid-column: 1 / -1 !important;
-    width: auto !important;
+    justify-self: left !important;
+    width: max-content !important;
+    max-width: 100% !important;
     min-width: 0 !important;
-    grid-template-columns: auto 150px !important;
+    grid-template-columns: auto 200px !important;
     justify-content: start !important;
-    column-gap: 6px !important;
+    align-items: center !important;
+    column-gap: 5px !important;
   }
 
   .invoice-number-box label {
     white-space: nowrap !important;
+    margin: 0 !important;
   }
 
   .invoice-number-box #invoiceNumber {
-    width: 150px !important;
-    min-width: 150px !important;
+    width: 200px !important;
+    min-width: 200px !important;
   }
 }
 #appCustomizeMenu .customize-menu-title {
