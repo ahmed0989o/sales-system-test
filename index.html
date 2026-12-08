@@ -1194,65 +1194,62 @@ hr{margin-top:28px}
     >
   </div>
 
-<!-- العمود الثالث: رقم الفاتورة والكاميرا والفواتير المعلقة -->
-<div class="invoice-number-box" style="min-width:0;width:100%;grid-column:3 / 5;display:grid;grid-template-columns:auto minmax(0,200px);align-items:center;column-gap:2px;">
 
-  <label for="invoiceNumber" style="margin:0;white-space:nowrap;">
+<!-- رقم الفاتورة: مستقل في أقصى اليسار -->
+<div class="invoice-number-box" style="
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  grid-column:4;
+  display:flex;
+  flex-direction:row;
+  justify-content:flex-end;
+  align-items:center;
+  gap:0;
+  direction:rtl;
+">
+  <label for="invoiceNumber" style="margin:0;white-space:nowrap;flex:0 0 auto;">
     رقم الفاتورة
   </label>
 
   <input
     id="invoiceNumber"
     type="text"
-    style="width:100%;height:35px;min-width:0;box-sizing:border-box;text-align:center;"
+    style="width:200px;height:35px;min-width:200px;box-sizing:border-box;text-align:center;flex:0 0 200px;"
     readonly
   >
-
-  <div style="
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:3px;
-    width:100%;
-    margin-top:8px;
-  ">
-    <button
-      type="button"
-      id="cameraBarcodeButton"
-      class="secondary"
-      onclick="startBarcodeCamera()"
-      style="width:100%;height:29px;min-width:0;padding:3px 1px;font-size:9px;margin:0;white-space:nowrap;box-sizing:border-box;"
-    >
-      📷 الكاميرا
-    </button>
-
-    <button
-      type="button"
-      class="secondary"
-      onclick="holdCurrentInvoice()"
-      style="width:100%;height:29px;min-width:0;padding:3px 1px;font-size:9px;margin:0;white-space:nowrap;box-sizing:border-box;"
-    >
-      ⏸️ تعليق
-    </button>
-
-    <button
-      type="button"
-      class="secondary"
-      onclick="showHeldInvoices()"
-      style="width:100%;height:29px;min-width:0;padding:3px 1px;font-size:9px;margin:0;white-space:nowrap;box-sizing:border-box;"
-    >
-      📂 عرض
-    </button>
-  </div>
 </div>
 
+<!-- الكاميرا والتعليق والعرض: حاوية مستقلة -->
+<div class="invoice-actions-box" style="
+  grid-column:3;
+  grid-row:1;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:3px;
+  width:100%;
+  min-width:0;
+  margin:0;
+">
+  <button type="button" id="cameraBarcodeButton" class="secondary"
+    onclick="startBarcodeCamera()"
+    style="width:100%;height:29px;min-width:0;padding:3px 1px;font-size:9px;margin:0;white-space:nowrap;box-sizing:border-box;">
+    📷 الكاميرا
+  </button>
+
+  <button type="button" class="secondary"
+    onclick="holdCurrentInvoice()"
+    style="width:100%;height:29px;min-width:0;padding:3px 1px;font-size:9px;margin:0;white-space:nowrap;box-sizing:border-box;">
+    ⏸️ تعليق
+  </button>
+
+  <button type="button" class="secondary"
+    onclick="showHeldInvoices()"
+    style="width:100%;height:29px;min-width:0;padding:3px 1px;font-size:9px;margin:0;white-space:nowrap;box-sizing:border-box;">
+    📂 عرض
+  </button>
 </div>
-
-</div>
-
-<div id="heldInvoicesList" class="tablewrap"></div>
-<div id="customerStatus" class="status"></div>
-
-<div id="barcodeStatus" class="status" aria-live="polite"></div>
 
 <!-- نوع سعر البيع يبقى مستقلاً عن نوع وحدة القياس -->
 <div class="sales-price-type-control">
