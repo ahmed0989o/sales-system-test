@@ -16421,7 +16421,19 @@ select {
   direction: rtl;
   font-family: Tahoma, Arial, sans-serif;
 }
+@media (max-width: 768px) {
+  .invoice-number-box {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+  }
 
+  .invoice-number-box #invoiceNumber {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
 #appCustomizeMenu .customize-menu-title {
   font-size: 14px;
   font-weight: bold;
