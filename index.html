@@ -18964,5 +18964,175 @@ if ("serviceWorker" in navigator) {
 })();
   
 </script> 
+  <script>
+(function () {
+  function arrangeSalesInvoiceContainers() {
+    const form = document.getElementById("salesInvoiceForm");
+
+    if (!form) {
+      console.error("لم يتم العثور على salesInvoiceForm");
+      return;
+    }
+
+    const parent = form.querySelector(".invoice-number-box")?.parentElement;
+
+    if (!parent || parent.dataset.layoutInitialized === "true") {
+      return;
+    }
+
+    const customerBox = parent.children[0];
+    const phoneBox = parent.children[1];
+    const invoiceNumberBox = parent.querySelector(".invoice-number-box");
+    const actionsBox = parent.querySelector(".invoice-actions-box");
+    const priceTypeBox = parent.querySelector(".sales-price-type-control");
+    const itemsTable = parent.querySelector("#invoiceItems");
+    const totalBox = parent.querySelector(".total");
+    const cameraArea = parent.querySelector("#barcodeCameraArea");
+    const legacyInputs = parent.querySelector("#legacySalesInputs");
+    const paymentGrid = Array.from(parent.children).find(
+      element =>
+        element.contains(document.getElementById("paymentMethod")) &&
+        element.contains(document.getElementById("saveSaleButton"))
+    );
+    const partialPaymentBox = parent.querySelector("#partialPaymentBox");
+
+    const required = [
+      customerBox,
+      phoneBox,
+      invoiceNumberBox,
+      actionsBox,
+      priceTypeBox,
+      itemsTable,
+      totalBox,
+      paymentGrid,
+      partialPaymentBox
+    ];
+
+    if (required.some(element => !element)) {
+      console.error("تعذر ترتيب الفاتورة: بعض العناصر المطلوبة غير موجودة.");
+      return;
+    }
+
+    const container1 = document.createElement("div");
+    container1.id = "salesLayoutContainer1";
+    container1.className = "sales-layout-container sales-layout-one";
+
+    const container2 = document.createElement("div");
+    container2.id = "salesLayoutContainer2";
+    container2.className = "sales-layout-container sales-layout-two";
+
+    const container3 = document.createElement("div");
+    container3.id = "salesLayoutContainer3";
+    container3.className = "sales-layout-container sales-layout-three";
+
+    // الحاوية الأولى: معلومات الزبون والفاتورة
+    [
+      customerBox,
+      phoneBox,
+      invoiceNumberBox,
+      actionsBox,
+      priceTypeBox
+    ].forEach(element => container1.appendChild(element));
+
+    // الحاوية الثانية: جدول المواد فقط
+    container2.appendChild(itemsTable);
+
+    // الحاوية الثالثة: المجموع والدفع والأزرار
+    [
+      totalBox,
+      paymentGrid,
+      partialPaymentBox
+    ].forEach(element => container3.appendChild(element));
+
+    // الاحتفاظ بأي عناصر أخرى دون حذفها
+    const usedElements = new Set([
+      customerBox,
+      phoneBox,
+      invoiceNumberBox,
+      actionsBox,
+      priceTypeBox,
+      itemsTable,
+      totalBox,
+      paymentGrid,
+      partialPaymentBox
+    ]);
+
+    const remainingElements = Array.from(parent.children).filter(
+      element => !usedElements.has(element)
+    );
+
+    parent.replaceChildren(
+      container1,
+      container2,
+      container3,
+      ...remainingElements
+    );
+
+    parent.dataset.layoutInitialized = "true";
+
+    // ترتيب الحاويات عمودياً
+    Object.assign(parent.style, {
+      display: "flex",
+      flexDirection: "column",
+      width: "100%",
+      minWidth: "0",
+      gap: "10px",
+      alignItems: "stretch"
+    });
+
+    // تنسيق الحاويات الثلاث
+    [container1, container2, container3].forEach(container => {
+      Object.assign(container.style, {
+        display: "grid",
+        width: "100%",
+        minWidth: "0",
+        boxSizing: "border-box",
+        gap: "10px",
+        padding: "10px",
+        border: "1px solid #cbd5e1",
+        borderRadius: "8px",
+        background: "#ffffff",
+        alignItems: "start"
+      });
+    });
+
+    container1.style.gridTemplateColumns =
+      "repeat(auto-fit, minmax(min(100%, 190px), 1fr))";
+
+    container2.style.gridTemplateColumns = "minmax(0, 1fr)";
+    container3.style.gridTemplateColumns = "minmax(0, 1fr)";
+
+    // ضبط العناصر التي كانت تعتمد على شبكة التصميم القديمة
+    [invoiceNumberBox, actionsBox, priceTypeBox].forEach(element => {
+      element.style.gridColumn = "auto";
+      element.style.gridRow = "auto";
+      element.style.width = "100%";
+      element.style.maxWidth = "100%";
+      element.style.minWidth = "0";
+      element.style.boxSizing = "border-box";
+    });
+
+    itemsTable.style.width = "100%";
+    itemsTable.style.minWidth = "0";
+
+    paymentGrid.style.width = "100%";
+    paymentGrid.style.minWidth = "0";
+    paymentGrid.style.gridTemplateColumns =
+      "repeat(auto-fit, minmax(110px, 1fr))";
+
+    console.log("تم ترتيب فاتورة المبيعات في ثلاث حاويات عمودية.");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      arrangeSalesInvoiceContainers,
+      { once: true }
+    );
+  } else {
+    arrangeSalesInvoiceContainers();
+  }
+})();
+</script>
 </body>
 </html>
