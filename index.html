@@ -19132,6 +19132,165 @@ if ("serviceWorker" in navigator) {
   } else {
     arrangeSalesInvoiceContainers();
   }
+    // تخصيص الحاويات الثلاث: تحريك وتغيير الحجم والحفظ
+  (function enableSalesContainersCustomization() {
+    const containers = [
+      document.getElementById("salesLayoutContainer1"),
+      document.getElementById("salesLayoutContainer2"),
+      document.getElementById("salesLayoutContainer3")
+    ].filter(Boolean);
+
+    const storageKey = "salesInvoiceContainersLayout_v1";
+
+    let saved = {};
+
+    try {
+      saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    } catch (error) {
+      saved = {};
+    }
+
+    containers.forEach((container, index) => {
+      const id = "container" + (index + 1);
+      const old = saved[id] || {};
+
+      Object.assign(container.style, {
+        position: "relative",
+        resize: "both",
+        overflow: "auto",
+        minWidth: "250px",
+        minHeight: "100px",
+        maxWidth: "none",
+        boxSizing: "border-box"
+      });
+
+      if (old.width) container.style.width = old.width;
+      if (old.height) container.style.height = old.height;
+
+      if (old.order !== undefined) {
+        container.dataset.savedOrder = old.order;
+      }
+
+      // شريط تحريك الحاوية
+      const handle = document.createElement("div");
+      handle.className = "sales-container-drag-handle";
+      handle.textContent = "⠿ اسحب لتحريك الحاوية";
+      Object.assign(handle.style, {
+        cursor: "move",
+        userSelect: "none",
+        textAlign: "center",
+        background: "#e8eef7",
+        color: "#334155",
+        padding: "5px",
+        borderRadius: "5px",
+        fontSize: "12px",
+        marginBottom: "8px",
+        touchAction: "none"
+      });
+
+      container.insertBefore(handle, container.firstChild);
+
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let startLeft = 0;
+      let startTop = 0;
+
+      handle.addEventListener("pointerdown", event => {
+        if (event.button !== 0) return;
+
+        dragging = true;
+        startX = event.clientX;
+        startY = event.clientY;
+
+        const rect = container.getBoundingClientRect();
+        startLeft = rect.left;
+        startTop = rect.top;
+
+        container.style.position = "fixed";
+        container.style.left = startLeft + "px";
+        container.style.top = startTop + "px";
+        container.style.margin = "0";
+        container.style.zIndex = "1002";
+
+        handle.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      });
+
+      handle.addEventListener("pointermove", event => {
+        if (!dragging) return;
+
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+
+        container.style.left = Math.max(
+          0,
+          startLeft + dx
+        ) + "px";
+
+        container.style.top = Math.max(
+          0,
+          startTop + dy
+        ) + "px";
+      });
+
+      function stopDragging() {
+        if (!dragging) return;
+
+        dragging = false;
+        saveLayout();
+      }
+
+      handle.addEventListener("pointerup", stopDragging);
+      handle.addEventListener("pointercancel", stopDragging);
+
+      // حفظ الحجم والموقع
+      const observer = new ResizeObserver(() => {
+        if (container.style.position === "fixed") {
+          saveLayout();
+        }
+      });
+
+      observer.observe(container);
+    });
+
+    function saveLayout() {
+      const data = {};
+
+      containers.forEach((container, index) => {
+        const id = "container" + (index + 1);
+        const rect = container.getBoundingClientRect();
+
+        data[id] = {
+          width: Math.round(rect.width) + "px",
+          height: Math.round(rect.height) + "px",
+          left: container.style.left || "",
+          top: container.style.top || "",
+          order: index
+        };
+      });
+
+      localStorage.setItem(storageKey, JSON.stringify(data));
+    }
+
+    // استعادة المواقع والأحجام المحفوظة
+    containers.forEach((container, index) => {
+      const old = saved["container" + (index + 1)];
+      if (!old) return;
+
+      if (old.left && old.top) {
+        Object.assign(container.style, {
+          position: "fixed",
+          left: old.left,
+          top: old.top,
+          margin: "0",
+          zIndex: "1002"
+        });
+      }
+    });
+
+    console.log("تم تفعيل تخصيص حاويات فاتورة المبيعات.");
+  })();
 })();
 </script>
 </body>
