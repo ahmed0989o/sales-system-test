@@ -19135,10 +19135,11 @@ if ("serviceWorker" in navigator) {
     // تخصيص الحاويات الثلاث: تحريك وتغيير الحجم والحفظ
   (function enableSalesContainersCustomization() {
     const containers = [
-      document.getElementById("salesLayoutContainer1"),
-      document.getElementById("salesLayoutContainer2"),
-      document.getElementById("salesLayoutContainer3")
-    ].filter(Boolean);
+  "salesLayoutContainer1",
+  "salesLayoutContainer2",
+  "salesLayoutContainer3"
+].map(id => document.getElementById(id))
+ .filter(Boolean);
 
     const storageKey = "salesInvoiceContainersLayout_v1";
 
