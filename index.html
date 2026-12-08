@@ -16423,34 +16423,35 @@ select {
 }
 @media (max-width: 768px) {
   .invoice-number-box {
-    grid-column: 4 !important;
-    justify-self: left !important;
+    grid-column: 3 / 5 !important;
+    justify-self: stretch !important;
     align-self: start !important;
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
+    display: grid !important;
+    grid-template-columns: auto 200px !important;
     align-items: center !important;
-    gap: 4px !important;
-    width: max-content !important;
+    justify-content: start !important;
+    column-gap: 6px !important;
+    width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
     direction: rtl !important;
   }
 
   .invoice-number-box label {
-    display: inline-block !important;
+    grid-column: 1 !important;
     white-space: nowrap !important;
     margin: 0 !important;
   }
 
   .invoice-number-box #invoiceNumber {
+    grid-column: 2 !important;
     width: 200px !important;
     min-width: 200px !important;
-    flex: 0 0 200px !important;
+    box-sizing: border-box !important;
   }
 
   .invoice-number-box > div {
-    flex-basis: 100% !important;
+    grid-column: 1 / -1 !important;
   }
 }
 #appCustomizeMenu .customize-menu-title {
