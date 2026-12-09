@@ -19295,5 +19295,238 @@ if ("serviceWorker" in navigator) {
     }
 })();
 </script>
+  
+<script>
+(() => {
+  const storageKey = "salesInvoiceContainersLayout_v2";
+  let editMode = false;
+  let activeDrag = null;
+
+  function initializeSalesLayout(attempt = 0) {
+    const form = document.getElementById("salesInvoiceForm");
+
+    const containers = [
+      "salesLayoutContainer1",
+      "salesLayoutContainer2",
+      "salesLayoutContainer3"
+    ].map(id => document.getElementById(id));
+
+    if (!form || containers.some(c => !c)) {
+      if (attempt < 40) {
+        setTimeout(() => initializeSalesLayout(attempt + 1), 250);
+      } else {
+        console.error("تعذر العثور على حاويات فاتورة المبيعات.");
+      }
+      return;
+    }
+
+    if (window.salesLayoutController) return;
+
+    const wrapper = containers[0].parentElement;
+    let button = document.getElementById("salesLayoutEditButton");
+
+    if (!button) {
+      button = document.createElement("button");
+      button.id = "salesLayoutEditButton";
+      button.type = "button";
+      button.textContent = "تخصيص الحاويات";
+
+      Object.assign(button.style, {
+        display: "block",
+        margin: "0 0 10px auto",
+        padding: "9px 18px",
+        background: "#2563eb",
+        color: "#fff",
+        border: "0",
+        borderRadius: "7px",
+        fontSize: "14px",
+        fontWeight: "bold",
+        cursor: "pointer",
+        direction: "rtl",
+        width: "fit-content",
+        position: "relative",
+        zIndex: "5"
+      });
+
+      form.insertBefore(button, wrapper);
+    } else {
+      form.insertBefore(button, wrapper);
+      button.style.marginLeft = "0";
+      button.style.marginRight = "auto";
+    }
+
+    function lockContainers() {
+      containers.forEach(container => {
+        container.style.resize = "none";
+        container.style.outline = "none";
+
+        const handle = container.querySelector(
+          ".sales-container-drag-handle"
+        );
+
+        if (handle) {
+          handle.style.cursor = "default";
+          handle.style.background = "#e8eef7";
+          handle.textContent = "⠿ الحاوية مقفلة";
+        }
+      });
+
+      editMode = false;
+      button.textContent = "تخصيص الحاويات";
+      button.style.background = "#2563eb";
+    }
+
+    function unlockContainers() {
+      containers.forEach(container => {
+        container.style.resize = "both";
+        container.style.overflow = "auto";
+        container.style.outline = "2px dashed #2563eb";
+
+        const handle = container.querySelector(
+          ".sales-container-drag-handle"
+        );
+
+        if (handle) {
+          handle.style.cursor = "move";
+          handle.style.background = "#dbeafe";
+          handle.textContent = "⠿ اسحب لتحريك الحاوية";
+        }
+      });
+
+      editMode = true;
+      button.textContent = "حفظ التغييرات";
+      button.style.background = "#15803d";
+    }
+
+    function saveAll() {
+      const data = {};
+
+      containers.forEach((container, index) => {
+        const rect = container.getBoundingClientRect();
+
+        data["container" + (index + 1)] = {
+          width: Math.round(rect.width) + "px",
+          height: Math.round(rect.height) + "px",
+          transform: container.style.transform || ""
+        };
+      });
+
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      console.log("تم حفظ أحجام ومواقع الحاويات الثلاث.");
+    }
+
+    function restoreAll() {
+      let data = {};
+
+      try {
+        data = JSON.parse(
+          localStorage.getItem(storageKey) || "{}"
+        );
+      } catch (error) {
+        console.error("تعذرت قراءة إعدادات الحاويات.", error);
+        return;
+      }
+
+      containers.forEach((container, index) => {
+        const saved = data["container" + (index + 1)];
+        if (!saved) return;
+
+        if (saved.width) container.style.width = saved.width;
+        if (saved.height) container.style.height = saved.height;
+
+        container.style.transform = saved.transform || "";
+      });
+    }
+
+    containers.forEach(container => {
+      const handle = container.querySelector(
+        ".sales-container-drag-handle"
+      );
+
+      if (!handle) {
+        console.warn("لم يتم العثور على شريط سحب إحدى الحاويات.");
+        return;
+      }
+
+      handle.addEventListener("pointerdown", event => {
+        event.stopImmediatePropagation();
+
+        if (!editMode) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+
+        const rect = container.getBoundingClientRect();
+
+        activeDrag = {
+          container,
+          handle,
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          startTransform: container.style.transform || ""
+        };
+
+        handle.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      }, true);
+
+      handle.addEventListener("pointermove", event => {
+        if (!activeDrag ||
+            activeDrag.pointerId !== event.pointerId) return;
+
+        const dx = event.clientX - activeDrag.startX;
+        const dy = event.clientY - activeDrag.startY;
+
+        const base = activeDrag.startTransform;
+
+        container.style.transform =
+          `${base ? base + " " : ""}translate(${dx}px, ${dy}px)`;
+      });
+
+      function finishDrag(event) {
+        if (!activeDrag ||
+            activeDrag.pointerId !== event.pointerId) return;
+
+        activeDrag = null;
+      }
+
+      handle.addEventListener("pointerup", finishDrag);
+      handle.addEventListener("pointercancel", finishDrag);
+    });
+
+    button.addEventListener("click", () => {
+      if (!editMode) {
+        unlockContainers();
+        console.log("تم فتح وضع تخصيص الحاويات.");
+      } else {
+        saveAll();
+        lockContainers();
+        console.log("تم حفظ التغييرات وإقفال الحاويات.");
+      }
+    });
+
+    restoreAll();
+    lockContainers();
+
+    window.salesLayoutController = {
+      saveAll,
+      restoreAll,
+      lockContainers,
+      unlockContainers
+    };
+
+    console.log("تم تشغيل تخصيص حاويات الفاتورة.");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      () => initializeSalesLayout(),
+      { once: true }
+    );
+  } else {
+    initializeSalesLayout();
+  }
+})();
+</script>
 </body>
 </html>
