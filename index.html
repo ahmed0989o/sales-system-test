@@ -19528,42 +19528,60 @@ if ("serviceWorker" in navigator) {
   }
 })();
 </script>
-  
+
 <script>
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "salesInvoiceItemsOrder_v1";
+  const STORAGE_KEY = "salesInvoiceItemsLayout_v2";
   const CONTAINER_IDS = [
     "salesLayoutContainer1",
     "salesLayoutContainer2",
     "salesLayoutContainer3"
   ];
 
-  function initializeSalesItemsOrder() {
-    if (window.salesInvoiceItemsOrderController) return;
+  const MOVABLE_SELECTOR = [
+    "#customerSearchInput",
+    "#showCustomerDetailsButton",
+    "#cashCustomerButton",
+    "#invoiceCustomerPhone",
+    "#barcodeInput",
+    "#invoiceNumber",
+    "#cameraBarcodeButton",
+    "#salePriceType",
+    "#paymentMethod",
+    "#saveSaleButton",
+    "#cancelCurrentInvoiceButton",
+    "#saveAndPrintSaleButton",
+    "#viewSalesInvoicesButton",
+    ".total"
+  ].join(",");
+
+  function initialize() {
+    if (window.salesInvoiceItemsLayoutController) return true;
 
     const containers = CONTAINER_IDS.map(id =>
       document.getElementById(id)
     );
 
-    if (containers.some(container => !container)) return false;
+    if (containers.some(c => !c)) return false;
 
     const form = document.getElementById("salesInvoiceForm");
     if (!form) return false;
 
     let editing = false;
-    let draggedItem = null;
-    let originalSnapshot = null;
+    let draggedShell = null;
+    let snapshot = null;
+    let resizeData = null;
 
     const toolbar = document.createElement("div");
-    toolbar.id = "salesInvoiceItemsOrderToolbar";
+    toolbar.id = "salesInvoiceItemsLayoutToolbar";
 
     Object.assign(toolbar.style, {
       display: "flex",
       flexWrap: "wrap",
-      alignItems: "center",
       gap: "8px",
+      alignItems: "center",
       padding: "10px",
       margin: "8px 0",
       background: "#f1f5f9",
@@ -19572,30 +19590,28 @@ if ("serviceWorker" in navigator) {
       direction: "rtl"
     });
 
-    function makeButton(label, background) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = label;
-
-      Object.assign(button.style, {
-        padding: "9px 15px",
+    function button(text, color) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = text;
+      Object.assign(b.style, {
+        padding: "9px 14px",
         border: "0",
         borderRadius: "6px",
-        background,
-        color: "#fff",
+        background: color,
+        color: "white",
         fontWeight: "bold",
         cursor: "pointer"
       });
-
-      return button;
+      return b;
     }
 
-    const editButton = makeButton("↔ ترتيب العناصر", "#2563eb");
-    const saveButton = makeButton("💾 حفظ الترتيب", "#15803d");
-    const cancelButton = makeButton("إلغاء", "#dc2626");
+    const editButton = button("↔ تخصيص العناصر", "#2563eb");
+    const saveButton = button("💾 حفظ الترتيب", "#15803d");
+    const cancelButton = button("إلغاء", "#dc2626");
 
-    saveButton.style.display = "none";
-    cancelButton.style.display = "none";
+    saveButton.hidden = true;
+    cancelButton.hidden = true;
 
     toolbar.append(editButton, saveButton, cancelButton);
 
@@ -19604,285 +19620,398 @@ if ("serviceWorker" in navigator) {
       containers[0].parentElement
     );
 
-    function getItems(container) {
-      return [...container.children].filter(element =>
-        !element.classList.contains("sales-container-drag-handle")
-      );
-    }
-
-    function getItemKey(item) {
-      if (item.dataset.salesOrderKey) {
-        return item.dataset.salesOrderKey;
+    function keyFor(element) {
+      if (element.dataset.salesLayoutKey) {
+        return element.dataset.salesLayoutKey;
       }
 
-      const ids = [
-        ...(item.id ? [item.id] : []),
-        ...[...item.querySelectorAll("[id]")].map(el => el.id)
-      ].filter(Boolean).sort();
+      let key = element.id
+        ? "id:" + element.id
+        : "";
 
-      if (ids.length) {
-        item.dataset.salesOrderKey = "ids:" + ids.join("|");
-      } else {
-        const classes = [...item.classList].sort().join(".");
-        const text = (item.textContent || "")
-          .replace(/\s+/g, " ")
-          .trim()
-          .slice(0, 70);
-
-        item.dataset.salesOrderKey =
-          "fallback:" + classes + ":" + text;
+      if (!key && element.tagName === "LABEL") {
+        key = "label:" + (element.htmlFor || "") +
+          ":" + element.textContent.trim();
       }
 
-      return item.dataset.salesOrderKey;
+      if (!key) {
+        key = "element:" +
+          element.tagName + ":" +
+          (element.textContent || "").trim().slice(0, 50);
+      }
+
+      element.dataset.salesLayoutKey = key;
+      return key;
     }
 
-    function takeSnapshot() {
-      return containers.map(container => getItems(container));
+    function createShell(element) {
+      if (element.closest("#creditCustomerDetails")) return;
+      if (element.closest("#cashCustomerBox")) return;
+      if (element.closest("#partialPaymentBox")) return;
+      if (element.closest("#invoiceItems")) return;
+
+      const parent = element.parentElement;
+      if (!parent || !containers.some(c => c.contains(element))) return;
+
+      if (element.closest(".sales-layout-item")) return;
+
+      const shell = document.createElement("div");
+      shell.className = "sales-layout-item";
+      shell.dataset.salesLayoutKey = keyFor(element);
+
+      Object.assign(shell.style, {
+        position: "relative",
+        boxSizing: "border-box",
+        minWidth: "0",
+        width: "fit-content",
+        maxWidth: "100%"
+      });
+
+      parent.insertBefore(shell, element);
+      shell.appendChild(element);
+
+      return shell;
     }
 
-    function restoreSnapshot(snapshot) {
-      snapshot.forEach((items, index) => {
-        const container = containers[index];
-        const handle = [...container.children].find(el =>
-          el.classList.contains("sales-container-drag-handle")
-        );
+    function prepareItems() {
+      containers.forEach(container => {
+        const elements = [
+          ...container.querySelectorAll(MOVABLE_SELECTOR)
+        ];
 
-        items.forEach(item => container.appendChild(item));
-
-        if (handle) {
-          container.insertBefore(handle, container.firstChild);
-        }
+        elements.forEach(createShell);
       });
     }
 
-    function saveOrder() {
+    function allShells() {
+      return containers.flatMap(container =>
+        [...container.querySelectorAll(
+          ":scope > .sales-layout-item"
+        )]
+      );
+    }
+
+    function makeHandle(shell, direction) {
+      const handle = document.createElement("div");
+      handle.className = "sales-layout-resize-handle";
+      handle.dataset.direction = direction;
+
+      Object.assign(handle.style, {
+        position: "absolute",
+        zIndex: "20",
+        background: "#2563eb",
+        borderRadius: "4px",
+        display: "none"
+      });
+
+      if (direction === "n" || direction === "s") {
+        Object.assign(handle.style, {
+          height: "7px",
+          left: "8px",
+          right: "8px",
+          cursor: "ns-resize",
+          [direction === "n" ? "top" : "bottom"]: "-4px"
+        });
+      } else {
+        Object.assign(handle.style, {
+          width: "7px",
+          top: "8px",
+          bottom: "8px",
+          cursor: "ew-resize",
+          [direction === "e" ? "right" : "left"]: "-4px"
+        });
+      }
+
+      shell.appendChild(handle);
+
+      handle.addEventListener("pointerdown", event => {
+        if (!editing) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const rect = shell.getBoundingClientRect();
+
+        resizeData = {
+          shell,
+          direction,
+          x: event.clientX,
+          y: event.clientY,
+          width: rect.width,
+          height: rect.height
+        };
+
+        handle.setPointerCapture(event.pointerId);
+      });
+
+      handle.addEventListener("pointermove", event => {
+        if (!resizeData || resizeData.shell !== shell) return;
+
+        const dx = event.clientX - resizeData.x;
+        const dy = event.clientY - resizeData.y;
+        const dir = resizeData.direction;
+
+        if (dir === "e") {
+          shell.style.width =
+            Math.max(45, resizeData.width + dx) + "px";
+        } else if (dir === "w") {
+          shell.style.width =
+            Math.max(45, resizeData.width - dx) + "px";
+        } else if (dir === "s") {
+          shell.style.height =
+            Math.max(25, resizeData.height + dy) + "px";
+        } else if (dir === "n") {
+          shell.style.height =
+            Math.max(25, resizeData.height - dy) + "px";
+        }
+      });
+
+      handle.addEventListener("pointerup", () => {
+        resizeData = null;
+      });
+
+      handle.addEventListener("pointercancel", () => {
+        resizeData = null;
+      });
+
+      return handle;
+    }
+
+    function addControls(shell) {
+      if (shell.querySelector(".sales-layout-grip")) return;
+
+      const grip = document.createElement("div");
+      grip.className = "sales-layout-grip";
+      grip.textContent = "⠿";
+
+      Object.assign(grip.style, {
+        display: "none",
+        position: "absolute",
+        top: "-19px",
+        right: "0",
+        zIndex: "30",
+        padding: "1px 7px",
+        borderRadius: "4px",
+        background: "#2563eb",
+        color: "white",
+        cursor: "grab",
+        userSelect: "none",
+        fontSize: "14px"
+      });
+
+      grip.draggable = true;
+
+      grip.addEventListener("dragstart", event => {
+        if (!editing) {
+          event.preventDefault();
+          return;
+        }
+
+        draggedShell = shell;
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", "sales-layout");
+        shell.style.opacity = "0.5";
+      });
+
+      shell.appendChild(grip);
+
+      ["n", "s", "e", "w"].forEach(direction => {
+        makeHandle(shell, direction);
+      });
+    }
+
+    function getShells(container) {
+      return [...container.children].filter(el =>
+        el.classList.contains("sales-layout-item")
+      );
+    }
+
+    function snapshotLayout() {
+      return allShells().map(shell => ({
+        shell,
+        parent: shell.parentElement,
+        next: shell.nextSibling,
+        width: shell.style.width,
+        height: shell.style.height
+      }));
+    }
+
+    function restoreSnapshot(data) {
+      data.forEach(item => {
+        if (!item.parent) return;
+
+        item.parent.insertBefore(
+          item.shell,
+          item.next && item.next.parentElement === item.parent
+            ? item.next
+            : null
+        );
+
+        item.shell.style.width = item.width;
+        item.shell.style.height = item.height;
+      });
+    }
+
+    function saveLayout() {
       const data = {};
 
       containers.forEach((container, index) => {
         data["container" + (index + 1)] =
-          getItems(container).map(getItemKey);
+          getShells(container).map(shell => ({
+            key: shell.dataset.salesLayoutKey,
+            width: shell.style.width || "",
+            height: shell.style.height || ""
+          }));
       });
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     }
 
-    function restoreSavedOrder() {
+    function restoreLayout() {
       let data;
 
       try {
         data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       } catch (error) {
-        console.warn("تعذر قراءة ترتيب العناصر المحفوظ.", error);
+        console.warn("تعذر قراءة تخصيص العناصر.", error);
         return;
       }
 
       if (!data) return;
 
-      containers.forEach((container, index) => {
-        const savedKeys = data["container" + (index + 1)];
-        if (!Array.isArray(savedKeys)) return;
-
-        const items = getItems(container);
-        const itemMap = new Map(
-          items.map(item => [getItemKey(item), item])
-        );
-
-        savedKeys.forEach(key => {
-          const item = itemMap.get(key);
-          if (item) {
-            container.appendChild(item);
-            itemMap.delete(key);
-          }
-        });
-
-        itemMap.forEach(item => container.appendChild(item));
-      });
-    }
-
-    function isInteractive(element) {
-      return !!element.closest(
-        "input, select, textarea, button, a, " +
-        "[contenteditable='true'], .sales-container-drag-handle"
+      const map = new Map(
+        allShells().map(shell => [
+          shell.dataset.salesLayoutKey,
+          shell
+        ])
       );
+
+      containers.forEach((container, index) => {
+        const saved = data["container" + (index + 1)];
+        if (!Array.isArray(saved)) return;
+
+        saved.forEach(item => {
+          const shell = map.get(item.key);
+          if (!shell) return;
+
+          container.appendChild(shell);
+          shell.style.width = item.width || "";
+          shell.style.height = item.height || "";
+          map.delete(item.key);
+        });
+      });
     }
 
     function setEditing(value) {
       editing = value;
 
-      editButton.style.display = value ? "none" : "";
-      saveButton.style.display = value ? "" : "none";
-      cancelButton.style.display = value ? "" : "none";
+      editButton.hidden = value;
+      saveButton.hidden = !value;
+      cancelButton.hidden = !value;
 
-      containers.forEach(container => {
-        getItems(container).forEach(item => {
-          item.draggable = value;
+      allShells().forEach(shell => {
+        shell.style.outline = value
+          ? "1px dashed #2563eb"
+          : "";
 
-          item.style.outline = value
-            ? "1px dashed #2563eb"
-            : "";
+        const grip = shell.querySelector(".sales-layout-grip");
+        if (grip) grip.style.display = value ? "block" : "none";
 
-          item.style.outlineOffset = value ? "2px" : "";
+        shell.querySelectorAll(
+          ".sales-layout-resize-handle"
+        ).forEach(handle => {
+          handle.style.display = value ? "block" : "none";
         });
       });
 
       toolbar.style.background = value ? "#dbeafe" : "#f1f5f9";
     }
 
-    function getDropTarget(container, event) {
-      const target = event.target.closest("[data-sales-order-item]");
-      if (!target || target === draggedItem) return null;
-
-      const rect = target.getBoundingClientRect();
-      const style = getComputedStyle(container);
-
-      const columns = style.gridTemplateColumns
-        .split(" ")
-        .filter(Boolean).length;
-
-      let insertBefore;
-
-      if (columns > 1) {
-        const rtl = style.direction === "rtl";
-        insertBefore = rtl
-          ? event.clientX > rect.left + rect.width / 2
-          : event.clientX < rect.left + rect.width / 2;
-      } else {
-        insertBefore = event.clientY < rect.top + rect.height / 2;
-      }
-
-      return { target, insertBefore };
-    }
-
     containers.forEach(container => {
-      container.addEventListener("dragstart", event => {
-        if (!editing) {
-          event.preventDefault();
-          return;
-        }
-
-        const item = event.target.closest("[data-sales-order-item]");
-        if (!item || !container.contains(item) || isInteractive(event.target)) {
-          event.preventDefault();
-          return;
-        }
-
-        draggedItem = item;
-        event.dataTransfer.effectAllowed = "move";
-        event.dataTransfer.setData("text/plain", "sales-item");
-
-        item.style.opacity = "0.45";
-      });
-
       container.addEventListener("dragover", event => {
-        if (!editing || !draggedItem) return;
-
+        if (!editing || !draggedShell) return;
         event.preventDefault();
         event.dataTransfer.dropEffect = "move";
       });
 
       container.addEventListener("drop", event => {
-        if (!editing || !draggedItem) return;
+        if (!editing || !draggedShell) return;
 
         event.preventDefault();
 
-        const result = getDropTarget(container, event);
+        const target = event.target.closest(".sales-layout-item");
 
-        if (result) {
-          if (result.insertBefore) {
-            container.insertBefore(draggedItem, result.target);
-          } else {
-            container.insertBefore(
-              draggedItem,
-              result.target.nextSibling
-            );
-          }
+        if (!target || target === draggedShell) {
+          container.appendChild(draggedShell);
         } else {
-          container.appendChild(draggedItem);
+          const rect = target.getBoundingClientRect();
+
+          const before =
+            event.clientX < rect.left + rect.width / 2;
+
+          container.insertBefore(
+            draggedShell,
+            before ? target : target.nextSibling
+          );
         }
       });
     });
 
     document.addEventListener("dragend", () => {
-      if (draggedItem) {
-        draggedItem.style.opacity = "";
-        draggedItem = null;
+      if (draggedShell) {
+        draggedShell.style.opacity = "";
+        draggedShell = null;
       }
     });
 
     editButton.addEventListener("click", () => {
-      originalSnapshot = takeSnapshot();
-
-      containers.forEach(container => {
-        getItems(container).forEach(item => {
-          item.dataset.salesOrderItem = "1";
-          getItemKey(item);
-        });
-      });
-
+      snapshot = snapshotLayout();
       setEditing(true);
     });
 
     saveButton.addEventListener("click", () => {
-      saveOrder();
+      saveLayout();
+      snapshot = null;
       setEditing(false);
-      originalSnapshot = null;
-
-      containers.forEach(container => {
-        getItems(container).forEach(item => {
-          delete item.dataset.salesOrderItem;
-        });
-      });
-
-      console.log("تم حفظ ترتيب عناصر فاتورة المبيعات.");
+      console.log("تم حفظ تخصيص عناصر فاتورة المبيعات.");
     });
 
     cancelButton.addEventListener("click", () => {
-      if (originalSnapshot) {
-        restoreSnapshot(originalSnapshot);
-      }
-
+      if (snapshot) restoreSnapshot(snapshot);
+      snapshot = null;
       setEditing(false);
-      originalSnapshot = null;
-
-      containers.forEach(container => {
-        getItems(container).forEach(item => {
-          delete item.dataset.salesOrderItem;
-        });
-      });
-
-      console.log("تم إلغاء تغييرات ترتيب العناصر.");
+      console.log("تم إلغاء تغييرات تخصيص العناصر.");
     });
 
-    restoreSavedOrder();
+    prepareItems();
 
-    containers.forEach(container => {
-      getItems(container).forEach(item => {
-        item.dataset.salesOrderItem = "1";
-        delete item.dataset.salesOrderItem;
-      });
-    });
+    allShells().forEach(addControls);
 
-    window.salesInvoiceItemsOrderController = {
-      saveOrder,
-      restoreSavedOrder,
+    restoreLayout();
+
+    window.salesInvoiceItemsLayoutController = {
+      saveLayout,
+      restoreLayout,
       lock: () => setEditing(false),
-      unlock: () => setEditing(true)
+      unlock: () => {
+        snapshot = snapshotLayout();
+        setEditing(true);
+      }
     };
 
-    console.log("تم تهيئة نظام ترتيب عناصر فاتورة المبيعات.");
+    console.log("تم تهيئة تخصيص عناصر فاتورة المبيعات.");
     return true;
   }
 
   function start() {
-    if (initializeSalesItemsOrder()) return;
+    if (initialize()) return;
 
     let attempts = 0;
-
-    const retry = setInterval(() => {
+    const timer = setInterval(() => {
       attempts++;
 
-      if (initializeSalesItemsOrder() || attempts >= 30) {
-        clearInterval(retry);
+      if (initialize() || attempts >= 30) {
+        clearInterval(timer);
       }
     }, 500);
   }
