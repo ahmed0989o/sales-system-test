@@ -19750,8 +19750,9 @@ if ("serviceWorker" in navigator) {
   function startEditing() {
     editMode = true;
 
-    editorButton.textContent = "حفظ التعديلات";
-    editorButton.style.background = "#15803d";
+    editorButton.textContent = "🧩";
+    editorButton.title = "حفظ التعديلات";
+    editorButton.style.background = "#7c3aed";
 
     document.querySelectorAll(
       "#salesLayoutContainer1, #salesLayoutContainer3"
