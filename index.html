@@ -19127,31 +19127,35 @@ if ("serviceWorker" in navigator) {
     tabletLayoutStyle.id = "salesTabletContainersLayout";
 
     tabletLayoutStyle.textContent = `
-      @media (hover: none) and (pointer: coarse) {
-        #salesInvoiceForm .sales-layout-container {
-          width: 100% !important;
-          max-width: 100% !important;
-          flex-shrink: 0 !important;
-          box-sizing: border-box !important;
-        }
+  @media (hover: none) and (pointer: coarse) {
 
-        #salesInvoiceForm #salesLayoutContainer1 {
-          order: 1 !important;
-          flex: 0 0 auto !important;
-        }
+    #salesInvoiceForm .sales-layout-container {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      flex: 0 0 auto !important;
+      flex-shrink: 0 !important;
+      box-sizing: border-box !important;
+      transform: none !important;
+    }
 
-        #salesInvoiceForm #salesLayoutContainer2 {
-          order: 2 !important;
-          flex: 0 0 auto !important;
-          min-height: clamp(260px, 42vh, 520px) !important;
-        }
+    #salesInvoiceForm #salesLayoutContainer1 {
+      order: 1 !important;
+      grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 190px), 1fr)) !important;
+    }
 
-        #salesInvoiceForm #salesLayoutContainer3 {
-          order: 3 !important;
-          flex: 0 0 auto !important;
-        }
-      }
-    `;
+    #salesInvoiceForm #salesLayoutContainer2 {
+      order: 2 !important;
+      min-height: clamp(260px, 42vh, 520px) !important;
+    }
+
+    #salesInvoiceForm #salesLayoutContainer3 {
+      order: 3 !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+`;
 
     document.getElementById("salesTabletContainersLayout")?.remove();
     document.head.appendChild(tabletLayoutStyle);
