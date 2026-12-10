@@ -19071,6 +19071,8 @@ if ("serviceWorker" in navigator) {
     parent.dataset.layoutInitialized = "true";
 
     // ترتيب الحاويات عمودياً
+
+    // ترتيب الحاويات عمودياً في جميع الاتجاهات
     Object.assign(parent.style, {
       display: "flex",
       flexDirection: "column",
@@ -19102,7 +19104,7 @@ if ("serviceWorker" in navigator) {
     container2.style.gridTemplateColumns = "minmax(0, 1fr)";
     container3.style.gridTemplateColumns = "minmax(0, 1fr)";
 
-    // ضبط العناصر التي كانت تعتمد على شبكة التصميم القديمة
+    // ضبط عناصر الحاويتين الأولى والثالثة
     [invoiceNumberBox, actionsBox, priceTypeBox].forEach(element => {
       element.style.gridColumn = "auto";
       element.style.gridRow = "auto";
@@ -19120,7 +19122,41 @@ if ("serviceWorker" in navigator) {
     paymentGrid.style.gridTemplateColumns =
       "repeat(auto-fit, minmax(110px, 1fr))";
 
-    console.log("تم ترتيب فاتورة المبيعات في ثلاث حاويات عمودية.");
+    // تخطيط التابلت فقط دون تغيير ترتيب الحاويات
+    const tabletLayoutStyle = document.createElement("style");
+    tabletLayoutStyle.id = "salesTabletContainersLayout";
+
+    tabletLayoutStyle.textContent = `
+      @media (hover: none) and (pointer: coarse) {
+        #salesInvoiceForm .sales-layout-container {
+          width: 100% !important;
+          max-width: 100% !important;
+          flex-shrink: 0 !important;
+          box-sizing: border-box !important;
+        }
+
+        #salesInvoiceForm #salesLayoutContainer1 {
+          order: 1 !important;
+          flex: 0 0 auto !important;
+        }
+
+        #salesInvoiceForm #salesLayoutContainer2 {
+          order: 2 !important;
+          flex: 0 0 auto !important;
+          min-height: clamp(260px, 42vh, 520px) !important;
+        }
+
+        #salesInvoiceForm #salesLayoutContainer3 {
+          order: 3 !important;
+          flex: 0 0 auto !important;
+        }
+      }
+    `;
+
+    document.getElementById("salesTabletContainersLayout")?.remove();
+    document.head.appendChild(tabletLayoutStyle);
+
+    console.log("تم إعداد تخطيط حاويات فاتورة البيع للتابلت.");
     enableSalesContainersCustomization();
   }
 
