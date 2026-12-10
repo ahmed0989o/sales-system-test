@@ -19382,26 +19382,27 @@ if ("serviceWorker" in navigator) {
 }
 
     function unlockContainers() {
-      containers.forEach(container => {
-        container.style.resize = "both";
-        container.style.overflow = "auto";
-        container.style.outline = "2px dashed #2563eb";
+  containers.forEach(container => {
+    container.style.resize = "both";
+    container.style.overflow = "auto";
+    container.style.outline = "2px dashed #2563eb";
 
-        const handle = container.querySelector(
-          ".sales-container-drag-handle"
-        );
+    const handle = container.querySelector(
+      ".sales-container-drag-handle"
+    );
 
-        if (handle) {
-          handle.style.cursor = "move";
-          handle.style.background = "#dbeafe";
-          handle.textContent = "⠿ اسحب لتحريك الحاوية";
-        }
-      });
-
-      editMode = true;
-      button.textContent = "حفظ التغييرات";
-      button.style.background = "#15803d";
+    if (handle) {
+      handle.style.cursor = "move";
+      handle.style.background = "#dbeafe";
+      handle.textContent = "⠿ اسحب لتحريك الحاوية";
     }
+  });
+
+  editMode = true;
+  button.textContent = "🗂️";
+  button.title = "حفظ التغييرات";
+  button.style.background = "#facc15";
+}
 
     function saveAll() {
       const data = {};
