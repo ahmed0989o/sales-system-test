@@ -19576,7 +19576,26 @@ if ("serviceWorker" in navigator) {
     createEditorButton(oldButton);
     createSelectionOverlay();
     restoreSavedElements(containers);
+    const scrollbarStyle = document.createElement("style");
 
+    scrollbarStyle.id = "salesInvoiceHideScrollbars";
+
+    scrollbarStyle.textContent = `
+      #salesLayoutContainer1,
+      #salesLayoutContainer3 {
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+      }
+
+      #salesLayoutContainer1::-webkit-scrollbar,
+      #salesLayoutContainer3::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+    `;
+
+    document.head.appendChild(scrollbarStyle);
     containers.forEach(container => {
       container.addEventListener(
         "pointerdown",
