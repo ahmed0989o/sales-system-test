@@ -19360,25 +19360,26 @@ if ("serviceWorker" in navigator) {
     }
 
     function lockContainers() {
-      containers.forEach(container => {
-        container.style.resize = "none";
-        container.style.outline = "none";
+  containers.forEach(container => {
+    container.style.resize = "none";
+    container.style.outline = "none";
 
-        const handle = container.querySelector(
-          ".sales-container-drag-handle"
-        );
+    const handle = container.querySelector(
+      ".sales-container-drag-handle"
+    );
 
-        if (handle) {
-          handle.style.cursor = "default";
-          handle.style.background = "#e8eef7";
-          handle.textContent = "⠿ الحاوية مقفلة";
-        }
-      });
-
-      editMode = false;
-      button.textContent = "تخصيص الحاويات";
-      button.style.background = "#2563eb";
+    if (handle) {
+      handle.style.cursor = "default";
+      handle.style.background = "#e8eef7";
+      handle.textContent = "⠿ الحاوية مقفلة";
     }
+  });
+
+  editMode = false;
+  button.textContent = "🗂️";
+  button.title = "تخصيص الحاويات";
+  button.style.background = "#facc15";
+}
 
     function unlockContainers() {
       containers.forEach(container => {
