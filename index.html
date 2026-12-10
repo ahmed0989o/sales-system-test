@@ -19333,21 +19333,24 @@ if ("serviceWorker" in navigator) {
       button.title = "تخصيص الحاويات";
 
       Object.assign(button.style, {
-        display: "block",
-        margin: "0 0 10px auto",
-        padding: "0",
-        background: "#2563eb",
-        color: "#fff",
-        border: "0",
-        borderRadius: "7px",
-        fontSize: "14px",
-        fontWeight: "bold",
-        cursor: "pointer",
-        direction: "rtl",
-        width: "fit-content",
-        position: "relative",
-        zIndex: "5"
-      });
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  margin: "0 0 10px auto",
+  padding: "0",
+  background: "#facc15",
+  color: "#1f2937",
+  border: "0",
+  borderRadius: "6px",
+  fontSize: "22px",
+  fontWeight: "bold",
+  cursor: "pointer",
+  direction: "rtl",
+  width: "42px",
+  height: "42px",
+  position: "relative",
+  zIndex: "5"
+});
 
       form.insertBefore(button, wrapper);
     } else {
