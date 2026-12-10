@@ -19700,10 +19700,8 @@ if ("serviceWorker" in navigator) {
   buttonsContainer.appendChild(oldButton);
   buttonsContainer.appendChild(editorButton);
 
-  titleBar.insertBefore(
-    buttonsContainer,
-    document.getElementById("salesPanelTitle")
-  );
+  document.getElementById("salesPanelTitle")
+  .insertAdjacentElement("afterend", buttonsContainer);
 
   editorButton.addEventListener("click", () => {
     if (!editMode) {
