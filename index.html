@@ -19528,5 +19528,551 @@ if ("serviceWorker" in navigator) {
   }
 })();
 </script>
+  
+<script>
+(() => {
+  const STORAGE_KEY = "salesInvoiceElementsLayout_v1";
+  const CONTAINER_IDS = [
+    "salesLayoutContainer1",
+    "salesLayoutContainer3"
+  ];
+
+  let editMode = false;
+  let selectedElement = null;
+  let activeOperation = null;
+
+  const elementSettings = new Map();
+
+  let overlay = null;
+  let resizeHandle = null;
+  let editorButton = null;
+
+  function initializeElementEditor(attempt = 0) {
+    const form = document.getElementById("salesInvoiceForm");
+    const containers = CONTAINER_IDS.map(id =>
+      document.getElementById(id)
+    );
+
+    const oldButton = document.getElementById(
+      "salesLayoutEditButton"
+    );
+
+    if (!form || !oldButton || containers.some(c => !c)) {
+      if (attempt < 40) {
+        setTimeout(
+          () => initializeElementEditor(attempt + 1),
+          250
+        );
+      } else {
+        console.error(
+          "تعذر العثور على عناصر محرر الحاويات."
+        );
+      }
+      return;
+    }
+
+    if (window.salesElementsEditor) return;
+
+    createEditorButton(oldButton);
+    createSelectionOverlay();
+    restoreSavedElements(containers);
+
+    containers.forEach(container => {
+      container.addEventListener(
+        "pointerdown",
+        event => handleElementPointerDown(event, container),
+        true
+      );
+    });
+
+    document.addEventListener(
+      "pointermove",
+      handlePointerMove,
+      true
+    );
+
+    document.addEventListener(
+      "pointerup",
+      finishOperation,
+      true
+    );
+
+    document.addEventListener(
+      "pointercancel",
+      finishOperation,
+      true
+    );
+
+    window.addEventListener("scroll", updateOverlay, true);
+    window.addEventListener("resize", updateOverlay);
+
+    window.salesElementsEditor = {
+      save: saveSettings,
+      restore: () => restoreSavedElements(containers),
+      start: startEditing,
+      stop: stopEditing
+    };
+
+    console.log("تم تشغيل محرر عناصر الحاويات.");
+  }
+
+  function createEditorButton(oldButton) {
+    editorButton = document.createElement("button");
+
+    editorButton.id = "salesElementsEditButton";
+    editorButton.type = "button";
+    editorButton.textContent = "تخصيص عناصر الحاويات";
+
+    Object.assign(editorButton.style, {
+      display: "block",
+      margin: "0 0 10px auto",
+      padding: "9px 18px",
+      background: "#7c3aed",
+      color: "#fff",
+      border: "0",
+      borderRadius: "7px",
+      fontSize: "14px",
+      fontWeight: "bold",
+      cursor: "pointer",
+      direction: "rtl",
+      width: "fit-content",
+      position: "relative",
+      zIndex: "5"
+    });
+
+    oldButton.insertAdjacentElement(
+      "afterend",
+      editorButton
+    );
+
+    editorButton.addEventListener("click", () => {
+      if (!editMode) {
+        startEditing();
+      } else {
+        saveSettings();
+        stopEditing();
+
+        console.log("تم حفظ مواقع وأحجام العناصر.");
+      }
+    });
+  }
+
+  function createSelectionOverlay() {
+    overlay = document.createElement("div");
+    overlay.id = "salesElementsSelectionOverlay";
+
+    Object.assign(overlay.style, {
+      position: "fixed",
+      display: "none",
+      border: "2px dashed #7c3aed",
+      boxSizing: "border-box",
+      pointerEvents: "none",
+      zIndex: "2147483646"
+    });
+
+    resizeHandle = document.createElement("div");
+    resizeHandle.id = "salesElementsResizeHandle";
+
+    Object.assign(resizeHandle.style, {
+      position: "fixed",
+      display: "none",
+      width: "16px",
+      height: "16px",
+      background: "#7c3aed",
+      border: "2px solid white",
+      borderRadius: "3px",
+      boxSizing: "border-box",
+      cursor: "nwse-resize",
+      pointerEvents: "auto",
+      zIndex: "2147483647"
+    });
+
+    document.body.appendChild(overlay);
+    document.body.appendChild(resizeHandle);
+
+    resizeHandle.addEventListener(
+      "pointerdown",
+      event => {
+        if (!editMode || !selectedElement) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const rect = selectedElement.getBoundingClientRect();
+        const container = getContainer(selectedElement);
+        if (!container) return;
+
+        activeOperation = {
+          type: "resize",
+          pointerId: event.pointerId,
+          element: selectedElement,
+          container,
+          startX: event.clientX,
+          startY: event.clientY,
+          startWidth: rect.width,
+          startHeight: rect.height,
+          startRect: rect
+        };
+
+        resizeHandle.setPointerCapture(event.pointerId);
+      }
+    );
+  }
+
+  function startEditing() {
+    editMode = true;
+
+    editorButton.textContent = "حفظ التعديلات";
+    editorButton.style.background = "#15803d";
+
+    document.querySelectorAll(
+      "#salesLayoutContainer1, #salesLayoutContainer3"
+    ).forEach(container => {
+      container.style.outline = "2px dashed #7c3aed";
+    });
+
+    console.log(
+      "وضع تخصيص العناصر فعال. اختر العنصر الذي تريد تعديله."
+    );
+  }
+
+  function stopEditing() {
+    editMode = false;
+    activeOperation = null;
+    selectedElement = null;
+
+    editorButton.textContent = "تخصيص عناصر الحاويات";
+    editorButton.style.background = "#7c3aed";
+
+    document.querySelectorAll(
+      "#salesLayoutContainer1, #salesLayoutContainer3"
+    ).forEach(container => {
+      container.style.outline = "";
+    });
+
+    overlay.style.display = "none";
+    resizeHandle.style.display = "none";
+  }
+
+  function getContainer(element) {
+    return document.getElementById("salesLayoutContainer1")
+      ?.contains(element)
+      ? document.getElementById("salesLayoutContainer1")
+      : document.getElementById("salesLayoutContainer3")
+        ?.contains(element)
+        ? document.getElementById("salesLayoutContainer3")
+        : null;
+  }
+
+  function getElementPath(container, element) {
+    const path = [];
+    let current = element;
+
+    while (current && current !== container) {
+      const parent = current.parentElement;
+      if (!parent) return null;
+
+      const index = Array.prototype.indexOf.call(
+        parent.children,
+        current
+      );
+
+      if (index < 0) return null;
+
+      path.unshift(index);
+      current = parent;
+    }
+
+    return current === container ? path : null;
+  }
+
+  function findElementByPath(container, path) {
+    let current = container;
+
+    for (const index of path) {
+      current = current.children[index];
+      if (!current) return null;
+    }
+
+    return current;
+  }
+
+  function getSettings(element, container) {
+    const path = getElementPath(container, element);
+    if (!path) return null;
+
+    const key = container.id + ":" + path.join(".");
+
+    if (!elementSettings.has(key)) {
+      elementSettings.set(key, {
+        containerId: container.id,
+        path,
+        dx: 0,
+        dy: 0,
+        width: element.style.width,
+        height: element.style.height,
+        boxSizing: element.style.boxSizing,
+        baseTransform: element.style.transform || ""
+      });
+    }
+
+    return elementSettings.get(key);
+  }
+
+  function applySettings(element, settings) {
+    const dx = settings.dx || 0;
+    const dy = settings.dy || 0;
+    const base = settings.baseTransform || "";
+
+    element.style.transform =
+      dx || dy
+        ? `translate(${dx}px, ${dy}px) ${base}`.trim()
+        : base;
+
+    element.style.width = settings.width || "";
+    element.style.height = settings.height || "";
+    element.style.boxSizing = settings.boxSizing || "";
+  }
+
+  function handleElementPointerDown(event, container) {
+    if (!editMode) return;
+
+    const target = event.target instanceof Element
+      ? event.target
+      : null;
+
+    if (!target) return;
+
+    if (
+      target === container ||
+      target.closest(".sales-container-drag-handle") ||
+      target.closest("#salesElementsSelectionOverlay") ||
+      target.closest("#salesElementsResizeHandle")
+    ) {
+      return;
+    }
+
+    const element = target;
+
+    if (!container.contains(element)) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+
+    selectElement(element);
+
+    const settings = getSettings(element, container);
+    if (!settings) return;
+
+    const rect = element.getBoundingClientRect();
+
+    activeOperation = {
+      type: "move",
+      pointerId: event.pointerId,
+      element,
+      container,
+      settings,
+      startX: event.clientX,
+      startY: event.clientY,
+      startDx: settings.dx || 0,
+      startDy: settings.dy || 0,
+      startRect: rect
+    };
+
+    container.setPointerCapture(event.pointerId);
+  }
+
+  function selectElement(element) {
+    selectedElement = element;
+    updateOverlay();
+
+    console.log("العنصر المحدد:", {
+      tag: element.tagName,
+      id: element.id,
+      className: element.className
+    });
+  }
+
+  function updateOverlay() {
+    if (!selectedElement || !editMode) return;
+
+    const rect = selectedElement.getBoundingClientRect();
+
+    overlay.style.display = "block";
+    overlay.style.left = rect.left + "px";
+    overlay.style.top = rect.top + "px";
+    overlay.style.width = rect.width + "px";
+    overlay.style.height = rect.height + "px";
+
+    resizeHandle.style.display = "block";
+    resizeHandle.style.left = (rect.right - 8) + "px";
+    resizeHandle.style.top = (rect.bottom - 8) + "px";
+  }
+
+  function handlePointerMove(event) {
+    if (!activeOperation) return;
+
+    if (event.pointerId !== activeOperation.pointerId) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const operation = activeOperation;
+    const element = operation.element;
+    const container = operation.container;
+    const containerRect = container.getBoundingClientRect();
+
+    const dx = event.clientX - operation.startX;
+    const dy = event.clientY - operation.startY;
+
+    if (operation.type === "move") {
+      const rect = operation.startRect;
+
+      const minDx = containerRect.left - rect.left;
+      const maxDx = containerRect.right - rect.right;
+
+      const minDy = containerRect.top - rect.top;
+      const maxDy = containerRect.bottom - rect.bottom;
+
+      const boundedDx = Math.max(
+        minDx,
+        Math.min(maxDx, dx)
+      );
+
+      const boundedDy = Math.max(
+        minDy,
+        Math.min(maxDy, dy)
+      );
+
+      operation.settings.dx =
+        operation.startDx + boundedDx;
+
+      operation.settings.dy =
+        operation.startDy + boundedDy;
+
+      applySettings(element, operation.settings);
+    }
+
+    if (operation.type === "resize") {
+      const maxWidth = Math.max(
+        30,
+        containerRect.right - operation.startRect.left
+      );
+
+      const maxHeight = Math.max(
+        30,
+        containerRect.bottom - operation.startRect.top
+      );
+
+      const newWidth = Math.max(
+        30,
+        Math.min(maxWidth, operation.startWidth + dx)
+      );
+
+      const newHeight = Math.max(
+        30,
+        Math.min(maxHeight, operation.startHeight + dy)
+      );
+
+      const settings = getSettings(element, container);
+      if (!settings) return;
+
+      settings.width = newWidth + "px";
+      settings.height = newHeight + "px";
+      settings.boxSizing = "border-box";
+
+      applySettings(element, settings);
+    }
+
+    updateOverlay();
+  }
+
+  function finishOperation(event) {
+    if (!activeOperation) return;
+
+    if (event.pointerId !== activeOperation.pointerId) return;
+
+    activeOperation = null;
+    updateOverlay();
+  }
+
+  function saveSettings() {
+    const data = [];
+
+    elementSettings.forEach(settings => {
+      data.push(settings);
+    });
+
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(data)
+      );
+
+      console.log(
+        `تم حفظ إعدادات ${data.length} عنصر.`
+      );
+    } catch (error) {
+      console.error("تعذر حفظ إعدادات العناصر.", error);
+      alert("تعذر حفظ التعديلات في التخزين المحلي.");
+    }
+  }
+
+  function restoreSavedElements(containers) {
+    let saved = [];
+
+    try {
+      saved = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "[]"
+      );
+
+      if (!Array.isArray(saved)) saved = [];
+    } catch (error) {
+      console.error(
+        "تعذرت قراءة إعدادات العناصر المحفوظة.",
+        error
+      );
+      return;
+    }
+
+    saved.forEach(settings => {
+      const container = containers.find(
+        c => c.id === settings.containerId
+      );
+
+      if (!container || !Array.isArray(settings.path)) return;
+
+      const element = findElementByPath(
+        container,
+        settings.path
+      );
+
+      if (!element) return;
+
+      const key =
+        container.id + ":" + settings.path.join(".");
+
+      elementSettings.set(key, settings);
+      applySettings(element, settings);
+    });
+
+    console.log(
+      `تمت استعادة إعدادات ${saved.length} عنصر.`
+    );
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      () => initializeElementEditor(),
+      { once: true }
+    );
+  } else {
+    initializeElementEditor();
+  }
+})();
+</script>
+
 </body>
 </html>
