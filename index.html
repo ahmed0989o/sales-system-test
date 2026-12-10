@@ -19445,60 +19445,101 @@ if ("serviceWorker" in navigator) {
       });
     }
 
-    containers.forEach(container => {
-      const handle = container.querySelector(
-        ".sales-container-drag-handle"
-      );
+    
+containers.forEach(container => {
+  let dragging = false;
+  let activePointerId = null;
 
-      if (!handle) {
-        console.warn("لم يتم العثور على شريط سحب إحدى الحاويات.");
-        return;
-      }
+  let startX = 0;
+  let startY = 0;
+  let startTransform = "";
 
-      handle.addEventListener("pointerdown", event => {
-        event.stopImmediatePropagation();
+  container.addEventListener("pointerdown", event => {
+    if (!editMode || dragging) return;
 
-        if (!editMode) return;
-        if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (event.pointerType === "mouse" && event.button !== 0) {
+      return;
+    }
 
-        const rect = container.getBoundingClientRect();
+    const target = event.target instanceof Element
+      ? event.target
+      : null;
 
-        activeDrag = {
-          container,
-          handle,
-          pointerId: event.pointerId,
-          startX: event.clientX,
-          startY: event.clientY,
-          startTransform: container.style.transform || ""
-        };
+    if (!target) return;
 
-        handle.setPointerCapture(event.pointerId);
-        event.preventDefault();
-      }, true);
+    // استثناء العناصر التفاعلية ومناطق التمرير
+    const excluded = target.closest(`
+      button,
+      input,
+      select,
+      textarea,
+      a,
+      label,
+      table,
+      th,
+      td,
+      [contenteditable="true"],
+      [role="button"],
+      .sales-container-drag-handle,
+      #salesElementsSelectionOverlay,
+      #salesElementsResizeHandle
+    `);
 
-      handle.addEventListener("pointermove", event => {
-        if (!activeDrag ||
-            activeDrag.pointerId !== event.pointerId) return;
+    if (excluded) return;
 
-        const dx = event.clientX - activeDrag.startX;
-        const dy = event.clientY - activeDrag.startY;
+    // السماح بالسحب من المساحات الفارغة فقط
+    const isEmptyArea =
+      target === container ||
+      target.textContent.trim() === "";
 
-        const base = activeDrag.startTransform;
+    if (!isEmptyArea) return;
 
-        container.style.transform =
-          `${base ? base + " " : ""}translate(${dx}px, ${dy}px)`;
-      });
+    dragging = true;
+    activePointerId = event.pointerId;
 
-      function finishDrag(event) {
-        if (!activeDrag ||
-            activeDrag.pointerId !== event.pointerId) return;
+    startX = event.clientX;
+    startY = event.clientY;
+    startTransform = container.style.transform || "";
 
-        activeDrag = null;
-      }
+    activeDrag = {
+      container,
+      pointerId: event.pointerId
+    };
 
-      handle.addEventListener("pointerup", finishDrag);
-      handle.addEventListener("pointercancel", finishDrag);
-    });
+    container.setPointerCapture(event.pointerId);
+
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+
+  container.addEventListener("pointermove", event => {
+    if (!dragging || event.pointerId !== activePointerId) {
+      return;
+    }
+
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+
+    container.style.transform =
+      `${startTransform ? startTransform + " " : ""}translate(${dx}px, ${dy}px)`;
+  });
+
+  function finishDrag(event) {
+    if (!dragging || event.pointerId !== activePointerId) {
+      return;
+    }
+
+    dragging = false;
+    activePointerId = null;
+    activeDrag = null;
+
+    saveAll();
+  }
+
+  container.addEventListener("pointerup", finishDrag);
+  container.addEventListener("pointercancel", finishDrag);
+});
+
 
     button.addEventListener("click", () => {
       if (!editMode) {
