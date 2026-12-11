@@ -19276,17 +19276,25 @@ function enableSalesContainersCustomization() {
   
 <script>
 (() => {
-  const STORAGE_KEY = "salesInvoiceElementsLayout_v1";
-  const CONTAINER_IDS = [
-    "salesLayoutContainer1",
-    "salesLayoutContainer3"
-  ];
+  const STORAGE_KEY = "salesInvoiceElementsLayout_v2";
+const LEGACY_STORAGE_KEY = "salesInvoiceElementsLayout_v1";
 
-  let editMode = false;
-  let selectedElement = null;
-  let activeOperation = null;
+const CONTAINER_IDS = [
+  "salesLayoutContainer1",
+  "salesLayoutContainer3"
+];
 
-  const elementSettings = new Map();
+let editMode = false;
+let selectedElement = null;
+let activeOperation = null;
+
+let currentOrientation = matchMedia("(orientation: portrait)").matches
+  ? "portrait"
+  : "landscape";
+
+const elementSettings = new Map();
+const originalStyles = new WeakMap();
+const touchedElements = new Set();
 
   let overlay = null;
   let resizeHandle = null;
