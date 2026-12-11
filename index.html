@@ -19884,6 +19884,116 @@ function handlePointerMove(event) {
     }
     saved.forEach(settings => {
       const container = containers.find(
+  function saveSettings() {
+    let data = {
+      version: 2,
+      portrait: [],
+      landscape: []
+    };
+
+    try {
+      const existing = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "null"
+      );
+
+      if (existing && typeof existing === "object") {
+        data.portrait = Array.isArray(existing.portrait)
+          ? existing.portrait
+          : [];
+
+        data.landscape = Array.isArray(existing.landscape)
+          ? existing.landscape
+          : [];
+      }
+
+      elementSettings.forEach(settings => {
+        const orientation = settings.orientation;
+        if (!["portrait", "landscape"].includes(orientation)) return;
+
+        const list = data[orientation];
+        const key = settings.containerId + ":" + settings.path.join(".");
+
+        const index = list.findIndex(item =>
+          item.containerId + ":" + item.path.join(".") === key
+        );
+
+        const copy = { ...settings };
+
+        if (index >= 0) {
+          list[index] = copy;
+        } else {
+          list.push(copy);
+        }
+      });
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+      console.log(
+        "تم حفظ إعدادات الاتجاهين:",
+        {
+          portrait: data.portrait.length,
+          landscape: data.landscape.length
+        }
+      );
+
+    } catch (error) {
+      console.error("تعذر حفظ إعدادات العناصر.", error);
+      alert("تعذر حفظ التعديلات في التخزين المحلي.");
+    }
+  }
+
+  function restoreSavedElements(containers) {
+    let data;
+
+    try {
+      const current = localStorage.getItem(STORAGE_KEY);
+
+      if (current) {
+        data = JSON.parse(current);
+      } else {
+        const legacy = JSON.parse(
+          localStorage.getItem(LEGACY_STORAGE_KEY) || "[]"
+        );
+
+        data = {
+          version: 2,
+          portrait: Array.isArray(legacy)
+            ? legacy.map(item => ({
+                ...item,
+                orientation: "portrait"
+              }))
+            : [],
+          landscape: []
+        };
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+        console.log(
+          "تم نقل الإعدادات القديمة إلى الوضع العمودي:",
+          data.portrait.length
+        );
+      }
+
+      if (!data || typeof data !== "object") {
+        throw new Error("صيغة إعدادات الاتجاهات غير صحيحة.");
+      }
+
+      if (!Array.isArray(data.portrait)) data.portrait = [];
+      if (!Array.isArray(data.landscape)) data.landscape = [];
+
+    } catch (error) {
+      console.error("تعذرت قراءة إعدادات العناصر.", error);
+      return;
+    }
+
+    touchedElements.forEach(element => {
+      resetElementStyle(element);
+    });
+
+    const saved = data[currentOrientation];
+
+    saved.forEach(settings => {
+      const container = containers.find(
         c => c.id === settings.containerId
       );
 
@@ -19896,28 +20006,27 @@ function handlePointerMove(event) {
 
       if (!element) return;
 
-      const key =
-        container.id + ":" + settings.path.join(".");
+      rememberOriginalStyle(element);
 
-      elementSettings.set(key, settings);
-      applySettings(element, settings);
+      const key =
+        currentOrientation + ":" +
+        container.id + ":" +
+        settings.path.join(".");
+
+      if (!elementSettings.has(key)) {
+        elementSettings.set(key, {
+          ...settings,
+          orientation: currentOrientation
+        });
+      }
+
+      applySettings(element, elementSettings.get(key));
     });
 
     console.log(
-      `تمت استعادة إعدادات ${saved.length} عنصر.`
+      `تمت استعادة إعدادات ${currentOrientation}: ${saved.length} عنصر.`
     );
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      () => initializeElementEditor(),
-      { once: true }
-    );
-  } else {
-    initializeElementEditor();
-  }
-})();
 </script>
 
 </body>
