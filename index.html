@@ -19616,54 +19616,59 @@ function enableSalesContainersCustomization() {
     element.style.boxSizing = settings.boxSizing || "";
   }
 
-  function handleElementPointerDown(event, container) {
-    if (!editMode) return;
+function handleElementPointerDown(event, container) {
+  if (!editMode) return;
 
-    const target = event.target instanceof Element
-      ? event.target
-      : null;
+  const target = event.target instanceof Element
+    ? event.target
+    : null;
 
-    if (!target) return;
+  if (!target) return;
 
-    if (
-      target === container ||
-      target.closest(".sales-container-drag-handle") ||
-      target.closest("#salesElementsSelectionOverlay") ||
-      target.closest("#salesElementsResizeHandle")
-    ) {
-      return;
-    }
-
-    const element = target;
-
-    if (!container.contains(element)) return;
-
-    event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-
-    selectElement(element);
-
-    const settings = getSettings(element, container);
-    if (!settings) return;
-
-    const rect = element.getBoundingClientRect();
-
-    activeOperation = {
-      type: "move",
-      pointerId: event.pointerId,
-      element,
-      container,
-      settings,
-      startX: event.clientX,
-      startY: event.clientY,
-      startDx: settings.dx || 0,
-      startDy: settings.dy || 0,
-      startRect: rect
-    };
-
-    container.setPointerCapture(event.pointerId);
+  if (
+    target.closest("#salesElementsSelectionOverlay") ||
+    target.closest("#salesElementsResizeHandle") ||
+    target.closest(".sales-container-drag-handle")
+  ) {
+    return;
   }
+
+  // تحديد العنصر الفعلي بدلاً من غلاف المجموعة
+  const element = target.closest(
+    "input, select, button, label, .total"
+  );
+
+  if (!element || !container.contains(element)) return;
+
+  // تجاهل عناصر الخيارات داخل القوائم
+  if (element.tagName === "OPTION") return;
+
+  event.preventDefault();
+  event.stopPropagation();
+  event.stopImmediatePropagation();
+
+  selectElement(element);
+
+  const settings = getSettings(element, container);
+  if (!settings) return;
+
+  const rect = element.getBoundingClientRect();
+
+  activeOperation = {
+    type: "move",
+    pointerId: event.pointerId,
+    element,
+    container,
+    settings,
+    startX: event.clientX,
+    startY: event.clientY,
+    startDx: settings.dx || 0,
+    startDy: settings.dy || 0,
+    startRect: rect
+  };
+
+  container.setPointerCapture(event.pointerId);
+}
 
   function selectElement(element) {
     selectedElement = element;
