@@ -19691,84 +19691,67 @@ function enableSalesContainersCustomization() {
     resizeHandle.style.left = (rect.right - 8) + "px";
     resizeHandle.style.top = (rect.bottom - 8) + "px";
   }
+  
+function handlePointerMove(event) {
+  if (!activeOperation) return;
+  if (event.pointerId !== activeOperation.pointerId) return;
 
-  function handlePointerMove(event) {
-    if (!activeOperation) return;
+  event.preventDefault();
+  event.stopPropagation();
 
-    if (event.pointerId !== activeOperation.pointerId) return;
+  const operation = activeOperation;
+  const element = operation.element;
+  const container = operation.container;
+  const containerRect = container.getBoundingClientRect();
 
-    event.preventDefault();
-    event.stopPropagation();
+  const dx = event.clientX - operation.startX;
+  const dy = event.clientY - operation.startY;
 
-    const operation = activeOperation;
-    const element = operation.element;
-    const container = operation.container;
-    const containerRect = container.getBoundingClientRect();
+  if (operation.type === "move") {
+    const rect = operation.startRect;
 
-    const dx = event.clientX - operation.startX;
-    const dy = event.clientY - operation.startY;
+    const minDx = containerRect.left - rect.left;
+    const maxDx = containerRect.right - rect.right;
+    const minDy = containerRect.top - rect.top;
+    const maxDy = containerRect.bottom - rect.bottom;
 
-    if (operation.type === "move") {
-      const rect = operation.startRect;
+    const boundedDx = Math.max(minDx, Math.min(maxDx, dx));
+    const boundedDy = Math.max(minDy, Math.min(maxDy, dy));
 
-      const minDx = containerRect.left - rect.left;
-      const maxDx = containerRect.right - rect.right;
+    operation.settings.dx = operation.startDx + boundedDx;
+    operation.settings.dy = operation.startDy + boundedDy;
 
-      const minDy = containerRect.top - rect.top;
-      const maxDy = containerRect.bottom - rect.bottom;
-
-      const boundedDx = Math.max(
-        minDx,
-        Math.min(maxDx, dx)
-      );
-
-      const boundedDy = Math.max(
-        minDy,
-        Math.min(maxDy, dy)
-      );
-
-      operation.settings.dx =
-        operation.startDx + boundedDx;
-
-      operation.settings.dy =
-        operation.startDy + boundedDy;
-
-      applySettings(element, operation.settings);
-    }
-
-    if (operation.type === "resize") {
-      const maxWidth = Math.max(
-        30,
-        containerRect.right - operation.startRect.left
-      );
-
-      const maxHeight = Math.max(
-        30,
-        containerRect.bottom - operation.startRect.top
-      );
-
-      const newWidth = Math.max(
-        30,
-        Math.min(maxWidth, operation.startWidth + dx)
-      );
-
-      const newHeight = Math.max(
-        30,
-        Math.min(maxHeight, operation.startHeight + dy)
-      );
-
-      const settings = getSettings(element, container);
-      if (!settings) return;
-
-      settings.width = newWidth + "px";
-      settings.height = newHeight + "px";
-      settings.boxSizing = "border-box";
-
-      applySettings(element, settings);
-    }
-
-    updateOverlay();
+    applySettings(element, operation.settings);
   }
+
+  if (operation.type === "resize") {
+    const rect = operation.startRect;
+
+    const availableWidth = Math.max(30, containerRect.right - rect.left);
+    const availableHeight = Math.max(30, containerRect.bottom - rect.top);
+
+    const newWidth = Math.max(
+      30,
+      Math.min(availableWidth, operation.startWidth + dx)
+    );
+
+    const newHeight = Math.max(
+      30,
+      Math.min(availableHeight, operation.startHeight + dy)
+    );
+
+    const settings = getSettings(element, container);
+    if (!settings) return;
+
+    settings.width = newWidth + "px";
+    settings.height = newHeight + "px";
+    settings.boxSizing = "border-box";
+
+    applySettings(element, settings);
+  }
+
+  updateOverlay();
+}
 
   function finishOperation(event) {
     if (!activeOperation) return;
