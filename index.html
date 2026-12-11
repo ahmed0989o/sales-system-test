@@ -19373,7 +19373,38 @@ const touchedElements = new Set();
 
     window.addEventListener("scroll", updateOverlay, true);
     window.addEventListener("resize", updateOverlay);
+const orientationQuery = window.matchMedia("(orientation: portrait)");
 
+const handleOrientationChange = () => {
+  const nextOrientation = orientationQuery.matches
+    ? "portrait"
+    : "landscape";
+
+  if (nextOrientation === currentOrientation) {
+    updateOverlay();
+    return;
+  }
+
+  activeOperation = null;
+  currentOrientation = nextOrientation;
+  selectedElement = null;
+
+  overlay.style.display = "none";
+  resizeHandle.style.display = "none";
+
+  restoreSavedElements(containers);
+
+  console.log(
+    "تم التبديل إلى تخطيط الفاتورة:",
+    currentOrientation
+  );
+};
+
+if (orientationQuery.addEventListener) {
+  orientationQuery.addEventListener("change", handleOrientationChange);
+} else {
+  orientationQuery.addListener(handleOrientationChange);
+}
     window.salesElementsEditor = {
       save: saveSettings,
       restore: () => restoreSavedElements(containers),
