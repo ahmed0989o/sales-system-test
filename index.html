@@ -19861,60 +19861,7 @@ function handlePointerMove(event) {
       alert("تعذر حفظ التعديلات في التخزين المحلي.");
     }
   }
-
-  function restoreSavedElements(containers) {
-    let saved = [];
-
-    try {
-      saved = JSON.parse(
-        localStorage.getItem(STORAGE_KEY) || "[]"
-      );
-
-      if (!Array.isArray(saved)) saved = [];
-    } catch (error) {
-      console.error(
-        "تعذرت قراءة إعدادات العناصر المحفوظة.",
-        error
-      );
-      return;
-    }
-    const isTablet =
-      window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-
-    if (isTablet) {
-      let changed = false;
-
-      saved.forEach(settings => {
-        if (
-          settings.containerId !== "salesLayoutContainer1" ||
-          !Array.isArray(settings.path) ||
-          settings.path.length !== 2 ||
-          settings.path[0] !== 3
-        ) {
-          return;
-        }
-
-        const corrections = {
-          0: -13,
-          1: 0,
-          2: 0
-        };
-
-        if (Object.prototype.hasOwnProperty.call(
-          corrections,
-          settings.path[1]
-        )) {
-          settings.dx = corrections[settings.path[1]];
-          changed = true;
-        }
-      });
-
-      if (changed) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-      }
-    }
-    saved.forEach(settings => {
-      const container = containers.find(
+  
   function saveSettings() {
     let data = {
       version: 2,
