@@ -19860,13 +19860,24 @@ function handlePointerMove(event) {
 }
 
   function finishOperation(event) {
-    if (!activeOperation) return;
+  if (!activeOperation) return;
 
-    if (event.pointerId !== activeOperation.pointerId) return;
+  if (event.pointerId !== activeOperation.pointerId) return;
 
-    activeOperation = null;
-    updateOverlay();
+  if (pointerFrameId) {
+    cancelAnimationFrame(pointerFrameId);
+    pointerFrameId = 0;
   }
+
+  if (pendingPointerEvent) {
+    const latestEvent = pendingPointerEvent;
+    pendingPointerEvent = null;
+    handlePointerMove(latestEvent);
+  }
+
+  activeOperation = null;
+  updateOverlay();
+}
 
   function saveSettings() {
     const data = [];
