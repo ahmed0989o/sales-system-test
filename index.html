@@ -19298,11 +19298,7 @@ function enableSalesContainersCustomization() {
       document.getElementById(id)
     );
 
-    const oldButton = document.getElementById(
-      "salesLayoutEditButton"
-    );
-
-    if (!form || !oldButton || containers.some(c => !c)) {
+        if (!form || containers.some(c => !c)) {
       if (attempt < 40) {
         setTimeout(
           () => initializeElementEditor(attempt + 1),
@@ -19310,7 +19306,7 @@ function enableSalesContainersCustomization() {
         );
       } else {
         console.error(
-          "تعذر العثور على عناصر محرر الحاويات."
+          "تعذر العثور على عناصر محرر الفاتورة."
         );
       }
       return;
