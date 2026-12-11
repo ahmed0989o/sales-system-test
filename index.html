@@ -19587,22 +19587,54 @@ const touchedElements = new Set();
     return current;
   }
 
+    function rememberOriginalStyle(element) {
+    if (originalStyles.has(element)) return;
+
+    originalStyles.set(element, {
+      transform: element.style.transform,
+      width: element.style.width,
+      height: element.style.height,
+      boxSizing: element.style.boxSizing
+    });
+
+    touchedElements.add(element);
+  }
+
+  function resetElementStyle(element) {
+    rememberOriginalStyle(element);
+
+    const original = originalStyles.get(element);
+
+    element.style.transform = original.transform;
+    element.style.width = original.width;
+    element.style.height = original.height;
+    element.style.boxSizing = original.boxSizing;
+  }
+
   function getSettings(element, container) {
     const path = getElementPath(container, element);
     if (!path) return null;
 
-    const key = container.id + ":" + path.join(".");
+    rememberOriginalStyle(element);
+
+    const key =
+      currentOrientation + ":" +
+      container.id + ":" +
+      path.join(".");
 
     if (!elementSettings.has(key)) {
+      const original = originalStyles.get(element);
+
       elementSettings.set(key, {
+        orientation: currentOrientation,
         containerId: container.id,
         path,
         dx: 0,
         dy: 0,
-        width: element.style.width,
-        height: element.style.height,
-        boxSizing: element.style.boxSizing,
-        baseTransform: element.style.transform || ""
+        width: original.width,
+        height: original.height,
+        boxSizing: original.boxSizing,
+        baseTransform: original.transform
       });
     }
 
@@ -19610,6 +19642,8 @@ const touchedElements = new Set();
   }
 
   function applySettings(element, settings) {
+    rememberOriginalStyle(element);
+
     const dx = settings.dx || 0;
     const dy = settings.dy || 0;
     const base = settings.baseTransform || "";
