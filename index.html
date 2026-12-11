@@ -20054,10 +20054,21 @@ function handlePointerMove(event) {
       applySettings(element, elementSettings.get(key));
     });
 
-    console.log(
+        console.log(
       `تمت استعادة إعدادات ${currentOrientation}: ${saved.length} عنصر.`
     );
   }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      () => initializeElementEditor(),
+      { once: true }
+    );
+  } else {
+    initializeElementEditor();
+  }
+})();
 </script>
 
 </body>
