@@ -19287,7 +19287,8 @@ const CONTAINER_IDS = [
 let editMode = false;
 let selectedElement = null;
 let activeOperation = null;
-
+let pendingPointerEvent = null;
+let pointerFrameId = 0;
 let currentOrientation = matchMedia("(orientation: portrait)").matches
   ? "portrait"
   : "landscape";
