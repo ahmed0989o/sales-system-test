@@ -19355,10 +19355,37 @@ const touchedElements = new Set();
     });
 
     document.addEventListener(
-      "pointermove",
-      handlePointerMove,
-      true
-    );
+  "pointermove",
+  event => {
+    if (!activeOperation) return;
+    if (event.pointerId !== activeOperation.pointerId) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    pendingPointerEvent = {
+      pointerId: event.pointerId,
+      clientX: event.clientX,
+      clientY: event.clientY,
+      preventDefault() {},
+      stopPropagation() {}
+    };
+
+    if (!pointerFrameId) {
+      pointerFrameId = requestAnimationFrame(() => {
+        pointerFrameId = 0;
+
+        const latestEvent = pendingPointerEvent;
+        pendingPointerEvent = null;
+
+        if (latestEvent) {
+          handlePointerMove(latestEvent);
+        }
+      });
+    }
+  },
+  true
+);
 
     document.addEventListener(
       "pointerup",
