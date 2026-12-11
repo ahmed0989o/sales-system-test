@@ -19314,7 +19314,7 @@ function enableSalesContainersCustomization() {
 
     if (window.salesElementsEditor) return;
 
-    createEditorButton(oldButton);
+    createEditorButton();
     createSelectionOverlay();
     restoreSavedElements(containers);
     const scrollbarStyle = document.createElement("style");
