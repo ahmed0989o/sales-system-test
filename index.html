@@ -19376,14 +19376,12 @@ function enableSalesContainersCustomization() {
     console.log("تم تشغيل محرر عناصر الحاويات.");
   }
 
-  function createEditorButton(oldButton) {
-  const titleBar = document.getElementById("salesPanelTitle")
-    ?.parentElement;
+  function createEditorButton() {
+  const titleBar = document.getElementById("salesPanelTitle");
 
   if (!titleBar) return;
 
   const buttonsContainer = document.createElement("div");
-
   buttonsContainer.id = "salesInvoiceToolbarButtons";
 
   Object.assign(buttonsContainer.style, {
@@ -19395,18 +19393,7 @@ function enableSalesContainersCustomization() {
     flexShrink: "0"
   });
 
-  // الزر الأصفر: تخصيص الحاويات
-  oldButton.remove();
-
-  Object.assign(oldButton.style, {
-  margin: "0",
-  width: "28px",
-  height: "28px",
-  fontSize: "17px",
-  flexShrink: "0"
-});
-
-  // الزر البنفسجي: تخصيص عناصر الحاويات
+  // زر تخصيص عناصر الحاويات
   editorButton = document.createElement("button");
 
   editorButton.id = "salesElementsEditButton";
@@ -19415,31 +19402,29 @@ function enableSalesContainersCustomization() {
   editorButton.title = "تخصيص عناصر الحاويات";
 
   Object.assign(editorButton.style, {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  margin: "0",
-  padding: "0",
-  background: "#7c3aed",
-  color: "#fff",
-  border: "0",
-  borderRadius: "6px",
-  fontSize: "17px",
-  fontWeight: "bold",
-  cursor: "pointer",
-  direction: "rtl",
-  width: "28px",
-  height: "28px",
-  position: "relative",
-  zIndex: "5",
-  flexShrink: "0"
-});
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    margin: "0",
+    padding: "0",
+    background: "#7c3aed",
+    color: "#fff",
+    border: "0",
+    borderRadius: "6px",
+    fontSize: "17px",
+    fontWeight: "bold",
+    cursor: "pointer",
+    direction: "rtl",
+    width: "28px",
+    height: "28px",
+    position: "relative",
+    zIndex: "5",
+    flexShrink: "0"
+  });
 
-  buttonsContainer.appendChild(oldButton);
   buttonsContainer.appendChild(editorButton);
 
-  document.getElementById("salesPanelTitle")
-  .insertAdjacentElement("afterend", buttonsContainer);
+  titleBar.insertAdjacentElement("afterend", buttonsContainer);
 
   editorButton.addEventListener("click", () => {
     if (!editMode) {
@@ -19447,7 +19432,6 @@ function enableSalesContainersCustomization() {
     } else {
       saveSettings();
       stopEditing();
-
       console.log("تم حفظ مواقع وأحجام العناصر.");
     }
   });
