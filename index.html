@@ -19708,9 +19708,9 @@ if (orientationQuery.addEventListener) {
     const base = settings.baseTransform || "";
 
     element.style.transform =
-      dx || dy
-        ? `translate(${dx}px, ${dy}px) ${base}`.trim()
-        : base;
+  dx || dy
+    ? `translate3d(${dx}px, ${dy}px, 0) ${base}`.trim()
+    : base;
 
     element.style.width = settings.width || "";
     element.style.height = settings.height || "";
