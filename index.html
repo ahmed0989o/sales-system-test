@@ -19510,12 +19510,45 @@ function restoreSavedElements() {
 
     elementSettings.set(key, settings);
     applySettings(element, settings);
+
+    const bounds = container.getBoundingClientRect();
+    const rect = element.getBoundingClientRect();
+
+    let correctionX = 0;
+    let correctionY = 0;
+
+    if (rect.width <= bounds.width) {
+      if (rect.left < bounds.left) {
+        correctionX = bounds.left - rect.left;
+      } else if (rect.right > bounds.right) {
+        correctionX = bounds.right - rect.right;
+      }
+    } else {
+      correctionX = bounds.left - rect.left;
+    }
+
+    if (rect.height <= bounds.height) {
+      if (rect.top < bounds.top) {
+        correctionY = bounds.top - rect.top;
+      } else if (rect.bottom > bounds.bottom) {
+        correctionY = bounds.bottom - rect.bottom;
+      }
+    } else {
+      correctionY = bounds.top - rect.top;
+    }
+
+    if (correctionX || correctionY) {
+      settings.dx = (Number(settings.dx) || 0) + correctionX;
+      settings.dy = (Number(settings.dy) || 0) + correctionY;
+
+      applySettings(element, settings);
+    }
   });
 
   updateOverlay();
 
   console.log(
-    "تمت استعادة تخطيط فاتورة المبيعات:",
+    "تمت استعادة التخطيط وتصحيح حدود العناصر:",
     currentOrientation
   );
 }
