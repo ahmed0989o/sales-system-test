@@ -19748,7 +19748,7 @@ function handleElementPointerDown(event, container) {
   target.closest("img, span, p");
 
   if (!element || !container.contains(element)) return;
-
+element.style.touchAction = "none";
   // تجاهل عناصر الخيارات داخل القوائم
   if (element.tagName === "OPTION") return;
 
