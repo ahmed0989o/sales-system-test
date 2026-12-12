@@ -19838,7 +19838,7 @@ function handleElementPointerDown(event, container) {
     : null;
 
   if (!target) return;
-  
+
   if (
     target.closest("#salesElementsSelectionOverlay") ||
     target.closest("#salesElementsResizeHandle")
@@ -19846,17 +19846,17 @@ function handleElementPointerDown(event, container) {
     return;
   }
 
-  // الأولوية للزر وحقل الإدخال نفسه، وليس النص أو الأيقونة داخله.
   const element =
     target.closest(INTERACTIVE_SELECTOR) ||
     target.closest(TEXT_SELECTOR);
 
   if (!element || !container.contains(element)) return;
-
   if (element.tagName === "OPTION") return;
 
   const settings = getSettings(element, container);
   if (!settings) return;
+
+  event.preventDefault();
 
   selectElement(element);
 
