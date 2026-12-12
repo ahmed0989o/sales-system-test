@@ -19549,15 +19549,6 @@ function restoreSavedElements() {
     const element = findElementByPath(container, saved.path);
 if (!element) return;
 
-// استثناء قائمة نوع سعر البيع من استعادة التخطيط القديم
-if (
-  element.id === "salePriceType" ||
-  element.classList?.contains("sales-price-type-control") ||
-  element.closest?.(".sales-price-type-control")
-) {
-  return;
-}
-
 rememberOriginal(element);
 
     const key = settingsKey(container, saved.path);
