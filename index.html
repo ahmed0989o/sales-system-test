@@ -19482,6 +19482,8 @@ function isIndividualSalesElement(element) {
   return !element.closest(INTERACTIVE_SELECTOR);
 }
 function getSettings(element, container) {
+  if (!isIndividualSalesElement(element)) return null;
+
   const path = getElementPath(container, element);
   if (!path) return null;
 
