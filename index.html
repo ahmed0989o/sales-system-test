@@ -1173,21 +1173,19 @@ hr{margin-top:28px}
     </div>
   </div>
 
-  <!-- العمود الثاني: الهاتف والباركود -->
+  <!-- العمود الثاني: هاتف وباركود -->
   <div style="min-width:0;">
-    <label for="invoiceCustomerPhone" style="display:block;text-align:center;margin-bottom:5px;">
-      📱 رقم الهاتف
-    </label>
     <input
       id="invoiceCustomerPhone"
       type="tel"
-      placeholder=""
+      placeholder="هاتف"
       autocomplete="tel"
       inputmode="numeric"
       maxlength="11"
       oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,11)"
       style="width:130px;height:35px;box-sizing:border-box;text-align:center;"
     >
+
 
     <label for="barcodeInput" style="display:block;text-align:center;margin-top:8px;">
       ▥ الباركود
