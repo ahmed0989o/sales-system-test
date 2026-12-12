@@ -19736,8 +19736,8 @@ function handleElementPointerDown(event, container) {
 
   // تحديد العنصر الفعلي بدلاً من غلاف المجموعة
   const element = target.closest(
-    "input, select, button, label, .total"
-  );
+  "input, select, button, label, .total, img, span, p"
+);
 
   if (!element || !container.contains(element)) return;
 
