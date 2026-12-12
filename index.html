@@ -19850,11 +19850,29 @@ function handleElementPointerDown(event, container) {
     return;
   }
 
-  const element =
-    target.closest(INTERACTIVE_SELECTOR) ||
-    target.closest(TEXT_SELECTOR);
+  // تحديد العنصر القابل للتحريك
+  const element = target.closest(`
+    input,
+    select,
+    textarea,
+    button,
+    label,
+    .total,
+    img,
+    span,
+    p,
+    a,
+    strong,
+    small,
+    .invoice-number-box,
+    .cash-customer,
+    .cash-customer-button,
+    .customer-search-wrapper,
+    .barcode-input-wrapper
+  `);
 
   if (!element || !container.contains(element)) return;
+
   if (element.tagName === "OPTION") return;
 
   const settings = getSettings(element, container);
