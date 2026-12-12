@@ -19713,9 +19713,15 @@ if (orientationQuery.addEventListener) {
     ? `translate3d(${dx}px, ${dy}px, 0) ${base}`.trim()
     : base;
 
-    element.style.width = settings.width || "";
-    element.style.height = settings.height || "";
-    element.style.boxSizing = settings.boxSizing || "";
+    if (element.style.width !== (settings.width || "")) {
+  element.style.width = settings.width || "";
+}
+if (element.style.height !== (settings.height || "")) {
+  element.style.height = settings.height || "";
+}
+if (element.style.boxSizing !== (settings.boxSizing || "")) {
+  element.style.boxSizing = settings.boxSizing || "";
+}
   }
 
 function handleElementPointerDown(event, container) {
