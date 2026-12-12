@@ -19647,6 +19647,24 @@ function createEditorButton() {
     flexShrink: "0"
   });
 
+  // زر تخصيص الحاويات الأصفر
+  const containerButton = document.createElement("button");
+  containerButton.type = "button";
+  containerButton.textContent = "🗂️";
+  containerButton.title = "تخصيص عناصر الفاتورة";
+  Object.assign(containerButton.style, {
+    width: "28px",
+    height: "28px",
+    padding: "0",
+    background: "#facc15",
+    color: "#000",
+    border: "0",
+    borderRadius: "6px",
+    fontSize: "17px",
+    cursor: "pointer"
+  });
+
+  // زر محرر العناصر البنفسجي
   editorButton = document.createElement("button");
   editorButton.id = "salesElementsEditButton";
   editorButton.type = "button";
@@ -19654,22 +19672,18 @@ function createEditorButton() {
   editorButton.title = "تخصيص عناصر الفاتورة";
 
   Object.assign(editorButton.style, {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
     width: "28px",
     height: "28px",
     padding: "0",
-    margin: "0",
     background: "#7c3aed",
     color: "#fff",
     border: "0",
     borderRadius: "6px",
     fontSize: "17px",
-    cursor: "pointer",
-    flexShrink: "0"
+    cursor: "pointer"
   });
 
+  buttonsContainer.appendChild(containerButton);
   buttonsContainer.appendChild(editorButton);
   titleBar.insertAdjacentElement("afterend", buttonsContainer);
 
