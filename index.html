@@ -19701,7 +19701,8 @@ if (orientationQuery.addEventListener) {
   }
 
   function applySettings(element, settings) {
-    rememberOriginalStyle(element);
+  rememberOriginalStyle(element);
+  element.style.willChange = "transform";
 
     const dx = settings.dx || 0;
     const dy = settings.dy || 0;
