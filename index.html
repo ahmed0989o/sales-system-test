@@ -19808,7 +19808,7 @@ function handlePointerMove(event) {
   const operation = activeOperation;
   const element = operation.element;
   const container = operation.container;
-  const containerRect = container.getBoundingClientRect();
+  const containerRect = operation.containerRect;
 
   const dx = event.clientX - operation.startX;
   const dy = event.clientY - operation.startY;
