@@ -19921,24 +19921,47 @@ function processPointerMove(event) {
   const bounds = operation.container.getBoundingClientRect();
 
   if (operation.type === "move") {
-    const minDx = bounds.left - rect.left;
-    const maxDx = bounds.right - rect.right;
-    const minDy = bounds.top - rect.top;
-    const maxDy = bounds.bottom - rect.bottom;
+    const maxLeft = Math.max(
+      bounds.left,
+      bounds.right - rect.width
+    );
 
-    const limitedDx = Math.min(maxDx, Math.max(minDx, dx));
-    const limitedDy = Math.min(maxDy, Math.max(minDy, dy));
+    const maxTop = Math.max(
+      bounds.top,
+      bounds.bottom - rect.height
+    );
 
-    operation.settings.dx = operation.startDx + limitedDx;
-    operation.settings.dy = operation.startDy + limitedDy;
+    const nextLeft = Math.min(
+      maxLeft,
+      Math.max(bounds.left, rect.left + dx)
+    );
+
+    const nextTop = Math.min(
+      maxTop,
+      Math.max(bounds.top, rect.top + dy)
+    );
+
+    operation.settings.dx =
+      operation.startDx + nextLeft - rect.left;
+
+    operation.settings.dy =
+      operation.startDy + nextTop - rect.top;
 
     applySettings(operation.element, operation.settings);
+
   } else {
     const settings = operation.settings;
     if (!settings) return;
 
-    const availableWidth = Math.max(0, bounds.right - rect.left);
-    const availableHeight = Math.max(0, bounds.bottom - rect.top);
+    const availableWidth = Math.max(
+      0,
+      bounds.right - rect.left
+    );
+
+    const availableHeight = Math.max(
+      0,
+      bounds.bottom - rect.top
+    );
 
     settings.width = Math.min(
       availableWidth,
