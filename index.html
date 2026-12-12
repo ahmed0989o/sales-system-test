@@ -19811,7 +19811,7 @@ function processPointerMove(event) {
   event.preventDefault();
 
   const rect = operation.startRect;
-  const bounds = operation.containerRect;
+  const bounds = operation.container.getBoundingClientRect();
 
   if (operation.type === "move") {
     const minDx = bounds.left - rect.left;
@@ -19819,8 +19819,8 @@ function processPointerMove(event) {
     const minDy = bounds.top - rect.top;
     const maxDy = bounds.bottom - rect.bottom;
 
-    const limitedDx = Math.max(minDx, Math.min(maxDx, dx));
-    const limitedDy = Math.max(minDy, Math.min(maxDy, dy));
+    const limitedDx = Math.min(maxDx, Math.max(minDx, dx));
+    const limitedDy = Math.min(maxDy, Math.max(minDy, dy));
 
     operation.settings.dx = operation.startDx + limitedDx;
     operation.settings.dy = operation.startDy + limitedDy;
@@ -19830,17 +19830,17 @@ function processPointerMove(event) {
     const settings = operation.settings;
     if (!settings) return;
 
-    const maxWidth = Math.max(30, bounds.right - rect.left);
-    const maxHeight = Math.max(30, bounds.bottom - rect.top);
+    const availableWidth = Math.max(0, bounds.right - rect.left);
+    const availableHeight = Math.max(0, bounds.bottom - rect.top);
 
-    settings.width = Math.max(
-      30,
-      Math.min(maxWidth, operation.startWidth + dx)
+    settings.width = Math.min(
+      availableWidth,
+      Math.max(0, operation.startWidth + dx)
     ) + "px";
 
-    settings.height = Math.max(
-      30,
-      Math.min(maxHeight, operation.startHeight + dy)
+    settings.height = Math.min(
+      availableHeight,
+      Math.max(0, operation.startHeight + dy)
     ) + "px";
 
     settings.boxSizing = "border-box";
