@@ -19850,29 +19850,23 @@ function handleElementPointerDown(event, container) {
     return;
   }
 
-  // تحديد العنصر القابل للتحريك
-  const element = target.closest(`
-    input,
-    select,
-    textarea,
-    button,
-    label,
-    .total,
-    img,
-    span,
-    p,
-    a,
-    strong,
-    small,
-    .invoice-number-box,
-    .cash-customer,
-    .cash-customer-button,
-    .customer-search-wrapper,
-    .barcode-input-wrapper
-  `);
+  // اختيار العنصر نفسه فقط، دون اختيار الحاوية الأب.
+  const element = target.closest([
+    "#invoiceCustomerPhone",
+    "#barcodeInput",
+    "#invoiceNumber",
+    'label[for="invoiceNumber"]',
+    "#cameraBarcodeButton",
+    "#cashCustomerButton",
+    "#customerSearchInput",
+    "#showCustomerDetailsButton",
+    "#salePriceType",
+    "#holdInvoiceButton",
+    ...INTERACTIVE_SELECTOR.split(","),
+    ...TEXT_SELECTOR.split(",")
+  ].join(","));
 
   if (!element || !container.contains(element)) return;
-
   if (element.tagName === "OPTION") return;
 
   const settings = getSettings(element, container);
