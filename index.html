@@ -19860,24 +19860,18 @@ function handleElementPointerDown(event, container) {
     return;
   }
 
-  // اختيار العنصر نفسه فقط، دون اختيار الحاوية الأب.
-  const element = target.closest([
-    "#invoiceCustomerPhone",
-    "#barcodeInput",
-    "#invoiceNumber",
-    'label[for="invoiceNumber"]',
-    "#cameraBarcodeButton",
-    "#cashCustomerButton",
-    "#customerSearchInput",
-    "#showCustomerDetailsButton",
-    "#salePriceType",
-    "#holdInvoiceButton",
-    ...INTERACTIVE_SELECTOR.split(","),
-    ...TEXT_SELECTOR.split(",")
-  ].join(","));
+  const element =
+    target.closest(INTERACTIVE_SELECTOR) ||
+    target.closest(TEXT_SELECTOR);
 
-  if (!element || !container.contains(element)) return;
-  if (element.tagName === "OPTION") return;
+  if (
+    !element ||
+    !container.contains(element) ||
+    !isIndividualSalesElement(element) ||
+    element.tagName === "OPTION"
+  ) {
+    return;
+  }
 
   const settings = getSettings(element, container);
   if (!settings) return;
@@ -19896,7 +19890,6 @@ function handleElementPointerDown(event, container) {
     pointerId: event.pointerId,
     element,
     container,
-    containerRect: container.getBoundingClientRect(),
     settings,
     startX: event.clientX,
     startY: event.clientY,
