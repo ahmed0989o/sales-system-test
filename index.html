@@ -19554,6 +19554,7 @@ if (orientationQuery.addEventListener) {
           pointerId: event.pointerId,
           element: selectedElement,
           container,
+            containerRect: container.getBoundingClientRect(),
           startX: event.clientX,
           startY: event.clientY,
           startWidth: rect.width,
