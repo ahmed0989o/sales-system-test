@@ -19861,6 +19861,11 @@ function handleElementPointerDown(event, container) {
   if (!settings) return;
 
   event.preventDefault();
+  event.stopPropagation();
+
+  try {
+    element.setPointerCapture(event.pointerId);
+  } catch (error) {}
 
   selectElement(element);
 
