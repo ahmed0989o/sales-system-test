@@ -19989,11 +19989,14 @@ function handleDocumentPointerMove(event) {
     return;
   }
 
+  event.preventDefault();
+  event.stopPropagation();
+
   pendingPointerEvent = {
     pointerId: event.pointerId,
     clientX: event.clientX,
     clientY: event.clientY,
-    preventDefault: () => event.preventDefault()
+    preventDefault: () => {}
   };
 
   if (!pointerFrameId) {
@@ -20005,11 +20008,6 @@ function handleDocumentPointerMove(event) {
 
       if (latest) processPointerMove(latest);
     });
-  }
-
-  if (activeOperation.dragged) {
-    event.preventDefault();
-    event.stopPropagation();
   }
 }
 
