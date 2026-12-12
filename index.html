@@ -7683,7 +7683,11 @@ let barcodeDetector = null;
 async function startBarcodeCamera() {
   const video = $("barcodeVideo");
   const area = $("barcodeCameraArea");
-  const status = $("barcodeStatus");
+  const status = $("barcodeStatus") || {
+  set textContent(value) {
+    console.log("حالة الكاميرا:", value);
+  }
+};
 
   if (!navigator.mediaDevices?.getUserMedia) {
     status.textContent =
