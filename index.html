@@ -19748,12 +19748,16 @@ function createOverlay() {
 function startEditing() {
   editMode = true;
 
+  touchStyle?.remove();
+
   touchStyle = document.createElement("style");
   touchStyle.id = "salesElementsTouchEditingStyle";
 
   touchStyle.textContent = `
     #salesLayoutContainer1,
-    #salesLayoutContainer3 {
+    #salesLayoutContainer3,
+    #salesLayoutContainer1 *,
+    #salesLayoutContainer3 * {
       touch-action: none !important;
     }
   `;
