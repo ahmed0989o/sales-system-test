@@ -887,8 +887,10 @@ hr{margin-top:28px}
   #salesLayoutContainer1 #cameraBarcodeButton,
 #salesLayoutContainer1 #invoiceCustomerPhone,
 #salesLayoutContainer1 #barcodeInput {
-  touch-action: manipulation !important;
+  touch-action: none !important;
   pointer-events: auto !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
 }
 </style>
 <link rel="manifest" href="manifest.json">
