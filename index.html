@@ -19760,6 +19760,7 @@ function handleElementPointerDown(event, container) {
     pointerId: event.pointerId,
     element,
     container,
+    containerRect: container.getBoundingClientRect(),
     settings,
     startX: event.clientX,
     startY: event.clientY,
