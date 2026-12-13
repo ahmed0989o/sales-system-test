@@ -1211,8 +1211,11 @@ hr{margin-top:28px}
     </div>
   </div>
 
-  <!-- العمود الثاني: هاتف وباركود -->
-  <div style="min-width:0;">
+<!-- العمود الثاني: هاتف وباركود -->
+<div style="min-width:0;">
+
+  <div id="invoiceCustomerPhoneWrapper"
+       style="width:130px;height:35px;">
     <input
       id="invoiceCustomerPhone"
       type="tel"
@@ -1221,18 +1224,20 @@ hr{margin-top:28px}
       inputmode="numeric"
       maxlength="11"
       oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,11)"
-      style="width:130px;height:35px;box-sizing:border-box;text-align:center;"
-    >
-    
-    <input
-      id="barcodeInput"
-      type="text"
-      placeholder="باركود"
-      autocomplete="off"
-      inputmode="none"
-      style="width:100%;box-sizing:border-box;text-align:center;font-size:11px;"
+      style="width:100%;height:100%;box-sizing:border-box;text-align:center;"
     >
   </div>
+
+  <input
+    id="barcodeInput"
+    type="text"
+    placeholder="باركود"
+    autocomplete="off"
+    inputmode="none"
+    style="width:100%;box-sizing:border-box;text-align:center;font-size:11px;"
+  >
+
+</div>
 
 
 <!-- رقم الفاتورة: مستقل في أقصى اليسار -->
