@@ -19579,16 +19579,16 @@ function applySettings(element, settings) {
   const height = settings.height || "";
   const boxSizing = settings.boxSizing || "";
 
-  if (element.style.width !== width) {
-    element.style.width = width;
+  if (width) {
+    element.style.setProperty("width", width, "important");
   }
 
-  if (element.style.height !== height) {
-    element.style.height = height;
+  if (height) {
+    element.style.setProperty("height", height, "important");
   }
 
-  if (element.style.boxSizing !== boxSizing) {
-    element.style.boxSizing = boxSizing;
+  if (boxSizing) {
+    element.style.setProperty("box-sizing", boxSizing, "important");
   }
 }
 
