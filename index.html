@@ -19474,8 +19474,12 @@ function findElementByPath(container, path) {
   return current;
 }
 
-function settingsKey(container, path) {
-  return currentOrientation + ":" + container.id + ":" + path.join(".");
+function settingsKey(container, element, path) {
+  const identity = element && element.id
+    ? "id:" + element.id
+    : "path:" + (Array.isArray(path) ? path.join(".") : "");
+
+  return currentOrientation + ":" + container.id + ":" + identity;
 }
 
 function isIndividualSalesElement(element) {
