@@ -20249,7 +20249,9 @@ function initializeElementEditor(attempt = 0) {
   } else {
     orientationQuery.addListener(handleOrientationChange);
   }
-
+window.addEventListener("pagehide", () => {
+  saveSettings();
+});
   window.salesElementsEditor = {
     save: saveSettings,
     restore: restoreSavedElements,
