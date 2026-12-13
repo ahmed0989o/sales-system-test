@@ -19820,7 +19820,11 @@ function createOverlay() {
 
 event.preventDefault();
 event.stopPropagation();
-
+try {
+  resizeHandle.setPointerCapture(event.pointerId);
+} catch (error) {
+  console.warn("تعذر تثبيت حركة تغيير الحجم:", error);
+}
 const rect = selectedElement.getBoundingClientRect();
     const containerRect = container.getBoundingClientRect();
 
