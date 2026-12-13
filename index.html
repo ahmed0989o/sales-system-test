@@ -19988,12 +19988,6 @@ function handleElementPointerDown(event, container) {
     startRect: element.getBoundingClientRect(),
     dragged: false
   };
-
-  try {
-    container.setPointerCapture(event.pointerId);
-  } catch (error) {
-    console.warn("تعذر تثبيت التقاط حركة السحب:", error);
-  }
 }
   
 function processPointerMove(event) {
