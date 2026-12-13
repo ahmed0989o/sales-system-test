@@ -19593,17 +19593,33 @@ function restoreSavedElements() {
       item => item.id === saved.containerId
     );
 
-    if (!container || !Array.isArray(saved.path)) return;
+    if (!container) return;
 
-    const element = findElementByPath(container, saved.path);
-if (!element) return;
+    let element = saved.elementId
+      ? document.getElementById(saved.elementId)
+      : null;
 
-rememberOriginal(element);
+    // دعم التخطيطات القديمة المحفوظة بالمسار
+    if (!element && Array.isArray(saved.path)) {
+      element = findElementByPath(container, saved.path);
+    }
 
-    const key = settingsKey(container, saved.path);
+    if (
+      !element ||
+      !container.contains(element) ||
+      !isIndividualSalesElement(element)
+    ) {
+      return;
+    }
+
+    rememberOriginal(element);
+
+    const key = settingsKey(container, element, saved.path);
 
     const settings = {
       ...saved,
+      elementId: element.id || null,
+      path: getElementPath(container, element),
       orientation: currentOrientation
     };
 
@@ -19645,11 +19661,6 @@ rememberOriginal(element);
   });
 
   updateOverlay();
-
-  console.log(
-    "تمت استعادة التخطيط وتصحيح حدود العناصر:",
-    currentOrientation
-  );
 }
 
 function saveSettings() {
