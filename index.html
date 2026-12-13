@@ -950,6 +950,63 @@ hr{margin-top:28px}
 #paymentMethod option {
   text-align: center !important;
 }
+  /* قائمة الدفع المخصصة */
+.payment-method-custom {
+  position: relative;
+  width: 100%;
+  z-index: 1000;
+}
+
+.payment-method-trigger {
+  width: 100%;
+  min-height: 38px;
+  background: white;
+  border: 2px solid #000;
+  border-radius: 5px;
+  color: #000;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+}
+
+.payment-method-menu {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 0;
+  width: 100%;
+  background: white;
+  border: 2px solid #000;
+  border-radius: 7px;
+  z-index: 2147483000;
+  box-shadow: 0 4px 12px #0003;
+}
+
+.payment-method-custom.open .payment-method-menu {
+  display: block;
+}
+
+.payment-method-option {
+  display: block;
+  width: 100%;
+  padding: 10px 5px;
+  border: 0;
+  background: white;
+  color: #000;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+}
+
+.payment-method-option + .payment-method-option {
+  border-top: 1px solid #ddd;
+}
+
+.payment-method-option:active {
+  background: #dceaff;
+}
 </style>
 <link rel="manifest" href="manifest.json">
 </head>
