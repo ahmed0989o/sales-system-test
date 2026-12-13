@@ -1430,13 +1430,27 @@ hr{margin-top:28px}
 
 <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:start;text-align:center;direction:rtl;">
 
-  <div>
-<select id="paymentMethod">
-  <option value="نقدي" selected>نقدي</option>
-  <option value="آجل">آجل</option>
-  <option value="واصل جزئي">واصل جزئي</option>
-</select>
+  <div class="payment-method-custom" id="paymentMethodCustom">
+
+  <select id="paymentMethod" style="display:none !important;">
+    <option value="نقدي" selected>نقدي</option>
+    <option value="آجل">آجل</option>
+    <option value="واصل جزئي">واصل جزئي</option>
+  </select>
+
+  <button type="button"
+          class="payment-method-trigger"
+          id="paymentMethodTrigger">
+    نقدي
+  </button>
+
+  <div class="payment-method-menu">
+    <button type="button" class="payment-method-option" data-value="نقدي">نقدي</button>
+    <button type="button" class="payment-method-option" data-value="آجل">آجل</button>
+    <button type="button" class="payment-method-option" data-value="واصل جزئي">واصل جزئي</button>
   </div>
+
+</div>
 
   <div>
     <button id="saveSaleButton" type="button" onclick="saveSale()" style="width:100%;padding:8px 2px;font-size:12px;">
