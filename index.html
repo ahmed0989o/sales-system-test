@@ -19669,9 +19669,28 @@ function saveSettings() {
   const updated = [];
 
   elementSettings.forEach(settings => {
-    if (settings.orientation === orientation) {
-      updated.push({ ...settings });
+    if (settings.orientation !== orientation) return;
+
+    const container = document.getElementById(settings.containerId);
+    if (!container) return;
+
+    const element = settings.elementId
+      ? document.getElementById(settings.elementId)
+      : null;
+
+    if (
+      !element ||
+      !container.contains(element) ||
+      !isIndividualSalesElement(element)
+    ) {
+      return;
     }
+
+    updated.push({
+      ...settings,
+      elementId: element.id,
+      path: getElementPath(container, element)
+    });
   });
 
   data[orientation] = updated;
