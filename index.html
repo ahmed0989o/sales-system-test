@@ -19834,16 +19834,30 @@ function updateOverlay() {
 
   const rect = selectedElement.getBoundingClientRect();
 
-  overlay.style.display = "block";
-  overlay.style.transform =
-    `translate3d(${rect.left}px, ${rect.top}px, 0)`;
+  Object.assign(overlay.style, {
+    display: "block",
+    position: "fixed",
+    left: rect.left + "px",
+    top: rect.top + "px",
+    width: rect.width + "px",
+    height: rect.height + "px",
+    transform: "none"
+  });
 
-  overlay.style.width = rect.width + "px";
-  overlay.style.height = rect.height + "px";
-
-  resizeHandle.style.display = "block";
-  resizeHandle.style.transform =
-    `translate3d(${rect.right - 9}px, ${rect.bottom - 9}px, 0)`;
+  Object.assign(resizeHandle.style, {
+    display: "block",
+    position: "fixed",
+    left: (rect.right - 9) + "px",
+    top: (rect.bottom - 9) + "px",
+    width: "22px",
+    height: "22px",
+    transform: "none",
+    background: "#7c3aed",
+    border: "2px solid white",
+    borderRadius: "5px",
+    pointerEvents: "auto",
+    zIndex: "2147483647"
+  });
 }
 
 function handleElementPointerDown(event, container) {
