@@ -19533,11 +19533,12 @@ function getSettings(element, container) {
     const original = originalStyles.get(element);
 
     elementSettings.set(key, {
-      orientation: currentOrientation,
-      containerId: container.id,
-      path,
-      dx: 0,
-      dy: 0,
+  orientation: currentOrientation,
+  containerId: container.id,
+  elementId: element.id || null,
+  path,
+  dx: 0,
+  dy: 0,
       width: original.width,
       height: original.height,
       boxSizing: original.boxSizing,
