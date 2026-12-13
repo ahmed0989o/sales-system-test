@@ -19892,8 +19892,9 @@ function handleElementPointerDown(event, container) {
   }
 
   const element =
-    target.closest(INTERACTIVE_SELECTOR) ||
-    target.closest(TEXT_SELECTOR);
+  target.closest("#invoiceCustomerPhoneWrapper") ||
+  target.closest(INTERACTIVE_SELECTOR) ||
+  target.closest(TEXT_SELECTOR);
 
   if (
     !element ||
