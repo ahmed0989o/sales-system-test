@@ -19880,8 +19880,10 @@ function handleElementPointerDown(event, container) {
   event.stopPropagation();
 
   try {
-    element.setPointerCapture(event.pointerId);
-  } catch (error) {}
+  container.setPointerCapture(event.pointerId);
+} catch (error) {
+  console.warn("تعذر تثبيت التقاط حركة السحب:", error);
+}
 
   selectElement(element);
 
