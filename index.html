@@ -19481,15 +19481,38 @@ function settingsKey(container, path) {
 function isIndividualSalesElement(element) {
   if (!(element instanceof Element)) return false;
 
-  if (element.id === "invoiceCustomerPhone") return false;
+  // منع تحريك الحاويات والجدول
+  if (
+    element.id === "salesLayoutContainer1" ||
+    element.id === "salesLayoutContainer2" ||
+    element.id === "salesLayoutContainer3" ||
+    element.id === "invoiceItems"
+  ) {
+    return false;
+  }
 
-  if (element.id === "invoiceCustomerPhoneWrapper") return true;
+  // منع تحريك الأب المشترك للحقول
+  if (
+    element.id === "invoiceCustomerPhoneWrapper"
+  ) {
+    return false;
+  }
 
-  if (element.matches(INTERACTIVE_SELECTOR)) return true;
+  // كل حقل أو زر مستقل
+  if (element.matches(
+    "input, select, textarea, button, label, .total"
+  )) {
+    return true;
+  }
 
-  if (!element.matches(TEXT_SELECTOR)) return false;
+  // النصوص والصور المستقلة فقط
+  if (element.matches("img, span, p, a, strong, small")) {
+    return !element.closest(
+      "input, select, textarea, button, label"
+    );
+  }
 
-  return !element.closest(INTERACTIVE_SELECTOR);
+  return false;
 }
 
 function getSettings(element, container) {
