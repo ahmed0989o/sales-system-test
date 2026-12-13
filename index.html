@@ -5711,6 +5711,10 @@ window.login = login;
 
 async function logout() {
   try {
+    if (window.salesElementsEditor) {
+      window.salesElementsEditor.save();
+    }
+
     const { error } = await db.auth.signOut();
     if (error) throw error;
 
