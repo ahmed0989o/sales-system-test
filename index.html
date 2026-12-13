@@ -7957,6 +7957,46 @@ $("paymentMethod").addEventListener("change", () => {
   updatePartialPayment();
   updateCreditCustomerDetails();
 });
+  // ربط قائمة الدفع المخصصة بالقائمة الأصلية
+(() => {
+  const wrapper = document.getElementById("paymentMethodCustom");
+  const payment = document.getElementById("paymentMethod");
+  const trigger = document.getElementById("paymentMethodTrigger");
+
+  if (!wrapper || !payment || !trigger) return;
+
+  function syncPaymentDisplay() {
+    trigger.textContent =
+      payment.options[payment.selectedIndex]?.textContent.trim() || "نقدي";
+  }
+
+  trigger.addEventListener("click", () => {
+    wrapper.classList.toggle("open");
+  });
+
+  wrapper.querySelectorAll(".payment-method-option").forEach(option => {
+    option.addEventListener("click", () => {
+      payment.value = option.dataset.value;
+
+      payment.dispatchEvent(
+        new Event("change", { bubbles: true })
+      );
+
+      syncPaymentDisplay();
+      wrapper.classList.remove("open");
+    });
+  });
+
+  payment.addEventListener("change", syncPaymentDisplay);
+
+  document.addEventListener("click", event => {
+    if (!wrapper.contains(event.target)) {
+      wrapper.classList.remove("open");
+    }
+  });
+
+  syncPaymentDisplay();
+})();
 $("amountReceived").addEventListener("input", updatePartialPayment);
 function searchProducts() {
   const input = $("productSearch");
