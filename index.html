@@ -19527,7 +19527,7 @@ function getSettings(element, container) {
 
   rememberOriginal(element);
 
-  const key = settingsKey(container, path);
+  const key = settingsKey(container, element, path);
 
   if (!elementSettings.has(key)) {
     const original = originalStyles.get(element);
