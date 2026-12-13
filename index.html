@@ -19677,9 +19677,13 @@ function saveSettings() {
     const container = document.getElementById(settings.containerId);
     if (!container) return;
 
-    const element = settings.elementId
+    let element = settings.elementId
       ? document.getElementById(settings.elementId)
       : null;
+
+    if (!element && Array.isArray(settings.path)) {
+      element = findElementByPath(container, settings.path);
+    }
 
     if (
       !element ||
@@ -19691,7 +19695,7 @@ function saveSettings() {
 
     updated.push({
       ...settings,
-      elementId: element.id,
+      elementId: element.id || null,
       path: getElementPath(container, element)
     });
   });
