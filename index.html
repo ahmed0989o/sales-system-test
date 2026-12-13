@@ -7982,8 +7982,16 @@ function updatePaymentOptions() {
   if (!savedCustomer && payment.value !== "نقدي") {
     payment.value = "نقدي";
     payment.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+  const customerSelect = $("customerSelect");
+
+  if (customerSelect) {
+    customerSelect.addEventListener("change", updatePaymentOptions);
   }
-  }
+
+  updatePaymentOptions();
+
   function syncPaymentDisplay() {
     trigger.textContent =
       payment.options[payment.selectedIndex]?.textContent.trim() || "نقدي";
