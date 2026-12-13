@@ -891,13 +891,14 @@ hr{margin-top:28px}
   pointer-events: auto !important;
   -webkit-user-select: auto !important;
   user-select: auto !important;
-}
-  /* تثبيت ظهور مربع نوع سعر البيع */
+}/* تثبيت الظهور مع السماح بتغيير الحجم */
 .sales-price-type-control {
   display: block !important;
-  width: 180px !important;
-  min-width: 180px !important;
-  height: 38px !important;
+  width: auto !important;
+  min-width: 80px !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 30px !important;
   position: relative !important;
   overflow: visible !important;
   opacity: 1 !important;
@@ -914,19 +915,24 @@ hr{margin-top:28px}
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  width: 180px !important;
-  min-width: 180px !important;
-  max-width: 180px !important;
-  height: 38px !important;
-  min-height: 38px !important;
+
+  width: auto !important;
+  min-width: 80px !important;
+  max-width: none !important;
+
+  height: auto !important;
+  min-height: 30px !important;
+
   padding: 4px 8px !important;
   color: #000 !important;
   background: #fff !important;
   border: 2px solid #000 !important;
   border-radius: 5px !important;
   box-sizing: border-box !important;
+
   font-size: 20px !important;
   font-weight: bold !important;
+
   appearance: auto !important;
   -webkit-appearance: menulist !important;
 }
