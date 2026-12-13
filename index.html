@@ -19501,7 +19501,10 @@ function isIndividualSalesElement(element) {
   ) {
     return false;
   }
-
+  // غلاف رقم الفاتورة مستقل
+  if (element.id === "invoiceNumberWrapper") {
+    return true;
+  }
   // كل حقل أو زر مستقل
   if (element.matches(
     "input, select, textarea, button, label, .total"
