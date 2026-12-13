@@ -19914,7 +19914,6 @@ function handleElementPointerDown(event, container) {
     return;
   }
 
-  // اختيار الحقل أو الزر نفسه، وليس الغلاف الأب
   const element =
     target.closest(INTERACTIVE_SELECTOR) ||
     target.closest(TEXT_SELECTOR);
@@ -19931,7 +19930,6 @@ function handleElementPointerDown(event, container) {
   const settings = getSettings(element, container);
   if (!settings) return;
 
-  // لا نمنع الضغط هنا حتى تبقى الكتابة والتركيز ممكنين
   selectElement(element);
 
   activeOperation = {
@@ -19947,6 +19945,12 @@ function handleElementPointerDown(event, container) {
     startRect: element.getBoundingClientRect(),
     dragged: false
   };
+
+  try {
+    container.setPointerCapture(event.pointerId);
+  } catch (error) {
+    console.warn("تعذر تثبيت التقاط حركة السحب:", error);
+  }
 }
   
 function processPointerMove(event) {
