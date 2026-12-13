@@ -19815,31 +19815,14 @@ function stopEditing() {
 function selectElement(element) {
   selectedElement = element;
 
+  if (!editMode || !overlay || !resizeHandle) return;
+
+  overlay.style.display = "block";
+  resizeHandle.style.display = "block";
+
   updateOverlay();
 
-  if (resizeHandle) {
-    resizeHandle.style.display = "block";
-    resizeHandle.style.position = "fixed";
-    resizeHandle.style.width = "18px";
-    resizeHandle.style.height = "18px";
-    resizeHandle.style.background = "#7c3aed";
-    resizeHandle.style.border = "2px solid white";
-    resizeHandle.style.borderRadius = "4px";
-    resizeHandle.style.cursor = "nwse-resize";
-    resizeHandle.style.pointerEvents = "auto";
-    resizeHandle.style.zIndex = "100002";
-
-    const rect = element.getBoundingClientRect();
-
-    resizeHandle.style.left = (rect.right - 9) + "px";
-    resizeHandle.style.top = (rect.bottom - 9) + "px";
-  }
-
-  console.log("العنصر المحدد:", {
-    tag: element.tagName,
-    id: element.id,
-    className: element.className
-  });
+  console.log("تم تحديد العنصر وإظهار مقبض تغيير الحجم:", element);
 }
 
 function updateOverlay() {
