@@ -19814,15 +19814,13 @@ function stopEditing() {
 
 function selectElement(element) {
   selectedElement = element;
-
-  if (!editMode || !overlay || !resizeHandle) return;
-
-  overlay.style.display = "block";
-  resizeHandle.style.display = "block";
-
   updateOverlay();
 
-  console.log("تم تحديد العنصر وإظهار مقبض تغيير الحجم:", element);
+  console.log("العنصر المحدد:", {
+    tag: element.tagName,
+    id: element.id,
+    className: element.className
+  });
 }
 
 function updateOverlay() {
