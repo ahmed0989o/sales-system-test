@@ -20220,6 +20220,10 @@ function initializeElementEditor(attempt = 0) {
 
     if (next === currentOrientation) return;
 
+    if (editMode) {
+    saveSettings();
+    }
+
     activeOperation = null;
     pendingPointerEvent = null;
     currentOrientation = next;
