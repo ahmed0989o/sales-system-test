@@ -19477,8 +19477,13 @@ function findElementByPath(container, path) {
 function settingsKey(container, path) {
   return currentOrientation + ":" + container.id + ":" + path.join(".");
 }
+
 function isIndividualSalesElement(element) {
   if (!(element instanceof Element)) return false;
+
+  if (element.id === "invoiceCustomerPhone") return false;
+
+  if (element.id === "invoiceCustomerPhoneWrapper") return true;
 
   if (element.matches(INTERACTIVE_SELECTOR)) return true;
 
@@ -19486,6 +19491,7 @@ function isIndividualSalesElement(element) {
 
   return !element.closest(INTERACTIVE_SELECTOR);
 }
+
 function getSettings(element, container) {
   if (!isIndividualSalesElement(element)) return null;
 
