@@ -19733,9 +19733,15 @@ function createOverlay() {
     if (!container) return;
 
     event.preventDefault();
-    event.stopPropagation();
+event.stopPropagation();
 
-    const rect = selectedElement.getBoundingClientRect();
+try {
+  resizeHandle.setPointerCapture(event.pointerId);
+} catch (error) {
+  console.warn("تعذر تثبيت حركة تغيير الحجم:", error);
+}
+
+const rect = selectedElement.getBoundingClientRect();
     const containerRect = container.getBoundingClientRect();
 
     activeOperation = {
