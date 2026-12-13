@@ -19840,10 +19840,18 @@ function startEditing() {
 
   touchStyle.textContent = `
     #salesLayoutContainer1,
-    #salesLayoutContainer3,
-    #salesLayoutContainer1 *,
-    #salesLayoutContainer3 * {
+    #salesLayoutContainer3 {
       touch-action: none !important;
+    }
+
+    #salesLayoutContainer1 input,
+    #salesLayoutContainer1 select,
+    #salesLayoutContainer1 textarea,
+    #salesLayoutContainer3 input,
+    #salesLayoutContainer3 select,
+    #salesLayoutContainer3 textarea {
+      touch-action: manipulation !important;
+      pointer-events: auto !important;
     }
   `;
 
