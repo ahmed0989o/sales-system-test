@@ -19914,10 +19914,10 @@ function handleElementPointerDown(event, container) {
     return;
   }
 
+  // اختيار الحقل أو الزر نفسه، وليس الغلاف الأب
   const element =
-  target.closest("#invoiceCustomerPhoneWrapper") ||
-  target.closest(INTERACTIVE_SELECTOR) ||
-  target.closest(TEXT_SELECTOR);
+    target.closest(INTERACTIVE_SELECTOR) ||
+    target.closest(TEXT_SELECTOR);
 
   if (
     !element ||
@@ -19931,15 +19931,7 @@ function handleElementPointerDown(event, container) {
   const settings = getSettings(element, container);
   if (!settings) return;
 
-  event.preventDefault();
-  event.stopPropagation();
-
-  try {
-  container.setPointerCapture(event.pointerId);
-} catch (error) {
-  console.warn("تعذر تثبيت التقاط حركة السحب:", error);
-}
-
+  // لا نمنع الضغط هنا حتى تبقى الكتابة والتركيز ممكنين
   selectElement(element);
 
   activeOperation = {
@@ -19956,7 +19948,7 @@ function handleElementPointerDown(event, container) {
     dragged: false
   };
 }
-
+  
 function processPointerMove(event) {
   const operation = activeOperation;
 
