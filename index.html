@@ -19896,8 +19896,11 @@ function handleElementPointerDown(event, container) {
   const settings = getSettings(element, container);
   if (!settings) return;
 
+  if (element.id !== "invoiceCustomerPhone") {
   event.preventDefault();
-  event.stopPropagation();
+}
+
+event.stopPropagation();
 
   try {
   container.setPointerCapture(event.pointerId);
