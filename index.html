@@ -19764,10 +19764,10 @@ function startEditing() {
   touchStyle.id = "salesElementsTouchEditingStyle";
 
   touchStyle.textContent = `
-    #salesInvoiceForm #salesLayoutContainer1,
-    #salesInvoiceForm #salesLayoutContainer3,
-    #salesInvoiceForm #salesLayoutContainer1 *,
-    #salesInvoiceForm #salesLayoutContainer3 * {
+    #salesLayoutContainer1,
+    #salesLayoutContainer3,
+    #salesLayoutContainer1 *,
+    #salesLayoutContainer3 * {
       touch-action: none !important;
     }
   `;
