@@ -7981,10 +7981,11 @@ const isSaved = savedCustomer && customerId !== "";
 
   if (!savedCustomer && payment.value !== "نقدي") {
     payment.value = "نقدي";
-    payment.dispatchEvent(new Event("change", { bubbles: true }));
-    }
+        payment.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+}
 
-  const customerSelect = $("customerSelect");
+const customerSelect = $("customerSelect");
 
   if (customerSelect) {
     customerSelect.addEventListener("change", updatePaymentOptions);
