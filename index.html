@@ -9246,7 +9246,13 @@ function toggleCashCustomer(setAsDefault = false) {
 }
 
   button.dataset.active = "true";
-  $("customerSelect").value = "";
+
+$("customerSelect").value = "";
+
+if ($("customerSearchInput")) {
+  $("customerSearchInput").value = "";
+}
+
 $("customerSelect").dispatchEvent(
   new Event("change", { bubbles: true })
 );
