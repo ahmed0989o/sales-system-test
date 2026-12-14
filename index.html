@@ -7970,7 +7970,7 @@ function updatePaymentOptions() {
   const savedCustomer = customers.some(
     c => String(c.id) === String(customerId)
   );
-
+const isSaved = savedCustomer && customerId !== "";
   wrapper.querySelectorAll(".payment-method-option").forEach(option => {
     const isCash = option.dataset.value === "نقدي";
 
