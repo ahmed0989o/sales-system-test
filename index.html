@@ -9268,6 +9268,7 @@ $("customerSelect").dispatchEvent(
     }
   };
 
+  if (!setAsDefault) {
   setTimeout(() => {
     button.focus();
 
@@ -9279,6 +9280,7 @@ $("customerSelect").dispatchEvent(
     selection.removeAllRanges();
     selection.addRange(range);
   }, 0);
+}
 }
   
   function cancelCurrentInvoice() {
