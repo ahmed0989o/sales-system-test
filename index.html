@@ -9214,10 +9214,10 @@ function toggleCashCustomer(setAsDefault = false) {
   const button = $("cashCustomerButton");
   const nameInput = $("cashCustomerName");
 
-  if (button.dataset.active === "true") {
-    setTimeout(() => button.focus(), 0);
-    return;
-  }
+  if (button.dataset.active === "true" && !setAsDefault) {
+  setTimeout(() => button.focus(), 0);
+  return;
+}
 
   button.dataset.active = "true";
   $("customerSelect").value = "";
