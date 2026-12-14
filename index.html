@@ -7990,8 +7990,6 @@ const isSaved = savedCustomer && customerId !== "";
     customerSelect.addEventListener("change", updatePaymentOptions);
   }
 
-  updatePaymentOptions();
-
   function syncPaymentDisplay() {
     trigger.textContent =
       payment.options[payment.selectedIndex]?.textContent.trim() || "نقدي";
