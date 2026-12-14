@@ -9328,7 +9328,14 @@ function cancelCurrentInvoice() {
   $("unitPrice").value = "";
   $("total").textContent = "0";
   $("customerSelect").value = "";
+// تفريغ بحث الزبائن المحفوظين
+if ($("customerSearchInput")) {
+  $("customerSearchInput").value = "";
+}
 
+$("customerSelect").dispatchEvent(
+  new Event("change", { bubbles: true })
+);
   $("cashCustomerBox").classList.add("hidden");
   $("cashCustomerBox").style.display = "";
   $("cashCustomerName").value = "";
