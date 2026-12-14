@@ -12907,8 +12907,23 @@ function openSalesInvoice() {
 $("dailyReportControls")?.classList.add("hidden");
 $("dailyReportPrint")?.classList.add("hidden");
 
-prepareNextInvoiceNumber();
+// تجهيز فاتورة جديدة بزبون نقدي افتراضي
+$("customerSelect").value = "";
+$("customerSearchInput").value = "";
+
+$("customerSelect").dispatchEvent(
+  new Event("change", { bubbles: true })
+);
+
+$("paymentMethod").value = "نقدي";
+$("paymentMethod").dispatchEvent(
+  new Event("change", { bubbles: true })
+);
+
 toggleCashCustomer(true);
+
+prepareNextInvoiceNumber();
+
 // إظهار جدول المنتجات الجديد
 renderInvoiceItems();
 
