@@ -9221,7 +9221,9 @@ function toggleCashCustomer() {
 
   button.dataset.active = "true";
   $("customerSelect").value = "";
-
+$("customerSelect").dispatchEvent(
+  new Event("change", { bubbles: true })
+);
   box.classList.remove("hidden");
   box.style.display = "none";
 
