@@ -7974,7 +7974,7 @@ const isSaved = savedCustomer && customerId !== "";
   wrapper.querySelectorAll(".payment-method-option").forEach(option => {
     const isCash = option.dataset.value === "نقدي";
 
-    option.disabled = !savedCustomer && !isCash;
+    option.disabled = !isSaved && !isCash;
     option.style.opacity = option.disabled ? "0.4" : "1";
     option.style.cursor = option.disabled ? "not-allowed" : "pointer";
   });
