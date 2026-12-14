@@ -8535,7 +8535,13 @@ const customerPhone = $("invoiceCustomerPhone").value.trim();
 if (isCashCustomer && !cashCustomerName) {
   return setMessage("status", "اكتب اسم الزبون النقدي أولاً.");
 }
+if (customer && paymentMethod === "نقدي") {
+  const confirmed = window.confirm(
+    "⚠️ تنبيه\n\nتم اختيار زبون محفوظ وطريقة الدفع نقدي.\nهل تريد متابعة حفظ الفاتورة؟"
+  );
 
+  if (!confirmed) return;
+  }
 if (isCashCustomer && paymentMethod !== "نقدي") {
   return setMessage(
     "status",
