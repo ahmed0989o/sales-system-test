@@ -8743,6 +8743,9 @@ cashButton.oninput = null;
 cashButton.onblur = null;
 cashButton.onkeydown = null;
 cashButton.style.cursor = "pointer";
+
+toggleCashCustomer(true);
+
 // تصفير المبلغ الواصل وتجهيز الفاتورة الجديدة
 $("amountReceived").value = "0";
 updatePartialPayment();
