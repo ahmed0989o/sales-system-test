@@ -9209,7 +9209,7 @@ function removeHeldInvoice(id) {
   }
 }
   
-function toggleCashCustomer() {
+function toggleCashCustomer(setAsDefault = false) {
   const box = $("cashCustomerBox");
   const button = $("cashCustomerButton");
   const nameInput = $("cashCustomerName");
