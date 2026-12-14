@@ -12842,13 +12842,6 @@ function openSalesMenu() {
 
   $("mainMenu").classList.add("hidden");
   $("salesMenu").classList.remove("hidden");
-
-  // تهيئة الزبون النقدي كافتراضي عند فتح قائمة المبيعات
-  const customerSelect = $("customerSelect");
-
-  if (customerSelect && !customerSelect.value) {
-    toggleCashCustomer(true);
-  }
 }
 
 // العودة من قائمة المبيعات
