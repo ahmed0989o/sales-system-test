@@ -18326,6 +18326,42 @@ body {
   box-sizing: border-box !important;
   text-align: center !important;
 }
+  /* نافذة تفاصيل الواصل الجزئي */
+#partialPaymentBox {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(380px, 90vw) !important;
+  max-height: 75vh !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+  padding: 22px !important;
+  background: #fff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 0 0 100vmax rgba(0,0,0,.45),
+              0 8px 30px rgba(0,0,0,.25) !important;
+  z-index: 99998 !important;
+  text-align: center !important;
+  pointer-events: none;
+}
+
+#partialPaymentBox input,
+#partialPaymentBox label,
+#partialPaymentBox p,
+#partialPaymentBox strong {
+  pointer-events: auto;
+}
+
+#partialPaymentBox input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  font-size: 20px;
+  text-align: center;
+  margin-top: 10px;
+}
 </style>
 
 <div id="appCustomizeMenu">
