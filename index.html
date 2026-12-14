@@ -7582,9 +7582,11 @@ balanceRows.forEach(row => {
       updateCreditCustomerDetails();
     }
 
-        const customerInput = $("customerSearchInput");
+    const customerInput = $("customerSearchInput");
     const customerSelect = $("customerSelect");
-
+customerInput.onblur = () => {
+  setTimeout(() => { if (!customerSelect.value) customerInput.value = ""; }, 200);
+};
     // إنشاء قائمة اقتراحات البحث إذا لم تكن موجودة
     let suggestions = $("customerSearchSuggestions");
 
