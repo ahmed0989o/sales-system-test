@@ -8033,6 +8033,14 @@ const customerSelect = $("customerSelect");
   syncPaymentDisplay();
 })();
 $("amountReceived").addEventListener("input", updatePartialPayment);
+  $("closePartialPayment").addEventListener("click", () => {
+  $("partialPaymentBox").classList.add("hidden");
+  $("paymentMethod").value = "نقدي";
+  $("paymentMethod").dispatchEvent(
+    new Event("change", { bubbles: true })
+  );
+  syncPaymentDisplay();
+});
 function searchProducts() {
   const input = $("productSearch");
   const results = $("productSearchResults");
