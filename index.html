@@ -13115,6 +13115,7 @@ async function openPurchases(restore = false) {
   }
 
   saveAppLayoutState();
+  $("purchaseInvoicePaymentMethod").value = "نقدي";
 }
 async function openProductsManagement() {
   const allowed = await checkProductsPermission();
