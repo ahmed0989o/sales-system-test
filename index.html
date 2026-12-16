@@ -13168,6 +13168,70 @@ if (error) throw error;
     list.textContent = error.message;
   }
 }
+  function openNewManagedProductForm() {
+  const form = document.getElementById("managedProductAddForm");
+
+  if (!form) return;
+
+  form.innerHTML = `
+    <h3>إضافة مادة جديدة</h3>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+
+      <label>اسم المادة
+        <input id="newProductName" type="text" required>
+      </label>
+
+      <label>الباركود
+        <input id="newProductBarcode" type="text">
+      </label>
+
+      <label>المجموعة
+        <input id="newProductGroupName" type="text" placeholder="اسم المجموعة">
+      </label>
+
+      <label>وحدة المخزون الأساسية
+        <input id="newProductBaseUnit" type="text" value="قطعة">
+      </label>
+
+      <label>سعر الشراء
+        <input id="newProductPurchasePrice" type="number" min="0" step="any">
+      </label>
+
+      <label>سعر المفرد
+        <input id="newProductRetailPrice" type="number" min="0" step="any">
+      </label>
+
+      <label>سعر الجملة
+        <input id="newProductWholesalePrice" type="number" min="0" step="any">
+      </label>
+
+      <label>سعر الوكيل
+        <input id="newProductAgentPrice" type="number" min="0" step="any">
+      </label>
+
+      <label>سعر القوائم
+        <input id="newProductListPrice" type="number" min="0" step="any">
+      </label>
+
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button type="button" id="saveNewManagedProductButton">
+        حفظ المادة
+      </button>
+
+      <button type="button" id="cancelNewManagedProductButton">
+        إلغاء
+      </button>
+    </div>
+  `;
+
+  form.classList.remove("hidden");
+
+  document.getElementById("cancelNewManagedProductButton")
+    .addEventListener("click", () => form.classList.add("hidden"));
+  }
   function toggleProductsPageSize() {
   const page = document.getElementById("productsPanel");
   if (!page) return;
