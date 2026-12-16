@@ -13146,8 +13146,8 @@ win.removeAttribute("style");
     const { data, error } = await db
   .from("products")
   .select(
-    "id,name,barcode,base_unit,quantity,purchase_price,price,retail_price,wholesale_price,agent_price,list_price,is_active"
-  )
+  "id,name,barcode,group_name,base_unit,quantity,purchase_price,price,retail_price,wholesale_price,agent_price,list_price,is_active"
+)
   .order("id", { ascending: false });
 
 if (error) throw error;
