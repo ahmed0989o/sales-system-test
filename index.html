@@ -13144,13 +13144,13 @@ win.removeAttribute("style");
 
   try {
     const { data, error } = await db
-      .from("products")
-      .select(
-        "id,name,barcode,base_unit,quantity,purchase_price,price,retail_price,wholesale_price,agent_price,list_price,is_active"
-      )
-      .order("id", { ascending: false });
+  .from("products")
+  .select(
+    "id,name,barcode,base_unit,quantity,purchase_price,price,retail_price,wholesale_price,agent_price,list_price,is_active"
+  )
+  .order("id", { ascending: false });
 
-    if (error) throw error;
+if (error) throw error;
 
     window.managedProducts = data || [];
 
