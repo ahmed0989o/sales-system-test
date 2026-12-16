@@ -13760,7 +13760,7 @@ function renderManagedProductsList() {
     const details = document.createElement("div");
 
     details.textContent =
-      `${product.name} — المخزون: ${product.quantity} ${product.base_unit || ""} — ${product.is_active ? "نشطة" : "معطلة"}`;
+  `${product.name} — المجموعة: ${product.group_name || "غير محددة"} — المخزون: ${product.quantity} ${product.base_unit || ""} — ${product.is_active ? "نشطة" : "معطلة"}`;
 
     const controls = document.createElement("div");
     controls.style.cssText = "display:flex;gap:6px;flex-wrap:wrap";
