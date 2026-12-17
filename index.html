@@ -13436,7 +13436,8 @@ document.getElementById("saveNewManagedProductButton")
     editor.textContent = "تعذر تحميل بيانات المادة: " + error.message;
   }
 }
-  function renderManagedProductUnits() {
+  
+function renderManagedProductUnits() {
   const list = document.getElementById("managedProductUnitsList");
   const product = window.currentManagedProduct;
   const units = window.currentManagedProductUnits || [];
@@ -13445,77 +13446,99 @@ document.getElementById("saveNewManagedProductButton")
 
   list.replaceChildren();
 
-  if (!units.length) {
-    list.textContent = "لا توجد وحدات معرفة لهذه المادة.";
-  }
+  const baseUnit = units.find(unit => unit.is_default) || units[0];
+  const secondUnit = units.find(unit => unit !== baseUnit);
+  const enabled = Boolean(secondUnit);
 
-  units.forEach((unit, index) => {
-    const row = document.createElement("div");
-    row.style.cssText =
-      "display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;padding:10px;border-bottom:1px solid #ddd";
+  const wrapper = document.createElement("div");
+  wrapper.style.cssText =
+    "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;direction:rtl;";
 
-    row.innerHTML = `
+  function makeColumn(title, unit, isSecond) {
+    const column = document.createElement("div");
+    column.style.cssText =
+      "border:1px solid #ccc;border-radius:8px;padding:10px;min-width:0;";
+
+    if (!unit) {
+      column.innerHTML = `
+        <h4>${title}</h4>
+        <p style="color:#777">الوحدة الثانية غير مفعّلة</p>
+      `;
+      return column;
+    }
+
+    column.innerHTML = `
+      <h4>${title}</h4>
       <label>اسم الوحدة
         <input data-field="unit_name" value="${unit.unit_name || ""}">
       </label>
-
-      <label>معامل التحويل
-        <input data-field="conversion_factor" type="number" min="0.00000001" step="any" value="${unit.conversion_factor}">
+      <label>عدد وحدات الأساس
+        <input data-field="conversion_factor" type="number"
+          min="1" step="any" value="${unit.conversion_factor}">
       </label>
-
-      <label>سعر الشراء
-        <input data-field="purchase_price" type="number" min="0" step="any" value="${unit.purchase_price ?? ""}">
-      </label>
-
-      <label>المفرد
-        <input data-field="retail_price" type="number" min="0" step="any" value="${unit.retail_price ?? ""}">
-      </label>
-
-      <label>الجملة
-        <input data-field="wholesale_price" type="number" min="0" step="any" value="${unit.wholesale_price ?? ""}">
-      </label>
-
-      <label>الوكيل
-        <input data-field="agent_price" type="number" min="0" step="any" value="${unit.agent_price ?? ""}">
-      </label>
-
-      <label>القوائم
-        <input data-field="list_price" type="number" min="0" step="any" value="${unit.list_price ?? ""}">
-      </label>
-
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px">
+        <label>سعر الشراء
+          <input data-field="purchase_price" type="number" min="0" step="any"
+            value="${unit.purchase_price ?? ""}">
+        </label>
+        <label>المفرد
+          <input data-field="retail_price" type="number" min="0" step="any"
+            value="${unit.retail_price ?? ""}">
+        </label>
+        <label>الجملة
+          <input data-field="wholesale_price" type="number" min="0" step="any"
+            value="${unit.wholesale_price ?? ""}">
+        </label>
+        <label>الوكيل
+          <input data-field="agent_price" type="number" min="0" step="any"
+            value="${unit.agent_price ?? ""}">
+        </label>
+        <label>القوائم
+          <input data-field="list_price" type="number" min="0" step="any"
+            value="${unit.list_price ?? ""}">
+        </label>
+      </div>
       <label>
-        <input data-field="is_sellable" type="checkbox" ${unit.is_sellable ? "checked" : ""}>
+        <input data-field="is_sellable" type="checkbox"
+          ${unit.is_sellable ? "checked" : ""}>
         قابلة للبيع
       </label>
-
       <label>
-        <input data-field="is_purchasable" type="checkbox" ${unit.is_purchasable ? "checked" : ""}>
+        <input data-field="is_purchasable" type="checkbox"
+          ${unit.is_purchasable ? "checked" : ""}>
         قابلة للشراء
       </label>
-
       <label>
-        <input data-field="is_default" type="checkbox" ${unit.is_default ? "checked" : ""}>
+        <input data-field="is_default" type="checkbox"
+          ${unit.is_default ? "checked" : ""}>
         وحدة افتراضية
       </label>
-
-      <button type="button" data-action="remove">حذف الوحدة</button>
     `;
 
-    row.querySelector('[data-action="remove"]').addEventListener("click", () => {
-      window.currentManagedProductUnits.splice(index, 1);
-      renderManagedProductUnits();
-    });
+    return column;
+  }
 
-    list.appendChild(row);
-  });
+  wrapper.appendChild(makeColumn("الوحدة الأولى", baseUnit, false));
+  wrapper.appendChild(makeColumn("الوحدة الثانية", secondUnit, true));
 
-  const addButton = document.createElement("button");
-  addButton.type = "button";
-  addButton.textContent = "إضافة وحدة";
-  addButton.addEventListener("click", () => {
+  list.appendChild(wrapper);
+
+  const toggleButton = document.createElement("button");
+  toggleButton.type = "button";
+  toggleButton.style.cssText = "margin-top:12px;width:100%;";
+  toggleButton.textContent = enabled
+    ? "▼ إخفاء الوحدة الثانية"
+    : "▼ تفعيل الوحدة الثانية";
+
+  toggleButton.addEventListener("click", () => {
+    if (enabled) {
+      alert("سنضيف إلغاء الوحدة الثانية بعد التأكد من حفظ البيانات.");
+      return;
+    }
+
     window.currentManagedProductUnits.push({
-      unit_name: "",
-      conversion_factor: 1,
+      unit_name: "باكيت",
+      conversion_factor: 12,
       purchase_price: null,
       retail_price: null,
       wholesale_price: null,
@@ -13529,8 +13552,9 @@ document.getElementById("saveNewManagedProductButton")
     renderManagedProductUnits();
   });
 
-  list.appendChild(addButton);
-}
+  list.appendChild(toggleButton);
+  }
+
   async function saveEditedManagedProduct() {
   const product = window.currentManagedProduct;
   const editor = document.getElementById("managedProductAddForm");
