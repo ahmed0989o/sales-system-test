@@ -14112,8 +14112,9 @@ status.textContent = "تم تحديث المادة ووحداتها بنجاح."
 function renderManagedProductsList() {
   const list = document.getElementById("productsManagementList");
   const search = document.getElementById("productsManagementSearch");
+  const tabs = document.getElementById("managedProductsTabs");
 
-  if (!list) return;
+  if (!list || !tabs) return;
 
   const allProducts = window.managedProducts || [];
   const view = window.managedProductsView || "active";
@@ -14145,11 +14146,12 @@ function renderManagedProductsList() {
   ];
 
   list.replaceChildren();
+  tabs.replaceChildren();
 
-  // تبويبات المواد
-  const tabs = document.createElement("div");
+  // إنشاء مربعي المواد
   tabs.style.cssText =
-    "display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;";
+    "display:flex;gap:12px;margin-top:12px;margin-bottom:12px;" +
+    "flex-wrap:wrap;align-items:center;";
 
   function createTab(label, tabView, count) {
     const button = document.createElement("button");
@@ -14157,9 +14159,18 @@ function renderManagedProductsList() {
     button.textContent = `${label} (${count})`;
 
     button.style.cssText =
-      "padding:10px 18px;border:1px solid #aaa;border-radius:6px;" +
-      "cursor:pointer;font-weight:bold;background:" +
-      (view === tabView ? "#2563eb;color:white;" : "#f1f5f9;color:#222;");
+      "padding:14px 24px;min-width:max-content;" +
+      "font-size:20px;font-weight:bold;" +
+      "border:2px solid #2563eb;border-radius:9px;" +
+      "cursor:pointer;";
+
+    if (view === tabView) {
+      button.style.background = "#2563eb";
+      button.style.color = "#fff";
+    } else {
+      button.style.background = "#f1f5f9";
+      button.style.color = "#222";
+    }
 
     button.onclick = () => {
       window.managedProductsView = tabView;
@@ -14172,8 +14183,7 @@ function renderManagedProductsList() {
   createTab("المواد الفعالة", "active", activeCount);
   createTab("المواد المحذوفة", "deleted", deletedCount);
 
-  list.appendChild(tabs);
-
+  // إنشاء الجدول
   const wrapper = document.createElement("div");
   wrapper.style.cssText = "width:100%;overflow-x:auto;";
 
@@ -14189,7 +14199,8 @@ function renderManagedProductsList() {
     const th = document.createElement("th");
     th.textContent = column.title;
     th.style.cssText =
-      "padding:10px;border:1px solid #ccc;background:#eaf0f7;white-space:nowrap;";
+      "padding:10px;border:1px solid #ccc;" +
+      "background:#eaf0f7;white-space:nowrap;";
     headerRow.appendChild(th);
 
     const filterCell = document.createElement("th");
@@ -14200,7 +14211,8 @@ function renderManagedProductsList() {
     input.placeholder = "فلترة";
     input.value = filters[column.key] || "";
     input.style.cssText =
-      "width:100%;min-width:85px;box-sizing:border-box;padding:7px;text-align:center;";
+      "width:100%;min-width:85px;box-sizing:border-box;" +
+      "padding:7px;text-align:center;";
 
     input.addEventListener("input", () => {
       filters[column.key] = input.value.trim().toLowerCase();
@@ -14263,6 +14275,7 @@ function renderManagedProductsList() {
       row.appendChild(cell);
     });
 
+    // زر استرجاع المواد المحذوفة
     if (view === "deleted") {
       const actionCell = document.createElement("td");
       actionCell.style.cssText = "padding:7px;border:1px solid #ddd;";
@@ -14328,7 +14341,10 @@ function renderManagedProductsList() {
     emptyMessage.textContent = view === "deleted"
       ? "لا توجد مواد محذوفة."
       : "لا توجد مواد فعالة.";
-    emptyMessage.style.cssText = "padding:20px;text-align:center;";
+
+    emptyMessage.style.cssText =
+      "padding:20px;text-align:center;";
+
     list.appendChild(emptyMessage);
   }
 }
