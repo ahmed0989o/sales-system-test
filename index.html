@@ -13113,6 +13113,7 @@ async function openPurchases(restore = false) {
   saveAppLayoutState();
   $("purchaseInvoicePaymentMethod").value = "نقدي";
 }
+
 async function openProductsManagement() {
   const allowed = await checkProductsPermission();
 
@@ -13126,12 +13127,13 @@ async function openProductsManagement() {
   const status = document.getElementById("productsManagementStatus");
 
   if (!win || !list || !status) return;
-document.getElementById("mainMenu").classList.add("hidden");
+
+  document.getElementById("mainMenu").classList.add("hidden");
   document.getElementById("salesMenu").classList.add("hidden");
 
   win.classList.remove("hidden");
-win.classList.remove("maximized");
-win.removeAttribute("style");
+  win.classList.remove("maximized");
+  win.removeAttribute("style");
 
   localStorage.setItem("lastActiveSection", "productsPanel");
 
@@ -13140,21 +13142,21 @@ win.removeAttribute("style");
 
   try {
     const { data, error } = await db
-  .from("products")
-  .select(
-  "id,name,barcode,group_name,base_unit,quantity,purchase_price,price,retail_price,wholesale_price,agent_price,list_price,is_active"
-)
-  .order("id", { ascending: false });
+      .from("products")
+      .select(
+        "id,name,barcode,group_name,base_unit,quantity,purchase_price,price,retail_price,wholesale_price,agent_price,list_price,is_active,deleted_at"
+      )
+      .order("id", { ascending: false });
 
-if (error) throw error;
+    if (error) throw error;
 
     window.managedProducts = data || [];
 
     renderManagedProductsList();
-openNewManagedProductForm();
+    openNewManagedProductForm();
 
     status.textContent =
-      `عدد المواد: ${window.managedProducts.length}`;
+      `عدد المواد: ${window.managedProducts.filter(p => !p.deleted_at).length}`;
 
     saveAppLayoutState();
 
