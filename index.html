@@ -13522,7 +13522,49 @@ function renderManagedProductUnits() {
   wrapper.appendChild(makeColumn("الوحدة الثانية", secondUnit, true));
 
   list.appendChild(wrapper);
+if (secondUnit) {
+  const baseColumn = wrapper.children[0];
+  const secondColumn = wrapper.children[1];
 
+  function calculateSecondUnitPrices() {
+    const factor = Number(
+      secondColumn.querySelector('[data-field="conversion_factor"]').value
+    );
+
+    if (!Number.isFinite(factor) || factor <= 0) return;
+
+    [
+      "purchase_price",
+      "retail_price",
+      "wholesale_price",
+      "agent_price",
+      "list_price"
+    ].forEach(field => {
+      const baseInput = baseColumn.querySelector(
+        `[data-field="${field}"]`
+      );
+      const secondInput = secondColumn.querySelector(
+        `[data-field="${field}"]`
+      );
+
+      if (!baseInput || !secondInput) return;
+
+      secondInput.value = baseInput.value.trim() === ""
+        ? ""
+        : Number(baseInput.value) * factor;
+    });
+  }
+
+  baseColumn.querySelectorAll("input").forEach(input => {
+    input.addEventListener("input", calculateSecondUnitPrices);
+  });
+
+  secondColumn
+    .querySelector('[data-field="conversion_factor"]')
+    .addEventListener("input", calculateSecondUnitPrices);
+
+  calculateSecondUnitPrices();
+  }
   const toggleButton = document.createElement("button");
   toggleButton.type = "button";
   toggleButton.style.cssText = "margin-top:12px;width:100%;";
