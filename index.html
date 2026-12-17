@@ -13790,10 +13790,10 @@ document.getElementById("saveNewManagedProductButton")
       return;
     }
 
-    editor.classList.add("hidden");
     await openProductsManagement();
+openNewManagedProductForm();
 
-    status.textContent = "تم تحديث المادة ووحداتها بنجاح.";
+status.textContent = "تم تحديث المادة ووحداتها بنجاح.";
 
   } catch (error) {
     console.error("تعذر تحديث المادة:", error);
