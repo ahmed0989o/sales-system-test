@@ -13228,7 +13228,8 @@ if (error) throw error;
   `;
 
   form.classList.remove("hidden");
-
+document.getElementById("saveNewManagedProductButton")
+  .onclick = saveNewManagedProduct;
   document.getElementById("cancelNewManagedProductButton")
     .addEventListener("click", () => form.classList.add("hidden"));
   }
