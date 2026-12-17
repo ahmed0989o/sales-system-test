@@ -13151,7 +13151,7 @@ async function openProductsManagement() {
     if (error) throw error;
 
     window.managedProducts = data || [];
-
+window.managedProductsView = "active";
     renderManagedProductsList();
     openNewManagedProductForm();
 
