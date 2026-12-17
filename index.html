@@ -13173,37 +13173,28 @@ function openNewManagedProductForm() {
   form.innerHTML = `
     <h3>إضافة مادة جديدة</h3>
 
-    function openNewManagedProductForm() {
-  const form = document.getElementById("managedProductAddForm");
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
 
-  if (!form) return;
+      <label style="grid-column:1 / -1">
+        اسم المادة
+        <input id="newProductName" type="text" required style="width:100%">
+      </label>
 
-  form.innerHTML = `
-    <h3>إضافة مادة جديدة</h3>
+      <label>
+        الباركود
+        <input id="newProductBarcode" type="text" style="width:100%">
+      </label>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+      <label style="max-width:150px">
+        المجموعة
+        <input id="newProductGroupName" type="text"
+          placeholder="المجموعة" style="width:100%">
+      </label>
 
-  <label style="grid-column:1 / -1">اسم المادة
-    <input id="newProductName" type="text" required style="width:100%">
-  </label>
-
-  <label>الباركود
-    <input id="newProductBarcode" type="text" style="width:100%">
-  </label>
-
-  <label style="max-width:150px">المجموعة
-    <input id="newProductGroupName" type="text" placeholder="المجموعة" style="width:100%">
-  </label>
-
-</div>
+    </div>
 
     <div style="display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:8px;align-items:start">
 
-      <!-- الوحدة الأولى -->
-
-    <div style="display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:8px;align-items:start">
-
-      <!-- الوحدة الأولى -->
       <div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px;min-width:0">
         <h4 style="text-align:center;margin:4px 0 10px">الوحدة الأولى</h4>
 
@@ -13234,7 +13225,6 @@ function openNewManagedProductForm() {
         </label>
       </div>
 
-      <!-- سهم تفعيل الوحدة الثانية -->
       <div style="display:flex;justify-content:center;padding-top:35px">
         <button type="button" id="toggleNewSecondUnit"
           title="تفعيل الوحدة الثانية"
@@ -13243,7 +13233,6 @@ function openNewManagedProductForm() {
         </button>
       </div>
 
-      <!-- الوحدة الثانية -->
       <div id="newSecondUnitPanel"
         style="border:1px solid #cbd5e1;border-radius:10px;padding:10px;min-width:0;opacity:.55">
 
@@ -13254,7 +13243,8 @@ function openNewManagedProductForm() {
         </label>
 
         <label>عدد القطع في الوحدة
-          <input id="newProductSecondFactor" type="number" min="1" step="1" value="12" disabled>
+          <input id="newProductSecondFactor" type="number"
+            min="1" step="1" value="12" disabled>
         </label>
 
         <h4 style="margin:12px 0 8px;text-align:center">أسعار الباكيت</h4>
@@ -13300,20 +13290,6 @@ function openNewManagedProductForm() {
 
   let secondEnabled = false;
 
-  toggle.onclick = () => {
-    secondEnabled = !secondEnabled;
-
-    secondPanel.querySelectorAll("input").forEach(input => {
-      input.disabled = !secondEnabled;
-    });
-
-    secondPanel.style.opacity = secondEnabled ? "1" : ".55";
-    toggle.textContent = secondEnabled ? "✓" : "◀";
-    toggle.title = secondEnabled ? "إلغاء تفعيل الوحدة الثانية" : "تفعيل الوحدة الثانية";
-
-    calculateSecondUnitPrices();
-  };
-
   function calculateSecondUnitPrices() {
     if (!secondEnabled) return;
 
@@ -13341,6 +13317,22 @@ function openNewManagedProductForm() {
     });
   }
 
+  toggle.onclick = () => {
+    secondEnabled = !secondEnabled;
+
+    secondPanel.querySelectorAll("input").forEach(input => {
+      input.disabled = !secondEnabled;
+    });
+
+    secondPanel.style.opacity = secondEnabled ? "1" : ".55";
+    toggle.textContent = secondEnabled ? "✓" : "◀";
+    toggle.title = secondEnabled
+      ? "إلغاء تفعيل الوحدة الثانية"
+      : "تفعيل الوحدة الثانية";
+
+    calculateSecondUnitPrices();
+  };
+
   [
     "newProductPurchasePrice",
     "newProductRetailPrice",
@@ -13360,7 +13352,7 @@ function openNewManagedProductForm() {
 
   document.getElementById("cancelNewManagedProductButton")
     .onclick = () => form.classList.add("hidden");
-  }
+}
 
 async function saveNewManagedProduct() {
   const editor = document.getElementById("managedProductAddForm");
