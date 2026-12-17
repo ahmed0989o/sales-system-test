@@ -13171,6 +13171,31 @@ function openNewManagedProductForm() {
   if (!form) return;
 
   form.innerHTML = `
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px">
+
+    <div style="display:grid;grid-template-columns:75px 75px;gap:5px;direction:rtl">
+
+      <button type="button" id="newProductDeleteButton">
+        ✖ حذف
+      </button>
+
+      <button type="button" id="newProductNewButton">
+        ＋ جديد
+      </button>
+
+      <button type="button" id="newProductExitButton">
+        ✖ خروج
+      </button>
+
+      <button type="button" id="newProductSaveTopButton">
+        💾 حفظ
+      </button>
+
+    </div>
+
+    <h3 style="margin:5px 0">إضافة مادة جديدة</h3>
+
+  </div>
     <h3 style="text-align:center;margin:5px 0 14px">إضافة مادة جديدة</h3>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
