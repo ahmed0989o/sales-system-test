@@ -13169,7 +13169,12 @@ renderManagedProductsList();
   }
 }
 
-form.innerHTML = `
+function openNewManagedProductForm() {
+  const form = document.getElementById("managedProductAddForm");
+
+  if (!form) return;
+
+  form.innerHTML = `
   <div style="margin-bottom:8px">
 
     <div style="display:flex;justify-content:flex-start;direction:rtl;margin-bottom:8px">
