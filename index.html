@@ -13405,25 +13405,29 @@ function openNewManagedProductForm() {
           الوحدة الثانية
         </h4>
 
-        <label style="display:block;margin-bottom:8px">
-          اسم الوحدة
-          <input id="newProductSecondUnit"
-            type="text"
-            value="باكيت"
-            disabled
-            style="width:100%;height:36px;box-sizing:border-box;margin-top:4px">
-        </label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
 
-        <label style="display:block;margin-bottom:8px">
-          عدد القطع في الوحدة
-          <input id="newProductSecondFactor"
-            type="number"
-            min="1"
-            step="1"
-            value="12"
-            disabled
-            style="width:100%;height:36px;box-sizing:border-box;margin-top:4px">
+  <label style="display:block;font-size:13px">
+    اسم الوحدة
+    <input id="newProductSecondUnit"
+      type="text"
+      value="باكيت"
+      disabled
+      style="width:100%;height:36px;box-sizing:border-box;margin-top:4px">
   </label>
+
+  <label style="display:block;font-size:13px">
+    عدد القطع
+    <input id="newProductSecondFactor"
+      type="number"
+      min="1"
+      step="1"
+      value="12"
+      disabled
+      style="width:100%;height:36px;box-sizing:border-box;margin-top:4px">
+  </label>
+
+</div>
         <label style="display:block;margin-bottom:7px">
           سعر الشراء
           <input id="newProductSecondPurchasePrice"
