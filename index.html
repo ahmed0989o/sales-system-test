@@ -13349,19 +13349,13 @@ function openNewManagedProductForm() {
     .onclick = () => form.classList.add("hidden");
   }
 
-  async function saveNewManagedProduct() {
+async function saveNewManagedProduct() {
   const editor = document.getElementById("managedProductAddForm");
   const status = document.getElementById("productsManagementStatus");
 
   const name = document.getElementById("newProductName").value.trim();
   const barcode = document.getElementById("newProductBarcode").value.trim();
   const baseUnit = document.getElementById("newProductBaseUnit").value.trim();
-  const purchasePrice = Number(document.getElementById("newProductPurchasePrice").value);
-
-  if (!name || !baseUnit || !Number.isFinite(purchasePrice) || purchasePrice < 0) {
-    alert("أدخل اسم المادة ووحدة المخزون وسعر شراء صحيح.");
-    return;
-  }
 
   const getPrice = id => {
     const value = document.getElementById(id).value.trim();
@@ -13371,16 +13365,72 @@ function openNewManagedProductForm() {
     return Number.isFinite(number) && number >= 0 ? number : NaN;
   };
 
+  const purchasePrice = getPrice("newProductPurchasePrice");
   const retailPrice = getPrice("newProductRetailPrice");
   const wholesalePrice = getPrice("newProductWholesalePrice");
   const agentPrice = getPrice("newProductAgentPrice");
   const listPrice = getPrice("newProductListPrice");
 
-  if ([retailPrice, wholesalePrice, agentPrice, listPrice].some(
-    value => Number.isNaN(value)
-  )) {
+  if (!name || !baseUnit || purchasePrice === null || Number.isNaN(purchasePrice)) {
+    alert("أدخل اسم المادة ووحدة المخزون وسعر شراء صحيح.");
+    return;
+  }
+
+  const basePrices = {
+    purchase_price: purchasePrice,
+    retail_price: retailPrice,
+    wholesale_price: wholesalePrice,
+    agent_price: agentPrice,
+    list_price: listPrice
+  };
+
+  if (Object.values(basePrices).some(value => Number.isNaN(value))) {
     alert("تأكد من أن جميع الأسعار أرقام صحيحة غير سالبة.");
     return;
+  }
+
+  const secondFactorInput = document.getElementById("newProductSecondFactor");
+  const secondUnitInput = document.getElementById("newProductSecondUnit");
+
+  const secondEnabled = secondFactorInput && !secondFactorInput.disabled;
+
+  const units = [{
+    unit_name: baseUnit,
+    conversion_factor: 1,
+    ...basePrices,
+    is_default: true,
+    is_sellable: true,
+    is_purchasable: true
+  }];
+
+  if (secondEnabled) {
+    const secondUnitName = secondUnitInput.value.trim();
+    const factor = Number(secondFactorInput.value);
+
+    if (!secondUnitName || !Number.isFinite(factor) || factor <= 0) {
+      alert("أدخل اسم الوحدة الثانية وعدد القطع بشكل صحيح.");
+      return;
+    }
+
+    if (secondUnitName === baseUnit) {
+      alert("يجب أن يكون اسم الوحدة الثانية مختلفاً عن الوحدة الأساسية.");
+      return;
+    }
+
+    const secondPrices = {};
+
+    Object.entries(basePrices).forEach(([field, value]) => {
+      secondPrices[field] = value === null ? null : value * factor;
+    });
+
+    units.push({
+      unit_name: secondUnitName,
+      conversion_factor: factor,
+      ...secondPrices,
+      is_default: false,
+      is_sellable: true,
+      is_purchasable: true
+    });
   }
 
   const button = document.getElementById("saveNewManagedProductButton");
@@ -13401,6 +13451,7 @@ function openNewManagedProductForm() {
     });
 
     if (error) throw error;
+
     if (!data?.success || !data?.product_id) {
       throw new Error(data?.message || "لم يتم إنشاء المادة.");
     }
@@ -13410,30 +13461,21 @@ function openNewManagedProductForm() {
     const { error: unitsError } = await db.rpc("save_product_units", {
       p_product_id: productId,
       p_base_unit: baseUnit,
-      p_units: [{
-        unit_name: baseUnit,
-        conversion_factor: 1,
-        purchase_price: purchasePrice,
-        retail_price: retailPrice,
-        wholesale_price: wholesalePrice,
-        agent_price: agentPrice,
-        list_price: listPrice,
-        is_default: true,
-        is_sellable: true,
-        is_purchasable: true
-      }]
+      p_units: units
     });
 
     if (unitsError) {
-      console.error("تم إنشاء المادة لكن تعذر حفظ وحدتها الأساسية:", unitsError);
-      alert("تم إنشاء المادة، لكن تعذر إعداد وحدتها الأساسية. لا تعاود إنشاء المادة؛ أخبرني بالخطأ.");
+      console.error("تم إنشاء المادة لكن تعذر حفظ الوحدات:", unitsError);
+      alert("تم إنشاء المادة، لكن تعذر حفظ وحداتها. لا تعاود إنشاء المادة؛ أخبرني بالخطأ.");
       return;
     }
 
     editor.classList.add("hidden");
     await openProductsManagement();
 
-    status.textContent = "تم إنشاء المادة وحفظ وحدتها الأساسية بنجاح.";
+    status.textContent = secondEnabled
+      ? "تم إنشاء المادة وحفظ الوحدتين بنجاح."
+      : "تم إنشاء المادة وحفظ وحدتها الأساسية بنجاح.";
 
   } catch (error) {
     console.error("تعذر حفظ المادة:", error);
@@ -13442,6 +13484,7 @@ function openNewManagedProductForm() {
     button.disabled = false;
   }
 }
+
   async function openManagedProductEditor(productId) {
   const editor = document.getElementById("managedProductAddForm");
   const status = document.getElementById("productsManagementStatus");
