@@ -13173,20 +13173,33 @@ function openNewManagedProductForm() {
   form.innerHTML = `
     <h3>إضافة مادة جديدة</h3>
 
-    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px">
+    function openNewManagedProductForm() {
+  const form = document.getElementById("managedProductAddForm");
 
-      <label>اسم المادة
-        <input id="newProductName" type="text" required>
-      </label>
+  if (!form) return;
 
-      <label>الباركود
-        <input id="newProductBarcode" type="text">
-      </label>
+  form.innerHTML = `
+    <h3>إضافة مادة جديدة</h3>
 
-      <label>المجموعة
-        <input id="newProductGroupName" type="text" placeholder="اسم المجموعة">
-      </label>
-    </div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+
+  <label style="grid-column:1 / -1">اسم المادة
+    <input id="newProductName" type="text" required style="width:100%">
+  </label>
+
+  <label>الباركود
+    <input id="newProductBarcode" type="text" style="width:100%">
+  </label>
+
+  <label style="max-width:150px">المجموعة
+    <input id="newProductGroupName" type="text" placeholder="المجموعة" style="width:100%">
+  </label>
+
+</div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:8px;align-items:start">
+
+      <!-- الوحدة الأولى -->
 
     <div style="display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:8px;align-items:start">
 
