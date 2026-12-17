@@ -13777,9 +13777,9 @@ document.getElementById("editProductDeleteButton")
 
     try {
       const { error } = await db
-        .from("products")
-        .delete()
-        .eq("id", product.id);
+  .from("products")
+  .update({ deleted_at: new Date().toISOString() })
+  .eq("id", product.id);
 
       if (error) throw error;
 
