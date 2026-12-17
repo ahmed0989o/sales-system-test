@@ -13168,53 +13168,55 @@ renderManagedProductsList();
     list.textContent = error.message;
   }
 }
-  
-function openNewManagedProductForm() {
-  const form = document.getElementById("managedProductAddForm");
 
-  if (!form) return;
+form.innerHTML = `
+  <div style="margin-bottom:8px">
 
-  form.innerHTML = `
-  <div style="display:flex;direction:ltr;flex-direction:row;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px">
+    <div style="display:flex;justify-content:flex-start;direction:rtl;margin-bottom:8px">
 
-    <div style="display:grid;grid-template-columns:75px 75px;gap:5px;direction:rtl">
+      <div style="display:grid;grid-template-columns:75px 75px;gap:5px">
 
-      <button type="button" id="newProductDeleteButton">
-        ✖ حذف
-      </button>
+        <button type="button" id="newProductDeleteButton">
+          ✖ حذف
+        </button>
 
-      <button type="button" id="newProductNewButton">
-        ＋ جديد
-      </button>
+        <button type="button" id="newProductNewButton">
+          ＋ جديد
+        </button>
 
-      <button type="button" id="newProductExitButton">
-        ✖ خروج
-      </button>
+        <button type="button" id="newProductExitButton">
+          ✖ خروج
+        </button>
 
-      <button type="button" id="newProductSaveTopButton">
-        💾 حفظ
-      </button>
+        <button type="button" id="newProductSaveTopButton">
+          💾 حفظ
+        </button>
 
+      </div>
+    </div>
+
+    <div id="managedProductsTabs"
+      style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px">
     </div>
 
     <h3 style="margin:5px 0">إضافة مادة جديدة</h3>
 
   </div>
-  <div id="managedProductsTabs" style="display:flex;gap:12px;flex-wrap:wrap"></div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
 
-      <input id="newProductName"
+    <input id="newProductName"
+      type="text"
+      placeholder="المادة"
+      required
+      style="grid-column:1;width:65%;height:38px;box-sizing:border-box;margin:0">
+
+    <div style="grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto auto 110px;gap:5px;align-items:center">
+
+      <input id="newProductBarcode"
         type="text"
-        placeholder="المادة"
-        required
-        style="grid-column:1;width:65%;height:38px;box-sizing:border-box;margin:0">
-      <div style="grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto auto 110px;gap:5px;align-items:center">
-
-        <input id="newProductBarcode"
-          type="text"
-          placeholder="الباركود"
-          style="width:100%;height:38px;box-sizing:border-box;margin:0">
+        placeholder="الباركود"
+        style="width:100%;height:38px;box-sizing:border-box;margin:0">
 
         <button type="button"
           id="generateNewProductBarcodeButton"
