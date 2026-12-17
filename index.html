@@ -13156,6 +13156,7 @@ if (error) throw error;
     window.managedProducts = data || [];
 
     renderManagedProductsList();
+openNewManagedProductForm();
 
     status.textContent =
       `عدد المواد: ${window.managedProducts.length}`;
