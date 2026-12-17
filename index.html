@@ -13154,8 +13154,8 @@ async function openProductsManagement() {
 
     window.managedProducts = data || [];
 window.managedProductsView = "active";
-    renderManagedProductsList();
-    openNewManagedProductForm();
+openNewManagedProductForm();
+renderManagedProductsList();
 
     status.textContent =
       `عدد المواد: ${window.managedProducts.filter(p => !p.deleted_at).length}`;
