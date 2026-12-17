@@ -13181,41 +13181,39 @@ function openNewManagedProductForm() {
     required
     style="width:100%;grid-column:1 / -1;box-sizing:border-box">
 
-    <div style="grid-column:1 / -1;display:flex;align-items:stretch;gap:5px">
+    <div style="grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) auto auto 110px;gap:5px;align-items:center">
 
-    <input id="newProductBarcode"
-      type="text"
-      placeholder="الباركود"
-      style="flex:1;min-width:0;height:38px;box-sizing:border-box;margin:0">
+  <input id="newProductBarcode"
+    type="text"
+    placeholder="الباركود"
+    style="width:100%;height:38px;box-sizing:border-box;margin:0">
 
-    <button type="button"
-      id="generateNewProductBarcodeButton"
-      onclick="generateNewProductBarcode()"
-      style="flex:0 0 auto;width:auto;height:38px !important;min-height:38px !important;padding:0 8px;box-sizing:border-box;font-size:12px;white-space:nowrap">
-      توليد
-    </button>
+  <button type="button"
+    id="generateNewProductBarcodeButton"
+    onclick="generateNewProductBarcode()"
+    style="width:auto;height:38px !important;min-height:38px !important;padding:0 8px;box-sizing:border-box;font-size:12px;white-space:nowrap;margin:0">
+    توليد
+  </button>
 
-    <button type="button"
-      id="multiNewProductBarcodeButton"
-      onclick="openMultiProductBarcode()"
-      style="flex:0 0 auto;width:auto;height:38px !important;min-height:38px !important;padding:0 8px;box-sizing:border-box;font-size:12px;white-space:nowrap">
-      متعدد
-    </button>
+  <button type="button"
+    id="multiNewProductBarcodeButton"
+    onclick="openMultiProductBarcode()"
+    style="width:auto;height:38px !important;min-height:38px !important;padding:0 8px;box-sizing:border-box;font-size:12px;white-space:nowrap;margin:0">
+    متعدد
+  </button>
 
-    <input id="newProductGroupName"
-      type="text"
-      placeholder="المجموعة"
-      style="width:110px;flex:0 0 110px;height:38px;box-sizing:border-box;margin:0">
-
-  </div>
+  <input id="newProductGroupName"
+    type="text"
+    placeholder="المجموعة"
+    style="width:110px;height:38px;box-sizing:border-box;margin:0">
 
   <textarea id="newProductNotes"
     placeholder="ملاحظات"
-    rows="2"
-    style="grid-column:1 / -1;width:100%;box-sizing:border-box;resize:vertical;margin:0"></textarea>
+    rows="1"
+    style="grid-column:1;width:100%;height:38px;min-height:38px;max-height:38px;box-sizing:border-box;resize:none;margin:0">
+  </textarea>
 
 </div>
-
     <div style="display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:8px;align-items:start">
 
       <div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px;min-width:0">
