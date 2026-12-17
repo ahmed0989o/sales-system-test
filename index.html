@@ -13663,6 +13663,7 @@ async function saveNewManagedProduct() {
   }
 
   window.currentManagedProduct = product;
+  window.currentEditingProductId = product.id;
   editor.classList.remove("hidden");
   editor.textContent = "جاري تحميل بيانات المادة ووحداتها...";
 
