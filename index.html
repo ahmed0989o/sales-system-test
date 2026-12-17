@@ -13471,6 +13471,16 @@ function openNewManagedProductForm() {
   `;
 
   form.classList.remove("hidden");
+    const purchaseInput = document.getElementById("newProductPurchasePrice");
+
+  purchaseInput.addEventListener("input", () => {
+    const value = purchaseInput.value.replace(/[^\d.]/g, "");
+    const parts = value.split(".");
+    const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    purchaseInput.value = parts.length > 1
+      ? integerPart + "." + parts.slice(1).join("")
+      : integerPart;
+  });
   // إنشاء نسب الربح بجانب أسعار البيع
   const profitFields = [
     ["newProductPurchasePrice", "newProductRetailPrice"],
