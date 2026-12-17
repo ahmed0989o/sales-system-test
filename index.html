@@ -13181,7 +13181,7 @@ function openNewManagedProductForm() {
     required
     style="width:100%;grid-column:1 / -1;box-sizing:border-box">
 
-  <div style="grid-column:1 / -1;display:flex;align-items:center;gap:5px">
+  <div style="grid-column:1 / -1;display:flex;align-items:stretch;gap:5px">
 
   <input id="newProductBarcode"
     type="text"
@@ -13191,14 +13191,14 @@ function openNewManagedProductForm() {
   <button type="button"
     id="generateNewProductBarcodeButton"
     onclick="generateNewProductBarcode()"
-    style="flex:0 0 auto;width:auto;height:38px;padding:0 8px;box-sizing:border-box;font-size:12px;white-space:nowrap">
+    style="flex:0 0 auto;width:auto;height:38px !important;min-height:38px !important;max-height:38px !important;padding:0 8px !important;box-sizing:border-box;font-size:12px;line-height:1;white-space:nowrap;margin:0">
     توليد
   </button>
 
   <button type="button"
     id="multiNewProductBarcodeButton"
     onclick="openMultiProductBarcode()"
-    style="flex:0 0 auto;width:auto;height:38px;padding:0 8px;box-sizing:border-box;font-size:12px;white-space:nowrap">
+    style="flex:0 0 auto;width:auto;height:38px !important;min-height:38px !important;max-height:38px !important;padding:0 8px !important;box-sizing:border-box;font-size:12px;line-height:1;white-space:nowrap;margin:0">
     متعدد
   </button>
 
