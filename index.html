@@ -13561,6 +13561,7 @@ function openNewManagedProductForm() {
       second.value = base.value.trim() === ""
         ? ""
         : Number(base.value) * factor;
+      second.dispatchEvent(new Event("input", { bubbles: true }));
     });
   }
 
