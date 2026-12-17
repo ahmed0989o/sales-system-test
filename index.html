@@ -13757,8 +13757,16 @@ async function saveNewManagedProduct() {
     document.getElementById("cancelEditedManagedProductButton")
   .addEventListener("click", openNewManagedProductForm);
 
-    document.getElementById("saveEditedManagedProductButton")
-      .addEventListener("click", saveEditedManagedProduct);
+    document.getElementById("editProductSaveTopButton")
+  .onclick = saveEditedManagedProduct;
+
+document.getElementById("editProductNewButton")
+  .onclick = () => openNewManagedProductForm();
+
+document.getElementById("editProductExitButton")
+  .onclick = () => {
+    editor.classList.add("hidden");
+  };
 
     renderManagedProductUnits();
 
