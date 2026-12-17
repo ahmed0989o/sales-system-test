@@ -13413,7 +13413,8 @@ if (error) throw error;
       p_wholesale_price: wholesalePrice,
       p_agent_price: agentPrice,
       p_list_price: listPrice,
-      p_barcode: barcode || null
+      p_barcode: barcode || null,
+      p_group_name: document.getElementById("newProductGroupName").value.trim() || null
     });
 
     if (error) throw error;
