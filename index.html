@@ -13943,15 +13943,112 @@ function renderManagedProductsList() {
         product.is_active = newState;
         renderManagedProductsList();
 
-      } catch (error) {
-        console.error("تعذر تغيير حالة المادة:", error);
-        alert("تعذر تغيير حالة المادة: " + error.message);
-        toggleButton.disabled = false;
-      }
+function renderManagedProductsList() {
+  const list = document.getElementById("productsManagementList");
+  const search = document.getElementById("productsManagementSearch");
+
+  if (!list) return;
+
+  const term = (search?.value || "").trim().toLowerCase();
+
+  const products = (window.managedProducts || []).filter(product =>
+    String(product.name || "").toLowerCase().includes(term) ||
+    String(product.barcode || "").toLowerCase().includes(term)
+  );
+
+  const filters = window.managedProductsTableFilters ||= {};
+
+  const columns = [
+    { key: "sequence", title: "التسلسل" },
+    { key: "name", title: "المادة" },
+    { key: "barcode", title: "الباركود" },
+    { key: "retail_price", title: "سعر مفرد" },
+    { key: "wholesale_price", title: "سعر جملة" },
+    { key: "agent_price", title: "سعر وكيل" },
+    { key: "list_price", title: "سعر قوائم" },
+    { key: "purchase_price", title: "سعر الشراء" }
+  ];
+
+  list.replaceChildren();
+
+  const wrapper = document.createElement("div");
+  wrapper.style.cssText = "width:100%;overflow-x:auto;";
+
+  const table = document.createElement("table");
+  table.style.cssText =
+    "width:100%;min-width:1100px;border-collapse:collapse;text-align:center;";
+
+  const thead = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+  const filterRow = document.createElement("tr");
+
+  columns.forEach(column => {
+    const th = document.createElement("th");
+    th.textContent = column.title;
+    th.style.cssText =
+      "padding:10px;border:1px solid #ccc;background:#eaf0f7;white-space:nowrap;";
+    headerRow.appendChild(th);
+
+    const filterCell = document.createElement("th");
+    filterCell.style.cssText = "padding:5px;border:1px solid #ccc;";
+
+    const input = document.createElement("input");
+    input.type = "search";
+    input.placeholder = "فلترة";
+    input.value = filters[column.key] || "";
+    input.style.cssText =
+      "width:100%;min-width:85px;box-sizing:border-box;padding:7px;text-align:center;";
+
+    input.addEventListener("input", () => {
+      filters[column.key] = input.value.trim().toLowerCase();
+      applyFilters();
     });
 
-    controls.append(editButton, toggleButton);
-    row.appendChild(controls);
+    filterCell.appendChild(input);
+    filterRow.appendChild(filterCell);
+  });
+
+  thead.append(headerRow, filterRow);
+
+  const tbody = document.createElement("tbody");
+
+  products.forEach((product, index) => {
+    const row = document.createElement("tr");
+
+    row.style.cssText = "cursor:pointer;";
+
+    row.addEventListener("mouseenter", () => {
+      row.style.backgroundColor = "#eaf3ff";
+    });
+
+    row.addEventListener("mouseleave", () => {
+      row.style.backgroundColor = "";
+    });
+
+    row.addEventListener("click", () => {
+      openManagedProductEditor(product.id);
+    });
+
+    const values = {
+      sequence: String(index + 1),
+      name: String(product.name || ""),
+      barcode: String(product.barcode || ""),
+      retail_price: String(product.retail_price ?? ""),
+      wholesale_price: String(product.wholesale_price ?? ""),
+      agent_price: String(product.agent_price ?? ""),
+      list_price: String(product.list_price ?? ""),
+      purchase_price: String(product.purchase_price ?? "")
+    };
+
+    columns.forEach(column => {
+      const cell = document.createElement("td");
+      cell.textContent = values[column.key];
+      cell.dataset.filterValue = values[column.key].toLowerCase();
+      cell.style.cssText =
+        "padding:9px;border:1px solid #ddd;white-space:nowrap;";
+      row.appendChild(cell);
+    });
+
     tbody.appendChild(row);
   });
 
@@ -13971,10 +14068,12 @@ function renderManagedProductsList() {
   wrapper.appendChild(table);
   list.appendChild(wrapper);
 
+  applyFilters();
+
   if (!products.length) {
     list.textContent = "لا توجد مواد مطابقة.";
   }
-}
+  }
 
 async function loadPurchaseInvoiceSuppliers() {
   const select = document.getElementById("purchaseSupplier");
