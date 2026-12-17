@@ -13144,6 +13144,7 @@ win.removeAttribute("style");
   .select(
   "id,name,barcode,group_name,base_unit,quantity,purchase_price,price,retail_price,wholesale_price,agent_price,list_price,is_active"
 )
+    .is("deleted_at", null)
   .order("id", { ascending: false });
 
 if (error) throw error;
