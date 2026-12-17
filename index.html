@@ -13500,7 +13500,13 @@ function openNewManagedProductForm() {
 
 document.getElementById("newProductSaveTopButton")
   .onclick = saveNewManagedProduct;
+document.getElementById("newProductNewButton")
+  .onclick = () => openNewManagedProductForm();
 
+document.getElementById("newProductExitButton")
+  .onclick = () => {
+    form.classList.add("hidden");
+  };
   document.getElementById("cancelNewManagedProductButton")
     .onclick = () => form.classList.add("hidden");
 }
