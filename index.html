@@ -13157,8 +13157,7 @@ window.managedProductsView = "active";
 openNewManagedProductForm();
 renderManagedProductsList();
 
-    status.textContent =
-      `عدد المواد: ${window.managedProducts.filter(p => !p.deleted_at).length}`;
+    status.textContent = "";
 
     saveAppLayoutState();
 
