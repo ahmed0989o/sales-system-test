@@ -14150,8 +14150,9 @@ function renderManagedProductsList() {
 
   // إنشاء مربعي المواد
   tabs.style.cssText =
-    "display:flex;gap:12px;margin-top:12px;margin-bottom:12px;" +
-    "flex-wrap:wrap;align-items:center;direction:rtl;justify-content:flex-start;";
+  "display:flex;width:100%;gap:12px;margin-top:12px;margin-bottom:12px;" +
+  "flex-wrap:wrap;align-items:center;" +
+  "direction:ltr;justify-content:flex-end;";
 
   function createTab(label, tabView, count) {
     const button = document.createElement("button");
