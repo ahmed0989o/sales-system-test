@@ -13175,11 +13175,88 @@ function openNewManagedProductForm() {
   if (!form) return;
 
   form.innerHTML = `
-  <div style="margin-bottom:8px">
+  <div style="
+    display:flex;
+    flex-direction:row;
+    direction:rtl;
+    gap:8px;
+    align-items:stretch;
+    width:100%;
+    margin-bottom:12px;
+  ">
 
-    <div style="display:flex;justify-content:flex-start;direction:rtl;margin-bottom:8px">
+    <!-- الحاوية اليمنى: بيانات المادة -->
+    <div style="
+      width:65%;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      gap:7px;
+    ">
 
-      <div style="display:grid;grid-template-columns:75px 75px;gap:5px">
+      <h3 style="margin:5px 0">إضافة مادة جديدة</h3>
+
+      <input id="newProductName"
+        type="text"
+        placeholder="المادة"
+        required
+        style="width:100%;height:38px;box-sizing:border-box;margin:0">
+
+      <div style="
+        display:grid;
+        grid-template-columns:minmax(0,1fr) auto auto;
+        gap:5px;
+        align-items:center;
+      ">
+
+        <input id="newProductBarcode"
+          type="text"
+          placeholder="الباركود"
+          style="width:100%;height:38px;box-sizing:border-box;margin:0">
+
+        <button type="button"
+          id="generateNewProductBarcodeButton"
+          onclick="generateNewProductBarcode()"
+          style="width:auto;height:38px!important;min-height:38px!important;padding:0 8px;font-size:12px;white-space:nowrap;margin:0">
+          توليد
+        </button>
+
+        <button type="button"
+          id="multiNewProductBarcodeButton"
+          onclick="openMultiProductBarcode()"
+          style="width:auto;height:38px!important;min-height:38px!important;padding:0 8px;font-size:12px;white-space:nowrap;margin:0">
+          متعدد
+        </button>
+
+      </div>
+
+      <input id="newProductGroupName"
+        type="text"
+        placeholder="المجموعة"
+        style="width:100%;height:38px;box-sizing:border-box;margin:0">
+
+      <textarea id="newProductNotes"
+        placeholder="ملاحظات"
+        rows="1"
+        style="width:100%;height:38px;min-height:38px;max-height:38px;box-sizing:border-box;resize:none;margin:0"></textarea>
+
+    </div>
+
+    <!-- الحاوية اليسرى: الأزرار والتبويبات -->
+    <div style="
+      width:35%;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:12px;
+    ">
+
+      <div style="
+        display:grid;
+        grid-template-columns:75px 75px;
+        gap:5px;
+      ">
 
         <button type="button" id="newProductDeleteButton">
           ✖ حذف
@@ -13198,56 +13275,28 @@ function openNewManagedProductForm() {
         </button>
 
       </div>
-    </div>
 
-    <div id="managedProductsTabs"
-      style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px">
-    </div>
+      <div id="managedProductsTabs"
+        style="
+          display:flex;
+          flex-direction:column;
+          align-items:flex-start;
+          gap:7px;
+          width:100%;
+        ">
+      </div>
 
-    <h3 style="margin:5px 0">إضافة مادة جديدة</h3>
+    </div>
 
   </div>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
-
-    <input id="newProductName"
-      type="text"
-      placeholder="المادة"
-      required
-      style="grid-column:1;width:65%;height:38px;box-sizing:border-box;margin:0">
-
-    <div style="grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto auto 110px;gap:5px;align-items:center">
-
-      <input id="newProductBarcode"
-        type="text"
-        placeholder="الباركود"
-        style="width:100%;height:38px;box-sizing:border-box;margin:0">
-
-        <button type="button"
-          id="generateNewProductBarcodeButton"
-          onclick="generateNewProductBarcode()"
-          style="width:auto;height:38px!important;min-height:38px!important;padding:0 8px;box-sizing:border-box;font-size:12px;white-space:nowrap;margin:0">
-          توليد
-        </button>
-
-        <button type="button"
-          id="multiNewProductBarcodeButton"
-          onclick="openMultiProductBarcode()"
-          style="width:auto;height:38px!important;min-height:38px!important;padding:0 8px;box-sizing:border-box;font-size:12px;white-space:nowrap;margin:0">
-          متعدد
-        </button>
-
-        <input id="newProductGroupName"
-          type="text"
-          placeholder="المجموعة"
-          style="width:110px;height:38px;box-sizing:border-box;margin:0">
-
-        <textarea id="newProductNotes"
-          placeholder="ملاحظات"
-          rows="1"
-          style="grid-column:1;width:100%;height:38px;min-height:38px;max-height:38px;box-sizing:border-box;resize:none;margin:0"></textarea>
-      </div>
-    </div>
+  <div style="
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);
+    gap:8px;
+    align-items:stretch;
+    direction:rtl;
+  ">
 
     <div style="
       display:grid;
