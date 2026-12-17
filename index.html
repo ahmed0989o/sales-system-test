@@ -14113,9 +14113,18 @@ function renderManagedProductsList() {
 
   if (!list) return;
 
+  const allProducts = window.managedProducts || [];
+  const view = window.managedProductsView || "active";
   const term = (search?.value || "").trim().toLowerCase();
 
-  const products = (window.managedProducts || []).filter(product =>
+  const activeCount = allProducts.filter(p => !p.deleted_at).length;
+  const deletedCount = allProducts.filter(p => !!p.deleted_at).length;
+
+  const sourceProducts = allProducts.filter(product =>
+    view === "deleted" ? !!product.deleted_at : !product.deleted_at
+  );
+
+  const products = sourceProducts.filter(product =>
     String(product.name || "").toLowerCase().includes(term) ||
     String(product.barcode || "").toLowerCase().includes(term)
   );
@@ -14134,6 +14143,34 @@ function renderManagedProductsList() {
   ];
 
   list.replaceChildren();
+
+  // تبويبات المواد
+  const tabs = document.createElement("div");
+  tabs.style.cssText =
+    "display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;";
+
+  function createTab(label, tabView, count) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = `${label} (${count})`;
+
+    button.style.cssText =
+      "padding:10px 18px;border:1px solid #aaa;border-radius:6px;" +
+      "cursor:pointer;font-weight:bold;background:" +
+      (view === tabView ? "#2563eb;color:white;" : "#f1f5f9;color:#222;");
+
+    button.onclick = () => {
+      window.managedProductsView = tabView;
+      renderManagedProductsList();
+    };
+
+    tabs.appendChild(button);
+  }
+
+  createTab("المواد الفعالة", "active", activeCount);
+  createTab("المواد المحذوفة", "deleted", deletedCount);
+
+  list.appendChild(tabs);
 
   const wrapper = document.createElement("div");
   wrapper.style.cssText = "width:100%;overflow-x:auto;";
@@ -14172,13 +14209,24 @@ function renderManagedProductsList() {
     filterRow.appendChild(filterCell);
   });
 
+  if (view === "deleted") {
+    const actionHeader = document.createElement("th");
+    actionHeader.textContent = "الإجراء";
+    actionHeader.style.cssText =
+      "padding:10px;border:1px solid #ccc;background:#eaf0f7;";
+    headerRow.appendChild(actionHeader);
+
+    const emptyFilter = document.createElement("th");
+    emptyFilter.style.cssText = "padding:5px;border:1px solid #ccc;";
+    filterRow.appendChild(emptyFilter);
+  }
+
   thead.append(headerRow, filterRow);
 
   const tbody = document.createElement("tbody");
 
   products.forEach((product, index) => {
     const row = document.createElement("tr");
-
     row.style.cssText = "cursor:pointer;";
 
     row.addEventListener("mouseenter", () => {
@@ -14213,6 +14261,45 @@ function renderManagedProductsList() {
       row.appendChild(cell);
     });
 
+    if (view === "deleted") {
+      const actionCell = document.createElement("td");
+      actionCell.style.cssText = "padding:7px;border:1px solid #ddd;";
+
+      const restoreButton = document.createElement("button");
+      restoreButton.type = "button";
+      restoreButton.textContent = "استرجاع";
+      restoreButton.style.cssText =
+        "padding:7px 14px;background:#16a34a;color:white;" +
+        "border:0;border-radius:5px;cursor:pointer;";
+
+      restoreButton.onclick = async event => {
+        event.stopPropagation();
+
+        if (!confirm(`هل تريد استرجاع المادة "${product.name}"؟`)) {
+          return;
+        }
+
+        try {
+          const { error } = await db
+            .from("products")
+            .update({ deleted_at: null })
+            .eq("id", product.id);
+
+          if (error) throw error;
+
+          window.managedProductsView = "active";
+          await openProductsManagement();
+
+        } catch (error) {
+          console.error("تعذر استرجاع المادة:", error);
+          alert("تعذر استرجاع المادة: " + error.message);
+        }
+      };
+
+      actionCell.appendChild(restoreButton);
+      row.appendChild(actionCell);
+    }
+
     tbody.appendChild(row);
   });
 
@@ -14235,9 +14322,14 @@ function renderManagedProductsList() {
   applyFilters();
 
   if (!products.length) {
-    list.textContent = "لا توجد مواد مطابقة.";
+    const emptyMessage = document.createElement("div");
+    emptyMessage.textContent = view === "deleted"
+      ? "لا توجد مواد محذوفة."
+      : "لا توجد مواد فعالة.";
+    emptyMessage.style.cssText = "padding:20px;text-align:center;";
+    list.appendChild(emptyMessage);
   }
-  }
+}
 
 async function loadPurchaseInvoiceSuppliers() {
   const select = document.getElementById("purchaseSupplier");
