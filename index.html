@@ -13594,11 +13594,11 @@ function renderManagedProductUnits() {
   }
 
   const unitsList = document.getElementById("managedProductUnitsList");
-  const rows = [...unitsList.children].filter(
-    element => element.querySelector('[data-field="unit_name"]')
-  );
+  const rows = [...unitsList.querySelectorAll('[data-field="unit_name"]')]
+  .map(input => input.closest("div"))
+  .filter(Boolean);
 
-  const units = [];
+const units = [];
 
   for (const row of rows) {
     const get = field => row.querySelector(`[data-field="${field}"]`);
