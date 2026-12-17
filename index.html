@@ -13551,7 +13551,7 @@ document.getElementById("saveNewManagedProductButton")
     setValue("editProductListPrice", product.list_price);
 
     document.getElementById("cancelEditedManagedProductButton")
-      .addEventListener("click", () => editor.classList.add("hidden"));
+  .addEventListener("click", openNewManagedProductForm);
 
     document.getElementById("saveEditedManagedProductButton")
       .addEventListener("click", saveEditedManagedProduct);
