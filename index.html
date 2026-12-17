@@ -13767,7 +13767,31 @@ document.getElementById("editProductExitButton")
   .onclick = () => {
     editor.classList.add("hidden");
   };
+document.getElementById("editProductDeleteButton")
+  .onclick = async () => {
 
+    if (!confirm(`هل أنت متأكد من حذف المادة "${product.name}"؟`)) {
+      return;
+    }
+
+    try {
+      const { error } = await db
+        .from("products")
+        .delete()
+        .eq("id", product.id);
+
+      if (error) throw error;
+
+      await openProductsManagement();
+      openNewManagedProductForm();
+
+      status.textContent = "تم حذف المادة بنجاح.";
+
+    } catch (error) {
+      console.error("خطأ حذف المادة:", error);
+      alert("تعذر حذف المادة. قد تكون مرتبطة بفواتير أو بيانات أخرى.");
+    }
+  };
     renderManagedProductUnits();
 
   } catch (error) {
