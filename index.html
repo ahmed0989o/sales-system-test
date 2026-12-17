@@ -13679,7 +13679,20 @@ async function saveNewManagedProduct() {
     window.currentManagedProductUnits = units || [];
 
     editor.innerHTML = `
-      <h3>تعديل المادة: ${product.name}</h3>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px">
+
+    <div style="display:grid;grid-template-columns:75px 75px;gap:5px;direction:rtl">
+
+      <button type="button" id="editProductDeleteButton">✖ حذف</button>
+      <button type="button" id="editProductNewButton">＋ جديد</button>
+      <button type="button" id="editProductExitButton">✖ خروج</button>
+      <button type="button" id="editProductSaveTopButton">💾 حفظ</button>
+
+    </div>
+
+    <h3 style="margin:5px 0">تعديل المادة: ${product.name}</h3>
+
+  </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
         <label>اسم المادة
