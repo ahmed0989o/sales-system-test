@@ -13171,134 +13171,233 @@ function openNewManagedProductForm() {
   if (!form) return;
 
   form.innerHTML = `
-    <h3>إضافة مادة جديدة</h3>
+    <h3 style="text-align:center;margin:5px 0 14px">إضافة مادة جديدة</h3>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
 
-  <input id="newProductName"
-    type="text"
-    placeholder="المادة"
-    required
-    style="width:100%;grid-column:1 / -1;box-sizing:border-box">
+      <input id="newProductName"
+        type="text"
+        placeholder="المادة"
+        required
+        style="grid-column:1/-1;width:100%;height:38px;box-sizing:border-box;margin:0">
 
-    <div style="grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) auto auto 110px;gap:5px;align-items:center">
+      <div style="grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto auto 110px;gap:5px;align-items:center">
 
-  <input id="newProductBarcode"
-    type="text"
-    placeholder="الباركود"
-    style="width:100%;height:38px;box-sizing:border-box;margin:0">
+        <input id="newProductBarcode"
+          type="text"
+          placeholder="الباركود"
+          style="width:100%;height:38px;box-sizing:border-box;margin:0">
 
-  <button type="button"
-    id="generateNewProductBarcodeButton"
-    onclick="generateNewProductBarcode()"
-    style="width:auto;height:38px !important;min-height:38px !important;padding:0 8px;box-sizing:border-box;font-size:12px;white-space:nowrap;margin:0">
-    توليد
-  </button>
+        <button type="button"
+          id="generateNewProductBarcodeButton"
+          onclick="generateNewProductBarcode()"
+          style="width:auto;height:38px!important;min-height:38px!important;padding:0 8px;box-sizing:border-box;font-size:12px;white-space:nowrap;margin:0">
+          توليد
+        </button>
 
-  <button type="button"
-    id="multiNewProductBarcodeButton"
-    onclick="openMultiProductBarcode()"
-    style="width:auto;height:38px !important;min-height:38px !important;padding:0 8px;box-sizing:border-box;font-size:12px;white-space:nowrap;margin:0">
-    متعدد
-  </button>
+        <button type="button"
+          id="multiNewProductBarcodeButton"
+          onclick="openMultiProductBarcode()"
+          style="width:auto;height:38px!important;min-height:38px!important;padding:0 8px;box-sizing:border-box;font-size:12px;white-space:nowrap;margin:0">
+          متعدد
+        </button>
 
-  <input id="newProductGroupName"
-    type="text"
-    placeholder="المجموعة"
-    style="width:110px;height:38px;box-sizing:border-box;margin:0">
+        <input id="newProductGroupName"
+          type="text"
+          placeholder="المجموعة"
+          style="width:110px;height:38px;box-sizing:border-box;margin:0">
 
-  <textarea id="newProductNotes"
-    placeholder="ملاحظات"
-    rows="1"
-    style="grid-column:1;width:100%;height:38px;min-height:38px;max-height:38px;box-sizing:border-box;resize:none;margin:0">
-  </textarea>
+        <textarea id="newProductNotes"
+          placeholder="ملاحظات"
+          rows="1"
+          style="grid-column:1;width:100%;height:38px;min-height:38px;max-height:38px;box-sizing:border-box;resize:none;margin:0"></textarea>
+      </div>
+    </div>
 
-</div>
-    <div style="display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:8px;align-items:start">
+    <div style="
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);
+      gap:8px;
+      align-items:stretch;
+      direction:rtl;
+    ">
 
-      <div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px;min-width:0">
-        <h4 style="text-align:center;margin:4px 0 10px">الوحدة الأولى</h4>
+      <!-- الوحدة الأساسية: اليمين -->
+      <div style="
+        border:1px solid #94a3b8;
+        border-radius:8px;
+        padding:10px;
+        min-width:0;
+        background:#f8fafc;
+      ">
 
-        <label>اسم الوحدة
-          <input id="newProductBaseUnit" type="text" value="قطعة">
+        <h4 style="text-align:center;margin:4px 0 12px;color:#334155">
+          الوحدة الأولى
+        </h4>
+
+        <label style="display:block;margin-bottom:8px">
+          اسم الوحدة
+          <input id="newProductBaseUnit"
+            type="text"
+            value="قطعة"
+            style="width:100%;height:36px;box-sizing:border-box;margin-top:4px">
         </label>
 
-        <h4 style="margin:12px 0 8px;text-align:center">أسعار القطعة</h4>
+        <h4 style="text-align:center;margin:12px 0 8px;color:#b45309">
+          أسعار القطعة
+        </h4>
 
-        <label>سعر الشراء
-          <input id="newProductPurchasePrice" type="number" min="0" step="any">
+        <label style="display:block;margin-bottom:7px">
+          سعر الشراء
+          <input id="newProductPurchasePrice"
+            type="number" min="0" step="any"
+            style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
         </label>
 
-        <label>سعر المفرد
-          <input id="newProductRetailPrice" type="number" min="0" step="any">
+        <label style="display:block;margin-bottom:7px">
+          سعر المفرد
+          <input id="newProductRetailPrice"
+            type="number" min="0" step="any"
+            style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
         </label>
 
-        <label>سعر الجملة
-          <input id="newProductWholesalePrice" type="number" min="0" step="any">
+        <label style="display:block;margin-bottom:7px">
+          سعر الجملة
+          <input id="newProductWholesalePrice"
+            type="number" min="0" step="any"
+            style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
         </label>
 
-        <label>سعر الوكيل
-          <input id="newProductAgentPrice" type="number" min="0" step="any">
+        <label style="display:block;margin-bottom:7px">
+          سعر الوكيل
+          <input id="newProductAgentPrice"
+            type="number" min="0" step="any"
+            style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
         </label>
 
-        <label>سعر القوائم
-          <input id="newProductListPrice" type="number" min="0" step="any">
+        <label style="display:block;margin-bottom:0">
+          سعر القوائم
+          <input id="newProductListPrice"
+            type="number" min="0" step="any"
+            style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
         </label>
+
       </div>
 
-      <div style="display:flex;justify-content:center;padding-top:35px">
-        <button type="button" id="toggleNewSecondUnit"
+      <!-- أزرار الوسط -->
+      <div style="
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        gap:12px;
+        padding:8px 0;
+      ">
+
+        <button type="button"
+          id="toggleNewSecondUnit"
           title="تفعيل الوحدة الثانية"
-          style="width:38px;height:38px;border-radius:50%;font-size:20px">
+          style="
+            width:38px;
+            height:38px;
+            min-height:38px;
+            padding:0;
+            border-radius:50%;
+            font-size:20px;
+            background:#16a34a;
+            color:white;
+          ">
           ◀
         </button>
+
+        <span style="font-size:11px;color:#64748b;text-align:center">
+          تحويل
+        </span>
+
       </div>
 
-      <div id="newSecondUnitPanel"
-        style="border:1px solid #cbd5e1;border-radius:10px;padding:10px;min-width:0;opacity:.55">
+      <!-- الوحدة الثانية: اليسار -->
+      <div id="newSecondUnitPanel" style="
+        border:1px solid #94a3b8;
+        border-radius:8px;
+        padding:10px;
+        min-width:0;
+        background:#f8fafc;
+        opacity:.55;
+      ">
 
-        <h4 style="text-align:center;margin:4px 0 10px">الوحدة الثانية</h4>
+        <h4 style="text-align:center;margin:4px 0 12px;color:#334155">
+          الوحدة الثانية
+        </h4>
 
-        <label>اسم الوحدة
-          <input id="newProductSecondUnit" type="text" value="باكيت" disabled>
+        <label style="display:block;margin-bottom:8px">
+          اسم الوحدة
+          <input id="newProductSecondUnit"
+            type="text"
+            value="باكيت"
+            disabled
+            style="width:100%;height:36px;box-sizing:border-box;margin-top:4px">
         </label>
 
-        <label>عدد القطع في الوحدة
-          <input id="newProductSecondFactor" type="number"
-            min="1" step="1" value="12" disabled>
+        <label style="display:block;margin-bottom:8px">
+          عدد القطع في الوحدة
+          <input id="newProductSecondFactor"
+            type="number"
+            min="1"
+            step="1"
+            value="12"
+            disabled
+            style="width:100%;height:36px;box-sizing:border-box;margin-top:4px">
         </label>
 
-        <h4 style="margin:12px 0 8px;text-align:center">أسعار الباكيت</h4>
+        <h4 style="text-align:center;margin:12px 0 8px;color:#b45309">
+          أسعار الباكيت
+        </h4>
 
-        <label>سعر الشراء
-          <input id="newProductSecondPurchasePrice" type="number" readonly>
+        <label style="display:block;margin-bottom:7px">
+          سعر الشراء
+          <input id="newProductSecondPurchasePrice"
+            type="number" readonly
+            style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
         </label>
 
-        <label>سعر المفرد
-          <input id="newProductSecondRetailPrice" type="number" readonly>
+        <label style="display:block;margin-bottom:7px">
+          سعر المفرد
+          <input id="newProductSecondRetailPrice"
+            type="number" readonly
+            style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
         </label>
 
-        <label>سعر الجملة
-          <input id="newProductSecondWholesalePrice" type="number" readonly>
+        <label style="display:block;margin-bottom:7px">
+          سعر الجملة
+          <input id="newProductSecondWholesalePrice"
+            type="number" readonly
+            style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
         </label>
 
-        <label>سعر الوكيل
-          <input id="newProductSecondAgentPrice" type="number" readonly>
+        <label style="display:block;margin-bottom:7px">
+          سعر الوكيل
+          <input id="newProductSecondAgentPrice"
+            type="number" readonly
+            style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
         </label>
 
-        <label>سعر القوائم
-          <input id="newProductSecondListPrice" type="number" readonly>
+        <label style="display:block;margin-bottom:0">
+          سعر القوائم
+          <input id="newProductSecondListPrice"
+            type="number" readonly
+            style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
         </label>
+
       </div>
-
     </div>
 
     <div style="display:flex;gap:8px;margin-top:12px">
-      <button type="button" id="saveNewManagedProductButton">
+      <button type="button" id="saveNewManagedProductButton" style="flex:1">
         حفظ المادة
       </button>
 
-      <button type="button" id="cancelNewManagedProductButton">
+      <button type="button" id="cancelNewManagedProductButton" style="flex:1">
         إلغاء
       </button>
     </div>
@@ -13346,7 +13445,10 @@ function openNewManagedProductForm() {
     });
 
     secondPanel.style.opacity = secondEnabled ? "1" : ".55";
+
     toggle.textContent = secondEnabled ? "✓" : "◀";
+    toggle.style.background = secondEnabled ? "#16a34a" : "#64748b";
+
     toggle.title = secondEnabled
       ? "إلغاء تفعيل الوحدة الثانية"
       : "تفعيل الوحدة الثانية";
