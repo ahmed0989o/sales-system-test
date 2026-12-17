@@ -13496,7 +13496,10 @@ function openNewManagedProductForm() {
   });
 
   document.getElementById("saveNewManagedProductButton")
-    .onclick = saveNewManagedProduct;
+  .onclick = saveNewManagedProduct;
+
+document.getElementById("newProductSaveTopButton")
+  .onclick = saveNewManagedProduct;
 
   document.getElementById("cancelNewManagedProductButton")
     .onclick = () => form.classList.add("hidden");
