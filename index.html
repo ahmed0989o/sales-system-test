@@ -15747,6 +15747,7 @@ function collectPurchaseInvoicePayload() {
   let discountTotal = 0;
   let returnedTotal = 0;
   let itemsExpensesTotal = 0;
+
   items = items.map(item => {
     const quantity = Number(item.quantity) || 0;
     const returned = Number(item.returned_quantity) || 0;
@@ -15764,6 +15765,7 @@ function collectPurchaseInvoicePayload() {
     discountTotal += discount;
     returnedTotal += returnValue;
     itemsExpensesTotal += Number(item.extra_expenses) || 0;
+
     return {
       ...item,
       returned_quantity: returned,
@@ -15774,6 +15776,7 @@ function collectPurchaseInvoicePayload() {
   subtotal = Number(subtotal.toFixed(2));
   discountTotal = Number(discountTotal.toFixed(2));
   returnedTotal = Number(returnedTotal.toFixed(2));
+  itemsExpensesTotal = Number(itemsExpensesTotal.toFixed(2));
 
   const total = Math.max(
     0,
