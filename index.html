@@ -15522,86 +15522,112 @@ function collectPurchaseInvoiceItems() {
 
     const quantity = Number(
       row.querySelector(".purchase-item-quantity")?.value
-    );
+    ) || 0;
 
-    const freeQuantity = Number(
-      row.querySelector(".purchase-item-free")?.value || 0
-    );
+    const returnedQuantity = Number(
+      row.querySelector(".purchase-item-returned")?.value
+    ) || 0;
+
+    const packaging = Number(
+      row.querySelector(".purchase-item-packaging")?.value
+    ) || 1;
 
     const unitCost = Number(
       row.querySelector(".purchase-item-cost")?.value
-    );
+    ) || 0;
 
     const discountPercent = Number(
-      row.querySelector(".purchase-item-discount-percent")?.value || 0
-    );
+      row.querySelector(".purchase-item-discount-percent")?.value
+    ) || 0;
 
     const discountAmount = Number(
-      row.querySelector(".purchase-item-discount")?.value || 0
-    );
+      row.querySelector(".purchase-item-discount")?.value
+    ) || 0;
+
+    const systemPrice = Number(
+      row.querySelector(".purchase-item-system-price")?.value
+    ) || 0;
+
+    const extraExpenses = Number(
+      row.querySelector(".purchase-item-extra-expenses")?.value
+    ) || 0;
+
+    const netProfit = Number(
+      row.querySelector(".purchase-item-profit")?.value
+    ) || 0;
 
     const unitName =
       row.querySelector(".purchase-item-unit")?.value?.trim() || "";
 
     const salePrice1 = Number(
-      row.querySelector(".purchase-item-sale1")?.value || 0
-    );
+      row.querySelector(".purchase-item-sale1")?.value
+    ) || 0;
 
     const salePrice2 = Number(
-      row.querySelector(".purchase-item-sale2")?.value || 0
-    );
+      row.querySelector(".purchase-item-sale2")?.value
+    ) || 0;
 
-    if (!Number.isSafeInteger(productId) || productId <= 0) {
-      throw new Error(`يرجى اختيار المادة في السطر ${index + 1}.`);
+    const salePriceAgent = Number(
+      row.querySelector(".purchase-item-sale-agent")?.value
+    ) || 0;
+
+    const salePriceList = Number(
+      row.querySelector(".purchase-item-sale-list")?.value
+    ) || 0;
+
+    if (!productId) {
+      throw new Error(
+        `اختر المادة في السطر ${index + 1}.`
+      );
     }
 
-    if (!Number.isFinite(quantity) || quantity <= 0) {
-      throw new Error(`كمية المادة في السطر ${index + 1} غير صحيحة.`);
+    if (quantity <= 0) {
+      throw new Error(
+        `أدخل كمية شراء صحيحة في السطر ${index + 1}.`
+      );
     }
 
-    if (!Number.isFinite(freeQuantity) || freeQuantity < 0) {
-      throw new Error(`الكمية المجانية في السطر ${index + 1} غير صحيحة.`);
+    if (returnedQuantity < 0 || returnedQuantity > quantity) {
+      throw new Error(
+        `الكمية المسترجعة غير صحيحة في السطر ${index + 1}.`
+      );
+    }
+
+    if (packaging <= 0) {
+      throw new Error(
+        `التعبئة غير صحيحة في السطر ${index + 1}.`
+      );
     }
 
     if (!unitName) {
-      throw new Error(`يرجى اختيار وحدة المادة في السطر ${index + 1}.`);
+      throw new Error(
+        `اختر الوحدة في السطر ${index + 1}.`
+      );
     }
 
-    if (!Number.isFinite(unitCost) || unitCost < 0) {
-      throw new Error(`سعر الشراء في السطر ${index + 1} غير صحيح.`);
-    }
-
-    if (
-      !Number.isFinite(discountPercent) ||
-      discountPercent < 0 ||
-      discountPercent > 100
-    ) {
-      throw new Error(`نسبة الخصم في السطر ${index + 1} غير صحيحة.`);
-    }
-
-    if (!Number.isFinite(discountAmount) || discountAmount < 0) {
-      throw new Error(`مبلغ الخصم في السطر ${index + 1} غير صحيح.`);
-    }
-
-    if (
-      !Number.isFinite(salePrice1) ||
-      salePrice1 < 0 ||
-      !Number.isFinite(salePrice2) ||
-      salePrice2 < 0
-    ) {
-      throw new Error(`أسعار البيع في السطر ${index + 1} غير صحيحة.`);
+    if (unitCost < 0 || discountAmount < 0 || extraExpenses < 0) {
+      throw new Error(
+        `تحقق من الأسعار والخصم والمصاريف في السطر ${index + 1}.`
+      );
     }
 
     items.push({
       product_id: productId,
       quantity,
-      free_quantity: freeQuantity,
+      free_quantity: 0,
+      returned_quantity: returnedQuantity,
+      packaging,
       unit_cost: unitCost,
       discount_percent: discountPercent,
       discount_amount: discountAmount,
+      system_price: systemPrice,
+      extra_expenses: extraExpenses,
+      net_profit: netProfit,
       unit_name: unitName,
       sale_price1: salePrice1,
-      sale_price2: salePrice2
+      sale_price2: salePrice2,
+      sale_price_agent: salePriceAgent,
+      sale_price_list: salePriceList
     });
   });
 
@@ -15611,7 +15637,7 @@ function collectPurchaseInvoiceItems() {
 
   return items;
 }
-
+  
   function distributePurchaseInvoiceDiscount(items) {
   const invoiceDiscount = Number(
     $("purchaseInvoiceDiscount")?.value || 0
