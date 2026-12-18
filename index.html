@@ -16309,48 +16309,74 @@ function calculatePurchaseInvoiceTotals() {
 
   Array.from(tbody.rows).forEach(row => {
     const quantity = Number(
-      row.querySelector(".purchase-item-quantity").value
+      row.querySelector(".purchase-item-quantity")?.value
+    ) || 0;
+
+    const returned = Number(
+      row.querySelector(".purchase-item-returned")?.value
     ) || 0;
 
     const cost = Number(
-      row.querySelector(".purchase-item-cost").value
+      row.querySelector(".purchase-item-cost")?.value
     ) || 0;
 
-    const discountInput = row.querySelector(".purchase-item-discount");
+    const expenses = Number(
+      row.querySelector(".purchase-item-extra-expenses")?.value
+    ) || 0;
 
-let discount = Number(discountInput.value) || 0;
+    const salePrice = Number(
+      row.querySelector(".purchase-item-sale1")?.value
+    ) || 0;
 
-if (!window.viewingExistingPurchaseInvoice) {
-  const discountPercent = Number(
-    row.querySelector(".purchase-item-discount-percent").value
-  ) || 0;
+    const discountInput =
+      row.querySelector(".purchase-item-discount");
 
-  discount = quantity * cost * discountPercent / 100;
-  discountInput.value = discount.toFixed(2);
-}
+    let discount = Number(discountInput?.value) || 0;
 
-    const gross = quantity * cost;
-    const lineTotal = Math.max(0, gross - discount);
+    if (!window.viewingExistingPurchaseInvoice) {
+      const percent = Number(
+        row.querySelector(".purchase-item-discount-percent")?.value
+      ) || 0;
 
-    row.querySelector(".purchase-item-total").value =
-      lineTotal.toFixed(2);
+      discount = quantity * cost * percent / 100;
+
+      if (discountInput) {
+        discountInput.value = discount.toFixed(2);
+      }
+    }
+
+    const netQuantity = Math.max(0, quantity - returned);
+    const gross = netQuantity * cost;
+    const lineTotal = Math.max(0, gross - discount + expenses);
+
+    const unitCost = netQuantity > 0
+      ? lineTotal / netQuantity
+      : 0;
+
+    const netProfit = salePrice - unitCost;
+
+    const totalInput = row.querySelector(".purchase-item-total");
+    const profitInput = row.querySelector(".purchase-item-profit");
+
+    if (totalInput) totalInput.value = lineTotal.toFixed(2);
+    if (profitInput) profitInput.value = netProfit.toFixed(2);
 
     subtotal += gross;
     totalDiscount += discount;
   });
 
   const invoiceDiscount =
-    Number($("purchaseInvoiceDiscount").value) || 0;
+    Number($("purchaseInvoiceDiscount")?.value) || 0;
 
-  const expenses =
-    Number($("purchaseInvoiceExpenses").value) || 0;
+  const invoiceExpenses =
+    Number($("purchaseInvoiceExpenses")?.value) || 0;
 
   const paid =
-    Number($("purchaseInvoicePaid").value) || 0;
+    Number($("purchaseInvoicePaid")?.value) || 0;
 
   const total = Math.max(
     0,
-    subtotal - totalDiscount - invoiceDiscount + expenses
+    subtotal - totalDiscount + invoiceExpenses - invoiceDiscount
   );
 
   const remaining = Math.max(0, total - paid);
@@ -16363,7 +16389,7 @@ if (!window.viewingExistingPurchaseInvoice) {
     paid <= 0 ? "غير مسدد" :
     remaining <= 0 ? "مسدد" : "تسديد جزئي";
 }
-  
+
 function openSupplierModal() {
   const modal = $("supplierModal");
   if (!modal) return;
