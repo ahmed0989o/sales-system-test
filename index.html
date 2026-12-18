@@ -13650,7 +13650,7 @@ async function saveNewManagedProduct() {
     const value = document.getElementById(id).value.trim();
     if (value === "") return null;
 
-    const number = Number(value);
+    const number = Number(value.replace(/\./g, ""));
     return Number.isFinite(number) && number >= 0 ? number : NaN;
   };
 
