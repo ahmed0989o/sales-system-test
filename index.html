@@ -15647,11 +15647,21 @@ function collectPurchaseInvoiceItems() {
     throw new Error("خصم الفاتورة غير صحيح.");
   }
 
-  const availableAmounts = items.map(item =>
-    Math.round(
-      (item.quantity * item.unit_cost - item.discount_amount) * 100
-    )
-  );
+  const availableAmounts = items.map(item => {
+    const quantity = Number(item.quantity) || 0;
+    const returned = Number(item.returned_quantity) || 0;
+    const cost = Number(item.unit_cost) || 0;
+    const lineDiscount = Number(item.discount_amount) || 0;
+
+    const netQuantity = Math.max(0, quantity - returned);
+
+    return Math.max(
+      0,
+      Math.round(
+        (netQuantity * cost - lineDiscount) * 100
+      )
+    );
+  });
 
   const availableTotal = availableAmounts.reduce(
     (sum, amount) => sum + amount,
@@ -15661,32 +15671,44 @@ function collectPurchaseInvoiceItems() {
   const discountCents = Math.round(invoiceDiscount * 100);
 
   if (discountCents > availableTotal) {
-    throw new Error("خصم الفاتورة أكبر من المبلغ المتاح للخصم.");
+    throw new Error(
+      "خصم الفاتورة أكبر من القيمة المتبقية للمواد بعد المرتجع والخصومات."
+    );
   }
 
   if (discountCents === 0) return items;
 
-  let remainingDiscount = discountCents;
+  if (availableTotal <= 0) {
+    throw new Error("لا توجد قيمة متبقية لتوزيع خصم الفاتورة.");
+  }
+
+  const shares = availableAmounts.map(amount =>
+    Math.floor(discountCents * amount / availableTotal)
+  );
+
+  let remainingDiscount =
+    discountCents -
+    shares.reduce((sum, share) => sum + share, 0);
+
+  for (let i = 0; i < shares.length && remainingDiscount > 0; i++) {
+    const capacity = availableAmounts[i] - shares[i];
+    const extra = Math.min(capacity, remainingDiscount);
+
+    shares[i] += extra;
+    remainingDiscount -= extra;
+  }
+
+  if (remainingDiscount > 0) {
+    throw new Error("تعذر توزيع خصم الفاتورة بالكامل.");
+  }
 
   items.forEach((item, index) => {
-    let share;
-
-    if (index === items.length - 1) {
-      share = remainingDiscount;
-    } else {
-      share = Math.round(
-        discountCents * availableAmounts[index] /
-        availableTotal
-      );
-
-      share = Math.min(share, remainingDiscount);
-    }
-
     item.discount_amount = Number(
-      (item.discount_amount + share / 100).toFixed(2)
+      (
+        (Number(item.discount_amount) || 0) +
+        shares[index] / 100
+      ).toFixed(2)
     );
-
-    remainingDiscount -= share;
   });
 
   return items;
