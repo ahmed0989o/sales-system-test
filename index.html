@@ -14058,9 +14058,15 @@ if (secondUnit) {
 
       if (!baseInput || !secondInput) return;
 
-      secondInput.value = baseInput.value.trim() === ""
-        ? ""
-        : Number(baseInput.value) * factor;
+      if (baseInput.value.trim() === "") {
+  secondInput.value = "";
+} else {
+  const basePrice = Number(baseInput.value.replace(/\./g, ""));
+  const calculatedPrice = Math.round(basePrice * factor);
+
+  secondInput.value = String(calculatedPrice)
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
     });
   }
 
