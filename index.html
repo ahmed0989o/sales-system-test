@@ -14371,6 +14371,361 @@ status.textContent = "تم تحديث المادة ووحداتها بنجاح."
   }
 }
 
+async function openProductMovementDetails() {
+  const productsList = window.managedProducts || [];
+
+  if (!productsList.length) {
+    alert("قائمة المواد غير محمّلة.");
+    return;
+  }
+
+  document.getElementById("productMovementModal")?.remove();
+
+  const modal = document.createElement("div");
+  modal.id = "productMovementModal";
+  modal.style.cssText =
+    "position:fixed;inset:0;z-index:99999;background:#0008;" +
+    "display:flex;align-items:center;justify-content:center;padding:10px;";
+
+  const panel = document.createElement("div");
+  panel.style.cssText =
+    "background:white;width:100%;max-width:1100px;max-height:92vh;" +
+    "overflow:auto;padding:15px;border-radius:10px;direction:rtl;";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "تفاصيل حركة المادة";
+  heading.style.margin = "0 0 12px";
+
+  const select = document.createElement("select");
+  select.style.cssText =
+    "width:100%;height:42px;padding:7px;margin-bottom:10px;" +
+    "box-sizing:border-box;font-size:16px;";
+
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "اختر المادة";
+  select.appendChild(placeholder);
+
+  [...productsList]
+    .sort((a, b) => String(a.name).localeCompare(String(b.name), "ar"))
+    .forEach(product => {
+      const option = document.createElement("option");
+      option.value = product.id;
+      option.textContent = product.name +
+        (product.barcode ? " - " + product.barcode : "");
+      select.appendChild(option);
+    });
+
+  const status = document.createElement("div");
+  status.style.cssText = "margin:10px 0;font-weight:bold;";
+
+  const tableWrapper = document.createElement("div");
+  tableWrapper.style.cssText = "width:100%;overflow:auto;";
+
+  const table = document.createElement("table");
+  table.style.cssText =
+    "width:100%;min-width:750px;border-collapse:collapse;text-align:center;";
+
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.textContent = "إغلاق";
+  closeButton.style.cssText =
+    "padding:9px 20px;margin-top:12px;background:#64748b;" +
+    "color:white;border:0;border-radius:6px;";
+
+  closeButton.onclick = () => modal.remove();
+
+  const loadButton = document.createElement("button");
+  loadButton.type = "button";
+  loadButton.textContent = "عرض الحركة";
+  loadButton.style.cssText =
+    "padding:9px 20px;margin:0 7px;background:#2563eb;" +
+    "color:white;border:0;border-radius:6px;";
+
+  panel.append(
+    heading,
+    select,
+    loadButton,
+    status,
+    tableWrapper,
+    closeButton
+  );
+
+  modal.appendChild(panel);
+  document.body.appendChild(modal);
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) modal.remove();
+  });
+
+  loadButton.onclick = async () => {
+    const productId = select.value;
+
+    if (!productId) {
+      alert("اختر المادة أولاً.");
+      return;
+    }
+
+    loadButton.disabled = true;
+    status.textContent = "جارٍ تحميل الحركات...";
+    tableWrapper.replaceChildren();
+
+    try {
+      const movements = [];
+
+      const addMovement = (type, date, number, quantity, price, total, note = "") => {
+        movements.push({
+          type,
+          date,
+          number: number || "—",
+          quantity: Number(quantity || 0),
+          price: Number(price || 0),
+          total: Number(total || 0),
+          note
+        });
+      };
+
+      // 1. المبيعات
+      const { data: saleDetails, error: saleError } = await db
+        .from("sale_details")
+        .select("id,sale_id,quantity,unit_price,total")
+        .eq("product_id", productId);
+
+      if (saleError) throw saleError;
+
+      const saleIds = [...new Set(
+        (saleDetails || []).map(x => x.sale_id)
+      )];
+
+      if (saleIds.length) {
+        const { data: sales, error } = await db
+          .from("sales")
+          .select("id,invoice_number,created_at")
+          .in("id", saleIds);
+
+        if (error) throw error;
+
+        const saleMap = new Map(
+          (sales || []).map(x => [String(x.id), x])
+        );
+
+        (saleDetails || []).forEach(item => {
+          const sale = saleMap.get(String(item.sale_id));
+          if (!sale) return;
+
+          addMovement(
+            "مبيعات",
+            sale.created_at,
+            sale.invoice_number,
+            -Number(item.quantity || 0),
+            item.unit_price,
+            item.total
+          );
+        });
+      }
+
+      // 2. مرتجعات المبيعات
+      const { data: returnDetails, error: returnError } = await db
+        .from("sales_return_details")
+        .select("id,return_id,quantity,unit_price,line_total")
+        .eq("product_id", productId);
+
+      if (returnError) throw returnError;
+
+      const returnIds = [...new Set(
+        (returnDetails || []).map(x => x.return_id)
+      )];
+
+      if (returnIds.length) {
+        const { data: returns, error } = await db
+          .from("sales_returns")
+          .select("id,return_date,return_amount,notes")
+          .in("id", returnIds);
+
+        if (error) throw error;
+
+        const returnMap = new Map(
+          (returns || []).map(x => [String(x.id), x])
+        );
+
+        (returnDetails || []).forEach(item => {
+          const ret = returnMap.get(String(item.return_id));
+          if (!ret) return;
+
+          addMovement(
+            "مرتجع مبيعات",
+            ret.return_date || ret.created_at,
+            ret.id,
+            item.quantity,
+            item.unit_price,
+            item.line_total,
+            ret.notes || ""
+          );
+        });
+      }
+
+      // 3. المشتريات القديمة
+      const { data: stockPurchases, error: stockError } = await db
+        .from("stock_purchases")
+        .select("id,created_at,quantity,unit_cost,total_cost,unit_name")
+        .eq("product_id", productId);
+
+      if (stockError) throw stockError;
+
+      (stockPurchases || []).forEach(item => {
+        addMovement(
+          "مشتريات",
+          item.created_at,
+          item.id,
+          item.quantity,
+          item.unit_cost,
+          item.total_cost,
+          item.unit_name || ""
+        );
+      });
+
+      // 4. فواتير المشتريات
+      const { data: purchaseItems, error: purchaseError } = await db
+        .from("purchase_invoice_items")
+        .select("id,invoice_id,quantity,free_quantity,unit_cost,line_total,unit_name")
+        .eq("product_id", productId);
+
+      if (purchaseError) throw purchaseError;
+
+      const invoiceIds = [...new Set(
+        (purchaseItems || []).map(x => x.invoice_id)
+      )];
+
+      if (invoiceIds.length) {
+        const { data: invoices, error } = await db
+          .from("purchase_invoices")
+          .select("id,invoice_number,invoice_date,invoice_status")
+          .in("id", invoiceIds);
+
+        if (error) throw error;
+
+        const invoiceMap = new Map(
+          (invoices || []).map(x => [String(x.id), x])
+        );
+
+        (purchaseItems || []).forEach(item => {
+          const invoice = invoiceMap.get(String(item.invoice_id));
+          if (!invoice) return;
+
+          addMovement(
+            "فاتورة مشتريات",
+            invoice.invoice_date,
+            invoice.invoice_number,
+            Number(item.quantity || 0) + Number(item.free_quantity || 0),
+            item.unit_cost,
+            item.line_total,
+            (item.unit_name || "") +
+              (invoice.invoice_status ? " | " + invoice.invoice_status : "")
+          );
+        });
+      }
+
+      // ترتيب الحركات من الأحدث إلى الأقدم
+      movements.sort((a, b) =>
+        new Date(b.date || 0) - new Date(a.date || 0)
+      );
+
+      const headers = [
+        "التاريخ",
+        "نوع الحركة",
+        "رقم الفاتورة",
+        "الكمية",
+        "سعر الوحدة",
+        "الإجمالي",
+        "ملاحظات"
+      ];
+
+      const thead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+
+      headers.forEach(label => {
+        const th = document.createElement("th");
+        th.textContent = label;
+        th.style.cssText =
+          "padding:9px;border:1px solid #ccc;background:#eaf0f7;";
+        headerRow.appendChild(th);
+      });
+
+      thead.appendChild(headerRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+
+      const formatDate = value => value
+        ? new Date(value).toLocaleString("en-GB", {
+            timeZone: "Asia/Baghdad",
+            dateStyle: "short",
+            timeStyle: "short"
+          })
+        : "—";
+
+      const moneyValue = value =>
+        Number(value || 0).toLocaleString("en-US", {
+          maximumFractionDigits: 2
+        });
+
+      movements.forEach(item => {
+        const row = document.createElement("tr");
+
+        [
+          formatDate(item.date),
+          item.type,
+          item.number,
+          moneyValue(item.quantity),
+          moneyValue(item.price),
+          moneyValue(item.total),
+          item.note
+        ].forEach(value => {
+          const cell = document.createElement("td");
+          cell.textContent = String(value ?? "—");
+          cell.style.cssText =
+            "padding:8px;border:1px solid #ddd;white-space:nowrap;";
+          row.appendChild(cell);
+        });
+
+        tbody.appendChild(row);
+      });
+
+      if (!movements.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = headers.length;
+        cell.textContent = "لا توجد حركات مسجلة لهذه المادة.";
+        cell.style.padding = "15px";
+        row.appendChild(cell);
+        tbody.appendChild(row);
+      }
+
+      table.appendChild(tbody);
+      tableWrapper.appendChild(table);
+
+      const totalIn = movements
+        .filter(x => x.quantity > 0)
+        .reduce((sum, x) => sum + x.quantity, 0);
+
+      const totalOut = movements
+        .filter(x => x.quantity < 0)
+        .reduce((sum, x) => sum + Math.abs(x.quantity), 0);
+
+      status.textContent =
+        `عدد الحركات: ${movements.length}` +
+        ` | إجمالي الوارد: ${moneyValue(totalIn)}` +
+        ` | إجمالي الصادر: ${moneyValue(totalOut)}`;
+
+    } catch (error) {
+      console.error("Product movement details:", error);
+      status.textContent = "تعذر تحميل الحركات: " + error.message;
+    } finally {
+      loadButton.disabled = false;
+    }
+  };
+}
+
 function renderManagedProductsList() {
   const list = document.getElementById("productsManagementList");
   const search = document.getElementById("productsManagementSearch");
