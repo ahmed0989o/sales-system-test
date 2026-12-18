@@ -13708,10 +13708,21 @@ async function saveNewManagedProduct() {
 
     const secondPrices = {};
 
-    Object.entries(basePrices).forEach(([field, value]) => {
-      secondPrices[field] = value === null ? null : value * factor;
-    });
+const secondPriceFieldIds = {
+  purchase_price: "newProductSecondPurchasePrice",
+  retail_price: "newProductSecondRetailPrice",
+  wholesale_price: "newProductSecondWholesalePrice",
+  agent_price: "newProductSecondAgentPrice",
+  list_price: "newProductSecondListPrice"
+};
 
+Object.entries(secondPriceFieldIds).forEach(([field, id]) => {
+  const value = document.getElementById(id)?.value.trim() || "";
+
+  secondPrices[field] = value === ""
+    ? (basePrices[field] === null ? null : basePrices[field] * factor)
+    : Number(value.replace(/\./g, ""));
+});
     units.push({
       unit_name: secondUnitName,
       conversion_factor: factor,
