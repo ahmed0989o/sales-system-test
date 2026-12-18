@@ -14445,7 +14445,19 @@ if (view === tabView) {
 
   createTab("المواد الفعالة", "active", activeCount);
   createTab("المواد المحذوفة", "deleted", deletedCount);
+const movementButton = document.createElement("button");
+movementButton.type = "button";
+movementButton.textContent = "تفاصيل حركة المادة";
 
+movementButton.style.cssText =
+  "padding:7px 12px;width:auto;min-width:0;" +
+  "font-size:15px;font-weight:bold;" +
+  "border:2px solid #2563eb;border-radius:7px;" +
+  "background:#f1f5f9;color:#222;cursor:pointer;";
+
+movementButton.onclick = () => openProductMovementDetails();
+
+tabs.appendChild(movementButton);
   // إنشاء الجدول
   const wrapper = document.createElement("div");
   wrapper.style.cssText = "width:100%;overflow-x:auto;";
