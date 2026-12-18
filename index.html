@@ -14036,85 +14036,44 @@ if (secondUnit) {
   const secondColumn = wrapper.children[1];
 
   function calculateSecondUnitPrices() {
-    const factor = Number(
-      secondColumn.querySelector('[data-field="conversion_factor"]').value
+  const factor = Number(
+    secondColumn.querySelector('[data-field="conversion_factor"]').value
+  );
+
+  if (!Number.isFinite(factor) || factor <= 0) return;
+
+  [
+    "purchase_price",
+    "retail_price",
+    "wholesale_price",
+    "agent_price",
+    "list_price"
+  ].forEach(field => {
+    const baseInput = baseColumn.querySelector(
+      `[data-field="${field}"]`
     );
 
-    if (!Number.isFinite(factor) || factor <= 0) return;
+    const secondInput = secondColumn.querySelector(
+      `[data-field="${field}"]`
+    );
 
-    [
-      "purchase_price",
-      "retail_price",
-      "wholesale_price",
-      "agent_price",
-      "list_price"
-    ].forEach(field => {
-      const baseInput = baseColumn.querySelector(
-        `[data-field="${field}"]`
-      );
-      const secondInput = secondColumn.querySelector(
-        `[data-field="${field}"]`
-      );
+    if (!baseInput || !secondInput) return;
 
-      if (!baseInput || !secondInput) return;
+    // لا تستبدل السعر إذا كان المستخدم قد عدّله يدوياً
+    if (secondInput.dataset.manual === "true") return;
 
-      if (baseInput.value.trim() === "") {
-  secondInput.value = "";
-} else {
-  const basePrice = Number(baseInput.value.replace(/\./g, ""));
-  const calculatedPrice = Math.round(basePrice * factor);
-
-  secondInput.value = String(calculatedPrice)
-    .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-}
-    });
-  }
-
-  baseColumn.querySelectorAll("input[data-field]").forEach(input => {
-  if (input.type === "checkbox") return;
-
-  input.addEventListener("input", calculateSecondUnitPrices);
-});
-
-secondColumn
-  .querySelector('[data-field="conversion_factor"]')
-  .addEventListener("input", calculateSecondUnitPrices);
-
-if (secondUnit) {
-  calculateSecondUnitPrices();
-}
-  }
-  const toggleButton = document.createElement("button");
-  toggleButton.type = "button";
-  toggleButton.style.cssText = "margin-top:12px;width:100%;";
-  toggleButton.textContent = enabled
-    ? "▼ إخفاء الوحدة الثانية"
-    : "▼ تفعيل الوحدة الثانية";
-
-  toggleButton.addEventListener("click", () => {
-    if (enabled) {
-      alert("سنضيف إلغاء الوحدة الثانية بعد التأكد من حفظ البيانات.");
+    if (baseInput.value.trim() === "") {
+      secondInput.value = "";
       return;
     }
 
-    window.currentManagedProductUnits.push({
-      unit_name: "باكيت",
-      conversion_factor: 12,
-      purchase_price: null,
-      retail_price: null,
-      wholesale_price: null,
-      agent_price: null,
-      list_price: null,
-      is_default: false,
-      is_sellable: true,
-      is_purchasable: true
-    });
+    const basePrice = Number(baseInput.value.replace(/\./g, ""));
+    const calculatedPrice = Math.round(basePrice * factor);
 
-    renderManagedProductUnits();
+    secondInput.value = String(calculatedPrice)
+      .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   });
-
-  list.appendChild(toggleButton);
-  }
+}
 
   async function saveEditedManagedProduct() {
   const product = window.currentManagedProduct;
