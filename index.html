@@ -13567,77 +13567,42 @@ priceFieldIds.forEach(id => {
   let secondEnabled = false;
 
   function calculateSecondUnitPrices() {
-    if (!secondEnabled) return;
+  if (!secondEnabled) return;
 
-    const factor = Number(
-      document.getElementById("newProductSecondFactor").value
-    );
+  const factor = Number(
+    document.getElementById("newProductSecondFactor").value
+  );
 
-    if (!Number.isFinite(factor) || factor <= 0) return;
+  if (!Number.isFinite(factor) || factor <= 0) return;
 
-    const fields = [
-      ["newProductPurchasePrice", "newProductSecondPurchasePrice"],
-      ["newProductRetailPrice", "newProductSecondRetailPrice"],
-      ["newProductWholesalePrice", "newProductSecondWholesalePrice"],
-      ["newProductAgentPrice", "newProductSecondAgentPrice"],
-      ["newProductListPrice", "newProductSecondListPrice"]
-    ];
+  const fields = [
+    ["newProductPurchasePrice", "newProductSecondPurchasePrice"],
+    ["newProductRetailPrice", "newProductSecondRetailPrice"],
+    ["newProductWholesalePrice", "newProductSecondWholesalePrice"],
+    ["newProductAgentPrice", "newProductSecondAgentPrice"],
+    ["newProductListPrice", "newProductSecondListPrice"]
+  ];
 
-    fields.forEach(([baseId, secondId]) => {
-      const base = document.getElementById(baseId);
-      const second = document.getElementById(secondId);
+  fields.forEach(([baseId, secondId]) => {
+    const base = document.getElementById(baseId);
+    const second = document.getElementById(secondId);
 
-      second.value = base.value.trim() === ""
-        ? ""
-        : Number(base.value) * factor;
-      second.dispatchEvent(new Event("input", { bubbles: true }));
-    });
-  }
+    if (!base || !second) return;
 
-  toggle.onclick = () => {
-    secondEnabled = !secondEnabled;
+    if (second.dataset.manual === "true") return;
 
-    secondPanel.querySelectorAll("input").forEach(input => {
-      input.disabled = !secondEnabled;
-    });
+    if (base.value.trim() === "") {
+      second.value = "";
+      return;
+    }
 
-    secondPanel.style.opacity = secondEnabled ? "1" : ".55";
+    const basePrice = Number(base.value.replace(/\./g, ""));
+    const calculatedPrice = Math.round(basePrice * factor);
 
-    toggle.textContent = secondEnabled ? "✓" : "◀";
-    toggle.style.background = secondEnabled ? "#16a34a" : "#64748b";
-
-    toggle.title = secondEnabled
-      ? "إلغاء تفعيل الوحدة الثانية"
-      : "تفعيل الوحدة الثانية";
-
-    calculateSecondUnitPrices();
-  };
-
-  [
-    "newProductPurchasePrice",
-    "newProductRetailPrice",
-    "newProductWholesalePrice",
-    "newProductAgentPrice",
-    "newProductListPrice",
-    "newProductSecondFactor"
-  ].forEach(id => {
-    document.getElementById(id).addEventListener(
-      "input",
-      calculateSecondUnitPrices
-    );
+    second.value = String(calculatedPrice)
+      .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   });
-
-document.getElementById("newProductSaveTopButton")
-  .onclick = saveNewManagedProduct;
-document.getElementById("newProductNewButton")
-  .onclick = () => openNewManagedProductForm();
-
-document.getElementById("newProductExitButton")
-  .onclick = () => {
-    form.classList.add("hidden");
-  };
 }
-
 async function saveNewManagedProduct() {
   const editor = document.getElementById("managedProductAddForm");
   const status = document.getElementById("productsManagementStatus");
