@@ -14144,7 +14144,9 @@ const units = [];
       "list_price"
     ]) {
       const value = get(field).value.trim();
-      const number = value === "" ? null : Number(value);
+      const number = value === ""
+  ? null
+  : Number(value.replace(/\./g, ""));
 
       if (number !== null && (!Number.isFinite(number) || number < 0)) {
         alert("يوجد سعر غير صحيح في إحدى الوحدات.");
