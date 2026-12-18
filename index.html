@@ -16418,7 +16418,8 @@ function calculatePurchaseInvoiceTotals() {
         row.querySelector(".purchase-item-discount-percent")?.value
       ) || 0;
 
-      discount = quantity * cost * percent / 100;
+      const discountBase = Math.max(0, quantity - returned) * cost;
+      discount = discountBase * percent / 100;
 
       if (discountInput) {
         discountInput.value = discount.toFixed(2);
