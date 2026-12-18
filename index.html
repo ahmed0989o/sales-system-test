@@ -14021,8 +14021,12 @@ function renderManagedProductUnits() {
       input.value = formatPrice(input.value);
 
       input.addEventListener("input", () => {
-        input.value = formatPrice(input.value);
-      });
+  input.value = formatPrice(input.value);
+
+  if (isSecond) {
+    input.dataset.manual = "true";
+  }
+});
     });
     return column;
   }
