@@ -2083,29 +2083,40 @@ font-size:16px;
 <hr>
 </div>
   <div id="purchaseLayoutContainer2" class="purchase-layout-container">
-  <div class="tablewrap">
-    <table id="purchaseInvoiceItemsTable">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>المادة</th>
-          <th>الباركود</th>
-          <th>الوحدة</th>
-          <th>الكمية</th>
-          <th>المجاني</th>
-          <th>سعر الشراء</th>
-          <th>الخصم %</th>
-          <th>الخصم</th>
-          <th>سعر البيع 1</th>
-          <th>سعر البيع 2</th>
-          <th>الإجمالي</th>
-          <th>حذف</th>
-        </tr>
-      </thead>
-      <tbody id="purchaseInvoiceItemsBody">
-      </tbody>
-    </table>
-  </div>
+  <div class="tablewrap" style="
+  width:100%;
+  overflow-x:auto;
+  overflow-y:visible;
+  -webkit-overflow-scrolling:touch;
+">
+  <table id="purchaseInvoiceItemsTable" style="
+    min-width:1800px;
+    width:max-content;
+    white-space:nowrap;
+    border-collapse:collapse;
+  ">
+    <thead>
+      <tr>
+        <th>ت </th>
+        <th> الشراء</th>
+        <th> راجع</th>
+        <th>الوحدة</th>
+        <th>التعبئة</th>
+        <th>سعر الشراء</th>
+        <th>الخصم</th>
+        <th>سعر النظام</th>
+        <th> المصاريف</th>
+        <th> المجموع</th>
+        <th>الربح</th>
+        <th> بيع مفرد</th>
+        <th>بيع جملة</th>
+        <th> بيع وكيل</th>
+        <th>بيع قوائم</th>
+      </tr>
+    </thead>
+    <tbody id="purchaseInvoiceItemsBody"></tbody>
+  </table>
+</div>
 </div> <!-- نهاية الحاوية الثانية -->
   <hr>
 <div id="purchaseLayoutContainer3" class="purchase-layout-container">
