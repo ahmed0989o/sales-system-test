@@ -16859,7 +16859,12 @@ if (saveButton && !saveButton.dataset.bound) {
 }
 
 calculatePurchaseInvoiceTotals();
+// إظهار صف المادة الأول تلقائياً عند فتح المشتريات
+const itemsBody = $("purchaseInvoiceItemsBody");
 
+if (itemsBody && itemsBody.children.length === 0) {
+  addPurchaseInvoiceItem();
+}
   ["purchaseInvoiceDiscount", "purchaseInvoiceExpenses", "purchaseInvoicePaid", "purchaseInvoicePaymentMethod"]
     .forEach(id => {
       const input = $(id);
