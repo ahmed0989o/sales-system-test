@@ -14070,15 +14070,19 @@ if (secondUnit) {
     });
   }
 
-  baseColumn.querySelectorAll("input").forEach(input => {
-    input.addEventListener("input", calculateSecondUnitPrices);
-  });
+  baseColumn.querySelectorAll("input[data-field]").forEach(input => {
+  if (input.type === "checkbox") return;
 
-  secondColumn
-    .querySelector('[data-field="conversion_factor"]')
-    .addEventListener("input", calculateSecondUnitPrices);
+  input.addEventListener("input", calculateSecondUnitPrices);
+});
 
+secondColumn
+  .querySelector('[data-field="conversion_factor"]')
+  .addEventListener("input", calculateSecondUnitPrices);
+
+if (secondUnit) {
   calculateSecondUnitPrices();
+}
   }
   const toggleButton = document.createElement("button");
   toggleButton.type = "button";
