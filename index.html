@@ -16380,12 +16380,13 @@ function openQuickPurchaseEntry() {
   });
 }
 
-function calculatePurchaseInvoiceTotals() {
+    function calculatePurchaseInvoiceTotals() {
   const tbody = $("purchaseInvoiceItemsBody");
   if (!tbody) return;
 
   let subtotal = 0;
   let totalDiscount = 0;
+  let returnedTotal = 0;
 
   Array.from(tbody.rows).forEach(row => {
     const quantity = Number(
@@ -16427,8 +16428,15 @@ function calculatePurchaseInvoiceTotals() {
     }
 
     const netQuantity = Math.max(0, quantity - returned);
-    const gross = netQuantity * cost;
-    const lineTotal = Math.max(0, gross - discount + expenses);
+
+    const gross = quantity * cost;
+    const returnValue = returned * cost;
+    const netGross = netQuantity * cost;
+
+    const lineTotal = Math.max(
+      0,
+      netGross - discount + expenses
+    );
 
     const unitCost = netQuantity > 0
       ? lineTotal / netQuantity
@@ -16439,10 +16447,16 @@ function calculatePurchaseInvoiceTotals() {
     const totalInput = row.querySelector(".purchase-item-total");
     const profitInput = row.querySelector(".purchase-item-profit");
 
-    if (totalInput) totalInput.value = lineTotal.toFixed(2);
-    if (profitInput) profitInput.value = netProfit.toFixed(2);
+    if (totalInput) {
+      totalInput.value = lineTotal.toFixed(2);
+    }
+
+    if (profitInput) {
+      profitInput.value = netProfit.toFixed(2);
+    }
 
     subtotal += gross;
+    returnedTotal += returnValue;
     totalDiscount += discount;
   });
 
@@ -16457,7 +16471,11 @@ function calculatePurchaseInvoiceTotals() {
 
   const total = Math.max(
     0,
-    subtotal - totalDiscount + invoiceExpenses - invoiceDiscount
+    subtotal -
+    totalDiscount +
+    invoiceExpenses -
+    invoiceDiscount -
+    returnedTotal
   );
 
   const remaining = Math.max(0, total - paid);
@@ -16470,7 +16488,7 @@ function calculatePurchaseInvoiceTotals() {
     paid <= 0 ? "غير مسدد" :
     remaining <= 0 ? "مسدد" : "تسديد جزئي";
 }
-
+  
 function openSupplierModal() {
   const modal = $("supplierModal");
   if (!modal) return;
