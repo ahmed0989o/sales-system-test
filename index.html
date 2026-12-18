@@ -14629,7 +14629,7 @@ async function openProductMovementDetails() {
       movements.sort((a, b) =>
         new Date(b.date || 0) - new Date(a.date || 0)
       );
-
+table.replaceChildren();
       const headers = [
         "التاريخ",
         "نوع الحركة",
