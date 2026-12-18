@@ -14082,11 +14082,15 @@ if (secondUnit) {
   const baseUnit = document.getElementById("editProductBaseUnit").value.trim();
 
   const readNumber = id => {
-    const value = document.getElementById(id).value.trim();
-    if (value === "") return null;
-    const number = Number(value);
-    return Number.isFinite(number) && number >= 0 ? number : NaN;
-  };
+  const value = document.getElementById(id).value.trim();
+  if (value === "") return null;
+
+  const number = Number(value.replace(/\./g, ""));
+
+  return Number.isFinite(number) && number >= 0
+    ? number
+    : NaN;
+};
 
   const purchasePrice = readNumber("editProductPurchasePrice");
   const retailPrice = readNumber("editProductRetailPrice");
