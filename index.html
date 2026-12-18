@@ -15691,7 +15691,8 @@ function collectPurchaseInvoiceItems() {
 
   return items;
 }
-  function collectPurchaseInvoicePayload() {
+  
+function collectPurchaseInvoicePayload() {
   const header = validatePurchaseInvoiceHeader();
 
   let items = collectPurchaseInvoiceItems();
@@ -15720,28 +15721,58 @@ function collectPurchaseInvoiceItems() {
     throw new Error("يرجى اختيار طريقة الدفع.");
   }
 
-  const subtotal = items.reduce(
-    (sum, item) => sum + item.quantity * item.unit_cost,
-    0
-  );
+  let subtotal = 0;
+  let discountTotal = 0;
+  let returnedTotal = 0;
 
-  const discountTotal = items.reduce(
-    (sum, item) => sum + item.discount_amount,
-    0
-  );
+  items = items.map(item => {
+    const quantity = Number(item.quantity) || 0;
+    const returned = Number(item.returned_quantity) || 0;
+    const cost = Number(item.unit_cost) || 0;
+    const discount = Number(item.discount_amount) || 0;
+
+    if (returned < 0 || returned > quantity) {
+      throw new Error("الكمية المسترجعة أكبر من كمية الشراء.");
+    }
+
+    const lineSubtotal = quantity * cost;
+    const returnValue = returned * cost;
+
+    subtotal += lineSubtotal;
+    discountTotal += discount;
+    returnedTotal += returnValue;
+
+    return {
+      ...item,
+      returned_quantity: returned,
+      return_amount: Number(returnValue.toFixed(2))
+    };
+  });
+
+  subtotal = Number(subtotal.toFixed(2));
+  discountTotal = Number(discountTotal.toFixed(2));
+  returnedTotal = Number(returnedTotal.toFixed(2));
 
   const total = Math.max(
     0,
-    Number((subtotal - discountTotal + expensesAmount).toFixed(2))
+    Number((
+      subtotal -
+      discountTotal +
+      expensesAmount -
+      returnedTotal
+    ).toFixed(2))
   );
 
   if (paidAmount > total) {
-    throw new Error("المبلغ المدفوع أكبر من إجمالي الفاتورة.");
+    throw new Error("المبلغ المدفوع أكبر من إجمالي الفاتورة بعد المرتجع.");
   }
 
   return {
     ...header,
     items,
+    subtotal,
+    discount_total: discountTotal,
+    returned_total: returnedTotal,
     paid_amount: paidAmount,
     payment_method: paidAmount > 0 ? paymentMethod : null,
     notes: $("purchaseInvoiceNotes")?.value?.trim() || null,
@@ -15754,6 +15785,7 @@ function collectPurchaseInvoiceItems() {
       : []
   };
 }
+  
  async function savePurchaseInvoice() {
   if (window.purchaseInvoiceSaving) return;
 if (window.viewingExistingPurchaseInvoice) {
