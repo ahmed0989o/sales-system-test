@@ -15780,7 +15780,8 @@ function collectPurchaseInvoicePayload() {
     Number((
       subtotal -
       discountTotal +
-      expensesAmount -
+      expensesAmount +
+      itemsExpensesTotal -
       returnedTotal
     ).toFixed(2))
   );
