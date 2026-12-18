@@ -17205,10 +17205,14 @@ async function clearPurchaseInvoice() {
 
   initializePurchaseInvoiceDate();
 
+  await initializePurchaseInvoiceNumber(true);
+
+  // إضافة صف المادة الأول تلقائياً
+  addPurchaseInvoiceItem();
+
+  // تحديث التسلسل والحسابات
   updatePurchaseInvoiceRowNumbers();
   calculatePurchaseInvoiceTotals();
-
-  await initializePurchaseInvoiceNumber(true);
 
   // إعادة تثبيت موضع اختيار طريقة الدفع
   positionPurchaseInvoicePayment();
@@ -17223,6 +17227,7 @@ function openCashbox() {
 
   loadCashbox();
 }
+
   // فتح إدارة الإيجار
 function openRent() {
   if (!isOwner(currentUser)) return;
