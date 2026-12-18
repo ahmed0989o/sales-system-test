@@ -13497,6 +13497,10 @@ priceFieldIds.forEach(id => {
   input.value = formatPrice(input.value);
 
   input.addEventListener("input", () => {
+    if (id.startsWith("newProductSecond")) {
+      input.dataset.manual = "true";
+    }
+
     input.value = formatPrice(input.value);
   });
 });
