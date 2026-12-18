@@ -15882,9 +15882,9 @@ if (window.viewingExistingPurchaseInvoice) {
   } finally {
     window.purchaseInvoiceSaving = false;
   }
-}
-  
-  function addPurchaseInvoiceItem() {
+  }
+
+function addPurchaseInvoiceItem() {
   const tbody = $("purchaseInvoiceItemsBody");
   if (!tbody) return;
 
@@ -15898,6 +15898,8 @@ if (window.viewingExistingPurchaseInvoice) {
   const row = document.createElement("tr");
 
   row.innerHTML = `
+    <td class="purchase-row-number"></td>
+
     <td>
       <input type="text"
         class="purchase-item-search"
@@ -15905,11 +15907,9 @@ if (window.viewingExistingPurchaseInvoice) {
         autocomplete="off">
       <div class="purchase-item-search-results"></div>
       <input type="hidden" class="purchase-item-product">
-      <span class="purchase-row-number"></span>
     </td>
 
     <td><input class="purchase-item-quantity" type="number" min="0.00000001" step="any" value="1"></td>
-
     <td><input class="purchase-item-returned" type="number" min="0" step="any" value="0"></td>
 
     <td>
@@ -15919,35 +15919,21 @@ if (window.viewingExistingPurchaseInvoice) {
     </td>
 
     <td><input class="purchase-item-packaging" type="number" min="0" step="any" value="1"></td>
-
     <td><input class="purchase-item-cost" type="number" min="0" step="0.01" value="0"></td>
 
     <td>
-  <input class="purchase-item-discount-percent"
-    type="number" min="0" max="100" step="0.001"
-    value="0" placeholder="نسبة %">
-
-  <input class="purchase-item-discount"
-    type="number" min="0" step="0.01"
-    value="0" placeholder="مبلغ الخصم">
-</td>
+      <input class="purchase-item-discount-percent" type="number" min="0" max="100" step="0.001" value="0" placeholder="نسبة %">
+      <input class="purchase-item-discount" type="number" min="0" step="0.01" value="0" placeholder="مبلغ الخصم">
+    </td>
 
     <td><input class="purchase-item-system-price" type="number" readonly value="0"></td>
-
     <td><input class="purchase-item-extra-expenses" type="number" min="0" step="0.01" value="0"></td>
-
     <td><input class="purchase-item-total" type="number" readonly value="0"></td>
-
     <td><input class="purchase-item-profit" type="number" readonly value="0"></td>
-
     <td><input class="purchase-item-sale1" type="number" min="0" step="0.01" value="0"></td>
-
     <td><input class="purchase-item-sale2" type="number" min="0" step="0.01" value="0"></td>
-
     <td><input class="purchase-item-sale-agent" type="number" min="0" step="0.01" value="0"></td>
-
     <td><input class="purchase-item-sale-list" type="number" min="0" step="0.01" value="0"></td>
-
     <td><button type="button" class="purchase-item-remove">حذف</button></td>
   `;
 
@@ -16005,7 +15991,6 @@ if (window.viewingExistingPurchaseInvoice) {
     productInput.value = "";
     selectedProduct = null;
     unitSelect.innerHTML = '<option value="">اختر الوحدة</option>';
-
     costInput.value = 0;
 
     if (!query) {
@@ -16087,7 +16072,7 @@ if (window.viewingExistingPurchaseInvoice) {
   updatePurchaseInvoiceRowNumbers();
   calculatePurchaseInvoiceTotals();
 }
-  
+
 function openQuickPurchaseEntry() {
   const products = getPurchaseInvoiceProducts();
 
