@@ -13607,6 +13607,52 @@ priceFieldIds.forEach(id => {
       .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   });
 }
+  
+  toggle.onclick = () => {
+    secondEnabled = !secondEnabled;
+
+    secondPanel.querySelectorAll("input").forEach(input => {
+      input.disabled = !secondEnabled;
+    });
+
+    secondPanel.style.opacity = secondEnabled ? "1" : ".55";
+
+    toggle.textContent = secondEnabled ? "✓" : "◀";
+    toggle.style.background = secondEnabled ? "#16a34a" : "#64748b";
+
+    toggle.title = secondEnabled
+      ? "إلغاء تفعيل الوحدة الثانية"
+      : "تفعيل الوحدة الثانية";
+
+    calculateSecondUnitPrices();
+  };
+
+  [
+    "newProductPurchasePrice",
+    "newProductRetailPrice",
+    "newProductWholesalePrice",
+    "newProductAgentPrice",
+    "newProductListPrice",
+    "newProductSecondFactor"
+  ].forEach(id => {
+    document.getElementById(id).addEventListener(
+      "input",
+      calculateSecondUnitPrices
+    );
+  });
+
+  document.getElementById("newProductSaveTopButton")
+    .onclick = saveNewManagedProduct;
+
+  document.getElementById("newProductNewButton")
+    .onclick = () => openNewManagedProductForm();
+
+  document.getElementById("newProductExitButton")
+    .onclick = () => {
+      form.classList.add("hidden");
+    };
+}
+
 async function saveNewManagedProduct() {
   const editor = document.getElementById("managedProductAddForm");
   const status = document.getElementById("productsManagementStatus");
