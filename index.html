@@ -15763,7 +15763,7 @@ function collectPurchaseInvoicePayload() {
     subtotal += lineSubtotal;
     discountTotal += discount;
     returnedTotal += returnValue;
-
+    itemsExpensesTotal += Number(item.extra_expenses) || 0;
     return {
       ...item,
       returned_quantity: returned,
