@@ -17152,8 +17152,10 @@ async function clearPurchaseInvoice(skipConfirmation = false) {
     return;
   }
 
+  if (!skipConfirmation) {
   const confirmed = confirm("هل تريد تفريغ بيانات الفاتورة الحالية؟");
   if (!confirmed) return;
+}
 
   window.viewingExistingPurchaseInvoice = false;
 
