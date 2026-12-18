@@ -17146,7 +17146,7 @@ function positionPurchaseInvoicePayment() {
   
 positionPurchaseInvoicePayment();
   
-async function clearPurchaseInvoice() {
+async function clearPurchaseInvoice(skipConfirmation = false) {
   if (window.purchaseInvoiceSaving) {
     alert("انتظر حتى تنتهي عملية حفظ الفاتورة.");
     return;
