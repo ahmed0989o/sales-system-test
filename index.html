@@ -17521,6 +17521,176 @@ function toggleSystemFullscreen() {
   }
 }
   
+function printNewProductBarcode() {
+  const name = document.getElementById("newProductName")?.value.trim();
+  const barcode = document.getElementById("newProductBarcode")?.value.trim();
+
+  if (!name || !barcode) {
+    alert("أدخل اسم المادة والباركود أولاً.");
+    return;
+  }
+
+  const mode = prompt(
+    "اختر نوع الطباعة:\n1 - ملصق حراري 50×30 ملم\n2 - ورقة A4",
+    "1"
+  );
+
+  if (mode !== "1" && mode !== "2") return;
+
+  let copies = 1;
+
+  if (mode === "2") {
+    copies = parseInt(prompt("كم ملصقاً تريد؟", "20"), 10);
+    if (!Number.isInteger(copies) || copies < 1 || copies > 200) {
+      alert("أدخل عدداً صحيحاً من 1 إلى 200.");
+      return;
+    }
+  }
+
+  const patterns = {
+    "0":"nnnwwnwnn","1":"wnnwnnnnw","2":"nnwwnnnnw",
+    "3":"wnwwnnnnn","4":"nnnwwnnnw","5":"wnnwwnnnn",
+    "6":"nnwwwnnnn","7":"nnnwnnwnw","8":"wnnwnnwnn",
+    "9":"nnwwnnwnn","A":"wnnnnwnnw","B":"nnwnnwnnw",
+    "C":"wnwnnwnnn","D":"nnnnwwnnw","E":"wnnnwwnnn",
+    "F":"nnwnwwnnn","G":"nnnnnwwnw","H":"wnnnnwwnn",
+    "I":"nnwnnwwnn","J":"nnnnwwwnn","K":"wnnnnnnww",
+    "L":"nnwnnnnww","M":"wnwnnnnwn","N":"nnnnwnnww",
+    "O":"wnnnwnnwn","P":"nnwnwnnwn","Q":"nnnnnnwww",
+    "R":"wnnnnnwwn","S":"nnwnnnwwn","T":"nnnnwnwwn",
+    "U":"wwnnnnnnw","V":"nwwnnnnnw","W":"wwwnnnnnn",
+    "X":"nwnnwnnnw","Y":"wwnnwnnnn","Z":"nwwnwnnnn",
+    "-":"nwnnnnwnw",".":"wwnnnnwnn"," ":"nwwnnnwnn",
+    "$":"nwnwnwnnn","/":"nwnwnnnwn","+":"nwnnnwnwn",
+    "%":"nnnwnwnwn","*":"nwnnwnwnn"
+  };
+
+  const value = barcode.toUpperCase();
+  const encoded = "*" + value + "*";
+
+  if ([...encoded].some(char => !patterns[char])) {
+    alert("الباركود يحتوي على رموز غير مدعومة.");
+    return;
+  }
+
+  let x = 10;
+  let bars = "";
+
+  for (const char of encoded) {
+    const pattern = patterns[char];
+
+    for (let i = 0; i < pattern.length; i++) {
+      const width = pattern[i] === "w" ? 3 : 1;
+
+      if (i % 2 === 0) {
+        bars += `<rect x="${x}" y="0" width="${width}" height="42" fill="black"/>`;
+      }
+
+      x += width;
+    }
+
+    x += 1;
+  }
+
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 ${x + 10} 46"
+      style="width:100%;height:13mm">
+      ${bars}
+    </svg>
+  `;
+
+  const safeName = name.replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+
+  const labels = Array.from({length: copies}, () => `
+    <div class="label">
+      <div class="name">${safeName}</div>
+      ${svg}
+      <div class="number">${barcode}</div>
+    </div>
+  `).join("");
+
+  const printWindow = window.open("", "_blank");
+
+  if (!printWindow) {
+    alert("اسمح بفتح النوافذ المنبثقة للطباعة.");
+    return;
+  }
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html dir="rtl">
+    <head>
+      <meta charset="UTF-8">
+      <title>طباعة باركود</title>
+      <style>
+        * { box-sizing:border-box; }
+        body {
+          margin:0;
+          font-family:Arial,sans-serif;
+          text-align:center;
+        }
+        .label {
+          width:50mm;
+          height:30mm;
+          padding:2mm;
+          display:flex;
+          flex-direction:column;
+          align-items:center;
+          justify-content:center;
+          overflow:hidden;
+          break-inside:avoid;
+          page-break-inside:avoid;
+        }
+        .name {
+          font-size:11px;
+          font-weight:bold;
+          margin-bottom:2mm;
+          max-width:100%;
+          overflow:hidden;
+          white-space:nowrap;
+        }
+        .number {
+          font-size:10px;
+          letter-spacing:1px;
+          margin-top:1mm;
+        }
+        svg { display:block; }
+        .sheet {
+          display:grid;
+          grid-template-columns:repeat(3,50mm);
+          gap:2mm;
+          justify-content:center;
+          padding:5mm;
+        }
+        @media print {
+          ${
+            mode === "1"
+              ? "@page { size:50mm 30mm; margin:0; } .sheet { display:block; padding:0; }"
+              : "@page { size:A4 portrait; margin:0; }"
+          }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="${mode === "2" ? "sheet" : ""}">
+        ${labels}
+      </div>
+      <script>
+        window.onload = function() {
+          window.focus();
+          window.print();
+        };
+      <\/script>
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+}
+
 // ==========================================
 </script>
 /* توسيط الكتابة داخل جميع حقول النظام */
