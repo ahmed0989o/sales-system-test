@@ -13939,53 +13939,91 @@ function renderManagedProductUnits() {
     }
 
     column.innerHTML = `
-      <h4>${title}</h4>
-      <label>اسم الوحدة
-        <input data-field="unit_name" value="${unit.unit_name || ""}">
-      </label>
-      <label>عدد وحدات الأساس
-        <input data-field="conversion_factor" type="number"
-          min="1" step="any" value="${unit.conversion_factor}">
-      </label>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px">
-        <label>سعر الشراء
-          <input data-field="purchase_price" type="number" min="0" step="any"
-            value="${unit.purchase_price ?? ""}">
-        </label>
-        <label>المفرد
-          <input data-field="retail_price" type="number" min="0" step="any"
-            value="${unit.retail_price ?? ""}">
-        </label>
-        <label>الجملة
-          <input data-field="wholesale_price" type="number" min="0" step="any"
-            value="${unit.wholesale_price ?? ""}">
-        </label>
-        <label>الوكيل
-          <input data-field="agent_price" type="number" min="0" step="any"
-            value="${unit.agent_price ?? ""}">
-        </label>
-        <label>القوائم
-          <input data-field="list_price" type="number" min="0" step="any"
-            value="${unit.list_price ?? ""}">
-        </label>
-      </div>
-      <label>
-        <input data-field="is_sellable" type="checkbox"
-          ${unit.is_sellable ? "checked" : ""}>
-        قابلة للبيع
-      </label>
-      <label>
-        <input data-field="is_purchasable" type="checkbox"
-          ${unit.is_purchasable ? "checked" : ""}>
-        قابلة للشراء
-      </label>
-      <label>
-        <input data-field="is_default" type="checkbox"
-          ${unit.is_default ? "checked" : ""}>
-        وحدة افتراضية
-      </label>
-    `;
+  <h4>${title}</h4>
 
+  <label>اسم الوحدة
+    <input data-field="unit_name"
+      value="${unit.unit_name || ""}">
+  </label>
+
+  <label>عدد وحدات الأساس
+    <input data-field="conversion_factor"
+      type="number"
+      min="1"
+      step="any"
+      value="${unit.conversion_factor}">
+  </label>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px">
+
+    <label>سعر الشراء
+      <input data-field="purchase_price"
+        type="text" inputmode="numeric"
+        value="${unit.purchase_price ?? ""}">
+    </label>
+
+    <label>المفرد
+      <input data-field="retail_price"
+        type="text" inputmode="numeric"
+        value="${unit.retail_price ?? ""}">
+    </label>
+
+    <label>الجملة
+      <input data-field="wholesale_price"
+        type="text" inputmode="numeric"
+        value="${unit.wholesale_price ?? ""}">
+    </label>
+
+    <label>الوكيل
+      <input data-field="agent_price"
+        type="text" inputmode="numeric"
+        value="${unit.agent_price ?? ""}">
+    </label>
+
+    <label>القوائم
+      <input data-field="list_price"
+        type="text" inputmode="numeric"
+        value="${unit.list_price ?? ""}">
+    </label>
+
+  </div>
+
+  <label>
+    <input data-field="is_sellable" type="checkbox"
+      ${unit.is_sellable ? "checked" : ""}>
+    قابلة للبيع
+  </label>
+
+  <label>
+    <input data-field="is_purchasable" type="checkbox"
+      ${unit.is_purchasable ? "checked" : ""}>
+    قابلة للشراء
+  </label>
+
+  <label>
+    <input data-field="is_default" type="checkbox"
+      ${unit.is_default ? "checked" : ""}>
+    وحدة افتراضية
+  </label>
+`;
+        column.querySelectorAll(
+      '[data-field="purchase_price"],' +
+      '[data-field="retail_price"],' +
+      '[data-field="wholesale_price"],' +
+      '[data-field="agent_price"],' +
+      '[data-field="list_price"]'
+    ).forEach(input => {
+      const formatPrice = value => {
+        const digits = value.replace(/\D/g, "");
+        return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      };
+
+      input.value = formatPrice(input.value);
+
+      input.addEventListener("input", () => {
+        input.value = formatPrice(input.value);
+      });
+    });
     return column;
   }
 
