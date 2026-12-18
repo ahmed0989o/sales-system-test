@@ -17454,10 +17454,61 @@ function minimizeSection(sectionId, title) {
   container.appendChild(button);
 }
 
-
-function closeSection(sectionId) {
+async function closeSection(sectionId) {
   const section = document.getElementById(sectionId);
   if (!section) return;
+
+  // حماية فاتورة المشتريات غير المحفوظة
+  if (sectionId === "purchasePanel" &&
+      !window.viewingExistingPurchaseInvoice) {
+
+    if (window.purchaseInvoiceSaving) {
+      alert("انتظر حتى تنتهي عملية حفظ الفاتورة.");
+      return;
+    }
+
+    const tbody = $("purchaseInvoiceItemsBody");
+
+    const hasItems = !!tbody?.querySelector(
+      ".purchase-item-product"
+    ) && Array.from(
+      tbody.querySelectorAll(".purchase-item-product")
+    ).some(input => input.value);
+
+    const hasUnsavedData =
+      hasItems ||
+      !!$("purchaseSupplier")?.value ||
+      !!$("purchaseSupplierInvoiceNumber")?.value ||
+      Number($("purchaseInvoiceDiscount")?.value || 0) !== 0 ||
+      Number($("purchaseInvoiceExpenses")?.value || 0) !== 0 ||
+      Number($("purchaseInvoicePaid")?.value || 0) !== 0 ||
+      !!$("purchaseInvoiceNotes")?.value.trim() ||
+      ($("purchaseInvoicePaymentMethod")?.value || "نقدي") !== "نقدي";
+
+    if (hasUnsavedData) {
+      const choice = prompt(
+        "فاتورة المشتريات تحتوي على بيانات غير محفوظة.\n\n" +
+        "1 - حفظ الفاتورة والخروج\n" +
+        "2 - إلغاء الشراء بالكامل والخروج\n" +
+        "3 - البقاء في الفاتورة"
+      );
+
+      if (choice === "1") {
+        const saved = await savePurchaseInvoice();
+
+        if (saved !== true) {
+          alert("لم يكتمل حفظ الفاتورة. ستبقى في صفحة المشتريات.");
+          return;
+        }
+
+      } else if (choice === "2") {
+        await clearPurchaseInvoice(true);
+
+      } else {
+        return;
+      }
+    }
+  }
 
   // عند إغلاق نافذة المبيعات أثناء تعديل فاتورة محفوظة
   if (sectionId === "salesPanel" && currentInvoiceEditId) {
@@ -17467,7 +17518,6 @@ function closeSection(sectionId) {
     currentInvoiceOriginalSale = null;
     invoiceEditSnapshot = null;
 
-    // تصفير بيانات الفاتورة
     $("invoiceNumber").value = "";
     $("customerSearchInput").value = "";
     $("customerSelect").value = "";
@@ -17475,13 +17525,11 @@ function closeSection(sectionId) {
     $("paymentMethod").value = "نقدي";
     $("amountReceived").value = "0";
 
-    // تصفير حقول المنتج
     if ($("product")) $("product").value = "";
     if ($("quantity")) $("quantity").value = "1";
     if ($("unitPrice")) $("unitPrice").value = "";
     if ($("total")) $("total").textContent = "0";
 
-    // تصفير بحث المنتجات
     if ($("productSearch")) {
       $("productSearch").value = "";
     }
@@ -17490,13 +17538,9 @@ function closeSection(sectionId) {
       $("productSearchResults").replaceChildren();
     }
 
-    // إعادة أسماء الأزرار الأصلية
     resetInvoiceEditButtonLabels();
-
-    // إعادة عرض الفاتورة الفارغة
     renderInvoiceItems();
 
-    // إخفاء سجل المبيعات
     const historySection = $("salesInvoicesSection");
     if (historySection) {
       historySection.classList.add("hidden");
@@ -17509,7 +17553,7 @@ function closeSection(sectionId) {
     console.log("تم الخروج من تعديل الفاتورة وتصفير واجهة البيع.");
   }
 
-  // إغلاق صفحة المبيعات وحذف التقرير من DOM مع الاحتفاظ بعنصريه
+  // إغلاق صفحة المبيعات
   if (sectionId === "salesPanel") {
     const controls = document.getElementById("dailyReportControls");
     const report = document.getElementById("dailyReportPrint");
@@ -17532,6 +17576,7 @@ function closeSection(sectionId) {
 
   document.getElementById("mainMenu").classList.remove("hidden");
 }
+  
   // توزيع النوافذ في أماكن مختلفة
 function positionFloatingWindow(win) {
   if (!win || win.dataset.positionAssigned === "true") return;
