@@ -16387,7 +16387,7 @@ function openQuickPurchaseEntry() {
   let subtotal = 0;
   let totalDiscount = 0;
   let returnedTotal = 0;
-
+  let itemsExpensesTotal = 0;
   Array.from(tbody.rows).forEach(row => {
     const quantity = Number(
       row.querySelector(".purchase-item-quantity")?.value
