@@ -15889,6 +15889,12 @@ function addPurchaseInvoiceItem() {
   const tbody = $("purchaseInvoiceItemsBody");
   if (!tbody) return;
 
+  // منع إضافة صف فارغ إضافي
+  const lastRow = tbody.lastElementChild;
+  if (lastRow && !lastRow.querySelector(".purchase-item-product")?.value) {
+    return;
+  }
+
   const availableProducts = getPurchaseInvoiceProducts();
 
   if (!availableProducts.length) {
@@ -15900,33 +15906,25 @@ function addPurchaseInvoiceItem() {
 
   row.innerHTML = `
     <td class="purchase-row-number"></td>
-
     <td>
-      <input type="text"
-        class="purchase-item-search"
-        placeholder="ابحث عن المادة"
-        autocomplete="off">
+      <input type="text" class="purchase-item-search"
+        placeholder="ابحث عن المادة" autocomplete="off">
       <div class="purchase-item-search-results"></div>
       <input type="hidden" class="purchase-item-product">
     </td>
-
     <td><input class="purchase-item-quantity" type="number" min="0.00000001" step="any" value="1"></td>
     <td><input class="purchase-item-returned" type="number" min="0" step="any" value="0"></td>
-
     <td>
       <select class="purchase-item-unit">
         <option value="">اختر الوحدة</option>
       </select>
     </td>
-
     <td><input class="purchase-item-packaging" type="number" min="0" step="any" value="1"></td>
     <td><input class="purchase-item-cost" type="number" min="0" step="0.01" value="0"></td>
-
     <td>
       <input class="purchase-item-discount-percent" type="number" min="0" max="100" step="0.001" value="0" placeholder="نسبة %">
       <input class="purchase-item-discount" type="number" min="0" step="0.01" value="0" placeholder="مبلغ الخصم">
     </td>
-
     <td><input class="purchase-item-system-price" type="number" readonly value="0"></td>
     <td><input class="purchase-item-extra-expenses" type="number" min="0" step="0.01" value="0"></td>
     <td><input class="purchase-item-total" type="number" readonly value="0"></td>
@@ -16045,6 +16043,11 @@ function addPurchaseInvoiceItem() {
         if (defaultUnit) {
           unitSelect.value = defaultUnit.unit_name;
           updateSelectedUnitPrice();
+
+          // إنشاء الصف التالي تلقائياً بعد اختيار المادة
+          if (row === tbody.lastElementChild) {
+            addPurchaseInvoiceItem();
+          }
         } else {
           alert("لا توجد وحدة صالحة للشراء لهذا المنتج.");
         }
@@ -16066,6 +16069,10 @@ function addPurchaseInvoiceItem() {
     row.remove();
     updatePurchaseInvoiceRowNumbers();
     calculatePurchaseInvoiceTotals();
+
+    if (!tbody.children.length) {
+      addPurchaseInvoiceItem();
+    }
   });
 
   tbody.appendChild(row);
