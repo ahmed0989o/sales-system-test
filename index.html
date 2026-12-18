@@ -15837,7 +15837,15 @@ if (window.viewingExistingPurchaseInvoice) {
 
     <td><input class="purchase-item-cost" type="number" min="0" step="0.01" value="0"></td>
 
-    <td><input class="purchase-item-discount" type="number" min="0" step="0.01" value="0"></td>
+    <td>
+  <input class="purchase-item-discount-percent"
+    type="number" min="0" max="100" step="0.001"
+    value="0" placeholder="نسبة %">
+
+  <input class="purchase-item-discount"
+    type="number" min="0" step="0.01"
+    value="0" placeholder="مبلغ الخصم">
+</td>
 
     <td><input class="purchase-item-system-price" type="number" readonly value="0"></td>
 
