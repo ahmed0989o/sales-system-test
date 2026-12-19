@@ -21962,6 +21962,35 @@ function isIndividualSalesElement(element) {
   return false;
 }
 
+  function isIndividualManagedProductsElement(element) {
+  if (!(element instanceof Element)) return false;
+
+  // منع تحريك الحاويتين الثابتتين
+  if (
+    element.id === "managedProductFixedContainer1" ||
+    element.id === "managedProductFixedContainer2" ||
+    element.id === "managedProductUnitsList"
+  ) {
+    return false;
+  }
+
+  // السماح بتحريك الحقول والأزرار بشكل مستقل
+  if (element.matches(
+    "input, select, textarea, button, label"
+  )) {
+    return true;
+  }
+
+  // السماح بتحريك النصوص والصور المستقلة
+  if (element.matches("img, span, p, a, strong, small, h3, h4")) {
+    return !element.closest(
+      "input, select, textarea, button, label"
+    );
+  }
+
+  return false;
+  }
+  
 function getSettings(element, container) {
   if (!isIndividualSalesElement(element)) return null;
 
