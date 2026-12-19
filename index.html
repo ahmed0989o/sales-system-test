@@ -22133,6 +22133,40 @@ function createEditorButton() {
   });
 }
 
+function createManagedProductsEditorButton() {
+  const title = document.querySelector("#managedProductsTabs");
+  if (!title) return;
+
+  document.getElementById("managedProductsElementsEditButton")?.remove();
+
+  const button = document.createElement("button");
+  button.id = "managedProductsElementsEditButton";
+  button.type = "button";
+  button.textContent = "🗂️ تخصيص إدارة المواد";
+  button.title = "تحريك وتغيير أحجام عناصر إدارة المواد";
+
+  Object.assign(button.style, {
+    background: "#facc15",
+    color: "#000",
+    border: "0",
+    borderRadius: "7px",
+    padding: "8px 14px",
+    fontWeight: "bold",
+    cursor: "pointer",
+    margin: "8px 0"
+  });
+
+  title.insertAdjacentElement("afterend", button);
+
+  button.addEventListener("click", () => {
+    if (window.managedProductsElementsEditor?.active) {
+      window.managedProductsElementsEditor.stop();
+    } else {
+      window.managedProductsElementsEditor?.start();
+    }
+  });
+}
+
 function createOverlay() {
   overlay = document.createElement("div");
   overlay.id = "salesElementsSelectionOverlay";
