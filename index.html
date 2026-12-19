@@ -14179,43 +14179,42 @@ function renderManagedProductUnits() {
 
       <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
 
-        <label style="display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px;margin-bottom:0">
-  <span style="width:90px;min-width:90px;flex-shrink:0">سعر الشراء</span>
-  <input data-field="purchase_price" type="text" inputmode="decimal"
-    value="${unit.purchase_price ?? ""}"
-    style="width:110px!important;min-width:110px!important;height:34px;box-sizing:border-box">
-</label>
+  <label style="display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px;margin-bottom:0">
+    <span style="width:90px;min-width:90px;flex-shrink:0">سعر الشراء</span>
+    <input data-field="purchase_price" type="text" inputmode="decimal"
+      value="${unit.purchase_price ?? ""}"
+      style="width:150px!important;min-width:150px!important;height:34px;box-sizing:border-box">
+  </label>
 
-        <label style="display:flex;align-items:center;gap:8px;margin-bottom:0">
-          <span style="width:90px;flex-shrink:0">سعر المفرد</span>
-          <input data-field="retail_price" type="text" inputmode="decimal"
-            value="${unit.retail_price ?? ""}"
-            style="width:110px!important;height:34px;box-sizing:border-box">
-        </label>
+  <label style="display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px;margin-bottom:0">
+    <span style="width:90px;min-width:90px;flex-shrink:0">سعر المفرد</span>
+    <input data-field="retail_price" type="text" inputmode="decimal"
+      value="${unit.retail_price ?? ""}"
+      style="width:150px!important;min-width:150px!important;height:34px;box-sizing:border-box">
+  </label>
 
-        <label style="display:flex;align-items:center;gap:8px;margin-bottom:0">
-          <span style="width:90px;flex-shrink:0">سعر الجملة</span>
-          <input data-field="wholesale_price" type="text" inputmode="decimal"
-            value="${unit.wholesale_price ?? ""}"
-            style="width:110px!important;height:34px;box-sizing:border-box">
-        </label>
+  <label style="display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px;margin-bottom:0">
+    <span style="width:90px;min-width:90px;flex-shrink:0">سعر الجملة</span>
+    <input data-field="wholesale_price" type="text" inputmode="decimal"
+      value="${unit.wholesale_price ?? ""}"
+      style="width:150px!important;min-width:150px!important;height:34px;box-sizing:border-box">
+  </label>
 
-        <label style="display:flex;align-items:center;gap:8px;margin-bottom:0">
-          <span style="width:90px;flex-shrink:0">سعر الوكيل</span>
-          <input data-field="agent_price" type="text" inputmode="decimal"
-            value="${unit.agent_price ?? ""}"
-            style="width:110px!important;height:34px;box-sizing:border-box">
-        </label>
+  <label style="display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px;margin-bottom:0">
+    <span style="width:90px;min-width:90px;flex-shrink:0">سعر الوكيل</span>
+    <input data-field="agent_price" type="text" inputmode="decimal"
+      value="${unit.agent_price ?? ""}"
+      style="width:150px!important;min-width:150px!important;height:34px;box-sizing:border-box">
+  </label>
 
-        <label style="display:flex;align-items:center;gap:8px;margin-bottom:0">
-          <span style="width:90px;flex-shrink:0">سعر القوائم</span>
-          <input data-field="list_price" type="text" inputmode="decimal"
-            value="${unit.list_price ?? ""}"
-            style="width:110px!important;height:34px;box-sizing:border-box">
-        </label>
+  <label style="display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px;margin-bottom:0">
+    <span style="width:90px;min-width:90px;flex-shrink:0">سعر القوائم</span>
+    <input data-field="list_price" type="text" inputmode="decimal"
+      value="${unit.list_price ?? ""}"
+      style="width:150px!important;min-width:150px!important;height:34px;box-sizing:border-box">
+  </label>
 
-      </div>
-
+</div>
       <label style="display:block;margin-top:10px">
         <input data-field="is_sellable" type="checkbox"
           ${unit.is_sellable ? "checked" : ""}>
