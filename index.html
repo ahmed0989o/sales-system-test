@@ -22781,6 +22781,59 @@ function handleElementPointerDown(event, container) {
     dragged: false
   };
 }
+
+  function handleManagedProductsPointerDown(event, container) {
+  if (!managedProductsEditMode) return;
+
+  if (event.pointerType === "mouse" && event.button !== 0) {
+    return;
+  }
+
+  const target = event.target instanceof Element
+    ? event.target
+    : null;
+
+  if (!target) return;
+
+  if (
+    target.closest("#managedProductsSelectionOverlay") ||
+    target.closest("#managedProductsResizeHandle")
+  ) {
+    return;
+  }
+
+  const element = target.closest(
+    "input, select, textarea, button, label, img, span, p, a, strong, small, h3, h4"
+  );
+
+  if (
+    !element ||
+    !container.contains(element) ||
+    !isIndividualManagedProductsElement(element) ||
+    element.tagName === "OPTION"
+  ) {
+    return;
+  }
+
+  const settings = getManagedProductsSettings(element, container);
+  if (!settings) return;
+
+  selectManagedProductsElement(element);
+
+  managedProductsActiveOperation = {
+    type: "move",
+    pointerId: event.pointerId,
+    element,
+    container,
+    settings,
+    startX: event.clientX,
+    startY: event.clientY,
+    startDx: Number(settings.dx) || 0,
+    startDy: Number(settings.dy) || 0,
+    startRect: element.getBoundingClientRect(),
+    dragged: false
+  };
+  }
   
 function processPointerMove(event) {
   const operation = activeOperation;
