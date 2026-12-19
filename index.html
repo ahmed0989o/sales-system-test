@@ -23035,6 +23035,40 @@ function finishOperation(event) {
   updateOverlay();
 }
 
+  function finishManagedProductsOperation(event) {
+  const operation = managedProductsActiveOperation;
+
+  if (!operation || event.pointerId !== operation.pointerId) {
+    return;
+  }
+
+  managedProductsActiveOperation = null;
+
+  if (operation.dragged) {
+    const suppressClick = clickEvent => {
+      const target = clickEvent.target;
+
+      if (
+        target === operation.element ||
+        operation.element.contains(target)
+      ) {
+        clickEvent.preventDefault();
+        clickEvent.stopImmediatePropagation();
+      }
+    };
+
+    document.addEventListener("click", suppressClick, true);
+
+    setTimeout(() => {
+      document.removeEventListener("click", suppressClick, true);
+    }, 500);
+
+    saveManagedProductsSettings();
+  }
+
+  updateManagedProductsOverlay();
+  }
+  
 function initializeElementEditor(attempt = 0) {
   const form = document.getElementById("salesInvoiceForm");
 
