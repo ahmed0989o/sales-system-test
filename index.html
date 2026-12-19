@@ -14126,6 +14126,7 @@ async function openManagedProductEditor(productId) {
   }
 }
   
+
 function renderManagedProductUnits() {
   const list = document.getElementById("managedProductUnitsList");
   const product = window.currentManagedProduct;
@@ -14157,59 +14158,77 @@ function renderManagedProductUnits() {
     }
 
     column.innerHTML = `
-      <h4>${title}</h4>
+      <h4 style="text-align:center;margin:4px 0 12px;color:#334155">
+        ${title}
+      </h4>
 
-      <label>اسم الوحدة
+      <label style="display:block;margin-bottom:8px">
+        اسم الوحدة
         <input data-field="unit_name"
-          value="${unit.unit_name || ""}">
+          value="${unit.unit_name || ""}"
+          style="width:50%;height:36px;box-sizing:border-box;margin-top:4px">
       </label>
 
-      <label>عدد وحدات الأساس
+      <label style="display:block;margin-bottom:8px">
+        عدد وحدات الأساس
         <input data-field="conversion_factor"
           type="number" min="1" step="any"
-          value="${unit.conversion_factor}">
+          value="${unit.conversion_factor}"
+          style="width:110px;height:34px;box-sizing:border-box;margin-top:4px">
       </label>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px">
-        <label>سعر الشراء
-          <input data-field="purchase_price" type="text" inputmode="numeric"
-            value="${unit.purchase_price ?? ""}">
+      <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
+
+        <label style="display:flex;align-items:center;gap:8px;margin-bottom:0">
+          <span style="width:90px;flex-shrink:0">سعر الشراء</span>
+          <input data-field="purchase_price" type="text" inputmode="decimal"
+            value="${unit.purchase_price ?? ""}"
+            style="width:110px!important;height:34px;box-sizing:border-box">
         </label>
 
-        <label>المفرد
-          <input data-field="retail_price" type="text" inputmode="numeric"
-            value="${unit.retail_price ?? ""}">
+        <label style="display:flex;align-items:center;gap:8px;margin-bottom:0">
+          <span style="width:90px;flex-shrink:0">سعر المفرد</span>
+          <input data-field="retail_price" type="text" inputmode="decimal"
+            value="${unit.retail_price ?? ""}"
+            style="width:110px!important;height:34px;box-sizing:border-box">
         </label>
 
-        <label>الجملة
-          <input data-field="wholesale_price" type="text" inputmode="numeric"
-            value="${unit.wholesale_price ?? ""}">
+        <label style="display:flex;align-items:center;gap:8px;margin-bottom:0">
+          <span style="width:90px;flex-shrink:0">سعر الجملة</span>
+          <input data-field="wholesale_price" type="text" inputmode="decimal"
+            value="${unit.wholesale_price ?? ""}"
+            style="width:110px!important;height:34px;box-sizing:border-box">
         </label>
 
-        <label>الوكيل
-          <input data-field="agent_price" type="text" inputmode="numeric"
-            value="${unit.agent_price ?? ""}">
+        <label style="display:flex;align-items:center;gap:8px;margin-bottom:0">
+          <span style="width:90px;flex-shrink:0">سعر الوكيل</span>
+          <input data-field="agent_price" type="text" inputmode="decimal"
+            value="${unit.agent_price ?? ""}"
+            style="width:110px!important;height:34px;box-sizing:border-box">
         </label>
 
-        <label>القوائم
-          <input data-field="list_price" type="text" inputmode="numeric"
-            value="${unit.list_price ?? ""}">
+        <label style="display:flex;align-items:center;gap:8px;margin-bottom:0">
+          <span style="width:90px;flex-shrink:0">سعر القوائم</span>
+          <input data-field="list_price" type="text" inputmode="decimal"
+            value="${unit.list_price ?? ""}"
+            style="width:110px!important;height:34px;box-sizing:border-box">
         </label>
+
       </div>
 
-      <label>
+      <label style="display:block;margin-top:10px">
         <input data-field="is_sellable" type="checkbox"
           ${unit.is_sellable ? "checked" : ""}>
         قابلة للبيع
       </label>
 
-      <label>
+      <label style="display:block">
         <input data-field="is_purchasable" type="checkbox"
           ${unit.is_purchasable ? "checked" : ""}>
         قابلة للشراء
       </label>
 
-      <label>
+      <label style="display:block">
         <input data-field="is_default" type="checkbox"
           ${unit.is_default ? "checked" : ""}>
         وحدة افتراضية
@@ -14332,6 +14351,7 @@ function renderManagedProductUnits() {
 
   list.appendChild(toggleButton);
 }
+
   function calculateSecondUnitPrices() {
   const factor = Number(
     secondColumn.querySelector('[data-field="conversion_factor"]').value
