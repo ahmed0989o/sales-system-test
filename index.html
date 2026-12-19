@@ -22131,6 +22131,39 @@ function saveSettings() {
     alert("تعذر حفظ تعديلات إدارة المواد.");
   }
 }
+
+  function readManagedProductsStorage() {
+  const storageKey = "managedProductsElementsLayout_v1";
+
+  try {
+    const data = JSON.parse(
+      localStorage.getItem(storageKey) || "null"
+    );
+
+    if (data && typeof data === "object" && !Array.isArray(data)) {
+      return {
+        version: 1,
+        portrait: Array.isArray(data.portrait) ? data.portrait : [],
+        landscape: Array.isArray(data.landscape) ? data.landscape : []
+      };
+    }
+
+    return {
+      version: 1,
+      portrait: [],
+      landscape: []
+    };
+
+  } catch (error) {
+    console.error("تعذرت قراءة تخطيطات إدارة المواد:", error);
+
+    return {
+      version: 1,
+      portrait: [],
+      landscape: []
+    };
+  }
+  }
   
 function createEditorButton() {
   const titleBar = document.getElementById("salesPanelTitle");
