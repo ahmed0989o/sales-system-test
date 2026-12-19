@@ -22696,6 +22696,42 @@ function startEditing() {
   console.log("تم تفعيل تخصيص عناصر فاتورة المبيعات.");
 }
 
+  function startManagedProductsEditing() {
+  managedProductsEditMode = true;
+
+  const styleId = "managedProductsTouchEditingStyle";
+  document.getElementById(styleId)?.remove();
+
+  const style = document.createElement("style");
+  style.id = styleId;
+
+  style.textContent = `
+    #managedProductFixedContainer1,
+    #managedProductFixedContainer2 {
+      touch-action: none !important;
+    }
+
+    #managedProductFixedContainer1 input,
+    #managedProductFixedContainer1 select,
+    #managedProductFixedContainer1 textarea,
+    #managedProductFixedContainer2 input,
+    #managedProductFixedContainer2 select,
+    #managedProductFixedContainer2 textarea {
+      pointer-events: auto !important;
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  document.querySelectorAll(
+    "#managedProductFixedContainer1, #managedProductFixedContainer2"
+  ).forEach(container => {
+    container.style.outline = "2px dashed #eab308";
+  });
+
+  console.log("تم تفعيل تخصيص عناصر إدارة المواد.");
+  }
+  
 function stopEditing() {
   editMode = false;
   activeOperation = null;
