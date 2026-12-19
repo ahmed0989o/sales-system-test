@@ -21891,6 +21891,17 @@ function findElementByPath(container, path) {
   return current;
 }
 
+  function findManagedProductsElementByPath(container, path) {
+  let current = container;
+
+  for (const index of path) {
+    current = current.children[index];
+    if (!current) return null;
+  }
+
+  return current;
+  }
+  
 function settingsKey(container, element, path) {
   const identity = element && element.id
     ? "id:" + element.id
