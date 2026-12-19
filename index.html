@@ -22164,6 +22164,96 @@ function saveSettings() {
     };
   }
   }
+
+  function restoreManagedProductsElements() {
+  managedProductsTouchedElements.forEach(resetManagedProductsElement);
+
+  const data = readManagedProductsStorage();
+
+  const containerIds = [
+    "managedProductFixedContainer1",
+    "managedProductFixedContainer2"
+  ];
+
+  const containers = containerIds
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+
+  const orientation = window.matchMedia("(orientation: portrait)").matches
+    ? "portrait"
+    : "landscape";
+
+  data[orientation].forEach(saved => {
+    const container = containers.find(
+      item => item.id === saved.containerId
+    );
+
+    if (!container) return;
+
+    let element = saved.elementId
+      ? document.getElementById(saved.elementId)
+      : null;
+
+    if (!element && Array.isArray(saved.path)) {
+      element = findManagedProductsElementByPath(container, saved.path);
+    }
+
+    if (!element || !container.contains(element)) return;
+
+    rememberManagedProductsOriginal(element);
+
+    const key = managedProductsSettingsKey(
+      container,
+      element,
+      saved.path
+    );
+
+    const settings = {
+      ...saved,
+      elementId: element.id || null,
+      path: getManagedProductsElementPath(container, element),
+      orientation
+    };
+
+    managedProductsElementSettings.set(key, settings);
+    applyManagedProductsSettings(element, settings);
+
+    const bounds = container.getBoundingClientRect();
+    const rect = element.getBoundingClientRect();
+
+    let correctionX = 0;
+    let correctionY = 0;
+
+    if (rect.width <= bounds.width) {
+      if (rect.left < bounds.left) {
+        correctionX = bounds.left - rect.left;
+      } else if (rect.right > bounds.right) {
+        correctionX = bounds.right - rect.right;
+      }
+    } else {
+      correctionX = bounds.left - rect.left;
+    }
+
+    if (rect.height <= bounds.height) {
+      if (rect.top < bounds.top) {
+        correctionY = bounds.top - rect.top;
+      } else if (rect.bottom > bounds.bottom) {
+        correctionY = bounds.bottom - rect.bottom;
+      }
+    } else {
+      correctionY = bounds.top - rect.top;
+    }
+
+    if (correctionX || correctionY) {
+      settings.dx = (Number(settings.dx) || 0) + correctionX;
+      settings.dy = (Number(settings.dy) || 0) + correctionY;
+
+      applyManagedProductsSettings(element, settings);
+    }
+  });
+
+  updateManagedProductsOverlay();
+  }
   
 function createEditorButton() {
   const titleBar = document.getElementById("salesPanelTitle");
