@@ -13149,6 +13149,11 @@ async function openProductsManagement() {
   win.classList.remove("maximized");
   win.removeAttribute("style");
 
+  // إظهار زر تخصيص إدارة المواد المستقل
+  if (window.createManagedProductsEditorButton) {
+    window.createManagedProductsEditorButton();
+  }
+
   localStorage.setItem("lastActiveSection", "productsPanel");
 
   status.textContent = "جاري تحميل المواد...";
@@ -13165,9 +13170,10 @@ async function openProductsManagement() {
     if (error) throw error;
 
     window.managedProducts = data || [];
-window.managedProductsView = "active";
-openNewManagedProductForm();
-renderManagedProductsList();
+    window.managedProductsView = "active";
+
+    openNewManagedProductForm();
+    renderManagedProductsList();
 
     status.textContent = "";
 
