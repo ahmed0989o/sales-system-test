@@ -13866,7 +13866,24 @@ p_reorder_level: Math.max(
     }
 
     const productId = data.product_id;
+// حفظ الباركودات الإضافية وربطها بالمادة الجديدة
+for (const barcode of pendingNewProductBarcodes) {
+  const { error: barcodeError } = await db.rpc("add_product_barcode", {
+    p_product_id: productId,
+    p_barcode: barcode
+  });
 
+  if (barcodeError) {
+    console.error("تعذر حفظ باركود إضافي:", barcode, barcodeError);
+    alert(
+      "تم إنشاء المادة، لكن تعذر حفظ الباركود: " + barcode +
+      "\n" + barcodeError.message
+    );
+    return;
+  }
+}
+
+pendingNewProductBarcodes = [];
     const { error: unitsError } = await db.rpc("save_product_units", {
       p_product_id: productId,
       p_base_unit: baseUnit,
