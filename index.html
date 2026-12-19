@@ -14191,12 +14191,19 @@ function renderManagedProductUnits() {
       <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
 
         ${[
-          ["purchase_price", "سعر الشراء"],
-          ["retail_price", "سعر المفرد"],
-          ["wholesale_price", "سعر الجملة"],
-          ["agent_price", "سعر الوكيل"],
-          ["list_price", "سعر القوائم"]
-        ].map(([field, label]) => `
+  ["purchase_price", "سعر الشراء"],
+  ["retail_price", "سعر المفرد"],
+  ["wholesale_price", "سعر الجملة"],
+  ["agent_price", "سعر الوكيل"],
+  ["list_price", "سعر القوائم"]
+].map(([field, label]) => `
+  <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:0">
+    <span style="${isSecond ? 'width:auto;min-width:0;white-space:nowrap;flex-shrink:0' : 'width:90px;min-width:90px;flex-shrink:0'}">${label}</span>
+    <input data-field="${field}" type="text" inputmode="decimal"
+      value="${unit[field] ?? ""}"
+      style="width:150px!important;min-width:150px!important;height:34px;box-sizing:border-box">
+  </label>
+`).join("")}
           <label style="${isSecond && field === 'list_price'
   ? 'display:flex!important;align-items:center!important;gap:8px;margin-bottom:0'
   : 'display:flex!important;align-items:center!important;gap:8px;margin-bottom:0'}">
