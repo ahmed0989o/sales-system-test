@@ -13993,6 +13993,13 @@ async function openManagedProductEditor(productId) {
     window.currentManagedProductUnits = units || [];
 
     editor.innerHTML = `
+  <div id="managedProductEditorWorkspace" style="
+    position:relative;
+    width:100%;
+    min-height:300px;
+    box-sizing:border-box;
+    direction:rtl;
+  ">
       <div style="display:flex;direction:ltr;flex-direction:row;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px">
 
         <div style="display:grid;grid-template-columns:75px 75px;gap:5px;direction:rtl">
