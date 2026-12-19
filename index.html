@@ -13220,70 +13220,43 @@ function openNewManagedProductForm() {
         align-items:center;
       ">
 
-        <input id="newProductBarcode"
-          type="text"
-          placeholder="الباركود"
-          style="width:100%;height:38px;box-sizing:border-box;margin:0">
+        
+<div style="display:flex;align-items:center;gap:7px;width:100%;direction:rtl;">
 
-        <button type="button"
-  id="generateNewProductBarcodeButton"
-  class="modern-barcode-generate"
-  onclick="generateNewProductBarcode()"
-  title="توليد باركود جديد"
-  aria-label="توليد باركود جديد">
-  ⟳
-</button>
+  <input id="newProductBarcode"
+    type="text"
+    placeholder="الباركود"
+    style="flex:1;min-width:0;width:100%;height:40px;box-sizing:border-box;margin:0;">
 
-<button type="button"
-  id="multiNewProductBarcodeButton"
-  onclick="openMultiProductBarcode()"
-  title="إضافة باركودات متعددة"
-  aria-label="إضافة باركودات متعددة"
-  style="
-    width:40px!important;
-    min-width:40px!important;
-    max-width:40px!important;
-    height:38px!important;
-    padding:0!important;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    border:0;
-    border-radius:10px;
-    background:linear-gradient(135deg,#8b5cf6,#6d28d9)!important;
-    color:white;
-    font-size:23px;
-    font-weight:bold;
-    cursor:pointer;
-    box-shadow:0 3px 8px rgba(109,40,217,.25);
-  ">
-  ▦
-</button>
+  <button type="button"
+    id="generateNewProductBarcodeButton"
+    class="modern-barcode-generate"
+    onclick="generateNewProductBarcode()"
+    title="توليد باركود جديد"
+    aria-label="توليد باركود جديد"
+    style="width:40px!important;min-width:40px!important;height:40px!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center;">
+    ⟳
+  </button>
 
-<button type="button"
-  id="printNewProductBarcodeButton"
-  onclick="printNewProductBarcode()"
-  title="طباعة باركود"
-  aria-label="طباعة باركود"
-  style="
-    width:40px!important;
-    min-width:40px!important;
-    max-width:40px!important;
-    height:38px!important;
-    padding:0!important;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    border:0;
-    border-radius:10px;
-    background:linear-gradient(135deg,#22c55e,#15803d)!important;
-    color:white;
-    font-size:22px;
-    cursor:pointer;
-    box-shadow:0 3px 8px rgba(22,163,74,.25);
-  ">
-  🖨️
-</button>
+  <button type="button"
+    id="multiNewProductBarcodeButton"
+    onclick="openMultiProductBarcode()"
+    title="إضافة باركودات متعددة"
+    aria-label="إضافة باركودات متعددة"
+    style="width:40px!important;min-width:40px!important;height:40px!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:linear-gradient(135deg,#8b5cf6,#6d28d9)!important;color:white;font-size:23px;font-weight:bold;cursor:pointer;box-shadow:0 3px 8px rgba(109,40,217,.25);">
+    ▦
+  </button>
+
+  <button type="button"
+    id="printNewProductBarcodeButton"
+    onclick="printNewProductBarcode()"
+    title="طباعة باركود"
+    aria-label="طباعة باركود"
+    style="width:40px!important;min-width:40px!important;height:40px!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:linear-gradient(135deg,#22c55e,#15803d)!important;color:white;font-size:22px;cursor:pointer;box-shadow:0 3px 8px rgba(22,163,74,.25);">
+    🖨️
+  </button>
+
+</div>
 
       </div>
 
