@@ -13674,7 +13674,75 @@ priceFieldIds.forEach(id => {
       form.classList.add("hidden");
     };
 }
+let pendingNewProductBarcodes = [];
 
+function openMultiProductBarcode() {
+  const modal = document.getElementById("multiProductBarcodeModal");
+  if (!modal) return;
+
+  renderMultiProductBarcodes();
+  modal.style.display = "flex";
+  document.getElementById("multiProductBarcodeInput")?.focus();
+}
+
+function closeMultiProductBarcode() {
+  document.getElementById("multiProductBarcodeModal").style.display = "none";
+}
+
+function renderMultiProductBarcodes() {
+  const list = document.getElementById("multiProductBarcodeList");
+  if (!list) return;
+
+  list.replaceChildren();
+
+  pendingNewProductBarcodes.forEach((barcode, index) => {
+    const row = document.createElement("div");
+    row.style.cssText =
+      "display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid #eee;";
+
+    const value = document.createElement("span");
+    value.textContent = barcode;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.style.cssText = "color:red;font-size:20px;";
+    remove.onclick = () => {
+      pendingNewProductBarcodes.splice(index, 1);
+      renderMultiProductBarcodes();
+    };
+
+    row.append(value, remove);
+    list.appendChild(row);
+  });
+
+  if (!pendingNewProductBarcodes.length) {
+    list.textContent = "لا توجد باركودات إضافية.";
+  }
+}
+
+function addMultiProductBarcode() {
+  const input = document.getElementById("multiProductBarcodeInput");
+  const barcode = input?.value.trim();
+  const mainBarcode =
+    document.getElementById("newProductBarcode")?.value.trim();
+
+  if (!barcode) {
+    alert("أدخل الباركود أولاً.");
+    return;
+  }
+
+  if (barcode === mainBarcode ||
+      pendingNewProductBarcodes.includes(barcode)) {
+    alert("هذا الباركود مضاف مسبقاً.");
+    return;
+  }
+
+  pendingNewProductBarcodes.push(barcode);
+  input.value = "";
+  renderMultiProductBarcodes();
+  input.focus();
+}
 async function saveNewManagedProduct() {
   const editor = document.getElementById("managedProductAddForm");
   const status = document.getElementById("productsManagementStatus");
