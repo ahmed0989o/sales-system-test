@@ -14212,18 +14212,18 @@ function renderManagedProductUnits() {
     ">${label}</span>
 
         <input
-      data-field="${field}"
-      type="text"
-      inputmode="decimal"
-      value="${unit[field] ?? ""}"
-      style="
-        flex:0 0 ${isSecond ? '70px' : '100px'};
-        width:${isSecond ? '70px' : '100px'}!important;
-        min-width:${isSecond ? '70px' : '100px'}!important;
-        max-width:${isSecond ? '70px' : '100px'}!important;
-        height:34px;
-        box-sizing:border-box;
-      ">
+  data-field="${field}"
+  type="text"
+  inputmode="decimal"
+  value="${unit[field] ?? ""}"
+  style="
+    flex:0 0 50px;
+    width:50px!important;
+    min-width:50px!important;
+    max-width:50px!important;
+    height:34px;
+    box-sizing:border-box;
+  ">
   </div>
 `).join("")}
       </div>
