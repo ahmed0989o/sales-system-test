@@ -14172,9 +14172,11 @@ function renderManagedProductUnits() {
   <div style="display:flex;align-items:center;gap:8px;margin:8px 0">
     <span style="white-space:nowrap;font-weight:600">عدد القطع</span>
     <input data-field="conversion_factor"
-      type="number" min="1" step="any"
+      type="number"
+      min="1"
+      step="any"
       value="${unit.conversion_factor}"
-      style="display:block!important;width:70px!important;min-width:70px!important;max-width:70px!important;height:34px!important;flex:none!important;box-sizing:border-box!important"
+      style="width:70px!important;min-width:70px!important;max-width:70px!important;height:34px!important;flex:0 0 70px!important;box-sizing:border-box!important">
   </div>
 ` : `
         <label style="display:block;margin-bottom:8px">
