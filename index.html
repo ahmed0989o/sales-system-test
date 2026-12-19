@@ -13823,7 +13823,19 @@ p_reorder_level: Math.max(
     button.disabled = false;
   }
 }
+  
+async function generateNewProductBarcode() {
+  const input = document.getElementById("newProductBarcode");
+  if (!input) return;
 
+  const barcode = "200" +
+    Date.now().toString().slice(-9) +
+    Math.floor(Math.random() * 10);
+
+  input.value = barcode;
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+}
+  
   async function openManagedProductEditor(productId) {
   const editor = document.getElementById("managedProductAddForm");
   const status = document.getElementById("productsManagementStatus");
