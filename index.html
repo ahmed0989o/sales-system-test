@@ -21794,6 +21794,20 @@ function rememberOriginal(element) {
   touchedElements.add(element);
 }
 
+  function rememberManagedProductsOriginal(element) {
+  if (managedProductsOriginalStyles.has(element)) return;
+
+  managedProductsOriginalStyles.set(element, {
+    transform: element.style.transform,
+    width: element.style.width,
+    height: element.style.height,
+    boxSizing: element.style.boxSizing,
+    willChange: element.style.willChange
+  });
+
+  managedProductsTouchedElements.add(element);
+  }
+  
 function resetElement(element) {
   const original = originalStyles.get(element);
   if (!original) return;
