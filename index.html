@@ -22650,6 +22650,17 @@ function selectElement(element) {
   });
 }
 
+  function selectManagedProductsElement(element) {
+  managedProductsSelectedElement = element;
+  updateManagedProductsOverlay();
+
+  console.log("عنصر إدارة المواد المحدد:", {
+    tag: element.tagName,
+    id: element.id,
+    className: element.className
+  });
+  }
+  
 function updateOverlay() {
   if (!selectedElement || !editMode) return;
 
