@@ -22351,7 +22351,9 @@ function createEditorButton() {
     }
   });
 }
-
+  
+const managedProductsOriginalStyles = new WeakMap();
+const managedProductsTouchedElements = new Set();
 function createManagedProductsEditorButton() {
   const title = document.querySelector("#managedProductsTabs");
   if (!title) return;
