@@ -18363,6 +18363,33 @@ select {
   flex: 1 !important;
   box-shadow: none !important;
   }
+  button.modern-purchase-new {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 16px;
+  border: 1px solid #a7f3d0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  color: #047857;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: 0 3px 8px rgba(16, 185, 129, 0.12);
+  transition: all 0.2s ease;
+}
+
+button.modern-purchase-new:hover {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  transform: translateY(-2px);
+}
+
+button.modern-purchase-new:active {
+  transform: scale(0.97);
+}
 @media (max-width: 768px) {
   .invoice-number-box {
     grid-column: 3 / 5 !important;
