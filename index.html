@@ -14137,17 +14137,16 @@ function renderManagedProductUnits() {
 
   const baseUnit = units.find(unit => unit.is_default) || units[0];
   const secondUnit = units.find(unit => unit !== baseUnit);
-  const enabled = Boolean(secondUnit);
+  const enabled = !!secondUnit;
 
   const wrapper = document.createElement("div");
   wrapper.style.cssText =
-    "display:grid;grid-template-columns:repeat(2,minmax(280px,1fr));gap:10px;direction:rtl;";
+    "display:grid;grid-template-columns:repeat(2,minmax(280px,1fr));gap:12px;";
 
   function makeColumn(title, unit, isSecond) {
     const column = document.createElement("div");
-
     column.style.cssText =
-      "border:1px solid #ccc;border-radius:8px;padding:10px;min-width:280px;width:100%;box-sizing:border-box;";
+      "border:1px solid #ddd;border-radius:10px;padding:12px;min-width:0;";
 
     if (!unit) {
       column.innerHTML = `
@@ -14169,13 +14168,23 @@ function renderManagedProductUnits() {
           style="width:50%;height:36px;box-sizing:border-box;margin-top:4px">
       </label>
 
-      <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-  <span style="white-space:nowrap">عدد القطع</span>
-  <input data-field="conversion_factor"
-    type="number" min="1" step="any"
-    value="${unit.conversion_factor}"
-    style="width:70px!important;min-width:70px;height:34px;box-sizing:border-box">
-</label>
+      ${isSecond ? `
+        <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <span style="white-space:nowrap">عدد القطع</span>
+          <input data-field="conversion_factor"
+            type="number" min="1" step="any"
+            value="${unit.conversion_factor}"
+            style="width:70px!important;min-width:70px;height:34px;box-sizing:border-box">
+        </label>
+      ` : `
+        <label style="display:block;margin-bottom:8px">
+          عدد وحدات الأساس
+          <input data-field="conversion_factor"
+            type="number" min="1" step="any"
+            value="${unit.conversion_factor}"
+            style="width:110px;height:34px;box-sizing:border-box;margin-top:4px">
+        </label>
+      `}
 
       <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
 
