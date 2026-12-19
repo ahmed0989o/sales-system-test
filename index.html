@@ -22995,6 +22995,67 @@ function processPointerMove(event) {
   updateOverlay();
 }
 
+  function processManagedProductsPointerMove(event) {
+  const operation = managedProductsActiveOperation;
+
+  if (!operation || event.pointerId !== operation.pointerId) {
+    return;
+  }
+
+  const dx = event.clientX - operation.startX;
+  const dy = event.clientY - operation.startY;
+
+  if (!operation.dragged) {
+    if (Math.hypot(dx, dy) < 7) return;
+    operation.dragged = true;
+  }
+
+  event.preventDefault();
+
+  const rect = operation.startRect;
+  const bounds = operation.container.getBoundingClientRect();
+
+  if (operation.type === "move") {
+    const maxLeft = Math.max(bounds.left, bounds.right - rect.width);
+    const maxTop = Math.max(bounds.top, bounds.bottom - rect.height);
+
+    const nextLeft = Math.min(
+      maxLeft,
+      Math.max(bounds.left, rect.left + dx)
+    );
+
+    const nextTop = Math.min(
+      maxTop,
+      Math.max(bounds.top, rect.top + dy)
+    );
+
+    operation.settings.dx =
+      operation.startDx + nextLeft - rect.left;
+
+    operation.settings.dy =
+      operation.startDy + nextTop - rect.top;
+
+  } else if (operation.type === "resize") {
+    const settings = operation.settings;
+    if (!settings) return;
+
+    settings.width = Math.max(
+      30,
+      Math.min(bounds.right - rect.left, operation.startWidth + dx)
+    ) + "px";
+
+    settings.height = Math.max(
+      25,
+      Math.min(bounds.bottom - rect.top, operation.startHeight + dy)
+    ) + "px";
+
+    settings.boxSizing = "border-box";
+  }
+
+  applyManagedProductsSettings(operation.element, operation.settings);
+  updateManagedProductsOverlay();
+  }
+  
 function handleDocumentPointerMove(event) {
   if (
     !activeOperation ||
