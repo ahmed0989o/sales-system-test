@@ -22367,6 +22367,40 @@ if (document.readyState === "loading") {
 
 })();
 </script>
+<div id="multiProductBarcodeModal"
+  style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99999;align-items:center;justify-content:center;padding:15px;">
 
+  <div style="background:white;width:100%;max-width:380px;border-radius:14px;padding:18px;box-shadow:0 8px 30px #0003;">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
+      <strong style="font-size:17px;">باركودات المادة</strong>
+      <button type="button" onclick="closeMultiProductBarcode()">✕</button>
+    </div>
+
+    <div id="multiProductBarcodeList"
+      style="max-height:220px;overflow:auto;margin-bottom:12px;">
+    </div>
+
+    <div style="display:flex;gap:7px;">
+      <input id="multiProductBarcodeInput"
+        type="text"
+        placeholder="أدخل الباركود"
+        style="flex:1;min-width:0;height:40px;">
+
+      <button type="button"
+        onclick="addMultiProductBarcode()"
+        style="height:40px;">
+        ＋
+      </button>
+    </div>
+
+    <button type="button"
+      onclick="closeMultiProductBarcode()"
+      style="width:100%;margin-top:14px;height:40px;">
+      إغلاق
+    </button>
+
+  </div>
+</div>
 </body>
 </html>
