@@ -21819,6 +21819,17 @@ function resetElement(element) {
   element.style.willChange = original.willChange;
 }
 
+  function resetManagedProductsElement(element) {
+  const original = managedProductsOriginalStyles.get(element);
+  if (!original) return;
+
+  element.style.transform = original.transform;
+  element.style.width = original.width;
+  element.style.height = original.height;
+  element.style.boxSizing = original.boxSizing;
+  element.style.willChange = original.willChange;
+  }
+  
 function getContainer(element) {
   return CONTAINER_IDS
     .map(id => document.getElementById(id))
