@@ -14169,14 +14169,14 @@ function renderManagedProductUnits() {
       </label>
 
       ${isSecond ? `
-        <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-          <span style="white-space:nowrap">عدد القطع</span>
-          <input data-field="conversion_factor"
-            type="number" min="1" step="any"
-            value="${unit.conversion_factor}"
-            style="width:70px!important;min-width:70px;height:34px;box-sizing:border-box">
-        </label>
-      ` : `
+  <div style="display:flex;align-items:center;gap:8px;margin:8px 0">
+    <span style="white-space:nowrap;font-weight:600">عدد القطع</span>
+    <input data-field="conversion_factor"
+      type="number" min="1" step="any"
+      value="${unit.conversion_factor}"
+      style="width:70px!important;min-width:70px!important;max-width:70px!important;height:34px;box-sizing:border-box;flex:0 0 70px">
+  </div>
+` : `
         <label style="display:block;margin-bottom:8px">
           عدد وحدات الأساس
           <input data-field="conversion_factor"
