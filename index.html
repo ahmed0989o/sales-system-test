@@ -13960,7 +13960,8 @@ async function generateNewProductBarcode() {
   }
 }
   
-  async function openManagedProductEditor(productId) {
+  
+async function openManagedProductEditor(productId) {
   const editor = document.getElementById("managedProductAddForm");
   const status = document.getElementById("productsManagementStatus");
 
@@ -13992,22 +13993,20 @@ async function generateNewProductBarcode() {
     window.currentManagedProductUnits = units || [];
 
     editor.innerHTML = `
-  <div style="display:flex;direction:ltr;flex-direction:row;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px">
+      <div style="display:flex;direction:ltr;flex-direction:row;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px">
 
-    <div style="display:grid;grid-template-columns:75px 75px;gap:5px;direction:rtl">
+        <div style="display:grid;grid-template-columns:75px 75px;gap:5px;direction:rtl">
+          <button type="button" id="editProductDeleteButton">✖ حذف</button>
+          <button type="button" id="editProductNewButton">＋ جديد</button>
+          <button type="button" id="editProductExitButton">✖ خروج</button>
+          <button type="button" id="editProductSaveTopButton">💾 حفظ</button>
+        </div>
 
-      <button type="button" id="editProductDeleteButton">✖ حذف</button>
-      <button type="button" id="editProductNewButton">＋ جديد</button>
-      <button type="button" id="editProductExitButton">✖ خروج</button>
-      <button type="button" id="editProductSaveTopButton">💾 حفظ</button>
-
-    </div>
-
-    <h3 style="margin:5px 0">تعديل المادة: ${product.name}</h3>
-
-  </div>
+        <h3 style="margin:5px 0">تعديل المادة: ${product.name}</h3>
+      </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+
         <label>اسم المادة
           <input id="editProductName" type="text">
         </label>
@@ -14015,42 +14014,45 @@ async function generateNewProductBarcode() {
         <label>الباركود
           <input id="editProductBarcode" type="text">
         </label>
-<label>المجموعة
-  <input id="editProductGroupName" type="text" placeholder="اسم المجموعة">
-</label>
+
+        <label>المجموعة
+          <input id="editProductGroupName" type="text" placeholder="اسم المجموعة">
+        </label>
+
         <label>وحدة المخزون الأساسية
           <input id="editProductBaseUnit" type="text">
         </label>
 
-        <label style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
-  <span style="width:90px;flex-shrink:0">سعر الشراء</span>
-  <input id="editProductPurchasePrice" type="number" min="0" step="any"
-    style="width:110px!important;height:34px;box-sizing:border-box">
-</label>
+        <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
+          <span style="width:90px;flex-shrink:0">سعر الشراء</span>
+          <input id="editProductPurchasePrice" type="number" min="0" step="any"
+            style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
+        </label>
 
-<label style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
-  <span style="width:90px;flex-shrink:0">سعر المفرد</span>
-  <input id="editProductRetailPrice" type="number" min="0" step="any"
-    style="width:110px!important;height:34px;box-sizing:border-box">
-</label>
+        <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
+          <span style="width:90px;flex-shrink:0">سعر المفرد</span>
+          <input id="editProductRetailPrice" type="number" min="0" step="any"
+            style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
+        </label>
 
-<label style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
-  <span style="width:90px;flex-shrink:0">سعر الجملة</span>
-  <input id="editProductWholesalePrice" type="number" min="0" step="any"
-    style="width:110px!important;height:34px;box-sizing:border-box">
-</label>
+        <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
+          <span style="width:90px;flex-shrink:0">سعر الجملة</span>
+          <input id="editProductWholesalePrice" type="number" min="0" step="any"
+            style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
+        </label>
 
-<label style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
-  <span style="width:90px;flex-shrink:0">سعر الوكيل</span>
-  <input id="editProductAgentPrice" type="number" min="0" step="any"
-    style="width:110px!important;height:34px;box-sizing:border-box">
-</label>
+        <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
+          <span style="width:90px;flex-shrink:0">سعر الوكيل</span>
+          <input id="editProductAgentPrice" type="number" min="0" step="any"
+            style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
+        </label>
 
-<label style="display:flex;align-items:center;gap:8px;margin-bottom:0">
-  <span style="width:90px;flex-shrink:0">سعر القوائم</span>
-  <input id="editProductListPrice" type="number" min="0" step="any"
-    style="width:110px!important;height:34px;box-sizing:border-box">
-</label>
+        <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
+          <span style="width:90px;flex-shrink:0">سعر القوائم</span>
+          <input id="editProductListPrice" type="number" min="0" step="any"
+            style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
+        </label>
+
       </div>
 
       <div style="margin-top:12px">
@@ -14078,43 +14080,44 @@ async function generateNewProductBarcode() {
     setValue("editProductListPrice", product.list_price);
 
     document.getElementById("cancelEditedManagedProductButton")
-  .addEventListener("click", openNewManagedProductForm);
+      .addEventListener("click", openNewManagedProductForm);
 
     document.getElementById("editProductSaveTopButton")
-  .onclick = saveEditedManagedProduct;
+      .onclick = saveEditedManagedProduct;
 
-document.getElementById("editProductNewButton")
-  .onclick = () => openNewManagedProductForm();
+    document.getElementById("editProductNewButton")
+      .onclick = () => openNewManagedProductForm();
 
-document.getElementById("editProductExitButton")
-  .onclick = () => {
-    editor.classList.add("hidden");
-  };
-document.getElementById("editProductDeleteButton")
-  .onclick = async () => {
+    document.getElementById("editProductExitButton")
+      .onclick = () => {
+        editor.classList.add("hidden");
+      };
 
-    if (!confirm(`هل أنت متأكد من حذف المادة "${product.name}"؟`)) {
-      return;
-    }
+    document.getElementById("editProductDeleteButton")
+      .onclick = async () => {
+        if (!confirm(`هل أنت متأكد من حذف المادة "${product.name}"؟`)) {
+          return;
+        }
 
-    try {
-      const { error } = await db
-  .from("products")
-  .update({ deleted_at: new Date().toISOString() })
-  .eq("id", product.id);
+        try {
+          const { error } = await db
+            .from("products")
+            .update({ deleted_at: new Date().toISOString() })
+            .eq("id", product.id);
 
-      if (error) throw error;
+          if (error) throw error;
 
-      await openProductsManagement();
-      openNewManagedProductForm();
+          await openProductsManagement();
+          openNewManagedProductForm();
 
-      status.textContent = "تم حذف المادة بنجاح.";
+          status.textContent = "تم حذف المادة بنجاح.";
 
-    } catch (error) {
-      console.error("خطأ حذف المادة:", error);
-      alert("تعذر حذف المادة. قد تكون مرتبطة بفواتير أو بيانات أخرى.");
-    }
-  };
+        } catch (error) {
+          console.error("خطأ حذف المادة:", error);
+          alert("تعذر حذف المادة. قد تكون مرتبطة بفواتير أو بيانات أخرى.");
+        }
+      };
+
     renderManagedProductUnits();
 
   } catch (error) {
