@@ -22254,6 +22254,36 @@ function saveSettings() {
 
   updateManagedProductsOverlay();
   }
+
+  function applyManagedProductsSettings(element, settings) {
+  rememberManagedProductsOriginal(element);
+
+  const dx = Number(settings.dx) || 0;
+  const dy = Number(settings.dy) || 0;
+  const base = settings.baseTransform || "";
+
+  element.style.willChange = "transform";
+
+  element.style.transform = dx || dy
+    ? `translate3d(${dx}px, ${dy}px, 0) ${base}`.trim()
+    : base;
+
+  const width = settings.width || "";
+  const height = settings.height || "";
+  const boxSizing = settings.boxSizing || "";
+
+  if (width) {
+    element.style.setProperty("width", width, "important");
+  }
+
+  if (height) {
+    element.style.setProperty("height", height, "important");
+  }
+
+  if (boxSizing) {
+    element.style.setProperty("box-sizing", boxSizing, "important");
+  }
+  }
   
 function createEditorButton() {
   const titleBar = document.getElementById("salesPanelTitle");
