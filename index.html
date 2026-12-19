@@ -7802,50 +7802,58 @@ function updateUnitPrice() {
   calculateTotal();
 }
 
-
-function findProductByBarcode(barcode) {
+async function findProductByBarcode(barcode) {
   const code = String(barcode || "").trim();
 
   if (!code) return;
 
-  const product = products.find(
-    p => String(p.barcode || "").trim() === code
-  );
+  try {
+    // البحث أولاً في الباركود الأساسي
+    let product = products.find(
+      p => String(p.barcode || "").trim() === code
+    );
 
-  if (!product) {
-    $("barcodeStatus").textContent = "الباركود غير موجود";
-    return;
+    // إذا لم يوجد، نبحث في الباركودات الإضافية
+    if (!product) {
+      const { data, error } = await db
+        .from("product_barcodes")
+        .select("product_id")
+        .eq("barcode", code)
+        .limit(1);
+
+      if (error) throw error;
+
+      if (data?.length) {
+        product = products.find(
+          p => String(p.id) === String(data[0].product_id)
+        );
+      }
+    }
+
+    if (!product) {
+      $("barcodeStatus").textContent = "الباركود غير موجود";
+      return;
+    }
+
+    $("product").value = String(product.id);
+    $("productSearch").value = product.name;
+    updateUnitPrice();
+
+    $("quantity").value = "1";
+    addProductToInvoice();
+
+    $("barcodeStatus").textContent =
+      `تمت إضافة ${product.name} إلى الفاتورة`;
+
+    $("barcodeInput").value = "";
+
+  } catch (error) {
+    console.error("خطأ البحث عن الباركود:", error);
+    $("barcodeStatus").textContent =
+      "تعذر البحث عن الباركود: " + error.message;
   }
-
-  $("product").value = String(product.id);
-  $("productSearch").value = product.name;
-  updateUnitPrice();
-
-  // إضافة وحدة واحدة من المنتج إلى الفاتورة
-  $("quantity").value = "1";
-  addProductToInvoice();
-
-  $("barcodeStatus").textContent =
-    `تمت إضافة ${product.name} إلى الفاتورة`;
-
-  $("barcodeInput").value = "";
 }
-
   
-
-
-$("barcodeInput").addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    event.preventDefault();
-    findProductByBarcode($("barcodeInput").value);
-  }
-});
-
-let barcodeStream = null;
-let barcodeScanActive = false;
-let barcodeDetector = null;
-
-
 async function startBarcodeCamera() {
   const video = $("barcodeVideo");
   const area = $("barcodeCameraArea");
