@@ -14146,10 +14146,9 @@ function renderManagedProductUnits() {
 
   function makeColumn(title, unit, isSecond) {
     const column = document.createElement("div");
-    column.style.cssText =
-      "border:1px solid #ccc;border-radius:8px;padding:10px;min-width:0;";
 
-    if (!unit) {
+    column.style.cssText =
+      "border:1px solid #ccc;border-radius:8px;padding:10px;min-width:280px;width:100%;box-sizing:border-box;";
       column.innerHTML = `
         <h4>${title}</h4>
         <p style="color:#777">الوحدة الثانية غير مفعّلة</p>
