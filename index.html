@@ -14000,76 +14000,101 @@ async function openManagedProductEditor(productId) {
     box-sizing:border-box;
     direction:rtl;
   ">
-      <div style="display:flex;direction:ltr;flex-direction:row;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px">
+      
+      <!-- الحاوية الأولى: بيانات المادة وأسعارها -->
+      <div id="managedProductFixedContainer1" style="
+        position:relative;
+        width:100%;
+        box-sizing:border-box;
+        border:1px solid #ccc;
+        border-radius:10px;
+        padding:12px;
+        margin-bottom:12px;
+        overflow:visible;
+      ">
 
-        <div style="display:grid;grid-template-columns:75px 75px;gap:5px;direction:rtl">
-          <button type="button" id="editProductDeleteButton">✖ حذف</button>
-          <button type="button" id="editProductNewButton">＋ جديد</button>
-          <button type="button" id="editProductExitButton">✖ خروج</button>
-          <button type="button" id="editProductSaveTopButton">💾 حفظ</button>
+        <div style="display:flex;direction:ltr;flex-direction:row;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px">
+
+          <div style="display:grid;grid-template-columns:75px 75px;gap:5px;direction:rtl">
+            <button type="button" id="editProductDeleteButton">✖ حذف</button>
+            <button type="button" id="editProductNewButton">＋ جديد</button>
+            <button type="button" id="editProductExitButton">✖ خروج</button>
+            <button type="button" id="editProductSaveTopButton">💾 حفظ</button>
+          </div>
+
+          <h3 style="margin:5px 0">تعديل المادة: ${product.name}</h3>
         </div>
 
-        <h3 style="margin:5px 0">تعديل المادة: ${product.name}</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+
+          <label>اسم المادة
+            <input id="editProductName" type="text">
+          </label>
+
+          <label>الباركود
+            <input id="editProductBarcode" type="text">
+          </label>
+
+          <label>المجموعة
+            <input id="editProductGroupName" type="text" placeholder="اسم المجموعة">
+          </label>
+
+          <label>وحدة المخزون الأساسية
+            <input id="editProductBaseUnit" type="text">
+          </label>
+
+          <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
+            <span style="width:90px;flex-shrink:0">سعر الشراء</span>
+            <input id="editProductPurchasePrice" type="number" min="0" step="any"
+              style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
+          </label>
+
+          <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
+            <span style="width:90px;flex-shrink:0">سعر المفرد</span>
+            <input id="editProductRetailPrice" type="number" min="0" step="any"
+              style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
+          </label>
+
+          <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
+            <span style="width:90px;flex-shrink:0">سعر الجملة</span>
+            <input id="editProductWholesalePrice" type="number" min="0" step="any"
+              style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
+          </label>
+
+          <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
+            <span style="width:90px;flex-shrink:0">سعر الوكيل</span>
+            <input id="editProductAgentPrice" type="number" min="0" step="any"
+              style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
+          </label>
+
+          <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
+            <span style="width:90px;flex-shrink:0">سعر القوائم</span>
+            <input id="editProductListPrice" type="number" min="0" step="any"
+              style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
+          </label>
+
+        </div>
+
+        <div style="margin-top:12px">
+          <button type="button" id="saveEditedManagedProductButton">حفظ التعديلات</button>
+          <button type="button" id="cancelEditedManagedProductButton">إلغاء</button>
+        </div>
+
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
-
-        <label>اسم المادة
-          <input id="editProductName" type="text">
-        </label>
-
-        <label>الباركود
-          <input id="editProductBarcode" type="text">
-        </label>
-
-        <label>المجموعة
-          <input id="editProductGroupName" type="text" placeholder="اسم المجموعة">
-        </label>
-
-        <label>وحدة المخزون الأساسية
-          <input id="editProductBaseUnit" type="text">
-        </label>
-
-        <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
-          <span style="width:90px;flex-shrink:0">سعر الشراء</span>
-          <input id="editProductPurchasePrice" type="number" min="0" step="any"
-            style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
-        </label>
-
-        <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
-          <span style="width:90px;flex-shrink:0">سعر المفرد</span>
-          <input id="editProductRetailPrice" type="number" min="0" step="any"
-            style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
-        </label>
-
-        <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
-          <span style="width:90px;flex-shrink:0">سعر الجملة</span>
-          <input id="editProductWholesalePrice" type="number" min="0" step="any"
-            style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
-        </label>
-
-        <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
-          <span style="width:90px;flex-shrink:0">سعر الوكيل</span>
-          <input id="editProductAgentPrice" type="number" min="0" step="any"
-            style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
-        </label>
-
-        <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
-          <span style="width:90px;flex-shrink:0">سعر القوائم</span>
-          <input id="editProductListPrice" type="number" min="0" step="any"
-            style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
-        </label>
-
+      <!-- الحاوية الثانية: وحدات المادة -->
+      <div id="managedProductFixedContainer2" style="
+        position:relative;
+        width:100%;
+        box-sizing:border-box;
+        border:1px solid #ccc;
+        border-radius:10px;
+        padding:12px;
+        overflow:visible;
+      ">
+        <h4>وحدات المادة</h4>
+        <div id="managedProductUnitsList"></div>
       </div>
-
-      <div style="margin-top:12px">
-        <button type="button" id="saveEditedManagedProductButton">حفظ التعديلات</button>
-        <button type="button" id="cancelEditedManagedProductButton">إلغاء</button>
-      </div>
-
-      <hr>
-      <h4>وحدات المادة</h4>
-      <div id="managedProductUnitsList"></div>
         </div>
     `;
 
