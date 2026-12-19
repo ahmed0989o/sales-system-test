@@ -22580,6 +22580,84 @@ const rect = selectedElement.getBoundingClientRect();
   });
 }
 
+  function createManagedProductsOverlay() {
+  managedProductsOverlay = document.createElement("div");
+  managedProductsOverlay.id = "managedProductsSelectionOverlay";
+
+  Object.assign(managedProductsOverlay.style, {
+    position: "fixed",
+    display: "none",
+    border: "2px dashed #eab308",
+    boxSizing: "border-box",
+    pointerEvents: "none",
+    zIndex: "2147483646"
+  });
+
+  managedProductsResizeHandle = document.createElement("div");
+  managedProductsResizeHandle.id = "managedProductsResizeHandle";
+
+  Object.assign(managedProductsResizeHandle.style, {
+    position: "fixed",
+    display: "none",
+    width: "18px",
+    height: "18px",
+    background: "#facc15",
+    border: "2px solid white",
+    borderRadius: "4px",
+    boxSizing: "border-box",
+    cursor: "nwse-resize",
+    touchAction: "none",
+    pointerEvents: "auto",
+    zIndex: "2147483647"
+  });
+
+  document.body.append(
+    managedProductsOverlay,
+    managedProductsResizeHandle
+  );
+
+  managedProductsResizeHandle.addEventListener("pointerdown", event => {
+    if (
+      !managedProductsEditMode ||
+      !managedProductsSelectedElement
+    ) return;
+
+    const container = getManagedProductsContainer(
+      managedProductsSelectedElement
+    );
+
+    if (!container) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    try {
+      managedProductsResizeHandle.setPointerCapture(event.pointerId);
+    } catch (error) {
+      console.warn("تعذر تثبيت حركة تغيير الحجم:", error);
+    }
+
+    const rect = managedProductsSelectedElement.getBoundingClientRect();
+
+    managedProductsActiveOperation = {
+      type: "resize",
+      pointerId: event.pointerId,
+      element: managedProductsSelectedElement,
+      container,
+      startX: event.clientX,
+      startY: event.clientY,
+      startWidth: rect.width,
+      startHeight: rect.height,
+      startRect: rect,
+      settings: getManagedProductsSettings(
+        managedProductsSelectedElement,
+        container
+      ),
+      dragged: false
+    };
+  });
+  }
+  
 function startEditing() {
   editMode = true;
 
