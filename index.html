@@ -14144,161 +14144,192 @@ function renderManagedProductUnits() {
     "display:grid;grid-template-columns:repeat(2,minmax(280px,1fr));gap:10px;direction:rtl;";
 
   function makeColumn(title, unit, isSecond) {
-  const column = document.createElement("div");
+    const column = document.createElement("div");
 
-  column.style.cssText =
-    "border:1px solid #ccc;border-radius:8px;padding:10px;min-width:280px;width:100%;box-sizing:border-box;";
+    column.style.cssText =
+      "border:1px solid #ccc;border-radius:8px;padding:10px;min-width:280px;width:100%;box-sizing:border-box;";
 
-  if (!unit) {
+    if (!unit) {
+      column.innerHTML = `
+        <h4>${title}</h4>
+        <p style="color:#777">الوحدة الثانية غير مفعّلة</p>
+      `;
+      return column;
+    }
+
     column.innerHTML = `
-      <h4>${title}</h4>
-      <p style="color:#777">الوحدة الثانية غير مفعّلة</p>
+      <h4 style="text-align:center;margin:4px 0 12px;color:#334155">
+        ${title}
+      </h4>
+
+      <label style="display:block;margin-bottom:8px">
+        اسم الوحدة
+        <input data-field="unit_name"
+          value="${unit.unit_name || ""}"
+          style="width:50%;height:36px;box-sizing:border-box;margin-top:4px">
+      </label>
+
+      <label style="display:block;margin-bottom:8px">
+        عدد وحدات الأساس
+        <input data-field="conversion_factor"
+          type="number" min="1" step="any"
+          value="${unit.conversion_factor}"
+          style="width:110px;height:34px;box-sizing:border-box;margin-top:4px">
+      </label>
+
+      <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
+
+        ${[
+          ["purchase_price", "سعر الشراء"],
+          ["retail_price", "سعر المفرد"],
+          ["wholesale_price", "سعر الجملة"],
+          ["agent_price", "سعر الوكيل"],
+          ["list_price", "سعر القوائم"]
+        ].map(([field, label]) => `
+          <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:0">
+            <span style="width:90px;min-width:90px;flex-shrink:0">${label}</span>
+            <input data-field="${field}" type="text" inputmode="decimal"
+              value="${unit[field] ?? ""}"
+              style="width:150px!important;min-width:150px!important;height:34px;box-sizing:border-box">
+          </label>
+        `).join("")}
+
+      </div>
+
+      <label style="display:block;margin-top:10px">
+        <input data-field="is_sellable" type="checkbox"
+          ${unit.is_sellable ? "checked" : ""}>
+        قابلة للبيع
+      </label>
+
+      <label style="display:block">
+        <input data-field="is_purchasable" type="checkbox"
+          ${unit.is_purchasable ? "checked" : ""}>
+        قابلة للشراء
+      </label>
+
+      <label style="display:block">
+        <input data-field="is_default" type="checkbox"
+          ${unit.is_default ? "checked" : ""}>
+        وحدة افتراضية
+      </label>
     `;
+
+    column.querySelectorAll(
+      '[data-field="purchase_price"],' +
+      '[data-field="retail_price"],' +
+      '[data-field="wholesale_price"],' +
+      '[data-field="agent_price"],' +
+      '[data-field="list_price"]'
+    ).forEach(input => {
+      const formatPrice = value => {
+        const digits = value.replace(/\D/g, "");
+        return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      };
+
+      input.value = formatPrice(input.value);
+
+      input.addEventListener("input", () => {
+        input.value = formatPrice(input.value);
+
+        if (isSecond) {
+          input.dataset.manual = "true";
+        }
+      });
+    });
+
     return column;
   }
 
-  column.innerHTML = `
-    <h4 style="text-align:center;margin:4px 0 12px;color:#334155">
-      ${title}
-    </h4>
+  wrapper.appendChild(makeColumn("الوحدة الأولى", baseUnit, false));
+  wrapper.appendChild(makeColumn("الوحدة الثانية", secondUnit, true));
 
-    <label style="display:block;margin-bottom:8px">
-      اسم الوحدة
-      <input data-field="unit_name"
-        value="${unit.unit_name || ""}"
-        style="width:50%;height:36px;box-sizing:border-box;margin-top:4px">
-    </label>
+  list.appendChild(wrapper);
 
-    <label style="display:block;margin-bottom:8px">
-      عدد وحدات الأساس
-      <input data-field="conversion_factor"
-        type="number" min="1" step="any"
-        value="${unit.conversion_factor}"
-        style="width:110px;height:34px;box-sizing:border-box;margin-top:4px">
-    </label>
+  if (secondUnit) {
+    const baseColumn = wrapper.children[0];
+    const secondColumn = wrapper.children[1];
 
-    <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
+    function calculateSecondUnitPrices() {
+      const factor = Number(
+        secondColumn.querySelector('[data-field="conversion_factor"]').value
+      );
 
-      <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:0">
-        <span style="width:90px;min-width:90px;flex-shrink:0">سعر الشراء</span>
-        <input data-field="purchase_price" type="text" inputmode="decimal"
-          value="${unit.purchase_price ?? ""}"
-          style="width:150px!important;min-width:150px!important;height:34px;box-sizing:border-box">
-      </label>
+      if (!Number.isFinite(factor) || factor <= 0) return;
 
-      <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:0">
-        <span style="width:90px;min-width:90px;flex-shrink:0">سعر المفرد</span>
-        <input data-field="retail_price" type="text" inputmode="decimal"
-          value="${unit.retail_price ?? ""}"
-          style="width:150px!important;min-width:150px!important;height:34px;box-sizing:border-box">
-      </label>
+      [
+        "purchase_price",
+        "retail_price",
+        "wholesale_price",
+        "agent_price",
+        "list_price"
+      ].forEach(field => {
+        const baseInput = baseColumn.querySelector(
+          `[data-field="${field}"]`
+        );
 
-      <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:0">
-        <span style="width:90px;min-width:90px;flex-shrink:0">سعر الجملة</span>
-        <input data-field="wholesale_price" type="text" inputmode="decimal"
-          value="${unit.wholesale_price ?? ""}"
-          style="width:150px!important;min-width:150px!important;height:34px;box-sizing:border-box">
-      </label>
+        const secondInput = secondColumn.querySelector(
+          `[data-field="${field}"]`
+        );
 
-      <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:0">
-        <span style="width:90px;min-width:90px;flex-shrink:0">سعر الوكيل</span>
-        <input data-field="agent_price" type="text" inputmode="decimal"
-          value="${unit.agent_price ?? ""}"
-          style="width:150px!important;min-width:150px!important;height:34px;box-sizing:border-box">
-      </label>
+        if (!baseInput || !secondInput) return;
+        if (secondInput.dataset.manual === "true") return;
 
-      <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:0">
-        <span style="width:90px;min-width:90px;flex-shrink:0">سعر القوائم</span>
-        <input data-field="list_price" type="text" inputmode="decimal"
-          value="${unit.list_price ?? ""}"
-          style="width:150px!important;min-width:150px!important;height:34px;box-sizing:border-box">
-      </label>
+        if (baseInput.value.trim() === "") {
+          secondInput.value = "";
+          return;
+        }
 
-    </div>
+        const basePrice = Number(baseInput.value.replace(/\./g, ""));
+        const calculatedPrice = Math.round(basePrice * factor);
 
-    <label style="display:block;margin-top:10px">
-      <input data-field="is_sellable" type="checkbox"
-        ${unit.is_sellable ? "checked" : ""}>
-      قابلة للبيع
-    </label>
+        secondInput.value = String(calculatedPrice)
+          .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      });
+    }
 
-    <label style="display:block">
-      <input data-field="is_purchasable" type="checkbox"
-        ${unit.is_purchasable ? "checked" : ""}>
-      قابلة للشراء
-    </label>
-
-    <label style="display:block">
-      <input data-field="is_default" type="checkbox"
-        ${unit.is_default ? "checked" : ""}>
-      وحدة افتراضية
-    </label>
-  `;
-
-  column.querySelectorAll(
-    '[data-field="purchase_price"],' +
-    '[data-field="retail_price"],' +
-    '[data-field="wholesale_price"],' +
-    '[data-field="agent_price"],' +
-    '[data-field="list_price"]'
-  ).forEach(input => {
-    const formatPrice = value => {
-      const digits = value.replace(/\D/g, "");
-      return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-    };
-
-    input.value = formatPrice(input.value);
-
-    input.addEventListener("input", () => {
-      input.value = formatPrice(input.value);
-
-      if (isSecond) {
-        input.dataset.manual = "true";
-      }
+    baseColumn.querySelectorAll("input[data-field]").forEach(input => {
+      if (input.type === "checkbox") return;
+      input.addEventListener("input", calculateSecondUnitPrices);
     });
-  });
 
-  return column;
-}
+    secondColumn
+      .querySelector('[data-field="conversion_factor"]')
+      .addEventListener("input", calculateSecondUnitPrices);
 
-  function calculateSecondUnitPrices() {
-  const factor = Number(
-    secondColumn.querySelector('[data-field="conversion_factor"]').value
-  );
+    calculateSecondUnitPrices();
+  }
 
-  if (!Number.isFinite(factor) || factor <= 0) return;
+  const toggleButton = document.createElement("button");
+  toggleButton.type = "button";
+  toggleButton.style.cssText = "margin-top:12px;width:100%;";
+  toggleButton.textContent = enabled
+    ? "▼ إخفاء الوحدة الثانية"
+    : "▼ تفعيل الوحدة الثانية";
 
-  [
-    "purchase_price",
-    "retail_price",
-    "wholesale_price",
-    "agent_price",
-    "list_price"
-  ].forEach(field => {
-    const baseInput = baseColumn.querySelector(
-      `[data-field="${field}"]`
-    );
-
-    const secondInput = secondColumn.querySelector(
-      `[data-field="${field}"]`
-    );
-
-    if (!baseInput || !secondInput) return;
-
-    // لا تستبدل السعر إذا كان المستخدم قد عدّله يدوياً
-    if (secondInput.dataset.manual === "true") return;
-
-    if (baseInput.value.trim() === "") {
-      secondInput.value = "";
+  toggleButton.addEventListener("click", () => {
+    if (enabled) {
+      alert("سنضيف إلغاء الوحدة الثانية بعد التأكد من حفظ البيانات.");
       return;
     }
 
-    const basePrice = Number(baseInput.value.replace(/\./g, ""));
-    const calculatedPrice = Math.round(basePrice * factor);
+    window.currentManagedProductUnits.push({
+      unit_name: "باكيت",
+      conversion_factor: 12,
+      purchase_price: null,
+      retail_price: null,
+      wholesale_price: null,
+      agent_price: null,
+      list_price: null,
+      is_default: false,
+      is_sellable: true,
+      is_purchasable: true
+    });
 
-    secondInput.value = String(calculatedPrice)
-      .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    renderManagedProductUnits();
   });
+
+  list.appendChild(toggleButton);
 }
 
   async function saveEditedManagedProduct() {
