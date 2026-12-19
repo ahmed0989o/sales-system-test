@@ -21910,6 +21910,18 @@ function settingsKey(container, element, path) {
   return currentOrientation + ":" + container.id + ":" + identity;
 }
 
+  function managedProductsSettingsKey(container, element, path) {
+  const orientation = window.matchMedia("(orientation: portrait)").matches
+    ? "portrait"
+    : "landscape";
+
+  const identity = element && element.id
+    ? "id:" + element.id
+    : "path:" + (Array.isArray(path) ? path.join(".") : "");
+
+  return orientation + ":" + container.id + ":" + identity;
+  }
+  
 function isIndividualSalesElement(element) {
   if (!(element instanceof Element)) return false;
 
