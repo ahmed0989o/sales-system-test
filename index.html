@@ -8166,18 +8166,19 @@ function renderInvoiceItems() {
   table.className = "sales-invoice-table";
 
   table.innerHTML = `
-    <thead>
-      <tr>
-        <th>ت</th>
-        <th>المادة</th>
-        <th>العدد</th>
-        <th>النوع</th>
-        <th>السعر</th>
-        <th>المجموع الكلي</th>
-        <th>الملاحظات</th>
-      </tr>
-    </thead>
-  `;
+  <thead>
+    <tr>
+      <th>ت</th>
+      <th>المادة</th>
+      <th>العدد</th>
+      <th>النوع</th>
+      <th>السعر</th>
+      <th>المجموع الكلي</th>
+      <th>الملاحظات</th>
+      <th>حذف</th>
+    </tr>
+  </thead>
+`;
 
   const tbody = document.createElement("tbody");
 
