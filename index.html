@@ -22086,6 +22086,52 @@ function saveSettings() {
   }
 }
 
+  function saveManagedProductsSettings() {
+  const storageKey = "managedProductsElementsLayout_v1";
+  const orientation = window.matchMedia("(orientation: portrait)").matches
+    ? "portrait"
+    : "landscape";
+
+  const data = JSON.parse(localStorage.getItem(storageKey) || "{}");
+  const updated = [];
+
+  managedProductsElementSettings.forEach(settings => {
+    if (settings.orientation !== orientation) return;
+
+    const container = document.getElementById(settings.containerId);
+    if (!container) return;
+
+    let element = settings.elementId
+      ? document.getElementById(settings.elementId)
+      : null;
+
+    if (!element && Array.isArray(settings.path)) {
+      element = findManagedProductsElementByPath(container, settings.path);
+    }
+
+    if (!element || !container.contains(element)) return;
+
+    updated.push({
+      ...settings,
+      elementId: element.id || null,
+      path: getManagedProductsElementPath(container, element)
+    });
+  });
+
+  data[orientation] = updated;
+
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(data));
+    console.log("تم حفظ تخصيص إدارة المواد:", {
+      orientation,
+      elements: updated.length
+    });
+  } catch (error) {
+    console.error("تعذر حفظ تخصيص إدارة المواد:", error);
+    alert("تعذر حفظ تعديلات إدارة المواد.");
+  }
+}
+  
 function createEditorButton() {
   const titleBar = document.getElementById("salesPanelTitle");
   if (!titleBar) return;
