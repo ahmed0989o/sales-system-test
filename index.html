@@ -22959,6 +22959,40 @@ function handleDocumentPointerMove(event) {
   }
 }
 
+  function handleManagedProductsDocumentPointerMove(event) {
+  if (
+    !managedProductsActiveOperation ||
+    event.pointerId !== managedProductsActiveOperation.pointerId
+  ) {
+    return;
+  }
+
+  const operation = managedProductsActiveOperation;
+
+  const distance = Math.hypot(
+    event.clientX - operation.startX,
+    event.clientY - operation.startY
+  );
+
+  if (!operation.dragged && distance < 7) {
+    return;
+  }
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  const dx = operation.startDx + event.clientX - operation.startX;
+  const dy = operation.startDy + event.clientY - operation.startY;
+
+  operation.dragged = true;
+
+  operation.settings.dx = dx;
+  operation.settings.dy = dy;
+
+  applyManagedProductsSettings(operation.element, operation.settings);
+  updateManagedProductsOverlay();
+  }
+  
 function finishOperation(event) {
   const operation = activeOperation;
 
