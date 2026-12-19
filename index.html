@@ -13826,14 +13826,41 @@ p_reorder_level: Math.max(
   
 async function generateNewProductBarcode() {
   const input = document.getElementById("newProductBarcode");
-  if (!input) return;
+  const button = document.getElementById("generateNewProductBarcodeButton");
 
-  const barcode = "200" +
-    Date.now().toString().slice(-9) +
-    Math.floor(Math.random() * 10);
+  if (!input || button?.disabled) return;
 
-  input.value = barcode;
-  input.dispatchEvent(new Event("input", { bubbles: true }));
+  if (button) button.disabled = true;
+
+  try {
+    for (let i = 0; i < 10; i++) {
+      const barcode = "200" +
+        Date.now().toString().slice(-9) +
+        Math.floor(Math.random() * 10);
+
+      const { data, error } = await db
+        .from("products")
+        .select("id")
+        .eq("barcode", barcode)
+        .limit(1);
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        input.value = barcode;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        return;
+      }
+    }
+
+    alert("تعذر توليد باركود فريد. حاول مرة أخرى.");
+
+  } catch (error) {
+    console.error("خطأ توليد الباركود:", error);
+    alert("تعذر التحقق من الباركود: " + error.message);
+  } finally {
+    if (button) button.disabled = false;
+  }
 }
   
   async function openManagedProductEditor(productId) {
