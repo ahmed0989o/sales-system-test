@@ -14197,7 +14197,9 @@ function renderManagedProductUnits() {
           ["agent_price", "سعر الوكيل"],
           ["list_price", "سعر القوائم"]
         ].map(([field, label]) => `
-          <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:0">
+          <label style="${isSecond && field === 'list_price'
+  ? 'display:flex!important;align-items:center!important;gap:8px;margin-bottom:0'
+  : 'display:flex!important;align-items:center!important;gap:8px;margin-bottom:0'}">
             <span style="width:90px;min-width:90px;flex-shrink:0">${label}</span>
             <input data-field="${field}" type="text" inputmode="decimal"
               value="${unit[field] ?? ""}"
