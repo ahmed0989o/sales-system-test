@@ -13895,7 +13895,7 @@ pendingNewProductBarcodes = [];
       alert("تم إنشاء المادة، لكن تعذر حفظ وحداتها. لا تعاود إنشاء المادة؛ أخبرني بالخطأ.");
       return;
     }
-
+pendingNewProductBarcodes = [];
     editor.classList.add("hidden");
     await openProductsManagement();
 
