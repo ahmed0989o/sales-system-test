@@ -23380,7 +23380,10 @@ window.addEventListener("pagehide", () => {
     return;
   }
 
-  if (window.managedProductsElementsEditor) return;
+  if (window.managedProductsElementsEditor) {
+  restoreManagedProductsElements();
+  return;
+}
 
   createManagedProductsOverlay();
   restoreManagedProductsElements();
