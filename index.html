@@ -14142,9 +14142,13 @@ editor.textContent = "جاري تحميل بيانات المادة ووحدات
       .onclick = () => openNewManagedProductForm();
 
     document.getElementById("editProductExitButton")
-      .onclick = () => {
-        editor.classList.add("hidden");
-      };
+  .onclick = () => {
+    editor.classList.add("hidden");
+
+    document.getElementById("managedProductsTabs").style.display = "";
+    document.getElementById("productsManagementSearch").style.display = "";
+    document.getElementById("productsManagementList").style.display = "";
+  };
 
     document.getElementById("editProductDeleteButton")
       .onclick = async () => {
