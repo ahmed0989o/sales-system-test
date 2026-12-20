@@ -22321,9 +22321,10 @@ function saveSettings() {
   const data = readManagedProductsStorage();
 
   const containerIds = [
-    "managedProductFixedContainer1",
-    "managedProductFixedContainer2"
-  ];
+  "managedProductsMainContainer1",
+  "managedProductFixedContainer1",
+  "managedProductFixedContainer2"
+];
 
   const containers = containerIds
     .map(id => document.getElementById(id))
