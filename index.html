@@ -23410,7 +23410,9 @@ const container2 = document.getElementById(
   createManagedProductsOverlay();
   restoreManagedProductsElements();
 
-  [container1, container2].forEach(container => {
+  [containerMain, container1, container2]
+  .filter(Boolean)
+  .forEach(container => {
     container.addEventListener(
       "pointerdown",
       event => handleManagedProductsPointerDown(event, container),
