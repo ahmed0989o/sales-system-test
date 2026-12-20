@@ -13992,14 +13992,16 @@ async function openManagedProductEditor(productId) {
   window.currentManagedProduct = product;
   window.currentEditingProductId = product.id;
 
-  editor.classList.remove("hidden");
-  editor.textContent = "جاري تحميل بيانات المادة ووحداتها...";
-
+  // إخفاء قائمة المواد
   document.getElementById("managedProductsTabs").style.display = "none";
   document.getElementById("productsManagementSearch").style.display = "none";
   document.getElementById("productsManagementList").style.display = "none";
 
+  editor.classList.remove("hidden");
+  editor.textContent = "جاري تحميل بيانات المادة ووحداتها...";
+
   try {
+    // جلب وحدات المادة
     const { data: units, error } = await db
       .from("product_units")
       .select("*")
@@ -14010,8 +14012,21 @@ async function openManagedProductEditor(productId) {
 
     window.currentManagedProductUnits = units || [];
 
-    // فتح نفس نموذج الإضافة الأصلي
+    const baseUnit =
+      window.currentManagedProductUnits.find(unit => unit.is_default) ||
+      window.currentManagedProductUnits[0];
+
+    const secondUnit =
+      window.currentManagedProductUnits.find(unit => unit !== baseUnit);
+
+    if (!baseUnit) {
+      throw new Error("لم يتم العثور على وحدة المخزون الأساسية.");
+    }
+
+    // فتح نموذج الإضافة الأصلي نفسه
     openNewManagedProductForm();
+
+    editor.classList.remove("hidden");
 
     const setValue = (id, value) => {
       const field = document.getElementById(id);
@@ -14019,63 +14034,79 @@ async function openManagedProductEditor(productId) {
     };
 
     const formatPrice = value => {
-      if (value === null || value === undefined || value === "") return "";
+      if (value === null || value === undefined || value === "") {
+        return "";
+      }
 
-      return Number(value).toLocaleString("en-US", {
-        maximumFractionDigits: 10
-      }).replace(/,/g, ".");
+      return String(Math.round(Number(value)))
+        .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     };
 
-    // بيانات المادة
+    // تعبئة بيانات المادة
     setValue("newProductName", product.name);
     setValue("newProductBarcode", product.barcode);
     setValue("newProductGroupName", product.group_name);
     setValue("newProductReorderLevel", product.reorder_level ?? 0);
 
-    const baseUnit =
-      units.find(unit => unit.is_default) || units[0];
-
-    const secondUnit =
-      units.find(unit => unit !== baseUnit);
-
-    if (!baseUnit) {
-      throw new Error("لم يتم العثور على وحدة المخزون الأساسية.");
-    }
-
-    // الوحدة الأولى
+    // تعبئة الوحدة الأساسية
     setValue("newProductBaseUnit", baseUnit.unit_name);
+
     setValue("newProductPurchasePrice", formatPrice(baseUnit.purchase_price));
     setValue("newProductRetailPrice", formatPrice(baseUnit.retail_price));
     setValue("newProductWholesalePrice", formatPrice(baseUnit.wholesale_price));
     setValue("newProductAgentPrice", formatPrice(baseUnit.agent_price));
     setValue("newProductListPrice", formatPrice(baseUnit.list_price));
 
-    // الوحدة الثانية
+    // تفعيل وتعبئة الوحدة الثانية إن وجدت
     if (secondUnit) {
       const toggle = document.getElementById("toggleNewSecondUnit");
 
-      if (toggle) toggle.click();
+      if (toggle && toggle.textContent.trim() !== "✓") {
+        toggle.click();
+      }
 
       setValue("newProductSecondUnit", secondUnit.unit_name);
       setValue("newProductSecondFactor", secondUnit.conversion_factor);
 
-      setValue("newProductSecondPurchasePrice", formatPrice(secondUnit.purchase_price));
-      setValue("newProductSecondRetailPrice", formatPrice(secondUnit.retail_price));
-      setValue("newProductSecondWholesalePrice", formatPrice(secondUnit.wholesale_price));
-      setValue("newProductSecondAgentPrice", formatPrice(secondUnit.agent_price));
-      setValue("newProductSecondListPrice", formatPrice(secondUnit.list_price));
+      setValue(
+        "newProductSecondPurchasePrice",
+        formatPrice(secondUnit.purchase_price)
+      );
+
+      setValue(
+        "newProductSecondRetailPrice",
+        formatPrice(secondUnit.retail_price)
+      );
+
+      setValue(
+        "newProductSecondWholesalePrice",
+        formatPrice(secondUnit.wholesale_price)
+      );
+
+      setValue(
+        "newProductSecondAgentPrice",
+        formatPrice(secondUnit.agent_price)
+      );
+
+      setValue(
+        "newProductSecondListPrice",
+        formatPrice(secondUnit.list_price)
+      );
     }
 
-    // تغيير عنوان النموذج
+    // تحديث عنوان الصفحة
     const title = editor.querySelector("h3");
-    if (title) title.textContent = "تعديل المادة: " + product.name;
 
-    // تغيير وظيفة زر الحفظ
+    if (title) {
+      title.textContent = "تعديل المادة: " + product.name;
+    }
+
+    // تغيير وظيفة زر الحفظ إلى التعديل
     const saveButton = document.getElementById("newProductSaveTopButton");
 
     if (saveButton) {
-      saveButton.onclick = saveEditedManagedProduct;
       saveButton.textContent = "💾 حفظ التعديلات";
+      saveButton.onclick = saveEditedManagedProduct;
     }
 
     // إظهار زر الحذف وربطه بالمادة الحالية
@@ -14104,7 +14135,9 @@ async function openManagedProductEditor(productId) {
           await openProductsManagement();
           openNewManagedProductForm();
 
-          status.textContent = "تم حذف المادة بنجاح.";
+          if (status) {
+            status.textContent = "تم حذف المادة بنجاح.";
+          }
 
         } catch (error) {
           console.error("خطأ حذف المادة:", error);
@@ -14113,7 +14146,7 @@ async function openManagedProductEditor(productId) {
       };
     }
 
-    // زر الخروج يعيد قائمة المواد
+    // زر الخروج
     const exitButton = document.getElementById("newProductExitButton");
 
     if (exitButton) {
@@ -14130,7 +14163,7 @@ async function openManagedProductEditor(productId) {
       };
     }
 
-    // إعادة تهيئة محرر تحريك عناصر إدارة المواد
+    // تهيئة محرر تحريك عناصر إدارة المواد
     if (window.initializeManagedProductsEditor) {
       window.initializeManagedProductsEditor();
     }
@@ -14140,7 +14173,7 @@ async function openManagedProductEditor(productId) {
     editor.textContent = "تعذر تحميل بيانات المادة: " + error.message;
   }
 }
-  
+
 function renderManagedProductUnits() {
   const list = document.getElementById("managedProductUnitsList");
   const product = window.currentManagedProduct;
