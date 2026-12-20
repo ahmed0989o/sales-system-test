@@ -23378,13 +23378,17 @@ window.addEventListener("pagehide", () => {
 }
 
   function initializeManagedProductsEditor(attempt = 0) {
-  const container1 = document.getElementById(
-    "managedProductFixedContainer1"
-  );
+  const containerMain = document.getElementById(
+  "managedProductsMainContainer1"
+);
 
-  const container2 = document.getElementById(
-    "managedProductFixedContainer2"
-  );
+const container1 = document.getElementById(
+  "managedProductFixedContainer1"
+);
+
+const container2 = document.getElementById(
+  "managedProductFixedContainer2"
+);
 
   if (!container1 || !container2) {
     if (attempt < 40) {
