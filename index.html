@@ -14179,7 +14179,8 @@ async function openManagedProductEditor(productId) {
 
     if (saveButton) {
       saveButton.textContent = "💾 حفظ التعديلات";
-      saveButton.onclick = saveEditedManagedProduct;
+      saveButton.textContent = "💾 حفظ";
+      saveButton.onclick = saveNewManagedProduct;
     }
 
     // إظهار زر الحذف وربطه بالمادة الحالية
