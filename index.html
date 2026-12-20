@@ -22523,7 +22523,7 @@ function createManagedProductsEditorButton() {
   verticalAlign: "middle"
 });
 
-  title.appendChild(button);
+  title.insertAdjacentElement("afterbegin", button);
 
   button.addEventListener("click", () => {
     if (window.managedProductsElementsEditor?.active) {
