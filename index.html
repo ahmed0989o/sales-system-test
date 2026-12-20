@@ -13990,16 +13990,14 @@ async function openManagedProductEditor(productId) {
   }
 
   window.currentManagedProduct = product;
-window.currentEditingProductId = product.id;
+  window.currentEditingProductId = product.id;
 
-// إخفاء عناصر قائمة المواد
-document.getElementById("managedProductsTabs").style.display = "none";
-document.getElementById("productsManagementSearch").style.display = "none";
-document.getElementById("productsManagementList").style.display = "none";
+  editor.classList.remove("hidden");
+  editor.textContent = "جاري تحميل بيانات المادة ووحداتها...";
 
-// إظهار نموذج التعديل
-editor.classList.remove("hidden");
-editor.textContent = "جاري تحميل بيانات المادة ووحداتها...";
+  document.getElementById("managedProductsTabs").style.display = "none";
+  document.getElementById("productsManagementSearch").style.display = "none";
+  document.getElementById("productsManagementList").style.display = "none";
 
   try {
     const { data: units, error } = await db
@@ -14012,146 +14010,81 @@ editor.textContent = "جاري تحميل بيانات المادة ووحدات
 
     window.currentManagedProductUnits = units || [];
 
-    editor.innerHTML = `
-  <div id="managedProductEditorWorkspace" style="
-    position:relative;
-    width:100%;
-    min-height:300px;
-    box-sizing:border-box;
-    direction:rtl;
-  ">
-      
-      <!-- الحاوية الأولى: بيانات المادة وأسعارها -->
-      <div id="managedProductFixedContainer1" style="
-        position:relative;
-        width:100%;
-        box-sizing:border-box;
-        border:1px solid #ccc;
-        border-radius:10px;
-        padding:12px;
-        margin-bottom:12px;
-        overflow:visible;
-      ">
-
-        <div style="display:flex;direction:ltr;flex-direction:row;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px">
-
-          <div style="display:grid;grid-template-columns:75px 75px;gap:5px;direction:rtl">
-            <button type="button" id="editProductDeleteButton">✖ حذف</button>
-            <button type="button" id="editProductNewButton">＋ جديد</button>
-            <button type="button" id="editProductExitButton">✖ خروج</button>
-            <button type="button" id="editProductSaveTopButton">💾 حفظ</button>
-          </div>
-
-          <h3 style="margin:5px 0">تعديل المادة: ${product.name}</h3>
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
-
-          <label>اسم المادة
-            <input id="editProductName" type="text">
-          </label>
-
-          <label>الباركود
-            <input id="editProductBarcode" type="text">
-          </label>
-
-          <label>المجموعة
-            <input id="editProductGroupName" type="text" placeholder="اسم المجموعة">
-          </label>
-
-          <label>وحدة المخزون الأساسية
-            <input id="editProductBaseUnit" type="text">
-          </label>
-
-          <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
-            <span style="width:90px;flex-shrink:0">سعر الشراء</span>
-            <input id="editProductPurchasePrice" type="number" min="0" step="any"
-              style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
-          </label>
-
-          <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
-            <span style="width:90px;flex-shrink:0">سعر المفرد</span>
-            <input id="editProductRetailPrice" type="number" min="0" step="any"
-              style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
-          </label>
-
-          <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
-            <span style="width:90px;flex-shrink:0">سعر الجملة</span>
-            <input id="editProductWholesalePrice" type="number" min="0" step="any"
-              style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
-          </label>
-
-          <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
-            <span style="width:90px;flex-shrink:0">سعر الوكيل</span>
-            <input id="editProductAgentPrice" type="number" min="0" step="any"
-              style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
-          </label>
-
-          <label style="display:flex!important;align-items:center!important;gap:8px;margin-bottom:7px">
-            <span style="width:90px;flex-shrink:0">سعر القوائم</span>
-            <input id="editProductListPrice" type="number" min="0" step="any"
-              style="width:110px!important;min-width:110px!important;max-width:110px!important;height:34px;box-sizing:border-box">
-          </label>
-
-        </div>
-
-        <div style="margin-top:12px">
-          <button type="button" id="saveEditedManagedProductButton">حفظ التعديلات</button>
-          <button type="button" id="cancelEditedManagedProductButton">إلغاء</button>
-        </div>
-
-      </div>
-
-      <!-- الحاوية الثانية: وحدات المادة -->
-      <div id="managedProductFixedContainer2" style="
-        position:relative;
-        width:100%;
-        box-sizing:border-box;
-        border:1px solid #ccc;
-        border-radius:10px;
-        padding:12px;
-        overflow:visible;
-      ">
-        <h4>وحدات المادة</h4>
-        <div id="managedProductUnitsList"></div>
-      </div>
-        </div>
-    `;
+    // فتح نفس نموذج الإضافة الأصلي
+    openNewManagedProductForm();
 
     const setValue = (id, value) => {
-      document.getElementById(id).value = value ?? "";
+      const field = document.getElementById(id);
+      if (field) field.value = value ?? "";
     };
 
-    setValue("editProductName", product.name);
-    setValue("editProductBarcode", product.barcode);
-    setValue("editProductGroupName", product.group_name);
-    setValue("editProductBaseUnit", product.base_unit);
-    setValue("editProductPurchasePrice", product.purchase_price);
-    setValue("editProductRetailPrice", product.retail_price);
-    setValue("editProductWholesalePrice", product.wholesale_price);
-    setValue("editProductAgentPrice", product.agent_price);
-    setValue("editProductListPrice", product.list_price);
+    const formatPrice = value => {
+      if (value === null || value === undefined || value === "") return "";
 
-    document.getElementById("cancelEditedManagedProductButton")
-      .addEventListener("click", openNewManagedProductForm);
+      return Number(value).toLocaleString("en-US", {
+        maximumFractionDigits: 10
+      }).replace(/,/g, ".");
+    };
 
-    document.getElementById("editProductSaveTopButton")
-      .onclick = saveEditedManagedProduct;
+    // بيانات المادة
+    setValue("newProductName", product.name);
+    setValue("newProductBarcode", product.barcode);
+    setValue("newProductGroupName", product.group_name);
+    setValue("newProductReorderLevel", product.reorder_level ?? 0);
 
-    document.getElementById("editProductNewButton")
-      .onclick = () => openNewManagedProductForm();
+    const baseUnit =
+      units.find(unit => unit.is_default) || units[0];
 
-    document.getElementById("editProductExitButton")
-  .onclick = () => {
-    editor.classList.add("hidden");
+    const secondUnit =
+      units.find(unit => unit !== baseUnit);
 
-    document.getElementById("managedProductsTabs").style.display = "";
-    document.getElementById("productsManagementSearch").style.display = "";
-    document.getElementById("productsManagementList").style.display = "";
-  };
+    if (!baseUnit) {
+      throw new Error("لم يتم العثور على وحدة المخزون الأساسية.");
+    }
 
-    document.getElementById("editProductDeleteButton")
-      .onclick = async () => {
+    // الوحدة الأولى
+    setValue("newProductBaseUnit", baseUnit.unit_name);
+    setValue("newProductPurchasePrice", formatPrice(baseUnit.purchase_price));
+    setValue("newProductRetailPrice", formatPrice(baseUnit.retail_price));
+    setValue("newProductWholesalePrice", formatPrice(baseUnit.wholesale_price));
+    setValue("newProductAgentPrice", formatPrice(baseUnit.agent_price));
+    setValue("newProductListPrice", formatPrice(baseUnit.list_price));
+
+    // الوحدة الثانية
+    if (secondUnit) {
+      const toggle = document.getElementById("toggleNewSecondUnit");
+
+      if (toggle) toggle.click();
+
+      setValue("newProductSecondUnit", secondUnit.unit_name);
+      setValue("newProductSecondFactor", secondUnit.conversion_factor);
+
+      setValue("newProductSecondPurchasePrice", formatPrice(secondUnit.purchase_price));
+      setValue("newProductSecondRetailPrice", formatPrice(secondUnit.retail_price));
+      setValue("newProductSecondWholesalePrice", formatPrice(secondUnit.wholesale_price));
+      setValue("newProductSecondAgentPrice", formatPrice(secondUnit.agent_price));
+      setValue("newProductSecondListPrice", formatPrice(secondUnit.list_price));
+    }
+
+    // تغيير عنوان النموذج
+    const title = editor.querySelector("h3");
+    if (title) title.textContent = "تعديل المادة: " + product.name;
+
+    // تغيير وظيفة زر الحفظ
+    const saveButton = document.getElementById("newProductSaveTopButton");
+
+    if (saveButton) {
+      saveButton.onclick = saveEditedManagedProduct;
+      saveButton.textContent = "💾 حفظ التعديلات";
+    }
+
+    // إظهار زر الحذف وربطه بالمادة الحالية
+    const deleteButton = document.getElementById("newProductDeleteButton");
+
+    if (deleteButton) {
+      deleteButton.style.display = "";
+
+      deleteButton.onclick = async () => {
         if (!confirm(`هل أنت متأكد من حذف المادة "${product.name}"؟`)) {
           return;
         }
@@ -14164,6 +14097,10 @@ editor.textContent = "جاري تحميل بيانات المادة ووحدات
 
           if (error) throw error;
 
+          window.currentManagedProduct = null;
+          window.currentEditingProductId = null;
+          window.currentManagedProductUnits = [];
+
           await openProductsManagement();
           openNewManagedProductForm();
 
@@ -14171,15 +14108,32 @@ editor.textContent = "جاري تحميل بيانات المادة ووحدات
 
         } catch (error) {
           console.error("خطأ حذف المادة:", error);
-          alert("تعذر حذف المادة. قد تكون مرتبطة بفواتير أو بيانات أخرى.");
+          alert("تعذر حذف المادة: " + error.message);
         }
       };
+    }
 
-    renderManagedProductUnits();
+    // زر الخروج يعيد قائمة المواد
+    const exitButton = document.getElementById("newProductExitButton");
 
-if (window.initializeManagedProductsEditor) {
-  window.initializeManagedProductsEditor();
-}
+    if (exitButton) {
+      exitButton.onclick = () => {
+        editor.classList.add("hidden");
+
+        window.currentManagedProduct = null;
+        window.currentEditingProductId = null;
+        window.currentManagedProductUnits = [];
+
+        document.getElementById("managedProductsTabs").style.display = "";
+        document.getElementById("productsManagementSearch").style.display = "";
+        document.getElementById("productsManagementList").style.display = "";
+      };
+    }
+
+    // إعادة تهيئة محرر تحريك عناصر إدارة المواد
+    if (window.initializeManagedProductsEditor) {
+      window.initializeManagedProductsEditor();
+    }
 
   } catch (error) {
     console.error("تعذر تحميل محرر المادة:", error);
