@@ -13375,11 +13375,72 @@ function openNewManagedProductForm() {
     style="width:110px!important;height:34px;box-sizing:border-box">
 </label>
 
-<label style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
-  <span style="width:90px;flex-shrink:0">سعر المفرد</span>
-  <input id="newProductRetailPrice" type="text" inputmode="decimal"
-    style="width:110px!important;height:34px;box-sizing:border-box">
-</label>
+<div id="retailPriceWithProfit"
+     style="
+       display:flex;
+       align-items:stretch;
+       gap:0;
+       width:max-content;
+       max-width:100%;
+       border:1px solid #CBD5E1;
+       border-radius:12px;
+       overflow:hidden;
+       background:#fff;
+       box-shadow:0 2px 8px rgba(0,0,0,.06);
+       box-sizing:border-box;
+     ">
+
+  <label style="
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:5px 8px;
+    margin:0;
+    background:#F8FAFC;
+  ">
+    <span style="white-space:nowrap;font-size:13px;font-weight:600">
+      سعر المفرد
+    </span>
+
+    <input id="newProductRetailPrice"
+      type="text"
+      inputmode="decimal"
+      style="
+        width:110px!important;
+        height:36px;
+        box-sizing:border-box;
+        border:1px solid #CBD5E1;
+        border-radius:7px;
+        padding:4px 7px;
+        font-weight:700;
+        font-size:15px;
+        text-align:center;
+      ">
+  </label>
+
+  <div id="newProductRetailProfitBadge"
+       style="
+         min-width:88px;
+         padding:5px 10px;
+         display:flex;
+         flex-direction:column;
+         align-items:center;
+         justify-content:center;
+         background:linear-gradient(145deg,#DCFCE7,#BBF7D0);
+         border-right:1px solid #86EFAC;
+         box-sizing:border-box;
+       ">
+    <span id="newProductRetailProfitPercent"
+          style="font-size:19px;font-weight:800;color:#15803D">
+      0%
+    </span>
+
+    <span style="font-size:10px;font-weight:700;color:#166534">
+      نسبة الربح
+    </span>
+  </div>
+
+</div>
 
 <label style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
   <span style="width:90px;flex-shrink:0">سعر الجملة</span>
