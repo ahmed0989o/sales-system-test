@@ -23379,6 +23379,113 @@ window.addEventListener("pagehide", () => {
   console.log("تم تشغيل محرر عناصر فاتورة المبيعات.");
 }
 
+  function initializeManagedProductsEditor(attempt = 0) {
+  const container1 = document.getElementById(
+    "managedProductFixedContainer1"
+  );
+
+  const container2 = document.getElementById(
+    "managedProductFixedContainer2"
+  );
+
+  if (!container1 || !container2) {
+    if (attempt < 40) {
+      setTimeout(
+        () => initializeManagedProductsEditor(attempt + 1),
+        250
+      );
+    } else {
+      console.error("تعذر العثور على حاويتي إدارة المواد.");
+    }
+    return;
+  }
+
+  if (window.managedProductsElementsEditor) return;
+
+  createManagedProductsOverlay();
+  restoreManagedProductsElements();
+
+  [container1, container2].forEach(container => {
+    container.addEventListener(
+      "pointerdown",
+      event => handleManagedProductsPointerDown(event, container),
+      true
+    );
+  });
+
+  document.addEventListener(
+    "pointermove",
+    handleManagedProductsDocumentPointerMove,
+    { capture: true, passive: false }
+  );
+
+  document.addEventListener(
+    "pointerup",
+    finishManagedProductsOperation,
+    true
+  );
+
+  document.addEventListener(
+    "pointercancel",
+    finishManagedProductsOperation,
+    true
+  );
+
+  window.addEventListener(
+    "scroll",
+    updateManagedProductsOverlay,
+    true
+  );
+
+  window.addEventListener(
+    "resize",
+    updateManagedProductsOverlay
+  );
+
+  const orientationQuery = window.matchMedia("(orientation: portrait)");
+
+  const handleOrientationChange = () => {
+    if (managedProductsEditMode) {
+      saveManagedProductsSettings();
+    }
+
+    managedProductsActiveOperation = null;
+    managedProductsSelectedElement = null;
+
+    if (managedProductsOverlay) {
+      managedProductsOverlay.style.display = "none";
+    }
+
+    if (managedProductsResizeHandle) {
+      managedProductsResizeHandle.style.display = "none";
+    }
+
+    restoreManagedProductsElements();
+  };
+
+  if (orientationQuery.addEventListener) {
+    orientationQuery.addEventListener(
+      "change",
+      handleOrientationChange
+    );
+  } else {
+    orientationQuery.addListener(handleOrientationChange);
+  }
+
+  window.addEventListener("pagehide", () => {
+    saveManagedProductsSettings();
+  });
+
+  window.managedProductsElementsEditor = {
+    save: saveManagedProductsSettings,
+    restore: restoreManagedProductsElements,
+    start: startManagedProductsEditing,
+    stop: stopManagedProductsEditing
+  };
+
+  console.log("تم تشغيل محرر تخصيص إدارة المواد.");
+  }
+  
 if (document.readyState === "loading") {
   document.addEventListener(
     "DOMContentLoaded",
