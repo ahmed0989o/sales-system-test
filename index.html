@@ -22987,8 +22987,8 @@ function handleElementPointerDown(event, container) {
     dragged: false
   };
 }
-
-  function handleManagedProductsPointerDown(event, container) {
+ 
+function handleManagedProductsPointerDown(event, container) {
   if (!managedProductsEditMode) return;
 
   if (event.pointerType === "mouse" && event.button !== 0) {
@@ -23008,9 +23008,23 @@ function handleElementPointerDown(event, container) {
     return;
   }
 
-  const element = target.closest(
-    "input, select, textarea, button, label, img, span, p, a, strong, small, h3, h4"
-  );
+  const element = target.closest(`
+    input,
+    select,
+    textarea,
+    button,
+    label,
+    img,
+    span,
+    p,
+    a,
+    strong,
+    small,
+    h3,
+    h4,
+    div,
+    section
+  `);
 
   if (
     !element ||
@@ -23021,6 +23035,17 @@ function handleElementPointerDown(event, container) {
     return;
   }
 
+  // منع اختيار الحاويات الثابتة أو الحاويات العامة
+  if (
+    element.id === "managedProductsMainContainer1" ||
+    element.id === "managedProductFixedContainer1" ||
+    element.id === "managedProductFixedContainer2" ||
+    element.id === "managedProductUnitsList"
+  ) {
+    return;
+  }
+
+  // لا نسمح بتحديد عنصر داخلي إذا كان المطلوب صندوق الوحدة نفسه
   const settings = getManagedProductsSettings(element, container);
   if (!settings) return;
 
@@ -23039,8 +23064,8 @@ function handleElementPointerDown(event, container) {
     startRect: element.getBoundingClientRect(),
     dragged: false
   };
-  }
-  
+}
+
 function processPointerMove(event) {
   const operation = activeOperation;
 
