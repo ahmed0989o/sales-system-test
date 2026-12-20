@@ -14159,6 +14159,9 @@ async function openManagedProductEditor(productId) {
 
     renderManagedProductUnits();
 
+    initializeManagedProductsEditor();
+    restoreManagedProductsElements();
+
   } catch (error) {
     console.error("تعذر تحميل محرر المادة:", error);
     editor.textContent = "تعذر تحميل بيانات المادة: " + error.message;
