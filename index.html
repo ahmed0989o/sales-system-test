@@ -22877,9 +22877,15 @@ function updateOverlay() {
   });
 }
 
-  function updateManagedProductsOverlay() {
-  if (!managedProductsSelectedElement || !managedProductsEditMode) return;
+function updateManagedProductsOverlay() {
+  if (!managedProductsEditMode) return;
   if (!managedProductsOverlay || !managedProductsResizeHandle) return;
+
+  if (!managedProductsSelectedElement) {
+    managedProductsOverlay.style.display = "none";
+    managedProductsResizeHandle.style.display = "none";
+    return;
+  }
 
   const rect = managedProductsSelectedElement.getBoundingClientRect();
 
@@ -22890,7 +22896,11 @@ function updateOverlay() {
     top: rect.top + "px",
     width: rect.width + "px",
     height: rect.height + "px",
-    transform: "none"
+    border: "2px dashed #a855f7",
+    boxSizing: "border-box",
+    transform: "none",
+    pointerEvents: "none",
+    zIndex: "2147483646"
   });
 
   Object.assign(managedProductsResizeHandle.style, {
@@ -22907,7 +22917,7 @@ function updateOverlay() {
     pointerEvents: "auto",
     zIndex: "2147483647"
   });
-  }
+}
   
 function handleElementPointerDown(event, container) {
   if (!editMode) return;
