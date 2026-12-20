@@ -14141,22 +14141,23 @@ async function openManagedProductEditor(productId) {
       };
     }
 
-    // زر الخروج
-    const exitButton = document.getElementById("newProductExitButton");
+// زر الخروج
+const exitButton = document.getElementById("newProductExitButton");
 
-    if (exitButton) {
-      exitButton.onclick = () => {
-        editor.classList.add("hidden");
+if (exitButton) {
+  exitButton.onclick = () => {
+    editor.classList.add("hidden");
 
-        window.currentManagedProduct = null;
-        window.currentEditingProductId = null;
-        window.currentManagedProductUnits = [];
+    window.currentManagedProduct = null;
+    window.currentEditingProductId = null;
+    window.currentManagedProductUnits = [];
 
-        document.getElementById("managedProductsTabs").style.display = "";
-        document.getElementById("productsManagementSearch").style.display = "";
-        document.getElementById("productsManagementList").style.display = "";
-      };
-    }
+    // إبقاء جدول المواد ظاهراً
+    document.getElementById("managedProductsTabs").style.display = "";
+    document.getElementById("productsManagementSearch").style.display = "";
+    document.getElementById("productsManagementList").style.display = "";
+  };
+}
 
     // تهيئة محرر تحريك عناصر إدارة المواد
     if (window.initializeManagedProductsEditor) {
