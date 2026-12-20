@@ -13992,11 +13992,6 @@ async function openManagedProductEditor(productId) {
   window.currentManagedProduct = product;
   window.currentEditingProductId = product.id;
 
-  // إخفاء قائمة المواد
-  document.getElementById("managedProductsTabs").style.display = "none";
-  document.getElementById("productsManagementSearch").style.display = "none";
-  document.getElementById("productsManagementList").style.display = "none";
-
   editor.classList.remove("hidden");
   editor.textContent = "جاري تحميل بيانات المادة ووحداتها...";
 
