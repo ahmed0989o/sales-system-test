@@ -22516,7 +22516,7 @@ function createManagedProductsEditorButton() {
     margin: "8px 0"
   });
 
-  title.insertAdjacentElement("afterend", button);
+  title.appendChild(button);
 
   button.addEventListener("click", () => {
     if (window.managedProductsElementsEditor?.active) {
