@@ -22508,33 +22508,47 @@ function createManagedProductsEditorButton() {
   const title = document.querySelector("#productsPanel h2");
   if (!title) return;
 
-  document.getElementById("managedProductsElementsEditButton")?.remove();
+  document.getElementById(
+    "managedProductsToolbarButtons"
+  )?.remove();
+
+  const buttonsContainer = document.createElement("div");
+  buttonsContainer.id = "managedProductsToolbarButtons";
+
+  Object.assign(buttonsContainer.style, {
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+    margin: "0 8px 0 0",
+    flexShrink: "0"
+  });
 
   const button = document.createElement("button");
+
   button.id = "managedProductsElementsEditButton";
   button.type = "button";
   button.textContent = "🗂️";
   button.title = "تحريك وتغيير أحجام عناصر إدارة المواد";
 
   Object.assign(button.style, {
-  background: "#facc15",
-  color: "#000",
-  border: "0",
-  borderRadius: "6px",
-  width: "28px",
-  height: "28px",
-  minWidth: "28px",
-  padding: "0",
-  fontSize: "15px",
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  cursor: "pointer",
-  margin: "0 4px",
-  verticalAlign: "middle"
-});
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: "28px",
+    height: "28px",
+    padding: "0",
+    margin: "0",
+    background: "#facc15",
+    color: "#000",
+    border: "0",
+    borderRadius: "6px",
+    fontSize: "17px",
+    cursor: "pointer",
+    flexShrink: "0"
+  });
 
-  title.insertAdjacentElement("afterbegin", button);
+  buttonsContainer.appendChild(button);
+  title.insertAdjacentElement("afterend", buttonsContainer);
 
   button.addEventListener("click", () => {
     if (window.managedProductsElementsEditor?.active) {
@@ -22544,7 +22558,9 @@ function createManagedProductsEditorButton() {
     }
   });
 }
-window.createManagedProductsEditorButton = createManagedProductsEditorButton;
+
+window.createManagedProductsEditorButton =
+  createManagedProductsEditorButton;
   
 function createOverlay() {
   overlay = document.createElement("div");
