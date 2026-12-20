@@ -13990,9 +13990,16 @@ async function openManagedProductEditor(productId) {
   }
 
   window.currentManagedProduct = product;
-  window.currentEditingProductId = product.id;
-  editor.classList.remove("hidden");
-  editor.textContent = "جاري تحميل بيانات المادة ووحداتها...";
+window.currentEditingProductId = product.id;
+
+// إخفاء عناصر قائمة المواد
+document.getElementById("managedProductsTabs").style.display = "none";
+document.getElementById("productsManagementSearch").style.display = "none";
+document.getElementById("productsManagementList").style.display = "none";
+
+// إظهار نموذج التعديل
+editor.classList.remove("hidden");
+editor.textContent = "جاري تحميل بيانات المادة ووحداتها...";
 
   try {
     const { data: units, error } = await db
