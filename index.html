@@ -13976,7 +13976,6 @@ async function generateNewProductBarcode() {
   }
 }
   
-  
 async function openManagedProductEditor(productId) {
   const editor = document.getElementById("managedProductAddForm");
   const status = document.getElementById("productsManagementStatus");
@@ -14169,8 +14168,9 @@ async function openManagedProductEditor(productId) {
 
     renderManagedProductUnits();
 
-    initializeManagedProductsEditor();
-    restoreManagedProductsElements();
+if (window.initializeManagedProductsEditor) {
+  window.initializeManagedProductsEditor();
+}
 
   } catch (error) {
     console.error("تعذر تحميل محرر المادة:", error);
