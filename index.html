@@ -13154,7 +13154,7 @@ async function openProductsManagement() {
   win.classList.remove("maximized");
   win.removeAttribute("style");
 
-  // إظهار زر تخصيص إدارة المواد المستقل
+  // إنشاء زر التخصيص بجانب عنوان المواد
   if (window.createManagedProductsEditorButton) {
     window.createManagedProductsEditorButton();
   }
@@ -13179,6 +13179,11 @@ async function openProductsManagement() {
 
     openNewManagedProductForm();
     renderManagedProductsList();
+
+    // تشغيل محرر تخصيص الشاشة الرئيسية
+    if (window.initializeManagedProductsEditor) {
+      window.initializeManagedProductsEditor();
+    }
 
     status.textContent = "";
 
