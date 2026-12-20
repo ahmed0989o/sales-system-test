@@ -13996,14 +13996,6 @@ function addMultiProductBarcode() {
 
     await openProductsManagement();
 
-    if (status) {
-      status.textContent = isEditing
-        ? "تم حفظ تعديلات المادة ووحداتها بنجاح."
-        : secondEnabled
-          ? "تم إنشاء المادة وحفظ الوحدتين بنجاح."
-          : "تم إنشاء المادة وحفظ وحدتها الأساسية بنجاح.";
-    }
-
   } catch (error) {
     console.error("تعذر حفظ المادة:", error);
     alert("تعذر حفظ المادة: " + (error.message || error));
