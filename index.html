@@ -14425,39 +14425,50 @@ function renderManagedProductUnits() {
   list.appendChild(toggleButton);
 }
 
-  async function saveEditedManagedProduct() {
+async function saveEditedManagedProduct() {
   const product = window.currentManagedProduct;
   const editor = document.getElementById("managedProductAddForm");
   const status = document.getElementById("productsManagementStatus");
-  const button = document.getElementById("saveEditedManagedProductButton");
 
-  if (!product || !editor || !button) return;
+  const button =
+    document.getElementById("newProductSaveTopButton") ||
+    document.getElementById("saveNewManagedProductButton") ||
+    document.getElementById("saveEditedManagedProductButton");
 
-  const name = document.getElementById("editProductName").value.trim();
-  const barcode = document.getElementById("editProductBarcode").value.trim();
-    const groupName = document.getElementById("editProductGroupName").value.trim();
-  const baseUnit = document.getElementById("editProductBaseUnit").value.trim();
+  if (!product || !editor || !button) {
+    alert("تعذر العثور على بيانات المادة أو زر الحفظ.");
+    return;
+  }
 
-  const readNumber = id => {
-  const value = document.getElementById(id).value.trim();
-  if (value === "") return null;
+  const getValue = id =>
+    document.getElementById(id)?.value.trim() || "";
 
-  const number = Number(value.replace(/\./g, ""));
+  const readPrice = id => {
+    const value = getValue(id);
+    if (value === "") return null;
 
-  return Number.isFinite(number) && number >= 0
-    ? number
-    : NaN;
-};
+    const number = Number(value.replace(/\./g, ""));
+    return Number.isFinite(number) && number >= 0 ? number : NaN;
+  };
 
-  const purchasePrice = readNumber("editProductPurchasePrice");
-  const retailPrice = readNumber("editProductRetailPrice");
-  const wholesalePrice = readNumber("editProductWholesalePrice");
-  const agentPrice = readNumber("editProductAgentPrice");
-  const listPrice = readNumber("editProductListPrice");
+  const name = getValue("newProductName");
+  const barcode = getValue("newProductBarcode");
+  const groupName = getValue("newProductGroupName");
+  const baseUnit = getValue("newProductBaseUnit");
 
-  if (!name || !baseUnit || purchasePrice === null ||
-      [purchasePrice, retailPrice, wholesalePrice, agentPrice, listPrice]
-        .some(value => Number.isNaN(value))) {
+  const purchasePrice = readPrice("newProductPurchasePrice");
+  const retailPrice = readPrice("newProductRetailPrice");
+  const wholesalePrice = readPrice("newProductWholesalePrice");
+  const agentPrice = readPrice("newProductAgentPrice");
+  const listPrice = readPrice("newProductListPrice");
+
+  if (
+    !name ||
+    !baseUnit ||
+    purchasePrice === null ||
+    [purchasePrice, retailPrice, wholesalePrice, agentPrice, listPrice]
+      .some(value => Number.isNaN(value))
+  ) {
     alert("تحقق من اسم المادة ووحدة المخزون والأسعار.");
     return;
   }
@@ -14467,71 +14478,92 @@ function renderManagedProductUnits() {
     return;
   }
 
-  const unitsList = document.getElementById("managedProductUnitsList");
-  const rows = [...unitsList.querySelectorAll('[data-field="unit_name"]')]
-  .map(input => input.closest("div"))
-  .filter(Boolean);
+  const basePrices = {
+    purchase_price: purchasePrice,
+    retail_price: retailPrice,
+    wholesale_price: wholesalePrice,
+    agent_price: agentPrice,
+    list_price: listPrice
+  };
 
-const units = [];
+  const oldUnits = window.currentManagedProductUnits || [];
 
-  for (const row of rows) {
-    const get = field => row.querySelector(`[data-field="${field}"]`);
+  const oldBase = oldUnits.find(unit => unit.is_default) || oldUnits[0];
 
-    const unitName = get("unit_name").value.trim();
-    const factor = Number(get("conversion_factor").value);
+  const units = [{
+    unit_name: baseUnit,
+    conversion_factor: 1,
+    ...basePrices,
+    is_default: true,
+    is_sellable: oldBase ? !!oldBase.is_sellable : true,
+    is_purchasable: oldBase ? !!oldBase.is_purchasable : true
+  }];
 
-    if (!unitName || !Number.isFinite(factor) || factor <= 0) {
-      alert("تحقق من أسماء الوحدات ومعاملات التحويل.");
+  const secondFactorInput =
+    document.getElementById("newProductSecondFactor");
+
+  const secondUnitInput =
+    document.getElementById("newProductSecondUnit");
+
+  const secondEnabled =
+    secondFactorInput && !secondFactorInput.disabled;
+
+  if (secondEnabled) {
+    const secondUnitName = secondUnitInput?.value.trim() || "";
+    const factor = Number(secondFactorInput.value);
+
+    if (
+      !secondUnitName ||
+      !Number.isFinite(factor) ||
+      factor <= 0
+    ) {
+      alert("أدخل اسم الوحدة الثانية وعدد القطع بشكل صحيح.");
       return;
     }
 
-    const unit = {
-      unit_name: unitName,
-      conversion_factor: factor,
-      is_default: get("is_default").checked,
-      is_sellable: get("is_sellable").checked,
-      is_purchasable: get("is_purchasable").checked
+    if (secondUnitName === baseUnit) {
+      alert("يجب أن يكون اسم الوحدة الثانية مختلفاً عن الوحدة الأساسية.");
+      return;
+    }
+
+    const oldSecond = oldUnits.find(
+      unit => unit.unit_name === secondUnitName
+    );
+
+    const secondPriceFields = {
+      purchase_price: "newProductSecondPurchasePrice",
+      retail_price: "newProductSecondRetailPrice",
+      wholesale_price: "newProductSecondWholesalePrice",
+      agent_price: "newProductSecondAgentPrice",
+      list_price: "newProductSecondListPrice"
     };
 
-    for (const field of [
-      "purchase_price",
-      "retail_price",
-      "wholesale_price",
-      "agent_price",
-      "list_price"
-    ]) {
-      const value = get(field).value.trim();
+    const secondPrices = {};
 
-const number = value === ""
-  ? null
-  : Number(value.replace(/\./g, ""));
+    for (const [field, id] of Object.entries(secondPriceFields)) {
+      const value = readPrice(id);
 
-      if (number !== null && (!Number.isFinite(number) || number < 0)) {
-        alert("يوجد سعر غير صحيح في إحدى الوحدات.");
+      if (Number.isNaN(value)) {
+        alert("يوجد سعر غير صحيح في الوحدة الثانية.");
         return;
       }
 
-      unit[field] = number;
+      secondPrices[field] =
+        value === null
+          ? (basePrices[field] === null
+              ? null
+              : basePrices[field] * factor)
+          : value;
     }
 
-    units.push(unit);
-  }
-
-  if (!units.length) {
-    alert("يجب إضافة وحدة المخزون الأساسية على الأقل.");
-    return;
-  }
-
-  if (units.filter(unit => unit.is_default).length !== 1) {
-    alert("حدد وحدة افتراضية واحدة فقط.");
-    return;
-  }
-
-  const baseRow = units.find(unit => unit.unit_name === baseUnit);
-
-  if (!baseRow || baseRow.conversion_factor !== 1) {
-    alert("يجب أن تكون وحدة المخزون الأساسية موجودة ومعامل تحويلها 1.");
-    return;
+    units.push({
+      unit_name: secondUnitName,
+      conversion_factor: factor,
+      ...secondPrices,
+      is_default: false,
+      is_sellable: oldSecond ? !!oldSecond.is_sellable : true,
+      is_purchasable: oldSecond ? !!oldSecond.is_purchasable : true
+    });
   }
 
   button.disabled = true;
@@ -14547,7 +14579,7 @@ const number = value === ""
       p_wholesale_price: wholesalePrice,
       p_agent_price: agentPrice,
       p_list_price: listPrice,
-      p_group_name: groupName
+      p_group_name: groupName || null
     });
 
     if (productError) throw productError;
@@ -14564,10 +14596,18 @@ const number = value === ""
       return;
     }
 
-    await openProductsManagement();
-openNewManagedProductForm();
+    window.currentManagedProduct = null;
+    window.currentEditingProductId = null;
+    window.currentManagedProductUnits = [];
 
-status.textContent = "تم تحديث المادة ووحداتها بنجاح.";
+    await openProductsManagement();
+    openNewManagedProductForm();
+
+    if (status) {
+      status.textContent = secondEnabled
+        ? "تم تحديث المادة وحفظ الوحدتين بنجاح."
+        : "تم تحديث المادة وحفظ وحدتها الأساسية بنجاح.";
+    }
 
   } catch (error) {
     console.error("تعذر تحديث المادة:", error);
