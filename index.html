@@ -23382,18 +23382,19 @@ window.addEventListener("pagehide", () => {
   console.log("تم تشغيل محرر عناصر فاتورة المبيعات.");
 }
 
-  function initializeManagedProductsEditor(attempt = 0) {
+  
+function initializeManagedProductsEditor(attempt = 0) {
   const containerMain = document.getElementById(
-  "managedProductsMainContainer1"
-);
+    "managedProductsMainContainer1"
+  );
 
-const container1 = document.getElementById(
-  "managedProductFixedContainer1"
-);
+  const container1 = document.getElementById(
+    "managedProductFixedContainer1"
+  );
 
-const container2 = document.getElementById(
-  "managedProductFixedContainer2"
-);
+  const container2 = document.getElementById(
+    "managedProductFixedContainer2"
+  );
 
   if (!containerMain && (!container1 || !container2)) {
     if (attempt < 40) {
@@ -23401,29 +23402,34 @@ const container2 = document.getElementById(
         () => initializeManagedProductsEditor(attempt + 1),
         250
       );
-    } else {
-      console.error("تعذر العثور على حاويتي إدارة المواد.");
     }
     return;
   }
 
   if (window.managedProductsElementsEditor) {
-  restoreManagedProductsElements();
-  return;
-}
+    restoreManagedProductsElements();
+    return;
+  }
 
   createManagedProductsOverlay();
   restoreManagedProductsElements();
 
-  [containerMain, container1, container2]
-  .filter(Boolean)
-  .forEach(container => {
-    container.addEventListener(
-      "pointerdown",
-      event => handleManagedProductsPointerDown(event, container),
-      true
-    );
-  });
+  // مستمع واحد على document يعمل مع العناصر الجديدة والقديمة
+  document.addEventListener(
+    "pointerdown",
+    event => {
+      const container = event.target instanceof Element
+        ? event.target.closest(
+            "#managedProductsMainContainer1, #managedProductFixedContainer1, #managedProductFixedContainer2"
+          )
+        : null;
+
+      if (container) {
+        handleManagedProductsPointerDown(event, container);
+      }
+    },
+    true
+  );
 
   document.addEventListener(
     "pointermove",
@@ -23454,7 +23460,9 @@ const container2 = document.getElementById(
     updateManagedProductsOverlay
   );
 
-  const orientationQuery = window.matchMedia("(orientation: portrait)");
+  const orientationQuery = window.matchMedia(
+    "(orientation: portrait)"
+  );
 
   const handleOrientationChange = () => {
     if (managedProductsEditMode) {
@@ -23489,28 +23497,20 @@ const container2 = document.getElementById(
   });
 
   window.managedProductsElementsEditor = {
-  get active() {
-    return managedProductsEditMode;
-  },
-  save: saveManagedProductsSettings,
-  restore: restoreManagedProductsElements,
-  start: startManagedProductsEditing,
-  stop: stopManagedProductsEditing
-};
+    get active() {
+      return managedProductsEditMode;
+    },
+    save: saveManagedProductsSettings,
+    restore: restoreManagedProductsElements,
+    start: startManagedProductsEditing,
+    stop: stopManagedProductsEditing
+  };
 
   console.log("تم تشغيل محرر تخصيص إدارة المواد.");
-  }
- window.initializeManagedProductsEditor =
-  initializeManagedProductsEditor; 
-if (document.readyState === "loading") {
-  document.addEventListener(
-    "DOMContentLoaded",
-    () => initializeElementEditor(),
-    { once: true }
-  );
-} else {
-  initializeElementEditor();
 }
+
+window.initializeManagedProductsEditor =
+  initializeManagedProductsEditor;
 
 })();
 </script>
