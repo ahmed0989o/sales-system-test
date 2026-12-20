@@ -22722,7 +22722,7 @@ function startEditing() {
   style.textContent = `
     #managedProductFixedContainer1,
     #managedProductFixedContainer2 {
-      touch-action: none !important;
+      touch-action: pan-y !important;
     }
 
     #managedProductFixedContainer1 input,
@@ -22732,6 +22732,11 @@ function startEditing() {
     #managedProductFixedContainer2 select,
     #managedProductFixedContainer2 textarea {
       pointer-events: auto !important;
+      touch-action: auto !important;
+    }
+
+    #managedProductsResizeHandle {
+      touch-action: none !important;
     }
   `;
 
