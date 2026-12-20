@@ -23318,7 +23318,12 @@ function initializeElementEditor(attempt = 0) {
     return;
   }
 
-  if (window.salesElementsEditor) return;
+  if (window.salesElementsEditor) {
+  if (!document.getElementById("salesElementsEditButton")) {
+    createEditorButton();
+  }
+  return;
+}
 
   createEditorButton();
   createOverlay();
