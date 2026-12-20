@@ -23454,11 +23454,14 @@ window.addEventListener("pagehide", () => {
   });
 
   window.managedProductsElementsEditor = {
-    save: saveManagedProductsSettings,
-    restore: restoreManagedProductsElements,
-    start: startManagedProductsEditing,
-    stop: stopManagedProductsEditing
-  };
+  get active() {
+    return managedProductsEditMode;
+  },
+  save: saveManagedProductsSettings,
+  restore: restoreManagedProductsElements,
+  start: startManagedProductsEditing,
+  stop: stopManagedProductsEditing
+};
 
   console.log("تم تشغيل محرر تخصيص إدارة المواد.");
   }
