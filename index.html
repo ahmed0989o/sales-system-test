@@ -22841,7 +22841,11 @@ const rect = selectedElement.getBoundingClientRect();
 
     event.preventDefault();
     event.stopPropagation();
-
+try {
+  document.documentElement.setPointerCapture(event.pointerId);
+} catch (error) {
+  console.warn("تعذر تثبيت حركة تغيير الحجم:", error);
+}
     const rect = managedProductsSelectedElement.getBoundingClientRect();
 
     managedProductsActiveOperation = {
