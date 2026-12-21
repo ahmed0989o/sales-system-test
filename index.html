@@ -14501,8 +14501,8 @@ wrapper.style.cssText = `
   
   function makeColumn(title, unit, isSecond) {
     const column = document.createElement("div");
-    column.style.cssText =
-      "border:1px solid #ddd;border-radius:10px;padding:12px;min-width:0;";
+column.style.cssText =
+  "border:1px solid #ddd;border-radius:10px;padding:8px;min-width:0;width:100%;box-sizing:border-box;";
 
     if (!unit) {
       column.innerHTML = `
