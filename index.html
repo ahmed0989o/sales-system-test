@@ -13808,61 +13808,34 @@ updateModernProfit(
   "newProductListProfitBadge"
 );
 
-// نسب ربح أسعار الوحدة الثانية
-const profitFields = [
-  ["newProductSecondPurchasePrice", "newProductSecondRetailPrice"],
-  ["newProductSecondPurchasePrice", "newProductSecondWholesalePrice"],
-  ["newProductSecondPurchasePrice", "newProductSecondAgentPrice"],
-  ["newProductSecondPurchasePrice", "newProductSecondListPrice"]
-];
+ // حساب نسب أرباح الوحدة الثانية
+updateModernProfit(
+  "newProductSecondPurchasePrice",
+  "newProductSecondRetailPrice",
+  "newProductSecondRetailProfitPercent",
+  "newProductSecondRetailProfitBadge"
+);
 
-profitFields.forEach(([purchaseId, saleId]) => {
-  const purchase = document.getElementById(purchaseId);
-  const sale = document.getElementById(saleId);
+updateModernProfit(
+  "newProductSecondPurchasePrice",
+  "newProductSecondWholesalePrice",
+  "newProductSecondWholesaleProfitPercent",
+  "newProductSecondWholesaleProfitBadge"
+);
 
-  if (!purchase || !sale) return;
+updateModernProfit(
+  "newProductSecondPurchasePrice",
+  "newProductSecondAgentPrice",
+  "newProductSecondAgentProfitPercent",
+  "newProductSecondAgentProfitBadge"
+);
 
-  const wrapper = document.createElement("div");
-  wrapper.style.cssText =
-    "display:flex;align-items:center;gap:4px;width:100%;";
-
-  sale.parentNode.insertBefore(wrapper, sale);
-  wrapper.appendChild(sale);
-
-  sale.style.flex = "1";
-  sale.style.minWidth = "0";
-
-  const badge = document.createElement("span");
-  badge.style.cssText =
-    "width:38px;flex-shrink:0;text-align:center;font-size:11px;font-weight:bold;";
-
-  badge.textContent = "—";
-  wrapper.appendChild(badge);
-
-  function updateProfit() {
-    const cost = getNumericPrice(purchase);
-    const price = getNumericPrice(sale);
-
-    if (cost === null || price === null || cost <= 0) {
-      badge.textContent = "—";
-      badge.style.color = "#64748b";
-      return;
-    }
-
-    const percent = ((price - cost) / cost) * 100;
-
-    badge.textContent = Math.round(percent) + "%";
-
-    badge.style.color =
-      percent <= 0 ? "#dc2626" :
-      percent < 20 ? "#2563eb" :
-      "#16a34a";
-  }
-
-  purchase.addEventListener("input", updateProfit);
-  sale.addEventListener("input", updateProfit);
-  updateProfit();
-});
+updateModernProfit(
+  "newProductSecondPurchasePrice",
+  "newProductSecondListPrice",
+  "newProductSecondListProfitPercent",
+  "newProductSecondListProfitBadge"
+);
 
   const toggle = document.getElementById("toggleNewSecondUnit");
   const secondPanel = document.getElementById("newSecondUnitPanel");
