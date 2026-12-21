@@ -13577,33 +13577,73 @@ function openNewManagedProductForm() {
     style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
 </label>
 
-<label style="display:block;margin-bottom:7px">
-  سعر المفرد
-  <input id="newProductSecondRetailPrice"
-    type="text" inputmode="decimal"
-    style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
-</label>
+<!-- سعر المفرد ونسبة الربح -->
+<div id="secondRetailPriceWithProfit"
+     style="display:flex;flex-direction:column;gap:4px;width:100%;margin-bottom:7px;border:1px solid #CBD5E1;border-radius:10px;overflow:hidden;background:#fff;box-sizing:border-box">
 
-<label style="display:block;margin-bottom:7px">
-  سعر الجملة
-  <input id="newProductSecondWholesalePrice"
-    type="text" inputmode="decimal"
-    style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
-</label>
+  <label style="display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px;background:#F8FAFC;margin:0">
+    <span style="font-size:13px;font-weight:600;white-space:nowrap">سعر المفرد</span>
+    <input id="newProductSecondRetailPrice" type="text" inputmode="decimal"
+      style="width:65%;min-width:0;height:34px;box-sizing:border-box;text-align:center;font-weight:700">
+  </label>
 
-<label style="display:block;margin-bottom:7px">
-  سعر الوكيل
-  <input id="newProductSecondAgentPrice"
-    type="text" inputmode="decimal"
-    style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
-</label>
+  <div id="newProductSecondRetailProfitBadge"
+       style="display:flex;align-items:center;justify-content:center;gap:8px;padding:4px;background:linear-gradient(145deg,#DCFCE7,#BBF7D0)">
+    <span id="newProductSecondRetailProfitPercent" style="font-size:17px;font-weight:800;color:#15803D">—</span>
+    <span style="font-size:11px;font-weight:700;color:#166534">نسبة الربح</span>
+  </div>
+</div>
 
-<label style="display:block;margin-bottom:0">
-  سعر القوائم
-  <input id="newProductSecondListPrice"
-    type="text" inputmode="decimal"
-    style="width:100%;height:34px;box-sizing:border-box;margin-top:3px">
-</label>
+<!-- سعر الجملة ونسبة الربح -->
+<div id="secondWholesalePriceWithProfit"
+     style="display:flex;flex-direction:column;gap:4px;width:100%;margin-bottom:7px;border:1px solid #CBD5E1;border-radius:10px;overflow:hidden;background:#fff;box-sizing:border-box">
+
+  <label style="display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px;background:#F8FAFC;margin:0">
+    <span style="font-size:13px;font-weight:600;white-space:nowrap">سعر الجملة</span>
+    <input id="newProductSecondWholesalePrice" type="text" inputmode="decimal"
+      style="width:65%;min-width:0;height:34px;box-sizing:border-box;text-align:center;font-weight:700">
+  </label>
+
+  <div id="newProductSecondWholesaleProfitBadge"
+       style="display:flex;align-items:center;justify-content:center;gap:8px;padding:4px;background:linear-gradient(145deg,#DCFCE7,#BBF7D0)">
+    <span id="newProductSecondWholesaleProfitPercent" style="font-size:17px;font-weight:800;color:#15803D">—</span>
+    <span style="font-size:11px;font-weight:700;color:#166534">نسبة الربح</span>
+  </div>
+</div>
+
+<!-- سعر الوكيل ونسبة الربح -->
+<div id="secondAgentPriceWithProfit"
+     style="display:flex;flex-direction:column;gap:4px;width:100%;margin-bottom:7px;border:1px solid #CBD5E1;border-radius:10px;overflow:hidden;background:#fff;box-sizing:border-box">
+
+  <label style="display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px;background:#F8FAFC;margin:0">
+    <span style="font-size:13px;font-weight:600;white-space:nowrap">سعر الوكيل</span>
+    <input id="newProductSecondAgentPrice" type="text" inputmode="decimal"
+      style="width:65%;min-width:0;height:34px;box-sizing:border-box;text-align:center;font-weight:700">
+  </label>
+
+  <div id="newProductSecondAgentProfitBadge"
+       style="display:flex;align-items:center;justify-content:center;gap:8px;padding:4px;background:linear-gradient(145deg,#DCFCE7,#BBF7D0)">
+    <span id="newProductSecondAgentProfitPercent" style="font-size:17px;font-weight:800;color:#15803D">—</span>
+    <span style="font-size:11px;font-weight:700;color:#166534">نسبة الربح</span>
+  </div>
+</div>
+
+<!-- سعر القوائم ونسبة الربح -->
+<div id="secondListPriceWithProfit"
+     style="display:flex;flex-direction:column;gap:4px;width:100%;margin-bottom:0;border:1px solid #CBD5E1;border-radius:10px;overflow:hidden;background:#fff;box-sizing:border-box">
+
+  <label style="display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px;background:#F8FAFC;margin:0">
+    <span style="font-size:13px;font-weight:600;white-space:nowrap">سعر القوائم</span>
+    <input id="newProductSecondListPrice" type="text" inputmode="decimal"
+      style="width:65%;min-width:0;height:34px;box-sizing:border-box;text-align:center;font-weight:700">
+  </label>
+
+  <div id="newProductSecondListProfitBadge"
+       style="display:flex;align-items:center;justify-content:center;gap:8px;padding:4px;background:linear-gradient(145deg,#DCFCE7,#BBF7D0)">
+    <span id="newProductSecondListProfitPercent" style="font-size:17px;font-weight:800;color:#15803D">—</span>
+    <span style="font-size:11px;font-weight:700;color:#166534">نسبة الربح</span>
+  </div>
+</div>
 
       </div>
     </div>
