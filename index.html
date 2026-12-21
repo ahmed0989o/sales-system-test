@@ -13453,52 +13453,211 @@ function openNewManagedProductForm() {
 
 <!-- سعر الجملة ونسبة الربح -->
 <div id="wholesalePriceWithProfit"
-     style="display:flex;align-items:stretch;gap:0;width:max-content;max-width:100%;border:1px solid #CBD5E1;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);box-sizing:border-box">
+     style="
+       display:flex;
+       align-items:stretch;
+       gap:0;
+       width:100%;
+       max-width:100%;
+       border:1px solid #CBD5E1;
+       border-radius:12px;
+       overflow:hidden;
+       background:#fff;
+       box-shadow:0 2px 8px rgba(0,0,0,.06);
+       box-sizing:border-box;
+     ">
 
-  <label style="display:flex;align-items:center;gap:8px;padding:5px 8px;margin:0;background:#F8FAFC">
-    <span style="white-space:nowrap;font-size:13px;font-weight:600">سعر الجملة</span>
-    <input id="newProductWholesalePrice" type="text" inputmode="decimal"
-      style="width:110px!important;height:36px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:7px;padding:4px 7px;font-weight:700;font-size:15px;text-align:center">
+  <label style="
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:1;
+      min-width:0;
+      gap:4px;
+      padding:5px 6px;
+      margin:0;
+      background:#F8FAFC;
+  ">
+    <span style="
+        flex:0 0 auto;
+        white-space:nowrap;
+        font-size:13px;
+        font-weight:600;
+        text-align:center;
+    ">جملة</span>
+
+    <input id="newProductWholesalePrice"
+      type="text"
+      inputmode="decimal"
+      style="
+        width:110px!important;
+        flex:0 0 110px;
+        height:36px;
+        box-sizing:border-box;
+        border:1px solid #CBD5E1;
+        border-radius:7px;
+        padding:4px 7px;
+        font-weight:700;
+        font-size:15px;
+        text-align:center;
+      ">
   </label>
 
   <div id="newProductWholesaleProfitBadge"
-       style="min-width:88px;padding:5px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#DCFCE7,#BBF7D0);border-right:1px solid #86EFAC;box-sizing:border-box">
-    <span id="newProductWholesaleProfitPercent" style="font-size:19px;font-weight:800;color:#15803D">—</span>
-    <span style="font-size:10px;font-weight:700;color:#166534">نسبة الربح</span>
+       style="
+         min-width:88px;
+         padding:5px 10px;
+         display:flex;
+         flex-direction:column;
+         align-items:center;
+         justify-content:center;
+         background:linear-gradient(145deg,#DCFCE7,#BBF7D0);
+         border-right:1px solid #86EFAC;
+         box-sizing:border-box;
+       ">
+    <span id="newProductWholesaleProfitPercent"
+          style="font-size:19px;font-weight:800;color:#15803D">—</span>
+    <span style="font-size:10px;font-weight:700;color:#166534">النسبة</span>
   </div>
 </div>
 
 <!-- سعر الوكيل ونسبة الربح -->
 <div id="agentPriceWithProfit"
-     style="display:flex;align-items:stretch;gap:0;width:max-content;max-width:100%;border:1px solid #CBD5E1;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);box-sizing:border-box">
+     style="
+       display:flex;
+       align-items:stretch;
+       gap:0;
+       width:100%;
+       max-width:100%;
+       border:1px solid #CBD5E1;
+       border-radius:12px;
+       overflow:hidden;
+       background:#fff;
+       box-shadow:0 2px 8px rgba(0,0,0,.06);
+       box-sizing:border-box;
+     ">
 
-  <label style="display:flex;align-items:center;gap:8px;padding:5px 8px;margin:0;background:#F8FAFC">
-    <span style="white-space:nowrap;font-size:13px;font-weight:600">سعر الوكيل</span>
-    <input id="newProductAgentPrice" type="text" inputmode="decimal"
-      style="width:110px!important;height:36px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:7px;padding:4px 7px;font-weight:700;font-size:15px;text-align:center">
+  <label style="
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:1;
+      min-width:0;
+      gap:4px;
+      padding:5px 6px;
+      margin:0;
+      background:#F8FAFC;
+  ">
+    <span style="
+        flex:0 0 auto;
+        white-space:nowrap;
+        font-size:13px;
+        font-weight:600;
+        text-align:center;
+    ">وكيل</span>
+
+    <input id="newProductAgentPrice"
+      type="text"
+      inputmode="decimal"
+      style="
+        width:110px!important;
+        flex:0 0 110px;
+        height:36px;
+        box-sizing:border-box;
+        border:1px solid #CBD5E1;
+        border-radius:7px;
+        padding:4px 7px;
+        font-weight:700;
+        font-size:15px;
+        text-align:center;
+      ">
   </label>
 
   <div id="newProductAgentProfitBadge"
-       style="min-width:88px;padding:5px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#DCFCE7,#BBF7D0);border-right:1px solid #86EFAC;box-sizing:border-box">
-    <span id="newProductAgentProfitPercent" style="font-size:19px;font-weight:800;color:#15803D">—</span>
-    <span style="font-size:10px;font-weight:700;color:#166534">نسبة الربح</span>
+       style="
+         min-width:88px;
+         padding:5px 10px;
+         display:flex;
+         flex-direction:column;
+         align-items:center;
+         justify-content:center;
+         background:linear-gradient(145deg,#DCFCE7,#BBF7D0);
+         border-right:1px solid #86EFAC;
+         box-sizing:border-box;
+       ">
+    <span id="newProductAgentProfitPercent"
+          style="font-size:19px;font-weight:800;color:#15803D">—</span>
+    <span style="font-size:10px;font-weight:700;color:#166534">النسبة</span>
   </div>
 </div>
 
 <!-- سعر القوائم ونسبة الربح -->
 <div id="listPriceWithProfit"
-     style="display:flex;align-items:stretch;gap:0;width:max-content;max-width:100%;border:1px solid #CBD5E1;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);box-sizing:border-box">
+     style="
+       display:flex;
+       align-items:stretch;
+       gap:0;
+       width:100%;
+       max-width:100%;
+       border:1px solid #CBD5E1;
+       border-radius:12px;
+       overflow:hidden;
+       background:#fff;
+       box-shadow:0 2px 8px rgba(0,0,0,.06);
+       box-sizing:border-box;
+     ">
 
-  <label style="display:flex;align-items:center;gap:8px;padding:5px 8px;margin:0;background:#F8FAFC">
-    <span style="white-space:nowrap;font-size:13px;font-weight:600">سعر القوائم</span>
-    <input id="newProductListPrice" type="text" inputmode="decimal"
-      style="width:110px!important;height:36px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:7px;padding:4px 7px;font-weight:700;font-size:15px;text-align:center">
+  <label style="
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:1;
+      min-width:0;
+      gap:4px;
+      padding:5px 6px;
+      margin:0;
+      background:#F8FAFC;
+  ">
+    <span style="
+        flex:0 0 auto;
+        white-space:nowrap;
+        font-size:13px;
+        font-weight:600;
+        text-align:center;
+    ">قوائم</span>
+
+    <input id="newProductListPrice"
+      type="text"
+      inputmode="decimal"
+      style="
+        width:110px!important;
+        flex:0 0 110px;
+        height:36px;
+        box-sizing:border-box;
+        border:1px solid #CBD5E1;
+        border-radius:7px;
+        padding:4px 7px;
+        font-weight:700;
+        font-size:15px;
+        text-align:center;
+      ">
   </label>
 
   <div id="newProductListProfitBadge"
-       style="min-width:88px;padding:5px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#DCFCE7,#BBF7D0);border-right:1px solid #86EFAC;box-sizing:border-box">
-    <span id="newProductListProfitPercent" style="font-size:19px;font-weight:800;color:#15803D">—</span>
-    <span style="font-size:10px;font-weight:700;color:#166534">نسبة الربح</span>
+       style="
+         min-width:88px;
+         padding:5px 10px;
+         display:flex;
+         flex-direction:column;
+         align-items:center;
+         justify-content:center;
+         background:linear-gradient(145deg,#DCFCE7,#BBF7D0);
+         border-right:1px solid #86EFAC;
+         box-sizing:border-box;
+       ">
+    <span id="newProductListProfitPercent"
+          style="font-size:19px;font-weight:800;color:#15803D">—</span>
+    <span style="font-size:10px;font-weight:700;color:#166534">النسبة</span>
   </div>
 </div>
 
