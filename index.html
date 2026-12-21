@@ -22549,14 +22549,17 @@ function saveSettings() {
   updateManagedProductsOverlay();
   }
 
-  function applyManagedProductsSettings(element, settings) {
+function applyManagedProductsSettings(element, settings) {
   rememberManagedProductsOriginal(element);
 
   const dx = Number(settings.dx) || 0;
   const dy = Number(settings.dy) || 0;
   const base = settings.baseTransform || "";
 
-  element.style.willChange = "transform";
+  element.style.willChange = "transform, width, height";
+  element.style.touchAction = "none";
+  element.style.userSelect = "none";
+  element.style.webkitUserSelect = "none";
 
   element.style.transform = dx || dy
     ? `translate3d(${dx}px, ${dy}px, 0) ${base}`.trim()
@@ -22577,8 +22580,8 @@ function saveSettings() {
   if (boxSizing) {
     element.style.setProperty("box-sizing", boxSizing, "important");
   }
-  }
-  
+}
+
 function createEditorButton() {
   const titleBar = document.getElementById("salesPanelTitle");
   if (!titleBar) return;
