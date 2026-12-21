@@ -23125,7 +23125,7 @@ function handleElementPointerDown(event, container) {
     dragged: false
   };
 }
- 
+
 function handleManagedProductsPointerDown(event, container) {
   if (!managedProductsEditMode) return;
 
@@ -23173,7 +23173,6 @@ function handleManagedProductsPointerDown(event, container) {
     return;
   }
 
-  // منع اختيار الحاويات الثابتة أو الحاويات العامة
   if (
     element.id === "managedProductsMainContainer1" ||
     element.id === "managedProductFixedContainer1" ||
@@ -23183,9 +23182,10 @@ function handleManagedProductsPointerDown(event, container) {
     return;
   }
 
-  // لا نسمح بتحديد عنصر داخلي إذا كان المطلوب صندوق الوحدة نفسه
   const settings = getManagedProductsSettings(element, container);
   if (!settings) return;
+
+  event.preventDefault();
 
   selectManagedProductsElement(element);
 
