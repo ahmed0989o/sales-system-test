@@ -23296,9 +23296,9 @@ function processPointerMove(event) {
   const dy = event.clientY - operation.startY;
 
   if (!operation.dragged) {
-    if (Math.hypot(dx, dy) < 7) return;
-    operation.dragged = true;
-  }
+  if (Math.hypot(dx, dy) < 2) return;
+  operation.dragged = true;
+}
 
   event.preventDefault();
 
