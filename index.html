@@ -13707,12 +13707,69 @@ retailSale.addEventListener("input", updateRetailProfit);
 
 updateRetailProfit();
 
-// نسب بقية أسعار البيع
-const profitFields = [
-  ["newProductPurchasePrice", "newProductWholesalePrice"],
-  ["newProductPurchasePrice", "newProductAgentPrice"],
-  ["newProductPurchasePrice", "newProductListPrice"],
+// تحديث نسب ربح الجملة والوكيل والقوائم
+function updateModernProfit(purchaseId, saleId, percentId, badgeId) {
+  const purchase = document.getElementById(purchaseId);
+  const sale = document.getElementById(saleId);
+  const percentElement = document.getElementById(percentId);
+  const badge = document.getElementById(badgeId);
 
+  function update() {
+    const cost = getNumericPrice(purchase);
+    const price = getNumericPrice(sale);
+
+    if (cost === null || price === null || cost <= 0) {
+      percentElement.textContent = "—";
+      badge.style.background = "linear-gradient(145deg,#F1F5F9,#E2E8F0)";
+      percentElement.style.color = "#64748b";
+      return;
+    }
+
+    const percent = ((price - cost) / cost) * 100;
+
+    percentElement.textContent =
+      (percent > 0 ? "+" : "") + Math.round(percent) + "%";
+
+    if (percent <= 0) {
+      badge.style.background = "linear-gradient(145deg,#FEE2E2,#FECACA)";
+      percentElement.style.color = "#DC2626";
+    } else if (percent < 20) {
+      badge.style.background = "linear-gradient(145deg,#DBEAFE,#BFDBFE)";
+      percentElement.style.color = "#2563EB";
+    } else {
+      badge.style.background = "linear-gradient(145deg,#DCFCE7,#BBF7D0)";
+      percentElement.style.color = "#15803D";
+    }
+  }
+
+  purchase.addEventListener("input", update);
+  sale.addEventListener("input", update);
+  update();
+}
+
+updateModernProfit(
+  "newProductPurchasePrice",
+  "newProductWholesalePrice",
+  "newProductWholesaleProfitPercent",
+  "newProductWholesaleProfitBadge"
+);
+
+updateModernProfit(
+  "newProductPurchasePrice",
+  "newProductAgentPrice",
+  "newProductAgentProfitPercent",
+  "newProductAgentProfitBadge"
+);
+
+updateModernProfit(
+  "newProductPurchasePrice",
+  "newProductListPrice",
+  "newProductListProfitPercent",
+  "newProductListProfitBadge"
+);
+
+// نسب ربح أسعار الوحدة الثانية
+const profitFields = [
   ["newProductSecondPurchasePrice", "newProductSecondRetailPrice"],
   ["newProductSecondPurchasePrice", "newProductSecondWholesalePrice"],
   ["newProductSecondPurchasePrice", "newProductSecondAgentPrice"],
@@ -13726,7 +13783,6 @@ profitFields.forEach(([purchaseId, saleId]) => {
   if (!purchase || !sale) return;
 
   const wrapper = document.createElement("div");
-
   wrapper.style.cssText =
     "display:flex;align-items:center;gap:4px;width:100%;";
 
@@ -13737,7 +13793,6 @@ profitFields.forEach(([purchaseId, saleId]) => {
   sale.style.minWidth = "0";
 
   const badge = document.createElement("span");
-
   badge.style.cssText =
     "width:38px;flex-shrink:0;text-align:center;font-size:11px;font-weight:bold;";
 
@@ -13766,10 +13821,9 @@ profitFields.forEach(([purchaseId, saleId]) => {
 
   purchase.addEventListener("input", updateProfit);
   sale.addEventListener("input", updateProfit);
-
   updateProfit();
 });
-    
+
   const toggle = document.getElementById("toggleNewSecondUnit");
   const secondPanel = document.getElementById("newSecondUnitPanel");
 
