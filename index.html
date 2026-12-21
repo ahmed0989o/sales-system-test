@@ -21989,6 +21989,7 @@ function getContainer(element) {
 
   function getManagedProductsContainer(element) {
   const containerIds = [
+    "managedProductsMainContainer1",
     "managedProductFixedContainer1",
     "managedProductFixedContainer2"
   ];
@@ -21996,7 +21997,7 @@ function getContainer(element) {
   return containerIds
     .map(id => document.getElementById(id))
     .find(container => container && container.contains(element)) || null;
-  }
+}
   
 function getElementPath(container, element) {
   const path = [];
