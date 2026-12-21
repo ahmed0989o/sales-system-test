@@ -22124,16 +22124,34 @@ function isIndividualSalesElement(element) {
   return false;
 }
 
-  function isIndividualManagedProductsElement(element) {
+function isIndividualManagedProductsElement(element) {
   if (!(element instanceof Element)) return false;
 
-  // منع تحريك الحاويتين الثابتتين
+  // منع تحريك الحاويات الثابتة
   if (
     element.id === "managedProductFixedContainer1" ||
     element.id === "managedProductFixedContainer2" ||
+    element.id === "managedProductsMainContainer1" ||
     element.id === "managedProductUnitsList"
   ) {
     return false;
+  }
+
+  // صناديق الأسعار في الوحدة الأولى والثانية
+  const priceGroups = [
+    "retailPriceWithProfit",
+    "wholesalePriceWithProfit",
+    "agentPriceWithProfit",
+    "listPriceWithProfit",
+
+    "secondRetailPriceWithProfit",
+    "secondWholesalePriceWithProfit",
+    "secondAgentPriceWithProfit",
+    "secondListPriceWithProfit"
+  ];
+
+  if (priceGroups.includes(element.id)) {
+    return true;
   }
 
   // السماح بتحريك الحقول والأزرار بشكل مستقل
@@ -22144,15 +22162,17 @@ function isIndividualSalesElement(element) {
   }
 
   // السماح بتحريك النصوص والصور المستقلة
-  if (element.matches("img, span, p, a, strong, small, h3, h4")) {
+  if (element.matches(
+    "img, span, p, a, strong, small, h3, h4"
+  )) {
     return !element.closest(
       "input, select, textarea, button, label"
     );
   }
 
   return false;
-  }
-  
+}
+
 function getSettings(element, container) {
   if (!isIndividualSalesElement(element)) return null;
 
