@@ -23171,7 +23171,15 @@ function handleManagedProductsPointerDown(event, container) {
     return;
   }
 
-  const element = target.closest(`
+const element = target.closest(`
+    #retailPriceWithProfit,
+    #wholesalePriceWithProfit,
+    #agentPriceWithProfit,
+    #listPriceWithProfit,
+    #secondRetailPriceWithProfit,
+    #secondWholesalePriceWithProfit,
+    #secondAgentPriceWithProfit,
+    #secondListPriceWithProfit,
     input,
     select,
     textarea,
