@@ -14490,8 +14490,15 @@ function renderManagedProductUnits() {
   const enabled = !!secondUnit;
 
   const wrapper = document.createElement("div");
-wrapper.style.cssText =
-  "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;box-sizing:border-box;";
+wrapper.style.cssText = `
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:4px;
+  width:calc(100% + 20px);
+  margin-right:-10px;
+  box-sizing:border-box;
+`;
+  
   function makeColumn(title, unit, isSecond) {
     const column = document.createElement("div");
     column.style.cssText =
