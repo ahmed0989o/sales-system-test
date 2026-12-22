@@ -23604,6 +23604,9 @@ const element = priceGroup || baseUnitLabel || target.closest(`
   }
 
   const settings = getManagedProductsSettings(element, container);
+  const boundary = element.closest(
+  "#newFirstUnitPanel, #newSecondUnitPanel"
+) || container;
   if (!settings) return;
 
   event.preventDefault();
