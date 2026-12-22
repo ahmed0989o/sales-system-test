@@ -13847,6 +13847,102 @@ function openNewManagedProductForm() {
   `;
 
   form.classList.remove("hidden");
+
+// توحيد شكل حقول الوحدة الأولى والثانية وحد الطلب
+function arrangeAttachedFields(panel) {
+  if (!panel) return;
+
+  panel.querySelectorAll("label").forEach(label => {
+    const input = label.querySelector('input:not([type="checkbox"])');
+    if (!input) return;
+
+    const directText = Array.from(label.childNodes)
+      .filter(node => node.nodeType === Node.TEXT_NODE)
+      .map(node => node.textContent.trim())
+      .filter(Boolean)
+      .join(" ");
+
+    let caption = Array.from(label.children).find(
+      child => child.tagName === "SPAN"
+    );
+
+    if (!caption && directText) {
+      caption = document.createElement("span");
+      caption.textContent = directText;
+      label.insertBefore(caption, input);
+
+      Array.from(label.childNodes).forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          node.textContent = "";
+        }
+      });
+    }
+
+    label.style.cssText += `
+      display:flex;
+      flex-direction:row;
+      align-items:stretch;
+      gap:0;
+      width:100%;
+      min-width:0;
+      box-sizing:border-box;
+      margin:0 0 7px 0;
+      padding:0;
+      border:1px solid #CBD5E1;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+    `;
+
+    if (caption) {
+      caption.style.cssText += `
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        flex:0 0 auto;
+        white-space:nowrap;
+        padding:5px 8px;
+        margin:0;
+        background:#F8FAFC;
+        font-size:13px;
+        font-weight:600;
+        text-align:center;
+        box-sizing:border-box;
+      `;
+    }
+
+    input.style.cssText += `
+      display:block;
+      flex:1 1 0;
+      width:0;
+      min-width:0;
+      max-width:100%;
+      height:36px;
+      margin:0;
+      padding:4px 7px;
+      border:0;
+      border-radius:0;
+      box-sizing:border-box;
+      text-align:center;
+    `;
+  });
+}
+
+const firstUnitPanel =
+  form.querySelector("#newProductBaseUnit")?.parentElement?.parentElement;
+
+const secondUnitPanel =
+  form.querySelector("#newSecondUnitPanel");
+
+arrangeAttachedFields(firstUnitPanel);
+arrangeAttachedFields(secondUnitPanel);
+
+// توسيط الكتابة في بقية حقول النموذج
+form.querySelectorAll('input:not([type="checkbox"]), textarea')
+  .forEach(input => {
+    input.style.textAlign = "center";
+    input.style.boxSizing = "border-box";
+  });
     const priceFieldIds = [
   "newProductPurchasePrice",
   "newProductRetailPrice",
