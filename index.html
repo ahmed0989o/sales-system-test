@@ -13937,11 +13937,15 @@ const secondUnitPanel =
 arrangeAttachedFields(firstUnitPanel);
 arrangeAttachedFields(secondUnitPanel);
 
-// توسيط الكتابة في بقية حقول النموذج
+// توسيط وإبراز الكتابة والأرقام في جميع حقول النموذج
 form.querySelectorAll('input:not([type="checkbox"]), textarea')
   .forEach(input => {
     input.style.textAlign = "center";
     input.style.boxSizing = "border-box";
+    input.style.fontSize = "16px";
+    input.style.fontWeight = "700";
+    input.style.color = "#0F172A";
+    input.style.caretColor = "#2563EB";
   });
     const priceFieldIds = [
   "newProductPurchasePrice",
