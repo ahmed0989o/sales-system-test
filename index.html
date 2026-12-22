@@ -23728,7 +23728,9 @@ function processPointerMove(event) {
   event.preventDefault();
 
   const rect = operation.startRect;
-  const bounds = operation.container.getBoundingClientRect();
+  const bounds = (
+  operation.boundary || operation.container
+).getBoundingClientRect();
 
   if (operation.type === "move") {
     const maxLeft = Math.max(bounds.left, bounds.right - rect.width);
