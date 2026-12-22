@@ -23562,7 +23562,11 @@ function handleManagedProductsPointerDown(event, container) {
     #secondListPriceWithProfit
   `);
 
-  const element = priceGroup || target.closest(`
+  const baseUnitLabel = target.closest("label")?.querySelector("#newProductBaseUnit")
+  ? target.closest("label")
+  : null;
+
+const element = priceGroup || baseUnitLabel || target.closest(`
     input,
     select,
     textarea,
@@ -23579,7 +23583,6 @@ function handleManagedProductsPointerDown(event, container) {
     div,
     section
   `);
-
   if (
     !element ||
     !container.contains(element) ||
