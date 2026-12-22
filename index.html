@@ -14167,8 +14167,18 @@ updateModernProfit(
     const basePrice = Number(base.value.replace(/\./g, ""));
     const calculatedPrice = Math.round(basePrice * factor);
 
-    second.value = String(calculatedPrice)
+        second.value = String(calculatedPrice)
       .replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  });
+
+  // تحديث نسب أرباح الوحدة الثانية بعد حساب الأسعار
+  [
+    ["newProductSecondPurchasePrice", "newProductSecondRetailPrice", "newProductSecondRetailProfitPercent", "newProductSecondRetailProfitBadge"],
+    ["newProductSecondPurchasePrice", "newProductSecondWholesalePrice", "newProductSecondWholesaleProfitPercent", "newProductSecondWholesaleProfitBadge"],
+    ["newProductSecondPurchasePrice", "newProductSecondAgentPrice", "newProductSecondAgentProfitPercent", "newProductSecondAgentProfitBadge"],
+    ["newProductSecondPurchasePrice", "newProductSecondListPrice", "newProductSecondListProfitPercent", "newProductSecondListProfitBadge"]
+  ].forEach(([purchaseId, saleId, percentId, badgeId]) => {
+    updateModernProfit(purchaseId, saleId, percentId, badgeId);
   });
 }
   
