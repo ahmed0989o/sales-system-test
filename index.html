@@ -14071,12 +14071,30 @@ function updateModernProfit(purchaseId, saleId, percentId, badgeId) {
   update();
 }
 
-updateModernProfit(
-  "newProductPurchasePrice",
-  "newProductWholesalePrice",
-  "newProductWholesaleProfitPercent",
-  "newProductWholesaleProfitBadge"
-);
+const wholesalePurchase = document.getElementById("newProductPurchasePrice");
+const wholesaleSale = document.getElementById("newProductWholesalePrice");
+const wholesalePercent = document.getElementById("newProductWholesaleProfitPercent");
+const wholesaleBadge = document.getElementById("newProductWholesaleProfitBadge");
+
+if (wholesalePurchase && wholesaleSale && wholesalePercent && wholesaleBadge) {
+  const updateWholesale = () => {
+    const cost = getNumericPrice(wholesalePurchase);
+    const price = getNumericPrice(wholesaleSale);
+
+    if (cost === null || price === null || cost <= 0) {
+      wholesalePercent.textContent = "—";
+      return;
+    }
+
+    const percent = ((price - cost) / cost) * 100;
+    wholesalePercent.textContent =
+      (percent > 0 ? "+" : "") + Math.round(percent) + "%";
+  };
+
+  wholesalePurchase.addEventListener("input", updateWholesale);
+  wholesaleSale.addEventListener("input", updateWholesale);
+  updateWholesale();
+}
 
 updateModernProfit(
   "newProductPurchasePrice",
