@@ -14678,7 +14678,12 @@ async function openManagedProductEditor(productId) {
         formatPrice(secondUnit.list_price)
       );
     }
-
+    // تحديث نسب أرباح الوحدة الأولى والثانية بعد تعبئة الأسعار
+    document.querySelectorAll(
+      "#newProductPurchasePrice, #newProductRetailPrice, #newProductWholesalePrice, #newProductAgentPrice, #newProductListPrice, #newProductSecondPurchasePrice, #newProductSecondRetailPrice, #newProductSecondWholesalePrice, #newProductSecondAgentPrice, #newProductSecondListPrice"
+    ).forEach(field => {
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+    });
     // تحديث عنوان الصفحة
     const title = editor.querySelector("h3");
 
