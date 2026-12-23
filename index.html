@@ -14891,16 +14891,66 @@ async function openProductMovementDetails() {
 
   closeButton.onclick = () => modal.remove();
 
-    const loadButton = document.createElement("button");
+      // زر كشف حركة المبيعات
+  const salesTabButton = document.createElement("button");
+  salesTabButton.type = "button";
+  salesTabButton.textContent = "كشف حركة المبيعات";
+
+  // زر كشف حركة المشتريات
+  const purchasesTabButton = document.createElement("button");
+  purchasesTabButton.type = "button";
+  purchasesTabButton.textContent = "كشف حركة المشتريات";
+
+  const movementTabs = document.createElement("div");
+  movementTabs.style.cssText =
+    "display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;";
+
+  [salesTabButton, purchasesTabButton].forEach(button => {
+    button.style.cssText =
+      "flex:1;min-width:150px;padding:11px 8px;" +
+      "font-size:15px;font-weight:bold;border:0;" +
+      "border-radius:7px;cursor:pointer;";
+  });
+
+  let activeMovementTab = "sales";
+
+  function updateMovementTabs() {
+    salesTabButton.style.background =
+      activeMovementTab === "sales" ? "#2563eb" : "#e2e8f0";
+
+    salesTabButton.style.color =
+      activeMovementTab === "sales" ? "white" : "#222";
+
+    purchasesTabButton.style.background =
+      activeMovementTab === "purchases" ? "#2563eb" : "#e2e8f0";
+
+    purchasesTabButton.style.color =
+      activeMovementTab === "purchases" ? "white" : "#222";
+  }
+
+  const loadButton = document.createElement("button");
   loadButton.type = "button";
-  loadButton.textContent = "عرض الحركة";
-  loadButton.style.cssText =
-    "padding:9px 20px;margin:0 7px;background:#2563eb;" +
-    "color:white;border:0;border-radius:6px;";
+  loadButton.style.display = "none";
+
+  salesTabButton.onclick = () => {
+    activeMovementTab = "sales";
+    updateMovementTabs();
+    loadButton.click();
+  };
+
+  purchasesTabButton.onclick = () => {
+    activeMovementTab = "purchases";
+    updateMovementTabs();
+    loadButton.click();
+  };
+
+  movementTabs.append(salesTabButton, purchasesTabButton);
+  updateMovementTabs();
 
   panel.append(
     heading,
     productNameLabel,
+    movementTabs,
     loadButton,
     status,
     tableWrapper,
