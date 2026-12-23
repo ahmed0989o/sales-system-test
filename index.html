@@ -23104,19 +23104,20 @@ const rect = selectedElement.getBoundingClientRect();
   managedProductsResizeHandle.style.userSelect = "none";
   managedProductsResizeHandle.style.webkitUserSelect = "none";
   Object.assign(managedProductsResizeHandle.style, {
-    position: "fixed",
-    display: "none",
-    width: "30px",
-    height: "30px",
-    background: "#facc15",
-    border: "2px solid white",
-    borderRadius: "4px",
-    boxSizing: "border-box",
-    cursor: "nwse-resize",
-    touchAction: "none",
-    pointerEvents: "auto",
-    zIndex: "2147483647"
-  });
+  position: "fixed",
+  display: "none",
+  width: "44px",
+  height: "44px",
+  background: "#facc15",
+  border: "2px solid white",
+  borderRadius: "8px",
+  boxSizing: "border-box",
+  cursor: "nwse-resize",
+  touchAction: "none",
+  pointerEvents: "auto",
+  zIndex: "2147483647",
+  boxShadow: "0 2px 8px rgba(0,0,0,.3)"
+});
   managedProductsResizeHandle.style.willChange = "left, top";
   document.body.append(
     managedProductsOverlay,
