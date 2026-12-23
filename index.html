@@ -14897,7 +14897,7 @@ async function openProductMovementDetails() {
 
   closeButton.onclick = () => modal.remove();
 
-  const loadButton = document.createElement("button");
+    const loadButton = document.createElement("button");
   loadButton.type = "button";
   loadButton.textContent = "عرض الحركة";
   loadButton.style.cssText =
@@ -14906,7 +14906,7 @@ async function openProductMovementDetails() {
 
   panel.append(
     heading,
-    select,
+    productNameLabel,
     loadButton,
     status,
     tableWrapper,
@@ -14921,12 +14921,7 @@ async function openProductMovementDetails() {
   });
 
   loadButton.onclick = async () => {
-    const productId = select.value;
-
-    if (!productId) {
-      alert("اختر المادة أولاً.");
-      return;
-    }
+    const productId = product.id;
 
     loadButton.disabled = true;
     status.textContent = "جارٍ تحميل الحركات...";
@@ -14946,7 +14941,6 @@ async function openProductMovementDetails() {
           note
         });
       };
-
       // 1. المبيعات
       const { data: saleDetails, error: saleError } = await db
         .from("sale_details")
