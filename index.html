@@ -14832,10 +14832,10 @@ async function openProductMovementDetails() {
     return;
   }
 
-  const productId = product.id;
+    const productId = product.id;
 
-  if (!productsList.length) {
-    alert("قائمة المواد غير محمّلة.");
+  if (!productId) {
+    alert("رقم المادة غير موجود.");
     return;
   }
 
