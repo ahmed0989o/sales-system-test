@@ -15199,7 +15199,7 @@ table.replaceChildren();
         tbody.appendChild(row);
       });
 
-      if (!movements.length) {
+      if (!visibleMovements.length) {
         const row = document.createElement("tr");
         const cell = document.createElement("td");
         cell.colSpan = headers.length;
