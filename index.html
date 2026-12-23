@@ -15169,7 +15169,15 @@ table.replaceChildren();
           maximumFractionDigits: 2
         });
 
-      movements.forEach(item => {
+            const visibleMovements = movements.filter(item => {
+        if (activeMovementTab === "sales") {
+          return ["مبيعات", "مرتجع مبيعات"].includes(item.type);
+        }
+
+        return ["مشتريات", "فاتورة مشتريات"].includes(item.type);
+      });
+
+      visibleMovements.forEach(item => {
         const row = document.createElement("tr");
 
         [
