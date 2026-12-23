@@ -14964,7 +14964,7 @@ async function openProductMovementDetails() {
     if (event.target === modal) modal.remove();
   });
 
-  loadButton.onclick = async () => {
+  async function loadProductMovements() {
     const productId = product.id;
 
     loadButton.disabled = true;
