@@ -15237,14 +15237,14 @@ table.replaceChildren();
         ` | إجمالي الصادر: ${moneyValue(totalOut)}`;
 
     } catch (error) {
-      console.error("Product movement details:", error);
-      status.textContent = "تعذر تحميل الحركات: " + error.message;
-        } finally {
-      loadButton.disabled = false;
-    }
-  };
+  console.error("Product movement details:", error);
+  status.textContent = "تعذر تحميل الحركات: " + error.message;
+} finally {
+  loadButton.disabled = false;
+}
+}
 
-  loadButton.click();
+loadProductMovements();
 }
 
 function renderManagedProductsList() {
