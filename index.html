@@ -14965,6 +14965,10 @@ async function openProductMovementDetails() {
   });
 
   async function loadProductMovements() {
+      if (cachedMovements !== null) {
+    renderProductMovements(cachedMovements);
+    return;
+      }
     const productId = product.id;
 
     loadButton.disabled = true;
