@@ -14805,10 +14805,14 @@ async function openManagedProductEditor(productId) {
       };
     }
 
-    // تهيئة محرر تحريك عناصر إدارة المواد
-    if (window.initializeManagedProductsEditor) {
-      window.initializeManagedProductsEditor();
-    }
+    // تحديث مواقع وأحجام عناصر إدارة المواد بعد فتح نموذج التعديل
+requestAnimationFrame(() => {
+  if (window.managedProductsElementsEditor) {
+    window.managedProductsElementsEditor.restore();
+  } else if (window.initializeManagedProductsEditor) {
+    window.initializeManagedProductsEditor();
+  }
+});
 
     if (status) {
       status.textContent = "تم تحميل بيانات المادة.";
