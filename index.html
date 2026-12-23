@@ -23377,20 +23377,21 @@ function updateManagedProductsOverlay() {
   });
 
   Object.assign(managedProductsResizeHandle.style, {
-    display: "block",
-    position: "fixed",
-    left: (rect.right - 15) + "px",
-    top: (rect.bottom - 15) + "px",
-    width: "30px",
-    height: "30px",
-    transform: "none",
-    background: "#facc15",
-    border: "2px solid white",
-    borderRadius: "5px",
-    pointerEvents: "auto",
-    zIndex: "2147483647"
-  });
-}
+  display: "block",
+  position: "fixed",
+  left: (rect.right - 22) + "px",
+  top: (rect.bottom - 22) + "px",
+  width: "44px",
+  height: "44px",
+  transform: "none",
+  background: "#facc15",
+  border: "2px solid white",
+  borderRadius: "8px",
+  pointerEvents: "auto",
+  zIndex: "2147483647",
+  touchAction: "none",
+  boxShadow: "0 2px 8px rgba(0,0,0,.3)"
+});
   
 function handleElementPointerDown(event, container) {
   if (!editMode) return;
