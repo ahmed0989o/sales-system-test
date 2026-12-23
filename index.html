@@ -14681,12 +14681,12 @@ async function openManagedProductEditor(productId) {
     setValue("newProductReorderLevel", product.reorder_level ?? 0);
 
     // الوحدة الأولى
-    setValue("newProductBaseUnit", baseUnit.unit_name);
-    setValue("newProductPurchasePrice", formatPrice(baseUnit.purchase_price));
-    setValue("newProductRetailPrice", formatPrice(baseUnit.retail_price));
-    setValue("newProductWholesalePrice", formatPrice(baseUnit.wholesale_price));
-    setValue("newProductAgentPrice", formatPrice(baseUnit.agent_price));
-    setValue("newProductListPrice", formatPrice(baseUnit.list_price));
+setValue("newProductBaseUnit", effectiveBaseUnit.unit_name);
+setValue("newProductPurchasePrice", formatPrice(effectiveBaseUnit.purchase_price));
+setValue("newProductRetailPrice", formatPrice(effectiveBaseUnit.retail_price));
+setValue("newProductWholesalePrice", formatPrice(effectiveBaseUnit.wholesale_price));
+setValue("newProductAgentPrice", formatPrice(effectiveBaseUnit.agent_price));
+setValue("newProductListPrice", formatPrice(effectiveBaseUnit.list_price));
 
     // الوحدة الثانية
     if (secondUnit) {
