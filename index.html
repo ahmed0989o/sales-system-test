@@ -15170,10 +15170,12 @@ table.replaceChildren();
     } catch (error) {
       console.error("Product movement details:", error);
       status.textContent = "تعذر تحميل الحركات: " + error.message;
-    } finally {
+        } finally {
       loadButton.disabled = false;
     }
   };
+
+  loadButton.click();
 }
 
 function renderManagedProductsList() {
