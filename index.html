@@ -13318,21 +13318,122 @@ function openNewManagedProductForm() {
         gap:5px;
       ">
 
-        <button type="button" id="newProductDeleteButton">
-          ✖ حذف
-        </button>
+<div id="newProductActionButtons" style="
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  width:100%;
+  margin:10px 0;
+  direction:rtl;
+">
 
-        <button type="button" id="newProductNewButton">
-          ＋ جديد
-        </button>
+  <button type="button" id="newProductDeleteButton" class="modern-product-action delete">
+    <span class="action-icon">🗑️</span>
+    <span>حذف</span>
+  </button>
 
-        <button type="button" id="newProductExitButton">
-          ✖ خروج
-        </button>
+  <button type="button" id="newProductNewButton" class="modern-product-action new">
+    <span class="action-icon">＋</span>
+    <span>جديد</span>
+  </button>
 
-        <button type="button" id="newProductSaveTopButton">
-          💾 حفظ
-        </button>
+  <button type="button" id="newProductExitButton" class="modern-product-action exit">
+    <span class="action-icon">↩</span>
+    <span>خروج</span>
+  </button>
+
+  <button type="button" id="newProductSaveTopButton" class="modern-product-action save">
+    <span class="action-icon">💾</span>
+    <span>حفظ</span>
+  </button>
+
+</div>
+
+<style>
+.modern-product-action {
+  min-width:0;
+  min-height:46px;
+  border:0;
+  border-radius:11px;
+  padding:7px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  color:#fff;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 3px 7px rgba(0,0,0,.16);
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    filter .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.modern-product-action:hover {
+  filter:brightness(1.09);
+  transform:translateY(-2px);
+  box-shadow:0 6px 12px rgba(0,0,0,.2);
+}
+
+.modern-product-action:active {
+  transform:scale(.94);
+  box-shadow:0 2px 4px rgba(0,0,0,.15);
+}
+
+.modern-product-action:focus-visible {
+  outline:3px solid #93c5fd;
+  outline-offset:3px;
+}
+
+.modern-product-action:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.modern-product-action .action-icon {
+  font-size:17px;
+  line-height:1;
+}
+
+.modern-product-action.delete {
+  background:linear-gradient(135deg,#ef4444,#b91c1c);
+}
+
+.modern-product-action.new {
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+}
+
+.modern-product-action.exit {
+  background:linear-gradient(135deg,#64748b,#334155);
+}
+
+.modern-product-action.save {
+  background:linear-gradient(135deg,#22c55e,#15803d);
+}
+
+@media(max-width:520px) {
+  #newProductActionButtons {
+    gap:6px;
+  }
+
+  .modern-product-action {
+    min-height:42px;
+    padding:6px 3px;
+    gap:4px;
+    font-size:12px;
+    border-radius:9px;
+  }
+
+  .modern-product-action .action-icon {
+    font-size:15px;
+  }
+}
+</style>
+
 
       </div>
 
