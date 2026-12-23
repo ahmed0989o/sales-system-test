@@ -14939,10 +14939,10 @@ async function openProductMovementDetails() {
 };
 
   purchasesTabButton.onclick = () => {
-    activeMovementTab = "purchases";
-    updateMovementTabs();
-    loadButton.click();
-  };
+  activeMovementTab = "purchases";
+  updateMovementTabs();
+  loadProductMovements();
+};
 
   movementTabs.append(salesTabButton, purchasesTabButton);
   updateMovementTabs();
