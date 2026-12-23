@@ -14964,6 +14964,109 @@ async function openProductMovementDetails() {
     if (event.target === modal) modal.remove();
   });
 
+  function renderProductMovements(movements) {
+  movements = [...movements].sort((a, b) =>
+    new Date(b.date || 0) - new Date(a.date || 0)
+  );
+
+  table.replaceChildren();
+
+  const headers = [
+    "التاريخ",
+    "نوع الحركة",
+    "رقم الفاتورة",
+    "الكمية",
+    "سعر الوحدة",
+    "الإجمالي",
+    "ملاحظات"
+  ];
+
+  const thead = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+
+  headers.forEach(label => {
+    const th = document.createElement("th");
+    th.textContent = label;
+    th.style.cssText =
+      "padding:9px;border:1px solid #ccc;background:#eaf0f7;";
+    headerRow.appendChild(th);
+  });
+
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+
+  const formatDate = value => value
+    ? new Date(value).toLocaleString("en-GB", {
+        timeZone: "Asia/Baghdad",
+        dateStyle: "short",
+        timeStyle: "short"
+      })
+    : "—";
+
+  const moneyValue = value =>
+    Number(value || 0).toLocaleString("en-US", {
+      maximumFractionDigits: 2
+    });
+
+  const visibleMovements = movements.filter(item => {
+    if (activeMovementTab === "sales") {
+      return ["مبيعات", "مرتجع مبيعات"].includes(item.type);
+    }
+
+    return ["مشتريات", "فاتورة مشتريات"].includes(item.type);
+  });
+
+  visibleMovements.forEach(item => {
+    const row = document.createElement("tr");
+
+    [
+      formatDate(item.date),
+      item.type,
+      item.number,
+      moneyValue(item.quantity),
+      moneyValue(item.price),
+      moneyValue(item.total),
+      item.note
+    ].forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = String(value ?? "—");
+      cell.style.cssText =
+        "padding:8px;border:1px solid #ddd;white-space:nowrap;";
+      row.appendChild(cell);
+    });
+
+    tbody.appendChild(row);
+  });
+
+  if (!visibleMovements.length) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = headers.length;
+    cell.textContent = "لا توجد حركات مسجلة لهذه المادة.";
+    cell.style.padding = "15px";
+    row.appendChild(cell);
+    tbody.appendChild(row);
+  }
+
+  table.appendChild(tbody);
+  tableWrapper.replaceChildren(table);
+
+  const totalIn = visibleMovements
+    .filter(x => x.quantity > 0)
+    .reduce((sum, x) => sum + x.quantity, 0);
+
+  const totalOut = visibleMovements
+    .filter(x => x.quantity < 0)
+    .reduce((sum, x) => sum + Math.abs(x.quantity), 0);
+
+  status.textContent =
+    `عدد الحركات: ${visibleMovements.length}` +
+    ` | إجمالي الوارد: ${moneyValue(totalIn)}` +
+    ` | إجمالي الصادر: ${moneyValue(totalOut)}`;
+  }
+  
   async function loadProductMovements() {
       if (cachedMovements !== null) {
     renderProductMovements(cachedMovements);
