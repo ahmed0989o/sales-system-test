@@ -14913,7 +14913,7 @@ async function openProductMovementDetails() {
   });
 
   let activeMovementTab = "sales";
-
+  let cachedMovements = null;
   function updateMovementTabs() {
     salesTabButton.style.background =
       activeMovementTab === "sales" ? "#2563eb" : "#e2e8f0";
