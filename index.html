@@ -15335,8 +15335,10 @@ tabs.appendChild(movementButton);
     });
 
     row.addEventListener("click", () => {
-      openManagedProductEditor(product.id);
-    });
+  window.selectedMovementProduct = product;
+
+  openManagedProductEditor(product.id);
+});
 
     const values = {
       sequence: String(index + 1),
