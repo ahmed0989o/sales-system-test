@@ -15099,7 +15099,9 @@ async function openProductMovementDetails() {
         .eq("product_id", productId);
 
       if (saleError) throw saleError;
-
+      console.log("رقم المادة:", productId);
+      console.log("بيانات المبيعات:", saleDetails);
+      console.log("عدد حركات المبيعات:", (saleDetails || []).length);
       const saleIds = [...new Set(
         (saleDetails || []).map(x => x.sale_id)
       )];
