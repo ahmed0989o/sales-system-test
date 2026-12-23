@@ -13941,26 +13941,28 @@ const firstUnitPanel =
 const secondUnitPanel =
   form.querySelector("#newSecondUnitPanel");
 
+// تنسيق الوحدة الأولى والثانية
 arrangeAttachedFields(firstUnitPanel);
 arrangeAttachedFields(secondUnitPanel);
 
-// توسيط وإبراز الكتابة والأرقام في جميع حقول النموذج
+// توسيط الكتابة والأرقام في جميع الحقول
 form.querySelectorAll('input:not([type="checkbox"]), textarea')
   .forEach(input => {
     input.style.textAlign = "center";
     input.style.boxSizing = "border-box";
-    input.style.fontSize = "16px";
+    input.style.fontSize = "15px";
     input.style.fontWeight = "700";
     input.style.color = "#0F172A";
     input.style.caretColor = "#2563EB";
   });
-    const priceFieldIds = [
+
+// تنسيق حقول الأسعار مع الحفاظ على نسب الأرباح
+const priceFieldIds = [
   "newProductPurchasePrice",
   "newProductRetailPrice",
   "newProductWholesalePrice",
   "newProductAgentPrice",
   "newProductListPrice",
-
   "newProductSecondPurchasePrice",
   "newProductSecondRetailPrice",
   "newProductSecondWholesalePrice",
@@ -13973,7 +13975,7 @@ priceFieldIds.forEach(id => {
   if (!input) return;
 
   const formatPrice = value => {
-    const digits = value.replace(/\D/g, "");
+    const digits = String(value).replace(/\D/g, "");
     return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   };
 
