@@ -23482,7 +23482,14 @@ function handleManagedProductsPointerDown(event, container) {
   ? target.closest("label")
   : null;
 
-const element = priceGroup || baseUnitLabel || target.closest(`
+const actionButton = target.closest(`
+  #newProductDeleteButton,
+  #newProductNewButton,
+  #newProductExitButton,
+  #newProductSaveTopButton
+`);
+
+const element = actionButton || priceGroup || baseUnitLabel || target.closest(`
     input,
     select,
     textarea,
