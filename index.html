@@ -14650,9 +14650,15 @@ async function openManagedProductEditor(productId) {
     const secondUnit =
       window.currentManagedProductUnits.find(unit => unit !== baseUnit);
 
-    if (!baseUnit) {
-      throw new Error("لم يتم العثور على وحدة المخزون الأساسية.");
-    }
+        const effectiveBaseUnit = baseUnit || {
+      unit_name: product.base_unit || "قطعة",
+      purchase_price: product.purchase_price ?? 0,
+      retail_price: product.retail_price ?? product.price ?? 0,
+      wholesale_price: product.wholesale_price ?? 0,
+      agent_price: product.agent_price ?? 0,
+      list_price: product.list_price ?? 0,
+      conversion_factor: 1
+    };
 
     const setValue = (id, value) => {
       const field = document.getElementById(id);
