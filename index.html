@@ -15212,7 +15212,18 @@ table.replaceChildren();
       table.appendChild(tbody);
       tableWrapper.appendChild(table);
 
-      const totalIn = movements
+            const totalIn = visibleMovements
+        .filter(x => x.quantity > 0)
+        .reduce((sum, x) => sum + x.quantity, 0);
+
+      const totalOut = visibleMovements
+        .filter(x => x.quantity < 0)
+        .reduce((sum, x) => sum + Math.abs(x.quantity), 0);
+
+      status.textContent =
+        `عدد الحركات: ${visibleMovements.length}` +
+        ` | إجمالي الوارد: ${moneyValue(totalIn)}` +
+        ` | إجمالي الصادر: ${moneyValue(totalOut)}`;
         .filter(x => x.quantity > 0)
         .reduce((sum, x) => sum + x.quantity, 0);
 
