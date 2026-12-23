@@ -14825,7 +14825,14 @@ requestAnimationFrame(() => {
 }
 
 async function openProductMovementDetails() {
-  const productsList = window.managedProducts || [];
+  const product = window.selectedMovementProduct;
+
+  if (!product) {
+    alert("اختر مادة من جدول المواد أولاً.");
+    return;
+  }
+
+  const productId = product.id;
 
   if (!productsList.length) {
     alert("قائمة المواد غير محمّلة.");
