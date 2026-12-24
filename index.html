@@ -24677,10 +24677,14 @@ window.initializeManagedProductsEditor =
     restoreSettings();
 
     containers.forEach(container => {
-      container.addEventListener("pointerdown", event => {
-        handlePointerDown(event, container);
-      });
-    });
+  container.addEventListener(
+    "pointerdown",
+    event => {
+      handlePointerDown(event, container);
+    },
+    true
+  );
+});
 
     document.addEventListener(
       "pointermove",
