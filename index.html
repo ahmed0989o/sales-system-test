@@ -1939,22 +1939,33 @@ font-size:16px;
       </h2>
 
       <button
-        type="button"
-        id="purchaseContainersEditButton"
-        title="تخصيص حاويات فاتورة المشتريات"
-        style="
-          width:28px;
-          height:28px;
-          padding:0;
-          margin:0;
-          background:#facc15;
-          color:#000;
-          border:0;
-          border-radius:6px;
-          font-size:17px;
-          cursor:pointer;
-        "
-      >🗂️</button>
+  type="button"
+  id="purchaseContainersEditButton"
+  title="تخصيص عناصر فاتورة المشتريات"
+  onclick="
+    if (window.purchaseInvoiceElementsEditor) {
+      const button = this;
+
+      if (button.textContent.trim() === '🗂️') {
+        window.purchaseInvoiceElementsEditor.start();
+      } else {
+        window.purchaseInvoiceElementsEditor.stop();
+      }
+    }
+  "
+  style="
+    width:28px;
+    height:28px;
+    padding:0;
+    margin:0;
+    background:#facc15;
+    color:#000;
+    border:0;
+    border-radius:6px;
+    font-size:17px;
+    cursor:pointer;
+  "
+>🗂️</button>
     </div>
 
   </div>
