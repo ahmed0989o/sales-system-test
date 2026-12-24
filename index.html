@@ -24171,15 +24171,25 @@ window.initializeManagedProductsEditor =
   function isIndividualElement(element) {
   if (!(element instanceof Element)) return false;
 
-  // منع تحريك الحاويات والجدول فقط
+  // استثناء الحاويات نفسها فقط
   if (
-    element.matches(EXCLUDED_SELECTOR) ||
-    element.closest(EXCLUDED_SELECTOR)
+    element.matches(
+      "#purchaseLayoutContainer1, #purchaseLayoutContainer2, #purchaseLayoutContainer3"
+    )
   ) {
     return false;
   }
 
-  // السماح بتحريك العناصر الفردية
+  // استثناء الجدول ومحتوياته
+  if (
+    element.closest(
+      "#purchaseInvoiceItemsTable, #purchaseInvoiceItemsBody, .tablewrap, table, thead, tbody, tr, td, th"
+    )
+  ) {
+    return false;
+  }
+
+  // السماح بالعناصر الفردية داخل الحاويتين الأولى والثالثة
   return element.matches(
     INTERACTIVE_SELECTOR + "," + TEXT_SELECTOR
   );
