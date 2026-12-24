@@ -22427,11 +22427,12 @@ function isIndividualManagedProductsElement(element) {
   if (!(element instanceof Element)) return false;
 
   // منع تحريك الحاويات الثابتة
-  if (
+    if (
     element.id === "managedProductFixedContainer1" ||
     element.id === "managedProductFixedContainer2" ||
     element.id === "managedProductsMainContainer1" ||
-    element.id === "managedProductUnitsList"
+    element.id === "managedProductUnitsList" ||
+    element.id === "newProductActionButtons"
   ) {
     return false;
   }
