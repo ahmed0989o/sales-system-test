@@ -24169,16 +24169,21 @@ window.initializeManagedProductsEditor =
   }
 
   function isIndividualElement(element) {
-    if (!(element instanceof Element)) return false;
+  if (!(element instanceof Element)) return false;
 
-    if (element.matches(EXCLUDED_SELECTOR)) return false;
-
-    if (element.closest(EXCLUDED_SELECTOR)) return false;
-
-    return element.matches(
-      INTERACTIVE_SELECTOR + "," + TEXT_SELECTOR
-    );
+  // منع تحريك الحاويات والجدول فقط
+  if (
+    element.matches(EXCLUDED_SELECTOR) ||
+    element.closest(EXCLUDED_SELECTOR)
+  ) {
+    return false;
   }
+
+  // السماح بتحريك العناصر الفردية
+  return element.matches(
+    INTERACTIVE_SELECTOR + "," + TEXT_SELECTOR
+  );
+}
 
   function getElementPath(container, element) {
     const path = [];
