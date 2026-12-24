@@ -24120,16 +24120,39 @@ window.initializeManagedProductsEditor =
     "purchaseLayoutContainer3"
   ];
 
-  const STORAGE_KEY = "purchaseInvoiceContainersLayout_v1";
+  const STORAGE_KEY = "purchaseInvoiceElementsLayout_v1";
+
+  const INTERACTIVE_SELECTOR =
+    "input, select, textarea, button, label, .total";
+
+  const TEXT_SELECTOR =
+    "img, span, p, a, strong, small";
+
+  const EXCLUDED_SELECTOR = [
+    "#purchaseLayoutContainer1",
+    "#purchaseLayoutContainer2",
+    "#purchaseLayoutContainer3",
+    "#purchaseInvoiceItemsTable",
+    "#purchaseInvoiceItemsBody",
+    ".tablewrap",
+    "table",
+    "thead",
+    "tbody",
+    "tr",
+    "td",
+    "th"
+  ].join(",");
 
   let editMode = false;
+  let selectedElement = null;
   let selectedContainer = null;
   let activeOperation = null;
   let overlay = null;
   let resizeHandle = null;
   let editorButton = null;
 
-  const settings = new Map();
+  const elementSettings = new Map();
+  const originalStyles = new WeakMap();
 
   function getOrientation() {
     return window.matchMedia("(orientation: portrait)").matches
@@ -24145,60 +24168,192 @@ window.initializeManagedProductsEditor =
       .filter(Boolean);
   }
 
-  function saveSettings() {
-    try {
-      const data = {
-        orientation: currentOrientation,
-        containers: {}
-      };
+  function isIndividualElement(element) {
+    if (!(element instanceof Element)) return false;
 
-      getContainers().forEach(container => {
-        const item = settings.get(container.id);
-        if (item) data.containers[container.id] = item;
+    if (element.matches(EXCLUDED_SELECTOR)) return false;
+
+    if (element.closest(EXCLUDED_SELECTOR)) return false;
+
+    return element.matches(
+      INTERACTIVE_SELECTOR + "," + TEXT_SELECTOR
+    );
+  }
+
+  function getElementPath(container, element) {
+    const path = [];
+    let current = element;
+
+    while (current && current !== container) {
+      const parent = current.parentElement;
+      if (!parent) return null;
+
+      const index = Array.prototype.indexOf.call(
+        parent.children,
+        current
+      );
+
+      if (index < 0) return null;
+
+      path.unshift(index);
+      current = parent;
+    }
+
+    return current === container ? path : null;
+  }
+
+  function findElementByPath(container, path) {
+    let current = container;
+
+    for (const index of path) {
+      if (!current.children[index]) return null;
+      current = current.children[index];
+    }
+
+    return current;
+  }
+
+  function getSettings(element, container) {
+    if (!isIndividualElement(element)) return null;
+
+    const path = getElementPath(container, element);
+    if (!path) return null;
+
+    const key = container.id + ":" + path.join(".");
+
+    if (!originalStyles.has(element)) {
+      const computed = getComputedStyle(element);
+
+      originalStyles.set(element, {
+        transform: computed.transform === "none"
+          ? ""
+          : computed.transform,
+        width: element.style.width,
+        height: element.style.height,
+        boxSizing: element.style.boxSizing
       });
+    }
 
-      const all = JSON.parse(
+    if (!elementSettings.has(key)) {
+      const original = originalStyles.get(element);
+
+      elementSettings.set(key, {
+        containerId: container.id,
+        elementId: element.id || null,
+        path,
+        dx: 0,
+        dy: 0,
+        width: original.width || null,
+        height: original.height || null,
+        boxSizing: original.boxSizing || "border-box",
+        baseTransform: original.transform
+      });
+    }
+
+    return elementSettings.get(key);
+  }
+
+  function applySettings(element, settings) {
+    const x = Number(settings.dx) || 0;
+    const y = Number(settings.dy) || 0;
+
+    element.style.transform =
+      `translate(${x}px, ${y}px)` +
+      (settings.baseTransform
+        ? " " + settings.baseTransform
+        : "");
+
+    if (settings.width !== null) {
+      element.style.width = settings.width;
+    }
+
+    if (settings.height !== null) {
+      element.style.height = settings.height;
+    }
+
+    element.style.boxSizing =
+      settings.boxSizing || "border-box";
+  }
+
+  function readStorage() {
+    try {
+      const data = JSON.parse(
         localStorage.getItem(STORAGE_KEY) || "{}"
       );
 
-      all[currentOrientation] = data.containers;
-
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
-
-      console.log("تم حفظ تخطيط فاتورة المشتريات.");
+      return data && typeof data === "object" ? data : {};
     } catch (error) {
-      console.error("تعذر حفظ تخطيط المشتريات:", error);
+      console.error("تعذرت قراءة تخطيط المشتريات:", error);
+      return {};
+    }
+  }
+
+  function saveSettings() {
+    try {
+      const all = readStorage();
+      const saved = [];
+
+      elementSettings.forEach(settings => {
+        if (settings.containerId) {
+          saved.push(settings);
+        }
+      });
+
+      all[currentOrientation] = saved;
+
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(all)
+      );
+
+      console.log("تم حفظ تخصيص عناصر فاتورة المشتريات.");
+    } catch (error) {
+      console.error("تعذر حفظ تخصيص المشتريات:", error);
     }
   }
 
   function restoreSettings() {
-    try {
-      const all = JSON.parse(
-        localStorage.getItem(STORAGE_KEY) || "{}"
+    elementSettings.clear();
+
+    const all = readStorage();
+    const saved = all[currentOrientation] || [];
+
+    if (!Array.isArray(saved)) return;
+
+    saved.forEach(settings => {
+      const container = document.getElementById(
+        settings.containerId
       );
 
-      const saved = all[currentOrientation] || {};
+      if (!container || !Array.isArray(settings.path)) return;
 
-      getContainers().forEach(container => {
-        const item = saved[container.id];
-        if (!item) return;
+      const element = findElementByPath(
+        container,
+        settings.path
+      );
 
-        settings.set(container.id, item);
+      if (!element || !isIndividualElement(element)) return;
 
-        container.style.position = "relative";
-        container.style.left = item.left + "px";
-        container.style.top = item.top + "px";
-        container.style.width = item.width + "px";
-        container.style.boxSizing = "border-box";
+      const key =
+        container.id + ":" + settings.path.join(".");
+
+      const computed = getComputedStyle(element);
+
+      originalStyles.set(element, {
+        transform: settings.baseTransform || "",
+        width: "",
+        height: "",
+        boxSizing: "border-box"
       });
-    } catch (error) {
-      console.error("تعذر استعادة تخطيط المشتريات:", error);
-    }
+
+      elementSettings.set(key, settings);
+      applySettings(element, settings);
+    });
   }
 
   function createOverlay() {
     overlay = document.createElement("div");
-    overlay.id = "purchaseContainersSelectionOverlay";
+    overlay.id = "purchaseElementsSelectionOverlay";
 
     Object.assign(overlay.style, {
       position: "fixed",
@@ -24210,13 +24365,13 @@ window.initializeManagedProductsEditor =
     });
 
     resizeHandle = document.createElement("div");
-    resizeHandle.id = "purchaseContainersResizeHandle";
+    resizeHandle.id = "purchaseElementsResizeHandle";
 
     Object.assign(resizeHandle.style, {
       position: "fixed",
       display: "none",
-      width: "20px",
-      height: "20px",
+      width: "22px",
+      height: "22px",
       background: "#9333ea",
       border: "2px solid white",
       borderRadius: "50%",
@@ -24229,34 +24384,50 @@ window.initializeManagedProductsEditor =
     document.body.append(overlay, resizeHandle);
 
     resizeHandle.addEventListener("pointerdown", event => {
-      if (!selectedContainer) return;
+      if (!editMode || !selectedElement || !selectedContainer) {
+        return;
+      }
 
       event.preventDefault();
       event.stopPropagation();
 
-      const rect = selectedContainer.getBoundingClientRect();
+      const settings = getSettings(
+        selectedElement,
+        selectedContainer
+      );
+
+      if (!settings) return;
+
+      const rect = selectedElement.getBoundingClientRect();
 
       activeOperation = {
         type: "resize",
         pointerId: event.pointerId,
+        element: selectedElement,
+        container: selectedContainer,
+        settings,
         startX: event.clientX,
         startY: event.clientY,
-        width: rect.width,
-        height: rect.height
+        startWidth: rect.width,
+        startHeight: rect.height,
+        startRect: rect,
+        dragged: true
       };
-
-      resizeHandle.setPointerCapture(event.pointerId);
     });
   }
 
   function updateOverlay() {
-    if (!editMode || !selectedContainer) {
+    if (
+      !editMode ||
+      !selectedElement ||
+      !selectedElement.isConnected
+    ) {
       overlay.style.display = "none";
       resizeHandle.style.display = "none";
       return;
     }
 
-    const rect = selectedContainer.getBoundingClientRect();
+    const rect = selectedElement.getBoundingClientRect();
 
     Object.assign(overlay.style, {
       display: "block",
@@ -24268,12 +24439,13 @@ window.initializeManagedProductsEditor =
 
     Object.assign(resizeHandle.style, {
       display: "block",
-      left: rect.right - 10 + "px",
-      top: rect.bottom - 10 + "px"
+      left: rect.right - 11 + "px",
+      top: rect.bottom - 11 + "px"
     });
   }
 
-  function selectContainer(container) {
+  function selectElement(element, container) {
+    selectedElement = element;
     selectedContainer = container;
     updateOverlay();
   }
@@ -24282,26 +24454,173 @@ window.initializeManagedProductsEditor =
     editMode = true;
 
     editorButton.textContent = "💾";
-    editorButton.title = "حفظ التخطيط";
+    editorButton.title = "حفظ تخصيص عناصر المشتريات";
 
     getContainers().forEach(container => {
-      container.style.cursor = "move";
+      container.style.cursor = "default";
     });
 
-    console.log("تم تشغيل تخصيص حاويات فاتورة المشتريات.");
+    console.log("تم تشغيل تخصيص عناصر فاتورة المشتريات.");
   }
 
   function stopEditing() {
     editMode = false;
     activeOperation = null;
+    selectedElement = null;
     selectedContainer = null;
 
     editorButton.textContent = "🗂️";
-    editorButton.title = "تخصيص حاويات فاتورة المشتريات";
+    editorButton.title = "تخصيص عناصر فاتورة المشتريات";
 
     getContainers().forEach(container => {
       container.style.cursor = "";
     });
+
+    updateOverlay();
+  }
+
+  function handlePointerDown(event, container) {
+    if (!editMode) return;
+
+    if (event.pointerType === "mouse" && event.button !== 0) {
+      return;
+    }
+
+    const target = event.target instanceof Element
+      ? event.target
+      : null;
+
+    if (!target) return;
+
+    if (
+      target.closest("#purchaseElementsSelectionOverlay") ||
+      target.closest("#purchaseElementsResizeHandle")
+    ) {
+      return;
+    }
+
+    const element =
+      target.closest(INTERACTIVE_SELECTOR) ||
+      target.closest(TEXT_SELECTOR);
+
+    if (
+      !element ||
+      !container.contains(element) ||
+      !isIndividualElement(element)
+    ) {
+      return;
+    }
+
+    const settings = getSettings(element, container);
+    if (!settings) return;
+
+    selectElement(element, container);
+
+    activeOperation = {
+      type: "move",
+      pointerId: event.pointerId,
+      element,
+      container,
+      settings,
+      startX: event.clientX,
+      startY: event.clientY,
+      startDx: Number(settings.dx) || 0,
+      startDy: Number(settings.dy) || 0,
+      startRect: element.getBoundingClientRect(),
+      dragged: false
+    };
+  }
+
+  function handlePointerMove(event) {
+    const operation = activeOperation;
+
+    if (
+      !operation ||
+      event.pointerId !== operation.pointerId
+    ) {
+      return;
+    }
+
+    const dx = event.clientX - operation.startX;
+    const dy = event.clientY - operation.startY;
+
+    if (
+      !operation.dragged &&
+      Math.hypot(dx, dy) < 7
+    ) {
+      return;
+    }
+
+    operation.dragged = true;
+
+    event.preventDefault();
+
+    const bounds =
+      operation.container.getBoundingClientRect();
+
+    const rect = operation.startRect;
+
+    if (operation.type === "move") {
+      const maxLeft = Math.max(
+        bounds.left,
+        bounds.right - rect.width
+      );
+
+      const maxTop = Math.max(
+        bounds.top,
+        bounds.bottom - rect.height
+      );
+
+      const nextLeft = Math.min(
+        maxLeft,
+        Math.max(bounds.left, rect.left + dx)
+      );
+
+      const nextTop = Math.min(
+        maxTop,
+        Math.max(bounds.top, rect.top + dy)
+      );
+
+      operation.settings.dx =
+        operation.startDx + nextLeft - rect.left;
+
+      operation.settings.dy =
+        operation.startDy + nextTop - rect.top;
+
+      applySettings(
+        operation.element,
+        operation.settings
+      );
+    } else {
+      const availableWidth = Math.max(
+        0,
+        bounds.right - rect.left
+      );
+
+      const availableHeight = Math.max(
+        0,
+        bounds.bottom - rect.top
+      );
+
+      operation.settings.width =
+        Math.min(
+          availableWidth,
+          Math.max(30, operation.startWidth + dx)
+        ) + "px";
+
+      operation.settings.height =
+        Math.min(
+          availableHeight,
+          Math.max(20, operation.startHeight + dy)
+        ) + "px";
+
+      operation.settings.boxSizing = "border-box";
+
+      applySettings(
+        operation.element,
+        operation.settings
+      );
+    }
 
     updateOverlay();
   }
@@ -24312,90 +24631,36 @@ window.initializeManagedProductsEditor =
     if (
       event.pointerId !== undefined &&
       event.pointerId !== activeOperation.pointerId
-    ) return;
+    ) {
+      return;
+    }
 
     activeOperation = null;
     updateOverlay();
   }
 
-  function handlePointerDown(event, container) {
-    if (!editMode) return;
-    if (event.target === resizeHandle) return;
-
-    event.preventDefault();
-
-    selectContainer(container);
-
-    const rect = container.getBoundingClientRect();
-
-    activeOperation = {
-      type: "move",
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      left: parseFloat(container.style.left) || 0,
-      top: parseFloat(container.style.top) || 0
-    };
-
-    container.setPointerCapture(event.pointerId);
-  }
-
-  function handlePointerMove(event) {
-    if (!activeOperation || !selectedContainer) return;
-
-    if (event.pointerId !== activeOperation.pointerId) return;
-
-    event.preventDefault();
-
-    const dx = event.clientX - activeOperation.startX;
-    const dy = event.clientY - activeOperation.startY;
-
-    if (activeOperation.type === "move") {
-      selectedContainer.style.left =
-        activeOperation.left + dx + "px";
-
-      selectedContainer.style.top =
-        activeOperation.top + dy + "px";
-    }
-
-    if (activeOperation.type === "resize") {
-      selectedContainer.style.width =
-        Math.max(220, activeOperation.width + dx) + "px";
-    }
-
-    updateOverlay();
-  }
-
-  function captureSettings() {
-    getContainers().forEach(container => {
-      settings.set(container.id, {
-        left: parseFloat(container.style.left) || 0,
-        top: parseFloat(container.style.top) || 0,
-        width: container.getBoundingClientRect().width
-      });
-    });
-  }
-
   function initialize(attempt = 0) {
     const containers = getContainers();
-
-    if (
-      containers.length !== 2 ||
-      !document.getElementById("purchaseContainersEditButton")
-    ) {
-      if (attempt < 40) {
-        setTimeout(() => initialize(attempt + 1), 250);
-      } else {
-        console.error("تعذر العثور على عناصر محرر المشتريات.");
-      }
-      return;
-    }
-
-    if (window.purchaseContainersEditor) return;
 
     editorButton = document.getElementById(
       "purchaseContainersEditButton"
     );
+
+    if (
+      containers.length !== 2 ||
+      !editorButton
+    ) {
+      if (attempt < 40) {
+        setTimeout(() => initialize(attempt + 1), 250);
+      } else {
+        console.error(
+          "تعذر العثور على عناصر محرر المشتريات."
+        );
+      }
+      return;
+    }
+
+    if (window.purchaseInvoiceElementsEditor) return;
 
     createOverlay();
     restoreSettings();
@@ -24412,33 +24677,58 @@ window.initializeManagedProductsEditor =
       { capture: true, passive: false }
     );
 
-    document.addEventListener("pointerup", finishOperation, true);
-    document.addEventListener("pointercancel", finishOperation, true);
+    document.addEventListener(
+      "pointerup",
+      finishOperation,
+      true
+    );
 
-    window.addEventListener("scroll", updateOverlay, true);
-    window.addEventListener("resize", updateOverlay);
+    document.addEventListener(
+      "pointercancel",
+      finishOperation,
+      true
+    );
+
+    window.addEventListener(
+      "scroll",
+      updateOverlay,
+      true
+    );
+
+    window.addEventListener(
+      "resize",
+      updateOverlay
+    );
+
+    window.addEventListener("orientationchange", () => {
+      if (editMode) {
+        saveSettings();
+        stopEditing();
+      }
+
+      currentOrientation = getOrientation();
+      restoreSettings();
+    });
 
     editorButton.addEventListener("click", () => {
       if (!editMode) {
         startEditing();
       } else {
-        captureSettings();
         saveSettings();
         stopEditing();
       }
     });
 
-    window.purchaseContainersEditor = {
-      save: () => {
-        captureSettings();
-        saveSettings();
-      },
+    window.purchaseInvoiceElementsEditor = {
+      save: saveSettings,
       restore: restoreSettings,
       start: startEditing,
       stop: stopEditing
     };
 
-    console.log("تم تشغيل محرر حاويات فاتورة المشتريات.");
+    console.log(
+      "تم تشغيل محرر عناصر فاتورة المشتريات."
+    );
   }
 
   if (document.readyState === "loading") {
@@ -24447,6 +24737,11 @@ window.initializeManagedProductsEditor =
       () => initialize(),
       { once: true }
     );
+  } else {
+    initialize();
+  }
+})();
+
   } else {
     initialize();
   }
