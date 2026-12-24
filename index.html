@@ -1920,30 +1920,43 @@ font-size:16px;
       onclick="minimizeSection('purchasePanel','المشتريات')"
       title="تصغير">−</button>
 
-    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-  <h2 id="purchasePanelTitle" class="unified-window-title">فاتورة مشتريات</h2>
-
-  <button
-    type="button"
-    id="purchaseContainersEditButton"
-    title="تخصيص حاويات فاتورة المشتريات"
-    style="
-      width:28px;
+    <!-- العنوان وزر التخصيص -->
+    <div style="
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:0;
       height:28px;
-      padding:0;
-      margin:0;
-      background:#facc15;
-      color:#000;
-      border:0;
-      border-radius:6px;
-      font-size:17px;
-      cursor:pointer;
-      flex-shrink:0;
-    "
-  >🗂️</button>
-</div>
-  </div>
+      display:flex;
+      align-items:center;
+      gap:6px;
+      white-space:nowrap;
+      z-index:100000;
+    ">
+      <h2 id="purchasePanelTitle" class="unified-window-title">
+        فاتورة مشتريات
+      </h2>
 
+      <button
+        type="button"
+        id="purchaseContainersEditButton"
+        title="تخصيص حاويات فاتورة المشتريات"
+        style="
+          width:28px;
+          height:28px;
+          padding:0;
+          margin:0;
+          background:#facc15;
+          color:#000;
+          border:0;
+          border-radius:6px;
+          font-size:17px;
+          cursor:pointer;
+        "
+      >🗂️</button>
+    </div>
+
+  </div>
   <hr>
 <div id="newPurchaseInvoice" class="purchase-entry-card">
   <div id="purchaseLayoutContainer1" class="purchase-layout-container">
