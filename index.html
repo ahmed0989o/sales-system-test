@@ -1938,21 +1938,10 @@ font-size:16px;
         فاتورة مشتريات
       </h2>
 
-      <button
+    <button
   type="button"
   id="purchaseContainersEditButton"
   title="تخصيص عناصر فاتورة المشتريات"
-  onclick="
-    if (window.purchaseInvoiceElementsEditor) {
-      const button = this;
-
-      if (button.textContent.trim() === '🗂️') {
-        window.purchaseInvoiceElementsEditor.start();
-      } else {
-        window.purchaseInvoiceElementsEditor.stop();
-      }
-    }
-  "
   style="
     width:28px;
     height:28px;
