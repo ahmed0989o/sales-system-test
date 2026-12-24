@@ -24451,17 +24451,18 @@ window.initializeManagedProductsEditor =
   }
 
   function startEditing() {
-    editMode = true;
+  editMode = true;
 
-    editorButton.textContent = "💾";
-    editorButton.title = "حفظ تخصيص عناصر المشتريات";
+  editorButton.textContent = "💾";
+  editorButton.title = "حفظ تخصيص عناصر المشتريات";
 
-    getContainers().forEach(container => {
-      container.style.cursor = "default";
-    });
+  getContainers().forEach(container => {
+    container.style.cursor = "move";
+    container.style.touchAction = "none";
+  });
 
-    console.log("تم تشغيل تخصيص عناصر فاتورة المشتريات.");
-  }
+  console.log("تم تفعيل وضع تخصيص عناصر المشتريات:", editMode);
+}
 
   function stopEditing() {
     editMode = false;
