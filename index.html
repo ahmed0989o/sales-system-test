@@ -22967,7 +22967,9 @@ let managedProductsResizeHandle = null;
 let managedProductsActiveOperation = null;
   
 function createManagedProductsEditorButton() {
-  const title = document.querySelector("#productsPanel h2");
+  const title = document.querySelector(
+  "#productsPanel .section-window-controls h2.unified-window-title"
+);
   if (!title) return;
 
   document.getElementById(
