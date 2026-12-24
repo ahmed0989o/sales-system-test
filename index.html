@@ -24491,56 +24491,63 @@ window.initializeManagedProductsEditor =
   }
 
   function handlePointerDown(event, container) {
-    if (!editMode) return;
+  console.log("1 - وصل handlePointerDown");
 
-    if (event.pointerType === "mouse" && event.button !== 0) {
-      return;
-    }
-
-    const target = event.target instanceof Element
-      ? event.target
-      : null;
-
-    if (!target) return;
-
-    if (
-      target.closest("#purchaseElementsSelectionOverlay") ||
-      target.closest("#purchaseElementsResizeHandle")
-    ) {
-      return;
-    }
-
-    const element =
-      target.closest(INTERACTIVE_SELECTOR) ||
-      target.closest(TEXT_SELECTOR);
-
-    if (
-      !element ||
-      !container.contains(element) ||
-      !isIndividualElement(element)
-    ) {
-      return;
-    }
-
-    const settings = getSettings(element, container);
-    if (!settings) return;
-
-    selectElement(element, container);
-
-    activeOperation = {
-      type: "move",
-      pointerId: event.pointerId,
-      element,
-      container,
-      settings,
-      startX: event.clientX,
-      startY: event.clientY,
-      startDx: Number(settings.dx) || 0,
-      startDy: Number(settings.dy) || 0,
-      startRect: element.getBoundingClientRect(),
-      dragged: false
-    };
+  if (!editMode) {
+    console.log("2 - وضع التخصيص غير مفعّل");
+    return;
   }
+
+  const target = event.target instanceof Element
+    ? event.target
+    : null;
+
+  if (!target) {
+    console.log("3 - الهدف غير صالح");
+    return;
+  }
+
+  const element =
+    target.closest(INTERACTIVE_SELECTOR) ||
+    target.closest(TEXT_SELECTOR);
+
+  console.log("4 - العنصر المحدد:", element);
+
+  if (
+    !element ||
+    !container.contains(element) ||
+    !isIndividualElement(element)
+  ) {
+    console.log("5 - العنصر مرفوض");
+    return;
+  }
+
+  console.log("6 - العنصر مقبول");
+
+  const settings = getSettings(element, container);
+
+  console.log("7 - نتيجة getSettings:", settings);
+
+  if (!settings) return;
+
+  selectElement(element, container);
+
+  activeOperation = {
+    type: "move",
+    pointerId: event.pointerId,
+    element,
+    container,
+    settings,
+    startX: event.clientX,
+    startY: event.clientY,
+    startDx: Number(settings.dx) || 0,
+    startDy: Number(settings.dy) || 0,
+    startRect: element.getBoundingClientRect(),
+    dragged: false
+  };
+
+  console.log("8 - تم إنشاء عملية السحب", activeOperation);
+}
 
   function handlePointerMove(event) {
     const operation = activeOperation;
