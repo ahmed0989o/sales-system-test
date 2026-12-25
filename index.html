@@ -24508,43 +24508,41 @@ function applySettings(element, settings) {
   }
 
   function restoreSettings() {
-    elementSettings.clear();
+  elementSettings.clear();
 
-    const all = readStorage();
-    const saved = all[currentOrientation] || [];
+  const all = readStorage();
+  const saved = all[currentOrientation] || [];
 
-    if (!Array.isArray(saved)) return;
+  if (!Array.isArray(saved)) return;
 
-    saved.forEach(settings => {
-      const container = document.getElementById(
-        settings.containerId
-      );
+  saved.forEach(settings => {
+    const container = document.getElementById(
+      settings.containerId
+    );
 
-      if (!container || !Array.isArray(settings.path)) return;
+    if (!container || !Array.isArray(settings.path)) return;
 
-      const element = findElementByPath(
-        container,
-        settings.path
-      );
+    const element = findElementByPath(
+      container,
+      settings.path
+    );
 
-      if (!element || !isIndividualElement(element)) return;
+    if (!element || !isIndividualElement(element)) return;
 
-      const key =
-        container.id + ":" + settings.path.join(".");
+    const key =
+      container.id + ":" + settings.path.join(".");
 
-      const computed = getComputedStyle(element);
+    // حفظ الخصائص الأصلية قبل تطبيق التخصيص
+    rememberOriginal(element);
 
-      originalStyles.set(element, {
-        transform: settings.baseTransform || "",
-        width: "",
-        height: "",
-        boxSizing: "border-box"
-      });
+    elementSettings.set(key, settings);
 
-      elementSettings.set(key, settings);
-      applySettings(element, settings);
-    });
-  }
+    // تطبيق الإعدادات المحفوظة
+    applySettings(element, settings);
+  });
+
+  updateOverlay();
+}
 
   function createOverlay() {
     overlay = document.createElement("div");
