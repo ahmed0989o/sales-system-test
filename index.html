@@ -24362,6 +24362,14 @@ if (
     return current === container ? path : null;
   }
 
+  function getElementParent(element) {
+  if (!element || !element.parentElement) {
+    return null;
+  }
+
+  return element.parentElement;
+}
+  
   function findElementByPath(container, path) {
     let current = container;
 
