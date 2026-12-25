@@ -24528,6 +24528,12 @@ window.initializeManagedProductsEditor =
 function remember(element) {
   if (originalStyles.has(element)) return;
 
+  if (
+    !element ||
+    element.classList.contains("purchase-resize-handle") ||
+    element.getAttribute("aria-hidden") === "true"
+  ) return;
+
   const container = element.closest(
     "#purchaseLayoutContainer1, #purchaseLayoutContainer3"
   );
@@ -24540,30 +24546,28 @@ function remember(element) {
   if (rect.width < 30 || rect.height < 15) return;
 
   const computed = getComputedStyle(element);
+  const placeholder = document.createElement("div");
 
-  const placeholder = element.cloneNode(false);
-
-  placeholder.removeAttribute("id");
-  placeholder.removeAttribute("name");
-  placeholder.removeAttribute("for");
+  placeholder.className = "purchase-editor-placeholder";
   placeholder.setAttribute("aria-hidden", "true");
-  placeholder.tabIndex = -1;
 
-  placeholder.style.cssText = `
-    display: ${computed.display};
-    box-sizing: border-box;
-    width: ${rect.width}px;
-    height: ${rect.height}px;
-    min-width: ${rect.width}px;
-    min-height: ${rect.height}px;
-    max-width: ${rect.width}px;
-    max-height: ${rect.height}px;
-    margin: ${computed.margin};
-    flex: ${computed.flex};
-    align-self: ${computed.alignSelf};
-    visibility: hidden;
-    pointer-events: none;
-  `;
+  Object.assign(placeholder.style, {
+    display: computed.display === "inline"
+      ? "inline-block"
+      : computed.display,
+    boxSizing: "border-box",
+    width: rect.width + "px",
+    height: rect.height + "px",
+    minWidth: rect.width + "px",
+    minHeight: rect.height + "px",
+    maxWidth: rect.width + "px",
+    maxHeight: rect.height + "px",
+    margin: computed.margin,
+    flex: computed.flex,
+    alignSelf: computed.alignSelf,
+    visibility: "hidden",
+    pointerEvents: "none"
+  });
 
   element.parentElement.insertBefore(placeholder, element);
 
