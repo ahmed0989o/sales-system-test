@@ -24610,23 +24610,43 @@ function apply(element, item) {
     }
   }
 
-  function saveSettings() {
-    try {
-      const data = readStorage();
+function saveSettings() {
+  try {
+    const data = readStorage();
 
-      data[currentOrientation] = [...settings.values()].map(item => ({
-        ...item
-      }));
+    data[currentOrientation] = [...settings.values()]
+      .filter(item => {
+        const container = document.getElementById(item.containerId);
+        if (!container) return false;
 
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        const element = findElement(item, container);
+        if (!element) return false;
 
-      console.log("تم حفظ مواقع وأحجام عناصر فاتورة المشتريات.");
-      return true;
-    } catch (error) {
-      console.error("تعذر حفظ تخطيط الفاتورة:", error);
-      return false;
-    }
+        const original = originalStyles.get(element);
+        if (!original) return false;
+
+        const width = Number(item.width) || original.widthPx;
+        const height = Number(item.height) || original.heightPx;
+
+        return (
+          width >= original.widthPx &&
+          height >= original.heightPx &&
+          Number.isFinite(Number(item.dx)) &&
+          Number.isFinite(Number(item.dy))
+        );
+      })
+      .map(item => ({ ...item }));
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+    console.log("تم حفظ مواقع وأحجام عناصر فاتورة المشتريات.");
+    return true;
+
+  } catch (error) {
+    console.error("تعذر حفظ تخطيط الفاتورة:", error);
+    return false;
   }
+}
 
   function findElement(item, container) {
     if (!item.key) return null;
