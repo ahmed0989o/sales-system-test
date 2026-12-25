@@ -24410,29 +24410,32 @@ window.initializeManagedProductsEditor =
     return settings.get(key);
   }
 
-  function apply(element, item) {
-    remember(element);
+function apply(element, item) {
+  remember(element);
 
-    const original = originalStyles.get(element);
-    if (!original) return;
+  const original = originalStyles.get(element);
+  if (!original) return;
 
-    const parent = element.parentElement;
+  const parent = element.parentElement;
 
-    if (getComputedStyle(parent).position === "static") {
-      parent.style.position = "relative";
-    }
-
-    element.style.setProperty("position", "absolute", "important");
-    element.style.setProperty("left", (original.x + item.dx) + "px", "important");
-    element.style.setProperty("top", (original.y + item.dy) + "px", "important");
-    element.style.setProperty("right", "auto", "important");
-    element.style.setProperty("bottom", "auto", "important");
-    element.style.setProperty("width", original.widthPx + "px", "important");
-    element.style.setProperty("height", original.heightPx + "px", "important");
-    element.style.setProperty("margin", "0", "important");
-    element.style.setProperty("box-sizing", "border-box", "important");
-    element.style.setProperty("z-index", "20", "important");
+  if (getComputedStyle(parent).position === "static") {
+    parent.style.position = "relative";
   }
+
+  const width = item.width || original.widthPx;
+  const height = item.height || original.heightPx;
+
+  element.style.setProperty("position", "absolute", "important");
+  element.style.setProperty("left", (original.x + item.dx) + "px", "important");
+  element.style.setProperty("top", (original.y + item.dy) + "px", "important");
+  element.style.setProperty("right", "auto", "important");
+  element.style.setProperty("bottom", "auto", "important");
+  element.style.setProperty("width", width + "px", "important");
+  element.style.setProperty("height", height + "px", "important");
+  element.style.setProperty("margin", "0", "important");
+  element.style.setProperty("box-sizing", "border-box", "important");
+  element.style.setProperty("z-index", "20", "important");
+}
 
   function readStorage() {
     try {
