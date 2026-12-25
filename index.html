@@ -24769,11 +24769,11 @@ function startEditing() {
 
   getContainers().forEach(container => {
     container.style.cursor = "move";
+    container.style.touchAction = "none";
 
     container.querySelectorAll(SELECTABLE).forEach(element => {
       if (!isAllowed(element, container)) return;
 
-      // حفظ القياسات الطبيعية قبل تطبيق أي إعدادات
       remember(element);
 
       getSettings(element, container);
@@ -24781,11 +24781,17 @@ function startEditing() {
       element.style.outline = "2px dashed #8b5cf6";
       element.style.outlineOffset = "2px";
 
+      element.style.touchAction = "none";
+      element.style.userSelect = "none";
+      element.style.webkitUserSelect = "none";
+
+      element.style.cursor = "grab";
+
       removeHandle(element);
     });
   });
 
-  console.log("وضع تخصيص عناصر فاتورة المشتريات يعمل.");
+  console.log("تم تفعيل السحب المباشر باللمس لعناصر فاتورة المشتريات.");
 }
 
   function pointerDown(event, container) {
