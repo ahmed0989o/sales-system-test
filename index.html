@@ -24635,16 +24635,24 @@ function applySettings(element, settings) {
     const key =
       container.id + ":" + settings.path.join(".");
 
-    // حفظ الخصائص الأصلية قبل تطبيق التخصيص
+    // الاحتفاظ بالخصائص الأصلية المسجلة
     rememberOriginal(element);
 
+    // تسجيل الإعدادات
     elementSettings.set(key, settings);
 
-    // تطبيق الإعدادات المحفوظة
+    // تجهيز الأب ثم تطبيق التخطيط المحفوظ
+    preparePositionedParent(element);
     applySettings(element, settings);
   });
 
   updateOverlay();
+
+  console.log(
+    "تمت استعادة تخطيط المشتريات:",
+    currentOrientation,
+    saved.length
+  );
 }
 
   function createOverlay() {
