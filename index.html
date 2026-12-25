@@ -24798,51 +24798,76 @@ function startEditing() {
 }
 
   function pointerDown(event, container) {
-    if (!editMode || event.button > 0) return;
+  if (!editMode || event.button > 0) return;
 
-    const target = event.target instanceof Element
-      ? event.target
-      : null;
+  const target = event.target instanceof Element
+    ? event.target
+    : null;
 
-    if (!target) return;
+  if (!target) return;
 
-    const handle = target.closest(".purchase-resize-handle");
+  const handle = target.closest(".purchase-resize-handle");
 
-    const element = handle
-      ? handle.parentElement
-      : target.closest(SELECTABLE);
+  const element = handle
+    ? handle.parentElement
+    : target.closest(SELECTABLE);
 
-    if (!element || !isAllowed(element, container)) return;
+  if (!element || !isAllowed(element, container)) return;
 
-    remember(element);
+  remember(element);
 
-    const item = getSettings(element, container);
-    const rect = element.getBoundingClientRect();
+  const item = getSettings(element, container);
+  const rect = element.getBoundingClientRect();
 
-    if (selectedElement && selectedElement !== element) {
-      removeHandle(selectedElement);
-    }
-
-    selectedElement = element;
-    createResizeHandle(element);
-
-    activeOperation = {
-      pointerId: event.pointerId,
-      element,
-      container,
-      item,
-      startX: event.clientX,
-      startY: event.clientY,
-      startLeft: rect.left,
-      startTop: rect.top,
-      startWidth: rect.width,
-      startHeight: rect.height,
-      resize: handle ? "sw" : "",
-      dragged: false
-    };
-
-    event.preventDefault();
+  if (selectedElement && selectedElement !== element) {
+    removeHandle(selectedElement);
   }
+
+  // الاحتفاظ بمكان العنصر داخل تخطيط flex أثناء السحب
+  const placeholder = element.cloneNode(false);
+
+  placeholder.removeAttribute("id");
+  placeholder.removeAttribute("name");
+  placeholder.setAttribute("aria-hidden", "true");
+
+  Object.assign(placeholder.style, {
+    visibility: "hidden",
+    pointerEvents: "none",
+    position: "static",
+    width: rect.width + "px",
+    height: rect.height + "px",
+    minWidth: rect.width + "px",
+    minHeight: rect.height + "px",
+    maxWidth: rect.width + "px",
+    maxHeight: rect.height + "px",
+    flex: "0 0 " + rect.width + "px",
+    margin: getComputedStyle(element).margin,
+    boxSizing: "border-box"
+  });
+
+  element.parentNode.insertBefore(placeholder, element);
+
+  selectedElement = element;
+  createResizeHandle(element);
+
+  activeOperation = {
+    pointerId: event.pointerId,
+    element,
+    container,
+    item,
+    placeholder,
+    startX: event.clientX,
+    startY: event.clientY,
+    startLeft: rect.left,
+    startTop: rect.top,
+    startWidth: rect.width,
+    startHeight: rect.height,
+    resize: handle ? "sw" : "",
+    dragged: false
+  };
+
+  event.preventDefault();
+}
 
   function pointerMove(event) {
     const op = activeOperation;
