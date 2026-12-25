@@ -24624,7 +24624,7 @@ if (
     updateOverlay();
   }
 
-  function handlePointerDown(event, container) {
+function handlePointerDown(event, container) {
   console.log("1 - وصل handlePointerDown");
 
   if (!editMode) {
@@ -24641,7 +24641,9 @@ if (
     return;
   }
 
+  // إعطاء الأولوية لمجموعة التاريخ حتى يتحرك العنوان والمربع معاً
   const element =
+    target.closest(".purchase-invoice-date-group") ||
     target.closest(INTERACTIVE_SELECTOR) ||
     target.closest(TEXT_SELECTOR);
 
