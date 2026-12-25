@@ -19040,14 +19040,131 @@ textarea {
 select {
   text-align-last: center !important;
 }
+  
+<style>
+/* =====================================
+   تخطيط فاتورة المشتريات - تصميم موحد
+   ===================================== */
+
+#purchasePanel .purchase-layout-container {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 1px solid #d8dee8;
+  border-radius: 10px;
+  background: var(--panel-bg, #fff);
+  direction: rtl;
+}
+
+/* الحاوية الأولى: بيانات الفاتورة */
+#purchasePanel #purchaseLayoutContainer1 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+#purchasePanel #purchaseLayoutContainer1 .purchase-fields-grid {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100%;
+  min-width: 0;
+}
+
+#purchasePanel #purchaseLayoutContainer1 input {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* الحاوية الثانية: جدول المواد */
+#purchasePanel #purchaseLayoutContainer2 {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+}
+
+#purchasePanel #purchaseLayoutContainer2 .tablewrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+
+  max-height: 70vh;
+  overflow-y: auto;
+  background: w  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+}
+
+#purchasePanel #purchaseInvoiceItemsTable {
+  min-width: 1800px;
+  width: max-content;
+  white-space: nowrap;
+  border-collapse: collapse;
+}
+
+/* الحاوية الثالثة: الإجماليات والدفع */
+#purchasePanel #purchaseLayoutContainer3 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#purchasePanel #purchaseLayoutContainer3 .purchase-invoice-totals-grid {
+  display: grid !important;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 150px), 1fr)
+  );
+  align-items: end;
+  gap: 10px;
+  width: 100%;
+}
+
+#purchasePanel #purchaseLayoutContainer3 .purchase-invoice-totals-grid > div {
+  min-width: 0;
+}
+
+#purchasePanel #purchaseLayoutContainer3 input,
+#purchasePanel #purchaseLayoutContainer3 select,
+#purchasePanel #purchaseLayoutContainer3 textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#purchasePanel #purchaseLayoutContainer3 .purchase-invoice-bottom-toolbar {
+  display: flex;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  #purchasePanel .purchase-layout-container {
+    padding: 8px;
+  }
+
+  #purchasePanel #purchaseLayoutContainer2 {
+    min-height: 280px;
+  }
+
+  #purchasePanel #purchaseLayoutContainer3
+  .purchase-invoice-totals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+</style>
+
 <style>
 #appCustomizeMenu {
   display: none;
   position: fixed;
-  width: 235px;
-  max-height: 70vh;
-  overflow-y: auto;
-  background: white;
+  width: 235px;hite;
   border: 1px solid #ccc;
   border-radius: 8px;
   box-shadow: 0 5px 20px rgba(0,0,0,.18);
