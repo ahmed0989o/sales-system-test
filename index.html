@@ -13157,8 +13157,10 @@ async function openPurchases(restore = false) {
 
   localStorage.setItem("lastActiveSection", "purchasePanel");
 
-  // تحميل المنتجات أولاً قبل تهيئة صفوف فاتورة المشتريات
-await loadProducts();
+  // تحميل المنتجات فقط عند عدم وجود قائمة محمّلة
+if (!Array.isArray(products) || products.length === 0) {
+  await loadProducts();
+}
 
 await loadPurchases();
 await loadPurchaseInvoiceSuppliers();
