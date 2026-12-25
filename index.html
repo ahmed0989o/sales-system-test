@@ -24803,11 +24803,11 @@ function startEditing() {
 
   const dateGroup = target.closest(".purchase-invoice-date-group");
 
-const element = handle
-  ? handle.parentElement
-  : (dateGroup && target.closest("label"))
-    ? dateGroup
-    : target.closest(SELECTABLE);
+  const element = handle
+    ? handle.parentElement
+    : (dateGroup && target.closest("label"))
+      ? dateGroup
+      : target.closest(SELECTABLE);
 
   if (!element || !isAllowed(element, container)) return;
 
@@ -24837,6 +24837,10 @@ const element = handle
     resize: handle ? "sw" : "",
     dragged: false
   };
+
+  if (event.pointerType === "touch") {
+    container.setPointerCapture(event.pointerId);
+  }
 
   event.preventDefault();
   }
