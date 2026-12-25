@@ -22381,7 +22381,23 @@ function rememberOriginal(element) {
     width: element.style.width,
     height: element.style.height,
     boxSizing: element.style.boxSizing,
-    willChange: element.style.willChange
+    willChange: element.style.willChange,
+
+    position: element.style.position,
+    left: element.style.left,
+    top: element.style.top,
+    right: element.style.right,
+    bottom: element.style.bottom,
+
+    flex: element.style.flex,
+    flexGrow: element.style.flexGrow,
+    flexShrink: element.style.flexShrink,
+    flexBasis: element.style.flexBasis,
+
+    alignSelf: element.style.alignSelf,
+    gridColumn: element.style.gridColumn,
+    gridRow: element.style.gridRow,
+    margin: element.style.margin
   });
 
   touchedElements.add(element);
