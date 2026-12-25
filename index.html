@@ -24520,24 +24520,47 @@ function remember(element) {
     "#purchaseLayoutContainer1, #purchaseLayoutContainer3"
   );
 
-  if (!container) return;
+  if (!container || !element.parentElement) return;
 
   const rect = element.getBoundingClientRect();
   const containerRect = container.getBoundingClientRect();
 
   if (rect.width < 30 || rect.height < 15) return;
 
+  const computed = getComputedStyle(element);
+
+  const placeholder = element.cloneNode(false);
+
+  placeholder.removeAttribute("id");
+  placeholder.removeAttribute("name");
+  placeholder.removeAttribute("for");
+  placeholder.setAttribute("aria-hidden", "true");
+  placeholder.tabIndex = -1;
+
+  placeholder.style.cssText = `
+    display: ${computed.display};
+    box-sizing: border-box;
+    width: ${rect.width}px;
+    height: ${rect.height}px;
+    min-width: ${rect.width}px;
+    min-height: ${rect.height}px;
+    max-width: ${rect.width}px;
+    max-height: ${rect.height}px;
+    margin: ${computed.margin};
+    flex: ${computed.flex};
+    align-self: ${computed.alignSelf};
+    visibility: hidden;
+    pointer-events: none;
+  `;
+
+  element.parentElement.insertBefore(placeholder, element);
+
   originalStyles.set(element, {
     x: rect.left - containerRect.left,
     y: rect.top - containerRect.top,
     widthPx: rect.width,
     heightPx: rect.height,
-    position: element.style.position,
-    left: element.style.left,
-    top: element.style.top,
-    right: element.style.right,
-    bottom: element.style.bottom,
-    transform: element.style.transform
+    placeholder
   });
 }
 
