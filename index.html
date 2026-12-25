@@ -24703,12 +24703,13 @@ function restoreSettings() {
 
     if (!element || !isAllowed(element, container)) return;
 
-    // تجاهل الإزاحات القديمة غير المنطقية
     const dx = Number(item.dx) || 0;
     const dy = Number(item.dy) || 0;
 
-    if (Math.abs(dx) > container.clientWidth ||
-        Math.abs(dy) > container.clientHeight) {
+    if (
+      Math.abs(dx) > container.clientWidth ||
+      Math.abs(dy) > container.clientHeight
+    ) {
       return;
     }
 
@@ -24721,6 +24722,8 @@ function restoreSettings() {
     };
 
     settings.set(restoredItem.key, restoredItem);
+
+    remember(element);
     apply(element, restoredItem);
   });
 
