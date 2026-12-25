@@ -24445,28 +24445,27 @@ function apply(element, item) {
     }
   }
 
-  function saveSettings() {
-    const data = readStorage();
-    const saved = [];
+function stopEditing() {
+  editMode = false;
+  activeOperation = null;
+  selectedElement = null;
 
-    settings.forEach(item => {
-      saved.push({
-        key: item.key,
-        containerId: item.containerId,
-        dx: item.dx,
-        dy: item.dy
+  editorButton.textContent = "🗂️";
+  editorButton.title = "تخصيص عناصر فاتورة المشتريات";
+
+  getContainers().forEach(container => {
+    container.style.cursor = "";
+
+    container.querySelectorAll(SELECTABLE).forEach(element => {
+      element.querySelectorAll(".purchase-resize-handle").forEach(handle => {
+        handle.remove();
       });
+
+      element.style.outline = "";
+      element.style.outlineOffset = "";
     });
-
-    data[currentOrientation] = saved;
-
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(data)
-    );
-
-    console.log("تم حفظ مواقع عناصر فاتورة المشتريات.");
-  }
+  });
+}
 
   function restoreSettings() {
     settings.clear();
