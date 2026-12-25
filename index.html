@@ -24276,6 +24276,7 @@ window.initializeManagedProductsEditor =
   let editorButton = null;
 
   const elementSettings = new Map();
+  const positionedParents = new WeakSet();
   const originalStyles = new WeakMap();
 
   function getOrientation() {
