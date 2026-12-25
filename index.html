@@ -13157,8 +13157,11 @@ async function openPurchases(restore = false) {
 
   localStorage.setItem("lastActiveSection", "purchasePanel");
 
-  await loadPurchases();
-  await loadPurchaseInvoiceSuppliers();
+  // تحميل المنتجات أولاً قبل تهيئة صفوف فاتورة المشتريات
+await loadProducts();
+
+await loadPurchases();
+await loadPurchaseInvoiceSuppliers();
 
   // تفعيل البحث الكتابي عن المورد
   initializePurchaseSupplierSearch();
