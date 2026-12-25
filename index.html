@@ -24495,7 +24495,7 @@ function apply(element, item) {
       apply(element, item);
     });
   }
-
+  
 function startEditing() {
   editMode = true;
 
@@ -24508,11 +24508,44 @@ function startEditing() {
     container.querySelectorAll(SELECTABLE).forEach(element => {
       if (!isAllowed(element, container)) return;
 
-      element.style.outline = "1px dashed #8b5cf6";
+      element.style.outline = "2px dashed #8b5cf6";
+      element.style.outlineOffset = "2px";
+
+      if (getComputedStyle(element).position === "static") {
+        element.style.position = "relative";
+      }
+
+      element.querySelectorAll(".purchase-resize-handle").forEach(handle => {
+        handle.remove();
+      });
+
+      ["nw", "ne", "sw", "se"].forEach(position => {
+        const handle = document.createElement("div");
+
+        handle.className = "purchase-resize-handle";
+        handle.dataset.resize = position;
+
+        Object.assign(handle.style, {
+          position: "absolute",
+          width: "14px",
+          height: "14px",
+          background: "#8b5cf6",
+          border: "2px solid white",
+          borderRadius: "50%",
+          zIndex: "2147483000",
+          touchAction: "none",
+          cursor: position + "-resize"
+        });
+
+        handle.style[position.includes("n") ? "top" : "bottom"] = "-7px";
+        handle.style[position.includes("w") ? "left" : "right"] = "-7px";
+
+        element.appendChild(handle);
+      });
     });
   });
 
-  console.log("تم تفعيل تخصيص مواقع وأحجام عناصر فاتورة المشتريات.");
+  console.log("تم إظهار مقابض تغيير أحجام العناصر.");
 }
 
   function stopEditing() {
