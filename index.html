@@ -24729,9 +24729,8 @@ function restoreSettings() {
 
   element.appendChild(handle);
   }
-  
+
 function stopEditing() {
-  // حفظ التخطيط قبل الخروج
   saveSettings();
 
   editMode = false;
@@ -24750,48 +24749,21 @@ function stopEditing() {
 
   getContainers().forEach(container => {
     container.style.cursor = "";
+    container.style.touchAction = "";
 
     container.querySelectorAll(SELECTABLE).forEach(element => {
       removeHandle(element);
+
       element.style.outline = "";
       element.style.outlineOffset = "";
+      element.style.touchAction = "";
+      element.style.userSelect = "";
+      element.style.webkitUserSelect = "";
+      element.style.cursor = "";
     });
   });
 
-  console.log("تم حفظ تخطيط فاتورة المشتريات والخروج من التخصيص.");
-}
-
-function startEditing() {
-  editMode = true;
-
-  editorButton.textContent = "💾";
-  editorButton.title = "حفظ مواقع وأحجام العناصر";
-
-  getContainers().forEach(container => {
-    container.style.cursor = "move";
-    container.style.touchAction = "none";
-
-    container.querySelectorAll(SELECTABLE).forEach(element => {
-      if (!isAllowed(element, container)) return;
-
-      remember(element);
-
-      getSettings(element, container);
-
-      element.style.outline = "2px dashed #8b5cf6";
-      element.style.outlineOffset = "2px";
-
-      element.style.touchAction = "none";
-      element.style.userSelect = "none";
-      element.style.webkitUserSelect = "none";
-
-      element.style.cursor = "grab";
-
-      removeHandle(element);
-    });
-  });
-
-  console.log("تم تفعيل السحب المباشر باللمس لعناصر فاتورة المشتريات.");
+  console.log("تم حفظ التخطيط والخروج من وضع التخصيص.");
 }
 
   function pointerDown(event, container) {
