@@ -24596,6 +24596,14 @@ function pointerDown(event, container) {
   };
 
   event.preventDefault();
+
+  if (target.setPointerCapture) {
+    try {
+      target.setPointerCapture(event.pointerId);
+    } catch (error) {
+      console.warn("تعذر تثبيت المؤشر:", error);
+    }
+  }
 }
 
 function pointerMove(event) {
