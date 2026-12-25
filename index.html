@@ -22376,6 +22376,14 @@ function readStorage() {
 function rememberOriginal(element) {
   if (originalStyles.has(element)) return;
 
+  const parent = element.parentElement;
+  const rect = element.getBoundingClientRect();
+  const parentRect = parent
+    ? parent.getBoundingClientRect()
+    : null;
+
+  const computed = getComputedStyle(element);
+
   originalStyles.set(element, {
     transform: element.style.transform,
     width: element.style.width,
@@ -22397,7 +22405,21 @@ function rememberOriginal(element) {
     alignSelf: element.style.alignSelf,
     gridColumn: element.style.gridColumn,
     gridRow: element.style.gridRow,
-    margin: element.style.margin
+    margin: element.style.margin,
+
+    // الموقع الأصلي بالنسبة إلى الأب
+    parent: parent,
+    originalLeft: parent && parentRect
+      ? rect.left - parentRect.left - parent.clientLeft + parent.scrollLeft
+      : 0,
+    originalTop: parent && parentRect
+      ? rect.top - parentRect.top - parent.clientTop + parent.scrollTop
+      : 0,
+
+    originalWidth: rect.width,
+    originalHeight: rect.height,
+
+    computedPosition: computed.position
   });
 
   touchedElements.add(element);
