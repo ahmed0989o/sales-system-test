@@ -24552,40 +24552,54 @@ function remember(element) {
     return settings.get(key);
   }
 
-  function apply(element, item) {
-    remember(element);
+function apply(element, item) {
+  remember(element);
 
-    const original = originalStyles.get(element);
-    if (!original) return;
+  const original = originalStyles.get(element);
+  if (!original) return;
 
-    const parent = element.parentElement;
+  const parent = element.parentElement;
 
-    if (getComputedStyle(parent).position === "static") {
-      parent.style.position = "relative";
-    }
-
-    const width = Number(item.width) || original.widthPx;
-    const height = Number(item.height) || original.heightPx;
-
-    element.style.setProperty("position", "absolute", "important");
-    element.style.setProperty(
-      "left",
-      (original.x + (Number(item.dx) || 0)) + "px",
-      "important"
-    );
-    element.style.setProperty(
-      "top",
-      (original.y + (Number(item.dy) || 0)) + "px",
-      "important"
-    );
-    element.style.setProperty("right", "auto", "important");
-    element.style.setProperty("bottom", "auto", "important");
-    element.style.setProperty("width", width + "px", "important");
-    element.style.setProperty("height", height + "px", "important");
-    element.style.setProperty("margin", "0", "important");
-    element.style.setProperty("box-sizing", "border-box", "important");
-    element.style.setProperty("z-index", "20", "important");
+  if (getComputedStyle(parent).position === "static") {
+    parent.style.position = "relative";
   }
+
+  const savedWidth = Number(item.width);
+  const savedHeight = Number(item.height);
+
+  // لا نسمح بأن يصبح العنصر أصغر من حجمه الطبيعي
+  const width = Math.max(
+    original.widthPx,
+    savedWidth > 0 ? savedWidth : original.widthPx
+  );
+
+  const height = Math.max(
+    original.heightPx,
+    savedHeight > 0 ? savedHeight : original.heightPx
+  );
+
+  element.style.setProperty("position", "absolute", "important");
+
+  element.style.setProperty(
+    "left",
+    (original.x + (Number(item.dx) || 0)) + "px",
+    "important"
+  );
+
+  element.style.setProperty(
+    "top",
+    (original.y + (Number(item.dy) || 0)) + "px",
+    "important"
+  );
+
+  element.style.setProperty("right", "auto", "important");
+  element.style.setProperty("bottom", "auto", "important");
+  element.style.setProperty("width", width + "px", "important");
+  element.style.setProperty("height", height + "px", "important");
+  element.style.setProperty("margin", "0", "important");
+  element.style.setProperty("box-sizing", "border-box", "important");
+  element.style.setProperty("z-index", "20", "important");
+}
 
   function readStorage() {
     try {
