@@ -24766,46 +24766,35 @@ function applySettings(element, settings) {
   }
 
 function handlePointerDown(event, container) {
-  console.log("1 - وصل handlePointerDown");
-
-  if (!editMode) {
-    console.log("2 - وضع التخصيص غير مفعّل");
-    return;
-  }
+  if (!editMode) return;
 
   const target = event.target instanceof Element
     ? event.target
     : null;
 
-  if (!target) {
-    console.log("3 - الهدف غير صالح");
-    return;
-  }
+  if (!target) return;
 
-  // إعطاء الأولوية لمجموعة التاريخ حتى يتحرك العنوان والمربع معاً
   const element =
     target.closest(".purchase-invoice-date-group") ||
     target.closest(INTERACTIVE_SELECTOR) ||
     target.closest(TEXT_SELECTOR);
-
-  console.log("4 - العنصر المحدد:", element);
 
   if (
     !element ||
     !container.contains(element) ||
     !isIndividualElement(element)
   ) {
-    console.log("5 - العنصر مرفوض");
     return;
   }
 
-  console.log("6 - العنصر مقبول");
+  // حفظ الموقع الأصلي قبل تغيير التموضع
+  rememberOriginal(element);
 
   const settings = getSettings(element, container);
-
-  console.log("7 - نتيجة getSettings:", settings);
-
   if (!settings) return;
+
+  // تجهيز الأب المباشر
+  preparePositionedParent(element);
 
   selectElement(element, container);
 
@@ -24823,9 +24812,9 @@ function handlePointerDown(event, container) {
     dragged: false
   };
 
-  console.log("8 - تم إنشاء عملية السحب", activeOperation);
+  console.log("تم تحديد عنصر المشتريات:", element);
 }
-
+  
   function handlePointerMove(event) {
     const operation = activeOperation;
 
