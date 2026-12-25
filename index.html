@@ -24643,34 +24643,43 @@ function apply(element, item) {
     return [...container.querySelectorAll(SELECTABLE)][index] || null;
   }
 
-  function restoreSettings() {
-    settings.clear();
+function restoreSettings() {
+  settings.clear();
 
-    const data = readStorage();
-    const saved = data[currentOrientation] || [];
+  const data = readStorage();
+  const saved = data[currentOrientation] || [];
 
-    saved.forEach(item => {
-      const container = document.getElementById(item.containerId);
-      if (!container) return;
+  saved.forEach(item => {
+    const container = document.getElementById(item.containerId);
+    if (!container) return;
 
-      const element = findElement(item, container);
+    const element = findElement(item, container);
 
-      if (!element || !isAllowed(element, container)) return;
+    if (!element || !isAllowed(element, container)) return;
 
-      const restoredItem = {
-        ...item,
-        dx: Number(item.dx) || 0,
-        dy: Number(item.dy) || 0,
-        width: Number(item.width) || null,
-        height: Number(item.height) || null
-      };
+    // تجاهل الإزاحات القديمة غير المنطقية
+    const dx = Number(item.dx) || 0;
+    const dy = Number(item.dy) || 0;
 
-      settings.set(restoredItem.key, restoredItem);
-      apply(element, restoredItem);
-    });
+    if (Math.abs(dx) > container.clientWidth ||
+        Math.abs(dy) > container.clientHeight) {
+      return;
+    }
 
-    console.log("تم استعادة تخطيط فاتورة المشتريات.");
-  }
+    const restoredItem = {
+      ...item,
+      dx,
+      dy,
+      width: Number(item.width) > 0 ? Number(item.width) : null,
+      height: Number(item.height) > 0 ? Number(item.height) : null
+    };
+
+    settings.set(restoredItem.key, restoredItem);
+    apply(element, restoredItem);
+  });
+
+  console.log("تم استعادة تخطيط فاتورة المشتريات.");
+}
 
   function removeHandle(element) {
     if (!element) return;
