@@ -24677,14 +24677,23 @@ function pointerMove(event) {
   apply(op.element, op.item);
 }
 
-  function pointerUp(event) {
-    if (
-      activeOperation &&
-      event.pointerId === activeOperation.pointerId
-    ) {
-      activeOperation = null;
-    }
+function pointerUp(event) {
+  const op = activeOperation;
+
+  if (!op || event.pointerId !== op.pointerId) return;
+
+  activeOperation = null;
+
+  if (op.dragged) {
+    op.item.width = op.resize
+      ? Math.round(op.element.getBoundingClientRect().width)
+      : op.item.width;
+
+    op.item.height = op.resize
+      ? Math.round(op.element.getBoundingClientRect().height)
+      : op.item.height;
   }
+}
 
   function initialize(attempt = 0) {
     const containers = getContainers();
