@@ -24592,41 +24592,67 @@ function pointerDown(event, container) {
   event.preventDefault();
 }
 
-  function pointerMove(event) {
-    const op = activeOperation;
+function pointerMove(event) {
+  const op = activeOperation;
 
-    if (!op || event.pointerId !== op.pointerId) return;
+  if (!op || event.pointerId !== op.pointerId) return;
 
-    const dx = event.clientX - op.startX;
-    const dy = event.clientY - op.startY;
+  const dx = event.clientX - op.startX;
+  const dy = event.clientY - op.startY;
 
-    if (!op.dragged && Math.hypot(dx, dy) < 5) return;
+  if (!op.dragged && Math.hypot(dx, dy) < 3) return;
 
-    op.dragged = true;
-    event.preventDefault();
+  op.dragged = true;
+  event.preventDefault();
 
-    const bounds = op.container.getBoundingClientRect();
+  const original = originalStyles.get(op.element);
+  if (!original) return;
 
-    const minX = bounds.left;
-    const maxX = Math.max(minX, bounds.right - op.rect.width);
-    const minY = bounds.top;
-    const maxY = Math.max(minY, bounds.bottom - op.rect.height);
+  // تغيير حجم العنصر من الزوايا
+  if (op.resize) {
+    const minWidth = 70;
+    const minHeight = 35;
 
-    const left = Math.max(minX, Math.min(maxX, op.startLeft + dx));
-    const top = Math.max(minY, Math.min(maxY, op.startTop + dy));
+    let width = op.startWidth;
+    let height = op.startHeight;
 
-    const original = originalStyles.get(op.element);
-    const parent = op.element.parentElement;
-    const parentRect = parent.getBoundingClientRect();
+    if (op.resize.includes("e")) width += dx;
+    if (op.resize.includes("w")) width -= dx;
+    if (op.resize.includes("s")) height += dy;
+    if (op.resize.includes("n")) height -= dy;
 
-    op.item.dx =
-      left - parentRect.left + parent.scrollLeft - original.x;
+    width = Math.max(minWidth, width);
+    height = Math.max(minHeight, height);
 
-    op.item.dy =
-      top - parentRect.top + parent.scrollTop - original.y;
+    op.item.width = width;
+    op.item.height = height;
 
     apply(op.element, op.item);
+    return;
   }
+
+  // نقل العنصر
+  const bounds = op.container.getBoundingClientRect();
+
+  const minX = bounds.left;
+  const maxX = Math.max(minX, bounds.right - op.rect.width);
+  const minY = bounds.top;
+  const maxY = Math.max(minY, bounds.bottom - op.rect.height);
+
+  const left = Math.max(minX, Math.min(maxX, op.startLeft + dx));
+  const top = Math.max(minY, Math.min(maxY, op.startTop + dy));
+
+  const parent = op.element.parentElement;
+  const parentRect = parent.getBoundingClientRect();
+
+  op.item.dx =
+    left - parentRect.left + parent.scrollLeft - original.x;
+
+  op.item.dy =
+    top - parentRect.top + parent.scrollTop - original.y;
+
+  apply(op.element, op.item);
+}
 
   function pointerUp(event) {
     if (
