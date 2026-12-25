@@ -24484,29 +24484,46 @@ function applySettings(element, settings) {
   }
 
   function saveSettings() {
-    try {
-      const all = readStorage();
-      const saved = [];
+  try {
+    const all = readStorage();
+    const saved = [];
 
-      elementSettings.forEach(settings => {
-        if (settings.containerId) {
-          saved.push(settings);
-        }
+    elementSettings.forEach(settings => {
+      if (!settings.containerId) return;
+
+      saved.push({
+        ...settings,
+        path: [...settings.path],
+        dx: Number(settings.dx) || 0,
+        dy: Number(settings.dy) || 0,
+        width: settings.width ?? null,
+        height: settings.height ?? null,
+        boxSizing: settings.boxSizing || "border-box",
+        baseTransform: settings.baseTransform || ""
       });
+    });
 
-      all[currentOrientation] = saved;
+    all[currentOrientation] = saved;
 
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(all)
-      );
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(all)
+    );
 
-      console.log("تم حفظ تخصيص عناصر فاتورة المشتريات.");
-    } catch (error) {
-      console.error("تعذر حفظ تخصيص المشتريات:", error);
-    }
+    console.log(
+      "تم حفظ تخصيص عناصر فاتورة المشتريات:",
+      currentOrientation,
+      saved.length
+    );
+
+  } catch (error) {
+    console.error(
+      "تعذر حفظ تخصيص المشتريات:",
+      error
+    );
   }
-
+}
+  
   function restoreSettings() {
   elementSettings.clear();
 
