@@ -24814,7 +24814,6 @@ function stopEditing() {
   if (!target) return;
 
   const handle = target.closest(".purchase-resize-handle");
-
   const dateGroup = target.closest(".purchase-invoice-date-group");
 
   const element = handle
@@ -24828,6 +24827,10 @@ function stopEditing() {
   remember(element);
 
   const item = getSettings(element, container);
+  const original = originalStyles.get(element);
+
+  if (!original) return;
+
   const rect = element.getBoundingClientRect();
 
   if (selectedElement && selectedElement !== element) {
@@ -24845,8 +24848,8 @@ function stopEditing() {
     item,
     startX: event.clientX,
     startY: event.clientY,
-    startLeft: rect.left,
-    startTop: rect.top,
+    startLeft: original.x + (Number(item.dx) || 0),
+    startTop: original.y + (Number(item.dy) || 0),
     startWidth: rect.width,
     startHeight: rect.height,
     startDx: Number(item.dx) || 0,
