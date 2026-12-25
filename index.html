@@ -24569,7 +24569,11 @@ function pointerDown(event, container) {
 
   if (!target) return;
 
-  const element = target.closest(SELECTABLE);
+  const handle = target.closest(".purchase-resize-handle");
+
+  const element = handle
+    ? handle.parentElement
+    : target.closest(SELECTABLE);
 
   if (!element || !isAllowed(element, container)) return;
 
@@ -24577,31 +24581,6 @@ function pointerDown(event, container) {
 
   const item = getSettings(element, container);
   const rect = element.getBoundingClientRect();
-
-  const edge = 14;
-  let resize = "";
-
-  if (
-    event.clientX >= rect.right - edge &&
-    event.clientY >= rect.bottom - edge
-  ) {
-    resize = "se";
-  } else if (
-    event.clientX <= rect.left + edge &&
-    event.clientY >= rect.bottom - edge
-  ) {
-    resize = "sw";
-  } else if (
-    event.clientX >= rect.right - edge &&
-    event.clientY <= rect.top + edge
-  ) {
-    resize = "ne";
-  } else if (
-    event.clientX <= rect.left + edge &&
-    event.clientY <= rect.top + edge
-  ) {
-    resize = "nw";
-  }
 
   selectedElement = element;
 
@@ -24616,7 +24595,7 @@ function pointerDown(event, container) {
     startTop: rect.top,
     startWidth: rect.width,
     startHeight: rect.height,
-    resize,
+    resize: handle ? handle.dataset.resize : "",
     rect,
     dragged: false
   };
