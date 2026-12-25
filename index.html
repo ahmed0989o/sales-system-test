@@ -24711,7 +24711,8 @@ function pointerUp(event) {
 
     if (window.purchaseInvoiceElementsEditor) return;
 
-    restoreSettings();
+// إيقاف تطبيق التخطيط المحفوظ مؤقتاً
+// restoreSettings();
 
     containers.forEach(container => {
       container.addEventListener("pointerdown", event => {
