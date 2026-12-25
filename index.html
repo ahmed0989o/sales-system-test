@@ -24923,6 +24923,15 @@ function pointerMove(event) {
   if (!op || event.pointerId !== op.pointerId) return;
 
   activeOperation = null;
+
+  if (
+    op.pointerType === "touch" &&
+    op.container.hasPointerCapture(event.pointerId)
+  ) {
+    op.container.releasePointerCapture(event.pointerId);
+  }
+
+  saveSettings();
 }
 
   function initialize(attempt = 0) {
