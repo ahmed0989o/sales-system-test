@@ -24873,64 +24873,67 @@ function pointerMove(event) {
   const dx = event.clientX - op.startX;
   const dy = event.clientY - op.startY;
 
-  if (!op.dragged && Math.hypot(dx, dy) < 1) return;
+  if (!op.dragged && Math.hypot(dx, dy) < 2) return;
 
   op.dragged = true;
   event.preventDefault();
 
-  const original = originalStyles.get(op.element);
-  if (!original) return;
-
   const bounds = op.container.getBoundingClientRect();
 
-  if (op.resize === "sw") {
-    const minWidth = 70;
-    const minHeight = 35;
+  const minWidth = 70;
+  const minHeight = 35;
 
+  if (op.resize === "sw") {
     const fixedRight = op.startLeft + op.startWidth;
 
-    let newLeft = op.startLeft + dx;
-
-    newLeft = Math.max(
-      bounds.left,
-      Math.min(fixedRight - minWidth, newLeft)
+    const newLeft = Math.max(
+      0,
+      Math.min(
+        fixedRight - minWidth,
+        op.startLeft + dx
+      )
     );
 
-    const width = fixedRight - newLeft;
+    const newWidth = fixedRight - newLeft;
 
-    const height = Math.max(
+    const newHeight = Math.max(
       minHeight,
       Math.min(
-        op.startHeight + dy,
-        bounds.bottom - op.startTop
+        bounds.bottom - bounds.top - op.startTop,
+        op.startHeight + dy
       )
     );
 
     op.item.dx = op.startDx + (newLeft - op.startLeft);
     op.item.dy = op.startDy;
-
-    op.item.width = Math.round(width);
-    op.item.height = Math.round(height);
+    op.item.width = Math.round(newWidth);
+    op.item.height = Math.round(newHeight);
 
     apply(op.element, op.item);
     return;
   }
 
+  const original = originalStyles.get(op.element);
+  if (!original) return;
+
   const width = Number(op.item.width) || op.startWidth;
   const height = Number(op.item.height) || op.startHeight;
 
-  const left = Math.max(
-    bounds.left,
-    Math.min(bounds.right - width, op.startLeft + dx)
+  const maxLeft = Math.max(0, bounds.width - width);
+  const maxTop = Math.max(0, bounds.height - height);
+
+  const newLeft = Math.max(
+    0,
+    Math.min(maxLeft, op.startLeft + dx)
   );
 
-  const top = Math.max(
-    bounds.top,
-    Math.min(bounds.bottom - height, op.startTop + dy)
+  const newTop = Math.max(
+    0,
+    Math.min(maxTop, op.startTop + dy)
   );
 
-  op.item.dx = op.startDx + (left - op.startLeft);
-  op.item.dy = op.startDy + (top - op.startTop);
+  op.item.dx = newLeft - original.x;
+  op.item.dy = newTop - original.y;
 
   apply(op.element, op.item);
 }
