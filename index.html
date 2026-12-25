@@ -24410,17 +24410,28 @@ if (
   function preparePositionedParent(element) {
   const parent = getElementParent(element);
 
-  if (!parent || positionedParents.has(parent)) {
+  if (!parent) return null;
+
+  if (positionedParents.has(parent)) {
     return parent;
   }
 
   const computed = getComputedStyle(parent);
 
+  // حفظ الخصائص الأصلية للأب
   parent.dataset.purchaseOriginalPosition =
     parent.style.position;
 
+  parent.dataset.purchaseOriginalPositionPriority =
+    parent.style.getPropertyPriority("position");
+
+  // لا نغيّر إلا الأب الذي يحتاج إلى مرجع للتموضع
   if (computed.position === "static") {
-    parent.style.position = "relative";
+    parent.style.setProperty(
+      "position",
+      "relative",
+      "important"
+    );
   }
 
   positionedParents.add(parent);
