@@ -24805,8 +24805,12 @@ function startEditing() {
 
   const handle = target.closest(".purchase-resize-handle");
 
-  const element = handle
-    ? handle.parentElement
+  const dateGroup = target.closest(".purchase-invoice-date-group");
+
+const element = handle
+  ? handle.parentElement
+  : (dateGroup && target.closest("label"))
+    ? dateGroup
     : target.closest(SELECTABLE);
 
   if (!element || !isAllowed(element, container)) return;
