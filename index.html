@@ -21329,7 +21329,6 @@ input[data-field="conversion_factor"] {
     }
   };
 
-  
   function showCustomizeMenu(event, toolbar) {
     const section = toolbar.closest("section[id]");
     if (!section || !sectionTools[section.id]) return;
@@ -21355,7 +21354,6 @@ input[data-field="conversion_factor"] {
     menu.style.top = Math.max(5, y) + "px";
   }
 
-  
 function openCustomizeToolWindow(toolName) {
   const layer = document.getElementById("appCustomizeToolsLayer");
   const sectionId = menu.dataset.sectionId || "salesPanel";
@@ -24825,6 +24823,7 @@ function startEditing() {
 
   activeOperation = {
     pointerId: event.pointerId,
+    pointerType: event.pointerType,
     element,
     container,
     item,
