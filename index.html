@@ -24297,14 +24297,26 @@ function isIndividualElement(element) {
     return false;
   }
 
-  // السماح بسحب كل زر وحقل إدخال بشكل مستقل
-  if (
-    element.matches(
-      "button, input, select, textarea, label, .total"
-    )
-  ) {
-    return true;
-  }
+  // مجموعة تاريخ الفاتورة تتحرك كوحدة واحدة
+if (element.closest(".purchase-invoice-date-group")) {
+  return element.matches(".purchase-invoice-date-group");
+}
+
+// منع سحب عنوان التاريخ أو مربعه منفرداً
+if (
+  element.matches("#purchaseInvoiceDate, .purchase-invoice-date-group label")
+) {
+  return false;
+}
+
+// السماح بسحب الأزرار والحقول بشكل مستقل
+if (
+  element.matches(
+    "button, input, select, textarea, label, .total"
+  )
+) {
+  return true;
+}
 
   // السماح بعناصر النص والصور بصورة مستقلة
   return element.matches(
