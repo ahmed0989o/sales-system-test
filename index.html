@@ -17498,90 +17498,156 @@ async function toggleSupplierStatus(supplier) {
 }
 
 function initializePurchaseInvoiceButtons() {
-const addButton = $("addPurchaseInvoiceItemButton");
-const saveButton = $("savePurchaseInvoiceButton");
-const quickButton = $("quickPurchaseEntryButton");
-const barcodeButton = $("purchaseBarcodeButton");
-const searchButton = $("purchaseInvoiceSearchButton");
-const openSupplierButton = $("openSupplierModalButton");
-const closeSupplierButton = $("closeSupplierModalButton");
+  const addButton = $("addPurchaseInvoiceItemButton");
+  const saveButton = $("savePurchaseInvoiceButton");
+  const quickButton = $("quickPurchaseEntryButton");
+  const barcodeButton = $("purchaseBarcodeButton");
+  const searchButton = $("purchaseInvoiceSearchButton");
+  const openSupplierButton = $("openSupplierModalButton");
+  const closeSupplierButton = $("closeSupplierModalButton");
 
-if (openSupplierButton && !openSupplierButton.dataset.bound) {
-  openSupplierButton.addEventListener("click", openSupplierModal);
-  openSupplierButton.dataset.bound = "true";
-}
+  if (openSupplierButton && !openSupplierButton.dataset.bound) {
+    openSupplierButton.addEventListener("click", openSupplierModal);
+    openSupplierButton.dataset.bound = "true";
+  }
 
-if (closeSupplierButton && !closeSupplierButton.dataset.bound) {
-  closeSupplierButton.addEventListener("click", closeSupplierModal);
-  closeSupplierButton.dataset.bound = "true";
-}
+  if (closeSupplierButton && !closeSupplierButton.dataset.bound) {
+    closeSupplierButton.addEventListener("click", closeSupplierModal);
+    closeSupplierButton.dataset.bound = "true";
+  }
+
   const closeSupplierTopButton = $("closeSupplierModalTopButton");
-const maximizeSupplierButton = $("maximizeSupplierModalButton");
+  const maximizeSupplierButton = $("maximizeSupplierModalButton");
 
-if (closeSupplierTopButton && !closeSupplierTopButton.dataset.bound) {
-  closeSupplierTopButton.addEventListener("click", closeSupplierModal);
-  closeSupplierTopButton.dataset.bound = "true";
-}
+  if (closeSupplierTopButton && !closeSupplierTopButton.dataset.bound) {
+    closeSupplierTopButton.addEventListener("click", closeSupplierModal);
+    closeSupplierTopButton.dataset.bound = "true";
+  }
 
-if (maximizeSupplierButton && !maximizeSupplierButton.dataset.bound) {
-  maximizeSupplierButton.addEventListener("click", () => {
-    const modal = $("supplierModal");
+  if (maximizeSupplierButton && !maximizeSupplierButton.dataset.bound) {
+    maximizeSupplierButton.addEventListener("click", () => {
+      const modal = $("supplierModal");
+      if (!modal) return;
 
-    if (!modal) return;
+      const maximized = modal.classList.toggle("supplier-modal-maximized");
 
-    const maximized = modal.classList.toggle("supplier-modal-maximized");
+      maximizeSupplierButton.textContent = maximized ? "❐" : "□";
+      maximizeSupplierButton.title = maximized
+        ? "استعادة الحجم"
+        : "تكبير النافذة";
+    });
 
-    maximizeSupplierButton.textContent = maximized ? "❐" : "□";
-    maximizeSupplierButton.title = maximized
-      ? "استعادة الحجم"
-      : "تكبير النافذة";
-  });
+    maximizeSupplierButton.dataset.bound = "true";
+  }
 
-  maximizeSupplierButton.dataset.bound = "true";
-}
   const saveSupplierButton = $("saveSupplierButton");
 
-if (saveSupplierButton && !saveSupplierButton.dataset.bound) {
-  saveSupplierButton.addEventListener("click", saveSupplier);
-  saveSupplierButton.dataset.bound = "true";
-}
-if (searchButton && !searchButton.dataset.bound) {
-  searchButton.addEventListener("click", searchPurchaseInvoice);
-  searchButton.dataset.bound = "true";
-}
-if (barcodeButton && !barcodeButton.dataset.bound) {
-  barcodeButton.addEventListener("click", openPurchaseBarcode);
-  barcodeButton.dataset.bound = "true";
-}
-if (quickButton && !quickButton.dataset.bound) {
-  quickButton.addEventListener("click", openQuickPurchaseEntry);
-  quickButton.dataset.bound = "true";
-}
-if (saveButton && !saveButton.dataset.bound) {
-  saveButton.addEventListener("click", savePurchaseInvoice);
-  saveButton.dataset.bound = "true";
-}
-  if (addButton && !addButton.dataset.bound) {
-  addButton.addEventListener("click", addPurchaseInvoiceItem);
-  addButton.dataset.bound = "true";
-}
+  if (saveSupplierButton && !saveSupplierButton.dataset.bound) {
+    saveSupplierButton.addEventListener("click", saveSupplier);
+    saveSupplierButton.dataset.bound = "true";
+  }
 
-calculatePurchaseInvoiceTotals();
-// إظهار صف المادة الأول تلقائياً عند فتح المشتريات
-const itemsBody = $("purchaseInvoiceItemsBody");
+  if (searchButton && !searchButton.dataset.bound) {
+    searchButton.addEventListener("click", searchPurchaseInvoice);
+    searchButton.dataset.bound = "true";
+  }
 
-if (itemsBody && itemsBody.children.length === 0) {
-  addPurchaseInvoiceItem();
-}
-  ["purchaseInvoiceDiscount", "purchaseInvoiceExpenses", "purchaseInvoicePaid", "purchaseInvoicePaymentMethod"]
-    .forEach(id => {
-      const input = $(id);
+  // قراءة الباركود مباشرة من الحقل
+  if (barcodeButton && !barcodeButton.dataset.bound) {
+    barcodeButton.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
 
-      if (input && !input.dataset.bound) {
-        input.addEventListener("input", calculatePurchaseInvoiceTotals);
-        input.dataset.bound = "true";
+      event.preventDefault();
+
+      const barcode = barcodeButton.value.trim();
+      if (!barcode) return;
+
+      const product = getPurchaseInvoiceProducts().find(
+        item => String(item.barcode || "").trim() === barcode
+      );
+
+      if (!product) {
+        alert("لم يتم العثور على مادة بهذا الباركود.");
+        barcodeButton.select();
+        return;
       }
+
+      const tbody = $("purchaseInvoiceItemsBody");
+      if (!tbody) return;
+
+      let row = tbody.lastElementChild;
+
+      // استخدام الصف الفارغ الأخير أو إنشاء صف جديد
+      if (
+        !row ||
+        row.querySelector(".purchase-item-product")?.value
+      ) {
+        addPurchaseInvoiceItem();
+        row = tbody.lastElementChild;
+      }
+
+      if (!row) return;
+
+      const searchInput = row.querySelector(".purchase-item-search");
+      if (!searchInput) return;
+
+      searchInput.value = product.name;
+      searchInput.dispatchEvent(
+        new Event("input", { bubbles: true })
+      );
+
+      const resultButton = [
+        ...row.querySelectorAll(".purchase-item-search-results button")
+      ].find(button => button.textContent === product.name);
+
+      if (resultButton) {
+        resultButton.click();
+      }
+
+      barcodeButton.value = "";
+      barcodeButton.focus();
     });
+
+    barcodeButton.dataset.bound = "true";
+  }
+
+  if (quickButton && !quickButton.dataset.bound) {
+    quickButton.addEventListener("click", openQuickPurchaseEntry);
+    quickButton.dataset.bound = "true";
+  }
+
+  if (saveButton && !saveButton.dataset.bound) {
+    saveButton.addEventListener("click", savePurchaseInvoice);
+    saveButton.dataset.bound = "true";
+  }
+
+  if (addButton && !addButton.dataset.bound) {
+    addButton.addEventListener("click", addPurchaseInvoiceItem);
+    addButton.dataset.bound = "true";
+  }
+
+  calculatePurchaseInvoiceTotals();
+
+  // إظهار صف المادة الأول تلقائياً عند فتح المشتريات
+  const itemsBody = $("purchaseInvoiceItemsBody");
+
+  if (itemsBody && itemsBody.children.length === 0) {
+    addPurchaseInvoiceItem();
+  }
+
+  [
+    "purchaseInvoiceDiscount",
+    "purchaseInvoiceExpenses",
+    "purchaseInvoicePaid",
+    "purchaseInvoicePaymentMethod"
+  ].forEach(id => {
+    const input = $(id);
+
+    if (input && !input.dataset.bound) {
+      input.addEventListener("input", calculatePurchaseInvoiceTotals);
+      input.dataset.bound = "true";
+    }
+  });
 }
   
 async function searchPurchaseInvoice() {
