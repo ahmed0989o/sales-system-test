@@ -24834,6 +24834,8 @@ function startEditing() {
     startTop: rect.top,
     startWidth: rect.width,
     startHeight: rect.height,
+    startDx: Number(item.dx) || 0,
+    startDy: Number(item.dy) || 0,
     resize: handle ? "sw" : "",
     dragged: false
   };
