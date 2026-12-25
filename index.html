@@ -24516,13 +24516,13 @@ window.initializeManagedProductsEditor =
     return container.id + "#" + element.id;
   }
 
-  if (!element.dataset.purchaseEditorKey) {
-    element.dataset.purchaseEditorKey =
-      "purchase-element-" +
-      Math.random().toString(36).slice(2, 11);
-  }
+  const all = [...container.querySelectorAll(SELECTABLE)]
+    .filter(el =>
+      el.getAttribute("aria-hidden") !== "true" &&
+      !el.classList.contains("purchase-resize-handle")
+    );
 
-  return container.id + "#" + element.dataset.purchaseEditorKey;
+  return container.id + "#item-" + all.indexOf(element);
 }
 
 function remember(element) {
