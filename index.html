@@ -1978,16 +1978,24 @@ font-size:16px;
     title="بحث عن رقم الفاتورة">
     🔍
   </button>
+<div
+  class="purchase-invoice-date-group"
+  data-purchase-editable="true"
+  style="
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:6px;
+    cursor:move;
+  "
+>
+  <label for="purchaseInvoiceDate">تاريخ الفاتورة</label>
+  <input
+    id="purchaseInvoiceDate"
+    type="date"
+    style="width:150px; font-size:16px; box-sizing:border-box;"
+  >
 </div>
-
-  <div style="display:flex; flex-direction:row; align-items:center; gap:6px;">
-    <label>تاريخ الفاتورة</label>
-    <input
-      id="purchaseInvoiceDate"
-      type="date"
-      style="width:150px; font-size:16px; box-sizing:border-box;"
-    >
-  </div>
 
   <!-- المورد والأزرار -->
   <div style="min-width:0; width:100%; grid-column:span 2;">
