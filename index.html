@@ -24374,44 +24374,44 @@ if (
   }
 
   function getSettings(element, container) {
-    if (!isIndividualElement(element)) return null;
+  if (!isIndividualElement(element)) return null;
 
-    const path = getElementPath(container, element);
-    if (!path) return null;
+  const path = getElementPath(container, element);
+  if (!path) return null;
 
-    const key = container.id + ":" + path.join(".");
+  const key = container.id + ":" + path.join(".");
 
-    if (!originalStyles.has(element)) {
-      const computed = getComputedStyle(element);
+  // حفظ الخصائص الأصلية مرة واحدة
+  rememberOriginal(element);
 
-      originalStyles.set(element, {
-        transform: computed.transform === "none"
+  if (!elementSettings.has(key)) {
+    const original = originalStyles.get(element);
+
+    const computed = getComputedStyle(element);
+
+    elementSettings.set(key, {
+      containerId: container.id,
+      elementId: element.id || null,
+      path,
+
+      dx: 0,
+      dy: 0,
+
+      width: original.width || null,
+      height: original.height || null,
+
+      boxSizing: original.boxSizing || "border-box",
+
+      baseTransform:
+        original.transform ||
+        (computed.transform === "none"
           ? ""
-          : computed.transform,
-        width: element.style.width,
-        height: element.style.height,
-        boxSizing: element.style.boxSizing
-      });
-    }
-
-    if (!elementSettings.has(key)) {
-      const original = originalStyles.get(element);
-
-      elementSettings.set(key, {
-        containerId: container.id,
-        elementId: element.id || null,
-        path,
-        dx: 0,
-        dy: 0,
-        width: original.width || null,
-        height: original.height || null,
-        boxSizing: original.boxSizing || "border-box",
-        baseTransform: original.transform
-      });
-    }
-
-    return elementSettings.get(key);
+          : computed.transform)
+    });
   }
+
+  return elementSettings.get(key);
+}
 
 function applySettings(element, settings) {
   rememberOriginal(element);
