@@ -24370,6 +24370,27 @@ if (
 
   return element.parentElement;
 }
+
+  function preparePositionedParent(element) {
+  const parent = getElementParent(element);
+
+  if (!parent || positionedParents.has(parent)) {
+    return parent;
+  }
+
+  const computed = getComputedStyle(parent);
+
+  parent.dataset.purchaseOriginalPosition =
+    parent.style.position;
+
+  if (computed.position === "static") {
+    parent.style.position = "relative";
+  }
+
+  positionedParents.add(parent);
+
+  return parent;
+}
   
   function findElementByPath(container, path) {
     let current = container;
