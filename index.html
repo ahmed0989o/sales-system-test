@@ -24739,31 +24739,36 @@ function restoreSettings() {
     element.appendChild(handle);
   }
 
-  function stopEditing() {
-    editMode = false;
-    activeOperation = null;
+function stopEditing() {
+  // حفظ التخطيط قبل الخروج
+  saveSettings();
 
-    if (selectedElement) {
-      removeHandle(selectedElement);
-    }
+  editMode = false;
+  activeOperation = null;
 
-    selectedElement = null;
-
-    if (editorButton) {
-      editorButton.textContent = "🗂️";
-      editorButton.title = "تخصيص عناصر فاتورة المشتريات";
-    }
-
-    getContainers().forEach(container => {
-      container.style.cursor = "";
-
-      container.querySelectorAll(SELECTABLE).forEach(element => {
-        removeHandle(element);
-        element.style.outline = "";
-        element.style.outlineOffset = "";
-      });
-    });
+  if (selectedElement) {
+    removeHandle(selectedElement);
   }
+
+  selectedElement = null;
+
+  if (editorButton) {
+    editorButton.textContent = "🗂️";
+    editorButton.title = "تخصيص عناصر فاتورة المشتريات";
+  }
+
+  getContainers().forEach(container => {
+    container.style.cursor = "";
+
+    container.querySelectorAll(SELECTABLE).forEach(element => {
+      removeHandle(element);
+      element.style.outline = "";
+      element.style.outlineOffset = "";
+    });
+  });
+
+  console.log("تم حفظ تخطيط فاتورة المشتريات والخروج من التخصيص.");
+}
 
 function startEditing() {
   editMode = true;
