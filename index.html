@@ -24555,19 +24555,6 @@ function startEditing() {
   console.log("تم إظهار مقابض تغيير أحجام العناصر.");
 }
 
-  function stopEditing() {
-    editMode = false;
-    activeOperation = null;
-    selectedElement = null;
-
-    editorButton.textContent = "🗂️";
-    editorButton.title = "تخصيص عناصر فاتورة المشتريات";
-
-    getContainers().forEach(container => {
-      container.style.cursor = "";
-    });
-  }
-
 function pointerDown(event, container) {
   if (!editMode || event.button > 0) return;
 
