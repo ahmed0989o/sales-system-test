@@ -24707,35 +24707,31 @@ function restoreSettings() {
   }
 
   function createResizeHandle(element) {
-    removeHandle(element);
+  removeHandle(element);
 
-    if (getComputedStyle(element).position === "static") {
-      element.style.position = "relative";
-    }
+  const handle = document.createElement("div");
 
-    const handle = document.createElement("div");
+  handle.className = "purchase-resize-handle";
+  handle.dataset.resize = "sw";
 
-    handle.className = "purchase-resize-handle";
-    handle.dataset.resize = "sw";
+  Object.assign(handle.style, {
+    position: "absolute",
+    left: "-12px",
+    bottom: "-12px",
+    width: "30px",
+    height: "30px",
+    background: "#8b5cf6",
+    border: "3px solid white",
+    borderRadius: "50%",
+    zIndex: "2147483000",
+    touchAction: "none",
+    cursor: "sw-resize",
+    boxSizing: "border-box"
+  });
 
-    Object.assign(handle.style, {
-      position: "absolute",
-      left: "-7px",
-      bottom: "-7px",
-      width: "16px",
-      height: "16px",
-      background: "#8b5cf6",
-      border: "2px solid white",
-      borderRadius: "50%",
-      zIndex: "2147483000",
-      touchAction: "none",
-      cursor: "sw-resize",
-      boxSizing: "border-box"
-    });
-
-    element.appendChild(handle);
+  element.appendChild(handle);
   }
-
+  
 function stopEditing() {
   // حفظ التخطيط قبل الخروج
   saveSettings();
