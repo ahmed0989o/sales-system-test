@@ -24494,32 +24494,26 @@ window.initializeManagedProductsEditor =
     if (!container.contains(element)) return false;
     if (element.matches(EXCLUDED)) return false;
 
-    if (
-      element.closest(
-        "#purchaseLayoutContainer2, #purchaseInvoiceItemsTable, #purchaseInvoiceItemsBody, .tablewrap, table"
-      )
-    ) return false;
+    if (element.closest(
+      "#purchaseLayoutContainer2, #purchaseInvoiceItemsTable, #purchaseInvoiceItemsBody, .tablewrap, table"
+    )) return false;
 
-    if (element.matches(SELECTABLE)) {
-      if (
-        element.matches(
-          "#purchaseInvoiceDate, .purchase-invoice-date-group label"
-        )
-      ) return false;
+    if (!element.matches(SELECTABLE)) return false;
 
-      return true;
-    }
+    if (element.matches(
+      "#purchaseInvoiceDate, .purchase-invoice-date-group label"
+    )) return false;
 
-    return false;
+    return true;
   }
 
   function getKey(element, container) {
-    if (element.id) return container.id + "#" + element.id;
+    if (element.id) {
+      return container.id + "#" + element.id;
+    }
 
     const all = [...container.querySelectorAll(SELECTABLE)];
-    const index = all.indexOf(element);
-
-    return container.id + "#item-" + index;
+    return container.id + "#item-" + all.indexOf(element);
   }
 
   function remember(element) {
@@ -24530,17 +24524,6 @@ window.initializeManagedProductsEditor =
     const parentRect = parent.getBoundingClientRect();
 
     originalStyles.set(element, {
-      position: element.style.position,
-      left: element.style.left,
-      top: element.style.top,
-      right: element.style.right,
-      bottom: element.style.bottom,
-      width: element.style.width,
-      height: element.style.height,
-      margin: element.style.margin,
-      transform: element.style.transform,
-      zIndex: element.style.zIndex,
-      parentPosition: parent.style.position,
       x: rect.left - parentRect.left + parent.scrollLeft,
       y: rect.top - parentRect.top + parent.scrollTop,
       widthPx: rect.width,
@@ -24565,290 +24548,334 @@ window.initializeManagedProductsEditor =
     return settings.get(key);
   }
 
-function apply(element, item) {
-  remember(element);
+  function apply(element, item) {
+    remember(element);
 
-  const original = originalStyles.get(element);
-  if (!original) return;
+    const original = originalStyles.get(element);
+    if (!original) return;
 
-  const parent = element.parentElement;
+    const parent = element.parentElement;
 
-  if (getComputedStyle(parent).position === "static") {
-    parent.style.position = "relative";
+    if (getComputedStyle(parent).position === "static") {
+      parent.style.position = "relative";
+    }
+
+    const width = Number(item.width) || original.widthPx;
+    const height = Number(item.height) || original.heightPx;
+
+    element.style.setProperty("position", "absolute", "important");
+    element.style.setProperty(
+      "left",
+      (original.x + (Number(item.dx) || 0)) + "px",
+      "important"
+    );
+    element.style.setProperty(
+      "top",
+      (original.y + (Number(item.dy) || 0)) + "px",
+      "important"
+    );
+    element.style.setProperty("right", "auto", "important");
+    element.style.setProperty("bottom", "auto", "important");
+    element.style.setProperty("width", width + "px", "important");
+    element.style.setProperty("height", height + "px", "important");
+    element.style.setProperty("margin", "0", "important");
+    element.style.setProperty("box-sizing", "border-box", "important");
+    element.style.setProperty("z-index", "20", "important");
   }
-
-  const width = item.width || original.widthPx;
-  const height = item.height || original.heightPx;
-
-  element.style.setProperty("position", "absolute", "important");
-  element.style.setProperty("left", (original.x + item.dx) + "px", "important");
-  element.style.setProperty("top", (original.y + item.dy) + "px", "important");
-  element.style.setProperty("right", "auto", "important");
-  element.style.setProperty("bottom", "auto", "important");
-  element.style.setProperty("width", width + "px", "important");
-  element.style.setProperty("height", height + "px", "important");
-  element.style.setProperty("margin", "0", "important");
-  element.style.setProperty("box-sizing", "border-box", "important");
-  element.style.setProperty("z-index", "20", "important");
-}
 
   function readStorage() {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    } catch {
+    } catch (error) {
+      console.warn("تعذر قراءة تخطيط الفاتورة:", error);
       return {};
     }
   }
 
-function stopEditing() {
-  editMode = false;
-  activeOperation = null;
-  selectedElement = null;
+  function saveSettings() {
+    try {
+      const data = readStorage();
 
-  editorButton.textContent = "🗂️";
-  editorButton.title = "تخصيص عناصر فاتورة المشتريات";
+      data[currentOrientation] = [...settings.values()].map(item => ({
+        ...item
+      }));
 
-  getContainers().forEach(container => {
-    container.style.cursor = "";
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 
-    container.querySelectorAll(SELECTABLE).forEach(element => {
-      element.querySelectorAll(".purchase-resize-handle").forEach(handle => {
-        handle.remove();
-      });
-
-      element.style.outline = "";
-      element.style.outlineOffset = "";
-    });
-  });
-}
-
-function restoreSettings() {
-  settings.clear();
-
-  const data = readStorage();
-  const saved = data[currentOrientation] || [];
-
-  saved.forEach(item => {
-    const container = document.getElementById(item.containerId);
-    if (!container) return;
-
-    let element = null;
-
-    if (item.key.includes("#") && !item.key.includes("#item-")) {
-      const id = item.key.split("#").slice(1).join("#");
-      element = document.getElementById(id);
-    } else {
-      const index = Number(item.key.split("#item-")[1]);
-      const list = [...container.querySelectorAll(SELECTABLE)];
-      element = list[index];
+      console.log("تم حفظ مواقع وأحجام عناصر فاتورة المشتريات.");
+      return true;
+    } catch (error) {
+      console.error("تعذر حفظ تخطيط الفاتورة:", error);
+      return false;
     }
+  }
+
+  function findElement(item, container) {
+    if (!item.key) return null;
+
+    if (!item.key.includes("#item-")) {
+      const id = item.key.split("#").slice(1).join("#");
+      return document.getElementById(id);
+    }
+
+    const index = Number(item.key.split("#item-")[1]);
+
+    if (!Number.isInteger(index) || index < 0) return null;
+
+    return [...container.querySelectorAll(SELECTABLE)][index] || null;
+  }
+
+  function restoreSettings() {
+    settings.clear();
+
+    const data = readStorage();
+    const saved = data[currentOrientation] || [];
+
+    saved.forEach(item => {
+      const container = document.getElementById(item.containerId);
+      if (!container) return;
+
+      const element = findElement(item, container);
+
+      if (!element || !isAllowed(element, container)) return;
+
+      const restoredItem = {
+        ...item,
+        dx: Number(item.dx) || 0,
+        dy: Number(item.dy) || 0,
+        width: Number(item.width) || null,
+        height: Number(item.height) || null
+      };
+
+      settings.set(restoredItem.key, restoredItem);
+      apply(element, restoredItem);
+    });
+
+    console.log("تم استعادة تخطيط فاتورة المشتريات.");
+  }
+
+  function removeHandle(element) {
+    if (!element) return;
+
+    element.querySelectorAll(".purchase-resize-handle").forEach(handle => {
+      handle.remove();
+    });
+  }
+
+  function createResizeHandle(element) {
+    removeHandle(element);
+
+    if (getComputedStyle(element).position === "static") {
+      element.style.position = "relative";
+    }
+
+    const handle = document.createElement("div");
+
+    handle.className = "purchase-resize-handle";
+    handle.dataset.resize = "sw";
+
+    Object.assign(handle.style, {
+      position: "absolute",
+      left: "-7px",
+      bottom: "-7px",
+      width: "16px",
+      height: "16px",
+      background: "#8b5cf6",
+      border: "2px solid white",
+      borderRadius: "50%",
+      zIndex: "2147483000",
+      touchAction: "none",
+      cursor: "sw-resize",
+      boxSizing: "border-box"
+    });
+
+    element.appendChild(handle);
+  }
+
+  function stopEditing() {
+    editMode = false;
+    activeOperation = null;
+
+    if (selectedElement) {
+      removeHandle(selectedElement);
+    }
+
+    selectedElement = null;
+
+    if (editorButton) {
+      editorButton.textContent = "🗂️";
+      editorButton.title = "تخصيص عناصر فاتورة المشتريات";
+    }
+
+    getContainers().forEach(container => {
+      container.style.cursor = "";
+
+      container.querySelectorAll(SELECTABLE).forEach(element => {
+        removeHandle(element);
+        element.style.outline = "";
+        element.style.outlineOffset = "";
+      });
+    });
+  }
+
+  function startEditing() {
+    editMode = true;
+
+    editorButton.textContent = "💾";
+    editorButton.title = "حفظ مواقع وأحجام العناصر";
+
+    getContainers().forEach(container => {
+      container.style.cursor = "move";
+
+      container.querySelectorAll(SELECTABLE).forEach(element => {
+        if (!isAllowed(element, container)) return;
+
+        getSettings(element, container);
+
+        element.style.outline = "2px dashed #8b5cf6";
+        element.style.outlineOffset = "2px";
+
+        removeHandle(element);
+      });
+    });
+
+    console.log("وضع تخصيص عناصر فاتورة المشتريات يعمل.");
+  }
+
+  function pointerDown(event, container) {
+    if (!editMode || event.button > 0) return;
+
+    const target = event.target instanceof Element
+      ? event.target
+      : null;
+
+    if (!target) return;
+
+    const handle = target.closest(".purchase-resize-handle");
+
+    const element = handle
+      ? handle.parentElement
+      : target.closest(SELECTABLE);
 
     if (!element || !isAllowed(element, container)) return;
 
-    const restoredItem = {
-      ...item,
-      dx: Number(item.dx) || 0,
-      dy: Number(item.dy) || 0,
-      width: Number(item.width) || null,
-      height: Number(item.height) || null
+    remember(element);
+
+    const item = getSettings(element, container);
+    const rect = element.getBoundingClientRect();
+
+    if (selectedElement && selectedElement !== element) {
+      removeHandle(selectedElement);
+    }
+
+    selectedElement = element;
+    createResizeHandle(element);
+
+    activeOperation = {
+      pointerId: event.pointerId,
+      element,
+      container,
+      item,
+      startX: event.clientX,
+      startY: event.clientY,
+      startLeft: rect.left,
+      startTop: rect.top,
+      startWidth: rect.width,
+      startHeight: rect.height,
+      resize: handle ? "sw" : "",
+      dragged: false
     };
 
-    settings.set(item.key, restoredItem);
-    apply(element, restoredItem);
-  });
-}
-
-function startEditing() {
-  editMode = true;
-
-  editorButton.textContent = "💾";
-  editorButton.title = "حفظ مواقع وأحجام العناصر";
-
-  getContainers().forEach(container => {
-    container.style.cursor = "move";
-
-    container.querySelectorAll(SELECTABLE).forEach(element => {
-      if (!isAllowed(element, container)) return;
-
-      element.style.outline = "2px dashed #8b5cf6";
-      element.style.outlineOffset = "2px";
-
-      if (getComputedStyle(element).position === "static") {
-        element.style.position = "relative";
-      }
-
-      element.querySelectorAll(".purchase-resize-handle").forEach(handle => {
-        handle.remove();
-      });
-
-      ["nw", "ne", "sw", "se"].forEach(position => {
-        const handle = document.createElement("div");
-
-        handle.className = "purchase-resize-handle";
-        handle.dataset.resize = position;
-
-        Object.assign(handle.style, {
-          position: "absolute",
-          width: "14px",
-          height: "14px",
-          background: "#8b5cf6",
-          border: "2px solid white",
-          borderRadius: "50%",
-          zIndex: "2147483000",
-          touchAction: "none",
-          cursor: position + "-resize"
-        });
-
-        handle.style[position.includes("n") ? "top" : "bottom"] = "-7px";
-        handle.style[position.includes("w") ? "left" : "right"] = "-7px";
-
-        element.appendChild(handle);
-      });
-    });
-  });
-
-  console.log("تم إظهار مقابض تغيير أحجام العناصر.");
-}
-
-function pointerDown(event, container) {
-  if (!editMode || event.button > 0) return;
-
-  const target = event.target instanceof Element
-    ? event.target
-    : null;
-
-  if (!target) return;
-
-  const handle = target.closest(".purchase-resize-handle");
-
-  const element = handle
-    ? handle.parentElement
-    : target.closest(SELECTABLE);
-
-  if (!element || !isAllowed(element, container)) return;
-
-  remember(element);
-
-  const item = getSettings(element, container);
-  const rect = element.getBoundingClientRect();
-
-  selectedElement = element;
-
-  activeOperation = {
-    pointerId: event.pointerId,
-    element,
-    container,
-    item,
-    startX: event.clientX,
-    startY: event.clientY,
-    startLeft: rect.left,
-    startTop: rect.top,
-    startWidth: rect.width,
-    startHeight: rect.height,
-    resize: handle ? handle.dataset.resize : "",
-    rect,
-    dragged: false
-  };
-
-  event.preventDefault();
-
-  if (target.setPointerCapture) {
-    try {
-      target.setPointerCapture(event.pointerId);
-    } catch (error) {
-      console.warn("تعذر تثبيت المؤشر:", error);
-    }
+    event.preventDefault();
   }
-}
 
-function pointerMove(event) {
-  const op = activeOperation;
+  function pointerMove(event) {
+    const op = activeOperation;
 
-  if (!op || event.pointerId !== op.pointerId) return;
+    if (!op || event.pointerId !== op.pointerId) return;
 
-  const dx = event.clientX - op.startX;
-  const dy = event.clientY - op.startY;
+    const dx = event.clientX - op.startX;
+    const dy = event.clientY - op.startY;
 
-  if (!op.dragged && Math.hypot(dx, dy) < 2) return;
+    if (!op.dragged && Math.hypot(dx, dy) < 2) return;
 
-  op.dragged = true;
-  event.preventDefault();
+    op.dragged = true;
+    event.preventDefault();
 
-  const original = originalStyles.get(op.element);
-  if (!original) return;
+    const original = originalStyles.get(op.element);
+    if (!original) return;
 
-  // تغيير حجم العنصر
-  if (op.resize) {
-    const minWidth = 70;
-    const minHeight = 35;
+    const bounds = op.container.getBoundingClientRect();
+    const parent = op.element.parentElement;
+    const parentRect = parent.getBoundingClientRect();
 
-    let width = op.startWidth;
-    let height = op.startHeight;
+    if (op.resize === "sw") {
+      const minWidth = 70;
+      const minHeight = 35;
 
-    if (op.resize.includes("e")) width += dx;
-    if (op.resize.includes("w")) width -= dx;
-    if (op.resize.includes("s")) height += dy;
-    if (op.resize.includes("n")) height -= dy;
+      // المقبض أسفل اليسار:
+      // الطرف الأيمن يبقى ثابتاً أثناء تغيير العرض.
+      const fixedRight = op.startLeft + op.startWidth;
 
-    width = Math.max(minWidth, width);
-    height = Math.max(minHeight, height);
+      let newLeft = op.startLeft + dx;
 
-    op.item.width = Math.round(width);
-    op.item.height = Math.round(height);
+      newLeft = Math.max(
+        bounds.left,
+        Math.min(fixedRight - minWidth, newLeft)
+      );
+
+      let width = fixedRight - newLeft;
+
+      let height = op.startHeight + dy;
+
+      height = Math.max(minHeight, height);
+      height = Math.min(height, bounds.bottom - op.startTop);
+
+      op.item.dx =
+        newLeft - parentRect.left + parent.scrollLeft - original.x;
+
+      op.item.width = Math.round(width);
+      op.item.height = Math.round(height);
+
+      apply(op.element, op.item);
+      return;
+    }
+
+    // تحريك العنصر داخل الحاوية.
+    const width = Number(op.item.width) || op.startWidth;
+    const height = Number(op.item.height) || op.startHeight;
+
+    const minX = bounds.left;
+    const maxX = Math.max(minX, bounds.right - width);
+    const minY = bounds.top;
+    const maxY = Math.max(minY, bounds.bottom - height);
+
+    const left = Math.max(
+      minX,
+      Math.min(maxX, op.startLeft + dx)
+    );
+
+    const top = Math.max(
+      minY,
+      Math.min(maxY, op.startTop + dy)
+    );
+
+    op.item.dx =
+      left - parentRect.left + parent.scrollLeft - original.x;
+
+    op.item.dy =
+      top - parentRect.top + parent.scrollTop - original.y;
 
     apply(op.element, op.item);
-    return;
   }
 
-  // نقل العنصر داخل الحاوية
-  const bounds = op.container.getBoundingClientRect();
-  const parent = op.element.parentElement;
-  const parentRect = parent.getBoundingClientRect();
+  function pointerUp(event) {
+    const op = activeOperation;
 
-  const width = op.item.width || op.startWidth;
-  const height = op.item.height || op.startHeight;
+    if (!op || event.pointerId !== op.pointerId) return;
 
-  const minX = bounds.left;
-  const maxX = Math.max(minX, bounds.right - width);
-  const minY = bounds.top;
-  const maxY = Math.max(minY, bounds.bottom - height);
-
-  const left = Math.max(
-    minX,
-    Math.min(maxX, op.startLeft + dx)
-  );
-
-  const top = Math.max(
-    minY,
-    Math.min(maxY, op.startTop + dy)
-  );
-
-  op.item.dx =
-    left - parentRect.left + parent.scrollLeft - original.x;
-
-  op.item.dy =
-    top - parentRect.top + parent.scrollTop - original.y;
-
-  apply(op.element, op.item);
-}
-
-function pointerUp(event) {
-  const op = activeOperation;
-
-  if (!op || event.pointerId !== op.pointerId) return;
-
-  activeOperation = null;
-
-  if (op.dragged) {
-    op.item.width = op.resize
-      ? Math.round(op.element.getBoundingClientRect().width)
-      : op.item.width;
-
-    op.item.height = op.resize
-      ? Math.round(op.element.getBoundingClientRect().height)
-      : op.item.height;
+    activeOperation = null;
   }
-}
 
   function initialize(attempt = 0) {
     const containers = getContainers();
@@ -24865,9 +24892,6 @@ function pointerUp(event) {
     }
 
     if (window.purchaseInvoiceElementsEditor) return;
-
-// إيقاف تطبيق التخطيط المحفوظ مؤقتاً
-// restoreSettings();
 
     containers.forEach(container => {
       container.addEventListener("pointerdown", event => {
@@ -24892,6 +24916,9 @@ function pointerUp(event) {
       }
     });
 
+    // استعادة التخطيط المحفوظ عند تشغيل الفاتورة.
+    restoreSettings();
+
     window.addEventListener("orientationchange", () => {
       if (editMode) {
         saveSettings();
@@ -24909,7 +24936,7 @@ function pointerUp(event) {
       stop: stopEditing
     };
 
-    console.log("تم تشغيل محرر عناصر فاتورة المشتريات الجديد.");
+    console.log("تم تشغيل محرر عناصر فاتورة المشتريات.");
   }
 
   if (document.readyState === "loading") {
