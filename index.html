@@ -24692,19 +24692,22 @@ function saveSettings() {
 }
 
   function findElement(item, container) {
-    if (!item.key) return null;
+  if (!item.key || !container) return null;
 
-    if (!item.key.includes("#item-")) {
-      const id = item.key.split("#").slice(1).join("#");
-      return document.getElementById(id);
-    }
+  const prefix = container.id + "#";
 
-    const index = Number(item.key.split("#item-")[1]);
+  if (!item.key.startsWith(prefix)) return null;
 
-    if (!Number.isInteger(index) || index < 0) return null;
+  const key = item.key.slice(prefix.length);
 
-    return [...container.querySelectorAll(SELECTABLE)][index] || null;
+  if (key.startsWith("purchase-element-")) {
+    return [...container.querySelectorAll(SELECTABLE)].find(
+      element => element.dataset.purchaseEditorKey === key
+    ) || null;
   }
+
+  return document.getElementById(key);
+}
 
 function restoreSettings() {
   settings.clear();
