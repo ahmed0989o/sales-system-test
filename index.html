@@ -24496,15 +24496,24 @@ function apply(element, item) {
     });
   }
 
-  function startEditing() {
-    editMode = true;
-    editorButton.textContent = "💾";
-    editorButton.title = "حفظ مواقع العناصر";
-    getContainers().forEach(container => {
-      container.style.cursor = "move";
+function startEditing() {
+  editMode = true;
+
+  editorButton.textContent = "💾";
+  editorButton.title = "حفظ مواقع وأحجام العناصر";
+
+  getContainers().forEach(container => {
+    container.style.cursor = "move";
+
+    container.querySelectorAll(SELECTABLE).forEach(element => {
+      if (!isAllowed(element, container)) return;
+
+      element.style.outline = "1px dashed #8b5cf6";
     });
-    console.log("تم تفعيل سحب عناصر فاتورة المشتريات.");
-  }
+  });
+
+  console.log("تم تفعيل تخصيص مواقع وأحجام عناصر فاتورة المشتريات.");
+}
 
   function stopEditing() {
     editMode = false;
