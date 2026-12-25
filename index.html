@@ -24564,44 +24564,44 @@ function apply(element, item) {
   const original = originalStyles.get(element);
   if (!original) return;
 
+  const container = element.closest(
+    "#purchaseLayoutContainer1, #purchaseLayoutContainer3"
+  );
+
+  if (!container) return;
+
+  const containerRect = container.getBoundingClientRect();
+
   const dx = Number(item.dx) || 0;
   const dy = Number(item.dy) || 0;
 
-  // إبقاء العنصر ضمن ترتيب الصفحة الطبيعي
-  element.style.removeProperty("position");
-  element.style.removeProperty("left");
-  element.style.removeProperty("top");
-  element.style.removeProperty("right");
-  element.style.removeProperty("bottom");
-  element.style.removeProperty("z-index");
+  const left = original.x + dx;
+  const top = original.y + dy;
 
-  // تحريك العنصر وحده دون إخراجه من ترتيب الحاوية
+  element.style.setProperty("position", "absolute", "important");
+  element.style.setProperty("left", left + "px", "important");
+  element.style.setProperty("top", top + "px", "important");
+  element.style.setProperty("right", "auto", "important");
+  element.style.setProperty("bottom", "auto", "important");
+  element.style.setProperty("transform", "none", "important");
+  element.style.setProperty("box-sizing", "border-box", "important");
+
+  const width = Number(item.width) || original.widthPx;
+  const height = Number(item.height) || original.heightPx;
+
   element.style.setProperty(
-    "transform",
-    `translate(${dx}px, ${dy}px)`,
+    "width",
+    Math.max(70, width) + "px",
     "important"
   );
 
-  const savedWidth = Number(item.width);
-  const savedHeight = Number(item.height);
+  element.style.setProperty(
+    "height",
+    Math.max(35, height) + "px",
+    "important"
+  );
 
-  if (savedWidth > 0) {
-    element.style.setProperty(
-      "width",
-      Math.max(original.widthPx, savedWidth) + "px",
-      "important"
-    );
-  }
-
-  if (savedHeight > 0) {
-    element.style.setProperty(
-      "height",
-      Math.max(original.heightPx, savedHeight) + "px",
-      "important"
-    );
-  }
-
-  element.style.setProperty("box-sizing", "border-box", "important");
+  container.style.position = "relative";
 }
 
   function readStorage() {
