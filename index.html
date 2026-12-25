@@ -24505,13 +24505,18 @@ window.initializeManagedProductsEditor =
   }
 
   function getKey(element, container) {
-    if (element.id) {
-      return container.id + "#" + element.id;
-    }
-
-    const all = [...container.querySelectorAll(SELECTABLE)];
-    return container.id + "#item-" + all.indexOf(element);
+  if (element.id) {
+    return container.id + "#" + element.id;
   }
+
+  if (!element.dataset.purchaseEditorKey) {
+    element.dataset.purchaseEditorKey =
+      "purchase-element-" +
+      Math.random().toString(36).slice(2, 11);
+  }
+
+  return container.id + "#" + element.dataset.purchaseEditorKey;
+}
 
 function remember(element) {
   if (originalStyles.has(element)) return;
