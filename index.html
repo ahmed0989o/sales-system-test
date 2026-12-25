@@ -24929,11 +24929,6 @@ function startEditing() {
 
   if (!op || event.pointerId !== op.pointerId) return;
 
-  // إزالة المكان المؤقت الذي كان يحافظ على ترتيب العناصر
-  if (op.placeholder) {
-    op.placeholder.remove();
-  }
-
   activeOperation = null;
 }
 
