@@ -24707,10 +24707,18 @@ function saveSettings() {
 
   const key = item.key.slice(prefix.length);
 
-  if (key.startsWith("purchase-element-")) {
-    return [...container.querySelectorAll(SELECTABLE)].find(
-      element => element.dataset.purchaseEditorKey === key
-    ) || null;
+  if (key.startsWith("item-")) {
+    const index = Number(key.slice(5));
+
+    if (!Number.isInteger(index) || index < 0) return null;
+
+    const elements = [...container.querySelectorAll(SELECTABLE)]
+      .filter(el =>
+        el.getAttribute("aria-hidden") !== "true" &&
+        !el.classList.contains("purchase-resize-handle")
+      );
+
+    return elements[index] || null;
   }
 
   return document.getElementById(key);
