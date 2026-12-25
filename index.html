@@ -24950,12 +24950,17 @@ function startEditing() {
   }
 
   function pointerUp(event) {
-    const op = activeOperation;
+  const op = activeOperation;
 
-    if (!op || event.pointerId !== op.pointerId) return;
+  if (!op || event.pointerId !== op.pointerId) return;
 
-    activeOperation = null;
+  // إزالة المكان المؤقت الذي كان يحافظ على ترتيب العناصر
+  if (op.placeholder) {
+    op.placeholder.remove();
   }
+
+  activeOperation = null;
+}
 
   function initialize(attempt = 0) {
     const containers = getContainers();
