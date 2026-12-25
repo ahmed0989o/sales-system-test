@@ -24770,12 +24770,13 @@ function restoreSettings() {
     zIndex: "2147483000",
     touchAction: "none",
     cursor: "sw-resize",
-    boxSizing: "border-box"
+    boxSizing: "border-box",
+    pointerEvents: "auto"
   });
 
   element.appendChild(handle);
   }
-
+  
   function startEditing() {
   editMode = true;
 
