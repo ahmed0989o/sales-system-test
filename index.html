@@ -24823,30 +24823,6 @@ function startEditing() {
     removeHandle(selectedElement);
   }
 
-  // الاحتفاظ بمكان العنصر داخل تخطيط flex أثناء السحب
-  const placeholder = element.cloneNode(false);
-
-  placeholder.removeAttribute("id");
-  placeholder.removeAttribute("name");
-  placeholder.setAttribute("aria-hidden", "true");
-
-  Object.assign(placeholder.style, {
-    visibility: "hidden",
-    pointerEvents: "none",
-    position: "static",
-    width: rect.width + "px",
-    height: rect.height + "px",
-    minWidth: rect.width + "px",
-    minHeight: rect.height + "px",
-    maxWidth: rect.width + "px",
-    maxHeight: rect.height + "px",
-    flex: "0 0 " + rect.width + "px",
-    margin: getComputedStyle(element).margin,
-    boxSizing: "border-box"
-  });
-
-  element.parentNode.insertBefore(placeholder, element);
-
   selectedElement = element;
   createResizeHandle(element);
 
@@ -24855,7 +24831,6 @@ function startEditing() {
     element,
     container,
     item,
-    placeholder,
     startX: event.clientX,
     startY: event.clientY,
     startLeft: rect.left,
@@ -24867,7 +24842,7 @@ function startEditing() {
   };
 
   event.preventDefault();
-}
+  }
 
   function pointerMove(event) {
     const op = activeOperation;
