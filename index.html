@@ -24528,39 +24528,69 @@ function startEditing() {
     });
   }
 
-  function pointerDown(event, container) {
-    if (!editMode || event.button > 0) return;
+function pointerDown(event, container) {
+  if (!editMode || event.button > 0) return;
 
-    const target = event.target instanceof Element
-      ? event.target
-      : null;
+  const target = event.target instanceof Element
+    ? event.target
+    : null;
 
-    if (!target) return;
+  if (!target) return;
 
-    const element = target.closest(SELECTABLE);
+  const element = target.closest(SELECTABLE);
 
-    if (!element || !isAllowed(element, container)) return;
+  if (!element || !isAllowed(element, container)) return;
 
-    remember(element);
+  remember(element);
 
-    const item = getSettings(element, container);
-    const rect = element.getBoundingClientRect();
+  const item = getSettings(element, container);
+  const rect = element.getBoundingClientRect();
 
-    selectedElement = element;
+  const edge = 14;
+  let resize = "";
 
-    activeOperation = {
-      pointerId: event.pointerId,
-      element,
-      container,
-      item,
-      startX: event.clientX,
-      startY: event.clientY,
-      startLeft: rect.left,
-      startTop: rect.top,
-      rect,
-      dragged: false
-    };
+  if (
+    event.clientX >= rect.right - edge &&
+    event.clientY >= rect.bottom - edge
+  ) {
+    resize = "se";
+  } else if (
+    event.clientX <= rect.left + edge &&
+    event.clientY >= rect.bottom - edge
+  ) {
+    resize = "sw";
+  } else if (
+    event.clientX >= rect.right - edge &&
+    event.clientY <= rect.top + edge
+  ) {
+    resize = "ne";
+  } else if (
+    event.clientX <= rect.left + edge &&
+    event.clientY <= rect.top + edge
+  ) {
+    resize = "nw";
   }
+
+  selectedElement = element;
+
+  activeOperation = {
+    pointerId: event.pointerId,
+    element,
+    container,
+    item,
+    startX: event.clientX,
+    startY: event.clientY,
+    startLeft: rect.left,
+    startTop: rect.top,
+    startWidth: rect.width,
+    startHeight: rect.height,
+    resize,
+    rect,
+    dragged: false
+  };
+
+  event.preventDefault();
+}
 
   function pointerMove(event) {
     const op = activeOperation;
