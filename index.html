@@ -19158,6 +19158,44 @@ select {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+  
+/* منع خروج عناصر فاتورة المشتريات عن حدودها */
+#purchasePanel,
+#purchasePanel #purchaseLayoutContainer1,
+#purchasePanel #purchaseLayoutContainer2,
+#purchasePanel #purchaseLayoutContainer3 {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+
+#purchasePanel #purchaseLayoutContainer1 * ,
+#purchasePanel #purchaseLayoutContainer3 * {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+#purchasePanel #purchaseLayoutContainer1 .purchase-fields-grid > div {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+#purchasePanel #purchaseLayoutContainer1 .purchase-fields-grid > div > div {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+#purchasePanel #purchaseLayoutContainer1 input {
+  width: 100%;
+  min-width: 0;
+}
+
+#purchasePanel #purchaseLayoutContainer3 .purchase-invoice-bottom-toolbar {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
 </style>
 
 <style>
