@@ -24414,32 +24414,60 @@ if (
   }
 
 function applySettings(element, settings) {
+  rememberOriginal(element);
+
   const x = Number(settings.dx) || 0;
   const y = Number(settings.dy) || 0;
 
-  element.style.transform =
+  // فصل العنصر عن تدفق flex و grid
+  element.style.setProperty("position", "relative", "important");
+
+  // الحركة دون التأثير على العناصر المجاورة
+  element.style.setProperty(
+    "transform",
     `translate(${x}px, ${y}px)` +
-    (settings.baseTransform
-      ? " " + settings.baseTransform
-      : "");
+      (settings.baseTransform
+        ? " " + settings.baseTransform
+        : ""),
+    "important"
+  );
 
+  // تغيير العرض بصورة مستقلة
   if (settings.width !== null) {
-    element.style.width = settings.width;
+    element.style.setProperty(
+      "width",
+      settings.width,
+      "important"
+    );
   }
 
+  // تغيير الارتفاع بصورة مستقلة
   if (settings.height !== null) {
-    element.style.height = settings.height;
+    element.style.setProperty(
+      "height",
+      settings.height,
+      "important"
+    );
   }
 
-  element.style.boxSizing =
-    settings.boxSizing || "border-box";
+  element.style.setProperty(
+    "box-sizing",
+    "border-box",
+    "important"
+  );
 
-  // تثبيت مجموعة التاريخ حتى لا تؤثر أبعادها على العناصر المجاورة
-  if (element.matches(".purchase-invoice-date-group")) {
-    element.style.flex = "0 0 auto";
-    element.style.flexShrink = "0";
-    element.style.alignSelf = "flex-start";
-  }
+  // منع تمدد العنصر داخل flex
+  element.style.setProperty(
+    "flex",
+    "0 0 auto",
+    "important"
+  );
+
+  element.style.setProperty(
+    "align-self",
+    "flex-start",
+    "important"
+  );
 }
 
   function readStorage() {
