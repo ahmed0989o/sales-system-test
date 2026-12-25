@@ -24487,22 +24487,29 @@ window.initializeManagedProductsEditor =
   }
 
   function isAllowed(element, container) {
-    if (!(element instanceof Element)) return false;
-    if (!container.contains(element)) return false;
-    if (element.matches(EXCLUDED)) return false;
+  if (!(element instanceof Element)) return false;
+  if (!container.contains(element)) return false;
 
-    if (element.closest(
-      "#purchaseLayoutContainer2, #purchaseInvoiceItemsTable, #purchaseInvoiceItemsBody, .tablewrap, table"
-    )) return false;
+  // تجاهل المساحات المؤقتة ومقابض تغيير الحجم
+  if (
+    element.getAttribute("aria-hidden") === "true" ||
+    element.closest(".purchase-resize-handle")
+  ) return false;
 
-    if (!element.matches(SELECTABLE)) return false;
+  if (element.matches(EXCLUDED)) return false;
 
-    if (element.matches(
-      "#purchaseInvoiceDate, .purchase-invoice-date-group label"
-    )) return false;
+  if (element.closest(
+    "#purchaseLayoutContainer2, #purchaseInvoiceItemsTable, #purchaseInvoiceItemsBody, .tablewrap, table"
+  )) return false;
 
-    return true;
-  }
+  if (!element.matches(SELECTABLE)) return false;
+
+  if (element.matches(
+    "#purchaseInvoiceDate, .purchase-invoice-date-group label"
+  )) return false;
+
+  return true;
+}
 
   function getKey(element, container) {
   if (element.id) {
