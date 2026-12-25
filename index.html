@@ -24844,86 +24844,76 @@ const element = handle
 
   event.preventDefault();
   }
+  
+function pointerMove(event) {
+  const op = activeOperation;
 
-  function pointerMove(event) {
-    const op = activeOperation;
+  if (!op || event.pointerId !== op.pointerId) return;
 
-    if (!op || event.pointerId !== op.pointerId) return;
+  const dx = event.clientX - op.startX;
+  const dy = event.clientY - op.startY;
 
-    const dx = event.clientX - op.startX;
-    const dy = event.clientY - op.startY;
+  if (!op.dragged && Math.hypot(dx, dy) < 1) return;
 
-    if (!op.dragged && Math.hypot(dx, dy) < 2) return;
+  op.dragged = true;
+  event.preventDefault();
 
-    op.dragged = true;
-    event.preventDefault();
+  const original = originalStyles.get(op.element);
+  if (!original) return;
 
-    const original = originalStyles.get(op.element);
-    if (!original) return;
+  const bounds = op.container.getBoundingClientRect();
 
-    const bounds = op.container.getBoundingClientRect();
-    const parent = op.element.parentElement;
-    const parentRect = parent.getBoundingClientRect();
+  if (op.resize === "sw") {
+    const minWidth = 70;
+    const minHeight = 35;
 
-    if (op.resize === "sw") {
-      const minWidth = 70;
-      const minHeight = 35;
+    const fixedRight = op.startLeft + op.startWidth;
 
-      // المقبض أسفل اليسار:
-      // الطرف الأيمن يبقى ثابتاً أثناء تغيير العرض.
-      const fixedRight = op.startLeft + op.startWidth;
+    let newLeft = op.startLeft + dx;
 
-      let newLeft = op.startLeft + dx;
-
-      newLeft = Math.max(
-        bounds.left,
-        Math.min(fixedRight - minWidth, newLeft)
-      );
-
-      let width = fixedRight - newLeft;
-
-      let height = op.startHeight + dy;
-
-      height = Math.max(minHeight, height);
-      height = Math.min(height, bounds.bottom - op.startTop);
-
-      op.item.dx =
-        newLeft - parentRect.left + parent.scrollLeft - original.x;
-
-      op.item.width = Math.round(width);
-      op.item.height = Math.round(height);
-
-      apply(op.element, op.item);
-      return;
-    }
-
-    // تحريك العنصر داخل الحاوية.
-    const width = Number(op.item.width) || op.startWidth;
-    const height = Number(op.item.height) || op.startHeight;
-
-    const minX = bounds.left;
-    const maxX = Math.max(minX, bounds.right - width);
-    const minY = bounds.top;
-    const maxY = Math.max(minY, bounds.bottom - height);
-
-    const left = Math.max(
-      minX,
-      Math.min(maxX, op.startLeft + dx)
+    newLeft = Math.max(
+      bounds.left,
+      Math.min(fixedRight - minWidth, newLeft)
     );
 
-    const top = Math.max(
-      minY,
-      Math.min(maxY, op.startTop + dy)
+    const width = fixedRight - newLeft;
+
+    const height = Math.max(
+      minHeight,
+      Math.min(op.startHeight + dy, bounds.bottom - op.startTop)
     );
 
-    op.item.dx =
-      left - parentRect.left + parent.scrollLeft - original.x;
+    op.item.dx = newLeft - op.startLeft +
+      (Number(op.item.dx) || 0);
 
-    op.item.dy =
-      top - parentRect.top + parent.scrollTop - original.y;
+    op.item.width = Math.round(width);
+    op.item.height = Math.round(height);
 
     apply(op.element, op.item);
+    return;
   }
+
+  const width = Number(op.item.width) || op.startWidth;
+  const height = Number(op.item.height) || op.startHeight;
+
+  const left = Math.max(
+    bounds.left,
+    Math.min(bounds.right - width, op.startLeft + dx)
+  );
+
+  const top = Math.max(
+    bounds.top,
+    Math.min(bounds.bottom - height, op.startTop + dy)
+  );
+
+  op.item.dx = left - op.startLeft +
+    (Number(op.item.dx) || 0);
+
+  op.item.dy = top - op.startTop +
+    (Number(op.item.dy) || 0);
+
+  apply(op.element, op.item);
+}
 
   function pointerUp(event) {
   const op = activeOperation;
