@@ -24468,39 +24468,49 @@ if (
 function applySettings(element, settings) {
   rememberOriginal(element);
 
+  const original = originalStyles.get(element);
+  if (!original) return;
+
+  const parent = preparePositionedParent(element);
+  if (!parent) return;
+
   const x = Number(settings.dx) || 0;
   const y = Number(settings.dy) || 0;
 
   // فصل العنصر عن تدفق flex و grid
-  element.style.setProperty("position", "relative", "important");
-
-  // الحركة دون التأثير على العناصر المجاورة
   element.style.setProperty(
-    "transform",
-    `translate(${x}px, ${y}px)` +
-      (settings.baseTransform
-        ? " " + settings.baseTransform
-        : ""),
+    "position",
+    "absolute",
     "important"
   );
 
-  // تغيير العرض بصورة مستقلة
-  if (settings.width !== null) {
-    element.style.setProperty(
-      "width",
-      settings.width,
-      "important"
-    );
-  }
+  element.style.setProperty(
+    "left",
+    (original.originalLeft + x) + "px",
+    "important"
+  );
 
-  // تغيير الارتفاع بصورة مستقلة
-  if (settings.height !== null) {
-    element.style.setProperty(
-      "height",
-      settings.height,
-      "important"
-    );
-  }
+  element.style.setProperty(
+    "top",
+    (original.originalTop + y) + "px",
+    "important"
+  );
+
+  element.style.setProperty("right", "auto", "important");
+  element.style.setProperty("bottom", "auto", "important");
+
+  // تثبيت الأبعاد
+  element.style.setProperty(
+    "width",
+    settings.width || original.originalWidth + "px",
+    "important"
+  );
+
+  element.style.setProperty(
+    "height",
+    settings.height || original.originalHeight + "px",
+    "important"
+  );
 
   element.style.setProperty(
     "box-sizing",
@@ -24508,16 +24518,15 @@ function applySettings(element, settings) {
     "important"
   );
 
-  // منع تمدد العنصر داخل flex
   element.style.setProperty(
-    "flex",
-    "0 0 auto",
+    "margin",
+    "0",
     "important"
   );
 
   element.style.setProperty(
-    "align-self",
-    "flex-start",
+    "transform",
+    original.transform || "none",
     "important"
   );
 }
