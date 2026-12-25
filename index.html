@@ -24515,20 +24515,25 @@ window.initializeManagedProductsEditor =
     return container.id + "#item-" + all.indexOf(element);
   }
 
-  function remember(element) {
-    if (originalStyles.has(element)) return;
+function remember(element) {
+  if (originalStyles.has(element)) return;
 
-    const rect = element.getBoundingClientRect();
-    const parent = element.parentElement;
-    const parentRect = parent.getBoundingClientRect();
+  const rect = element.getBoundingClientRect();
+  const parent = element.parentElement;
 
-    originalStyles.set(element, {
-      x: rect.left - parentRect.left + parent.scrollLeft,
-      y: rect.top - parentRect.top + parent.scrollTop,
-      widthPx: rect.width,
-      heightPx: rect.height
-    });
+  if (!parent || rect.width < 30 || rect.height < 15) {
+    return;
   }
+
+  const parentRect = parent.getBoundingClientRect();
+
+  originalStyles.set(element, {
+    x: rect.left - parentRect.left + parent.scrollLeft,
+    y: rect.top - parentRect.top + parent.scrollTop,
+    widthPx: rect.width,
+    heightPx: rect.height
+  });
+}
 
   function getSettings(element, container) {
     remember(element);
