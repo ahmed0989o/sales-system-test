@@ -24882,11 +24882,14 @@ function pointerMove(event) {
 
     const height = Math.max(
       minHeight,
-      Math.min(op.startHeight + dy, bounds.bottom - op.startTop)
+      Math.min(
+        op.startHeight + dy,
+        bounds.bottom - op.startTop
+      )
     );
 
-    op.item.dx = newLeft - op.startLeft +
-      (Number(op.item.dx) || 0);
+    op.item.dx = op.startDx + (newLeft - op.startLeft);
+    op.item.dy = op.startDy;
 
     op.item.width = Math.round(width);
     op.item.height = Math.round(height);
@@ -24908,15 +24911,12 @@ function pointerMove(event) {
     Math.min(bounds.bottom - height, op.startTop + dy)
   );
 
-  op.item.dx = left - op.startLeft +
-    (Number(op.item.dx) || 0);
-
-  op.item.dy = top - op.startTop +
-    (Number(op.item.dy) || 0);
+  op.item.dx = op.startDx + (left - op.startLeft);
+  op.item.dy = op.startDy + (top - op.startTop);
 
   apply(op.element, op.item);
 }
-
+  
   function pointerUp(event) {
   const op = activeOperation;
 
