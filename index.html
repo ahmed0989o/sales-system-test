@@ -24614,7 +24614,7 @@ function pointerMove(event) {
   const dx = event.clientX - op.startX;
   const dy = event.clientY - op.startY;
 
-  if (!op.dragged && Math.hypot(dx, dy) < 3) return;
+  if (!op.dragged && Math.hypot(dx, dy) < 2) return;
 
   op.dragged = true;
   event.preventDefault();
@@ -24622,7 +24622,7 @@ function pointerMove(event) {
   const original = originalStyles.get(op.element);
   if (!original) return;
 
-  // تغيير حجم العنصر من الزوايا
+  // تغيير حجم العنصر
   if (op.resize) {
     const minWidth = 70;
     const minHeight = 35;
@@ -24638,26 +24638,35 @@ function pointerMove(event) {
     width = Math.max(minWidth, width);
     height = Math.max(minHeight, height);
 
-    op.item.width = width;
-    op.item.height = height;
+    op.item.width = Math.round(width);
+    op.item.height = Math.round(height);
 
     apply(op.element, op.item);
     return;
   }
 
-  // نقل العنصر
+  // نقل العنصر داخل الحاوية
   const bounds = op.container.getBoundingClientRect();
-
-  const minX = bounds.left;
-  const maxX = Math.max(minX, bounds.right - op.rect.width);
-  const minY = bounds.top;
-  const maxY = Math.max(minY, bounds.bottom - op.rect.height);
-
-  const left = Math.max(minX, Math.min(maxX, op.startLeft + dx));
-  const top = Math.max(minY, Math.min(maxY, op.startTop + dy));
-
   const parent = op.element.parentElement;
   const parentRect = parent.getBoundingClientRect();
+
+  const width = op.item.width || op.startWidth;
+  const height = op.item.height || op.startHeight;
+
+  const minX = bounds.left;
+  const maxX = Math.max(minX, bounds.right - width);
+  const minY = bounds.top;
+  const maxY = Math.max(minY, bounds.bottom - height);
+
+  const left = Math.max(
+    minX,
+    Math.min(maxX, op.startLeft + dx)
+  );
+
+  const top = Math.max(
+    minY,
+    Math.min(maxY, op.startTop + dy)
+  );
 
   op.item.dx =
     left - parentRect.left + parent.scrollLeft - original.x;
