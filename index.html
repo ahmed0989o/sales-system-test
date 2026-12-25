@@ -24730,6 +24730,36 @@ function restoreSettings() {
   element.appendChild(handle);
   }
 
+  function startEditing() {
+  editMode = true;
+
+  if (editorButton) {
+    editorButton.textContent = "💾";
+    editorButton.title = "حفظ مواقع وأحجام العناصر";
+  }
+
+  getContainers().forEach(container => {
+    container.style.cursor = "move";
+    container.style.touchAction = "none";
+
+    container.querySelectorAll(SELECTABLE).forEach(element => {
+      if (!isAllowed(element, container)) return;
+
+      remember(element);
+      getSettings(element, container);
+
+      element.style.outline = "2px dashed #8b5cf6";
+      element.style.outlineOffset = "2px";
+      element.style.touchAction = "none";
+      element.style.userSelect = "none";
+      element.style.webkitUserSelect = "none";
+      element.style.cursor = "grab";
+    });
+  });
+
+  console.log("تم تفعيل تخصيص عناصر فاتورة المشتريات.");
+  }
+  
 function stopEditing() {
   saveSettings();
 
