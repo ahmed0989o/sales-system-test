@@ -24516,20 +24516,28 @@ window.initializeManagedProductsEditor =
 function remember(element) {
   if (originalStyles.has(element)) return;
 
-  const rect = element.getBoundingClientRect();
-  const parent = element.parentElement;
+  const container = element.closest(
+    "#purchaseLayoutContainer1, #purchaseLayoutContainer3"
+  );
 
-  if (!parent || rect.width < 30 || rect.height < 15) {
-    return;
-  }
+  if (!container) return;
+
+  const rect = element.getBoundingClientRect();
+  const containerRect = container.getBoundingClientRect();
+
+  if (rect.width < 30 || rect.height < 15) return;
 
   originalStyles.set(element, {
+    x: rect.left - containerRect.left,
+    y: rect.top - containerRect.top,
     widthPx: rect.width,
     heightPx: rect.height,
-    originalTransform: element.style.transform,
-    originalPosition: element.style.position,
-    originalLeft: element.style.left,
-    originalTop: element.style.top
+    position: element.style.position,
+    left: element.style.left,
+    top: element.style.top,
+    right: element.style.right,
+    bottom: element.style.bottom,
+    transform: element.style.transform
   });
 }
 
