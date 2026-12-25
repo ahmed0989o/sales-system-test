@@ -24397,27 +24397,34 @@ if (
     return elementSettings.get(key);
   }
 
-  function applySettings(element, settings) {
-    const x = Number(settings.dx) || 0;
-    const y = Number(settings.dy) || 0;
+function applySettings(element, settings) {
+  const x = Number(settings.dx) || 0;
+  const y = Number(settings.dy) || 0;
 
-    element.style.transform =
-      `translate(${x}px, ${y}px)` +
-      (settings.baseTransform
-        ? " " + settings.baseTransform
-        : "");
+  element.style.transform =
+    `translate(${x}px, ${y}px)` +
+    (settings.baseTransform
+      ? " " + settings.baseTransform
+      : "");
 
-    if (settings.width !== null) {
-      element.style.width = settings.width;
-    }
-
-    if (settings.height !== null) {
-      element.style.height = settings.height;
-    }
-
-    element.style.boxSizing =
-      settings.boxSizing || "border-box";
+  if (settings.width !== null) {
+    element.style.width = settings.width;
   }
+
+  if (settings.height !== null) {
+    element.style.height = settings.height;
+  }
+
+  element.style.boxSizing =
+    settings.boxSizing || "border-box";
+
+  // تثبيت مجموعة التاريخ حتى لا تؤثر أبعادها على العناصر المجاورة
+  if (element.matches(".purchase-invoice-date-group")) {
+    element.style.flex = "0 0 auto";
+    element.style.flexShrink = "0";
+    element.style.alignSelf = "flex-start";
+  }
+}
 
   function readStorage() {
     try {
