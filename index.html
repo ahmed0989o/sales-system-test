@@ -24523,13 +24523,13 @@ function remember(element) {
     return;
   }
 
-  const parentRect = parent.getBoundingClientRect();
-
   originalStyles.set(element, {
-    x: rect.left - parentRect.left + parent.scrollLeft,
-    y: rect.top - parentRect.top + parent.scrollTop,
     widthPx: rect.width,
-    heightPx: rect.height
+    heightPx: rect.height,
+    originalTransform: element.style.transform,
+    originalPosition: element.style.position,
+    originalLeft: element.style.left,
+    originalTop: element.style.top
   });
 }
 
