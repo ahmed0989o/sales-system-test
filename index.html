@@ -24268,10 +24268,10 @@ window.initializeManagedProductsEditor =
       .filter(Boolean);
   }
 
-  function isIndividualElement(element) {
+function isIndividualElement(element) {
   if (!(element instanceof Element)) return false;
 
-  // استثناء الحاويات نفسها فقط
+  // منع تحريك الحاويات الرئيسية
   if (
     element.matches(
       "#purchaseLayoutContainer1, #purchaseLayoutContainer2, #purchaseLayoutContainer3"
@@ -24280,7 +24280,7 @@ window.initializeManagedProductsEditor =
     return false;
   }
 
-  // استثناء الجدول ومحتوياته
+  // استثناء جدول المواد بالكامل
   if (
     element.closest(
       "#purchaseInvoiceItemsTable, #purchaseInvoiceItemsBody, .tablewrap, table, thead, tbody, tr, td, th"
@@ -24289,9 +24289,18 @@ window.initializeManagedProductsEditor =
     return false;
   }
 
-  // السماح بالعناصر الفردية داخل الحاويتين الأولى والثالثة
+  // السماح بسحب كل زر وحقل إدخال بشكل مستقل
+  if (
+    element.matches(
+      "button, input, select, textarea, label, .total"
+    )
+  ) {
+    return true;
+  }
+
+  // السماح بعناصر النص والصور بصورة مستقلة
   return element.matches(
-    INTERACTIVE_SELECTOR + "," + TEXT_SELECTOR
+    "img, span, p, a, strong, small"
   );
 }
 
