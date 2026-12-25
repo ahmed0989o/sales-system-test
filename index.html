@@ -24467,34 +24467,42 @@ function stopEditing() {
   });
 }
 
-  function restoreSettings() {
-    settings.clear();
+function restoreSettings() {
+  settings.clear();
 
-    const data = readStorage();
-    const saved = data[currentOrientation] || [];
+  const data = readStorage();
+  const saved = data[currentOrientation] || [];
 
-    saved.forEach(item => {
-      const container = document.getElementById(item.containerId);
-      if (!container) return;
+  saved.forEach(item => {
+    const container = document.getElementById(item.containerId);
+    if (!container) return;
 
-      let element = null;
+    let element = null;
 
-      if (item.key.includes("#") && !item.key.includes("#item-")) {
-        const id = item.key.split("#").slice(1).join("#");
-        element = document.getElementById(id);
-      } else {
-        const index = Number(item.key.split("#item-")[1]);
-        const list = [...container.querySelectorAll(SELECTABLE)];
-        element = list[index];
-      }
+    if (item.key.includes("#") && !item.key.includes("#item-")) {
+      const id = item.key.split("#").slice(1).join("#");
+      element = document.getElementById(id);
+    } else {
+      const index = Number(item.key.split("#item-")[1]);
+      const list = [...container.querySelectorAll(SELECTABLE)];
+      element = list[index];
+    }
 
-      if (!element || !isAllowed(element, container)) return;
+    if (!element || !isAllowed(element, container)) return;
 
-      settings.set(item.key, item);
-      apply(element, item);
-    });
-  }
-  
+    const restoredItem = {
+      ...item,
+      dx: Number(item.dx) || 0,
+      dy: Number(item.dy) || 0,
+      width: Number(item.width) || null,
+      height: Number(item.height) || null
+    };
+
+    settings.set(item.key, restoredItem);
+    apply(element, restoredItem);
+  });
+}
+
 function startEditing() {
   editMode = true;
 
