@@ -24748,9 +24748,10 @@ function restoreSettings() {
       height: Number(item.height) > 0 ? Number(item.height) : null
     };
 
+    remember(element);
+
     settings.set(restoredItem.key, restoredItem);
 
-    remember(element);
     apply(element, restoredItem);
   });
 
