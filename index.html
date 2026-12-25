@@ -24655,8 +24655,8 @@ function saveSettings() {
         const height = Number(item.height) || original.heightPx;
 
         return (
-          width >= original.widthPx &&
-          height >= original.heightPx &&
+          width >= 70 &&
+          height >= 35 &&
           Number.isFinite(Number(item.dx)) &&
           Number.isFinite(Number(item.dy))
         );
