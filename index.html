@@ -13172,10 +13172,23 @@ async function openPurchases(restore = false) {
     console.error("تعذر تهيئة رقم فاتورة المشتريات:", error);
   }
 
+  // إنشاء صف المادة الأول تلقائياً عند فتح فاتورة جديدة
+  const itemsBody = $("purchaseInvoiceItemsBody");
+
+  if (
+    !restore &&
+    itemsBody &&
+    itemsBody.children.length === 0 &&
+    Array.isArray(products) &&
+    products.length > 0
+  ) {
+    addPurchaseInvoiceItem();
+  }
+
   saveAppLayoutState();
   $("purchaseInvoicePaymentMethod").value = "نقدي";
 }
-
+  
 async function openProductsManagement() {
   const allowed = await checkProductsPermission();
 
