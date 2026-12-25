@@ -24765,29 +24765,32 @@ function restoreSettings() {
     });
   }
 
-  function startEditing() {
-    editMode = true;
+function startEditing() {
+  editMode = true;
 
-    editorButton.textContent = "💾";
-    editorButton.title = "حفظ مواقع وأحجام العناصر";
+  editorButton.textContent = "💾";
+  editorButton.title = "حفظ مواقع وأحجام العناصر";
 
-    getContainers().forEach(container => {
-      container.style.cursor = "move";
+  getContainers().forEach(container => {
+    container.style.cursor = "move";
 
-      container.querySelectorAll(SELECTABLE).forEach(element => {
-        if (!isAllowed(element, container)) return;
+    container.querySelectorAll(SELECTABLE).forEach(element => {
+      if (!isAllowed(element, container)) return;
 
-        getSettings(element, container);
+      // حفظ القياسات الطبيعية قبل تطبيق أي إعدادات
+      remember(element);
 
-        element.style.outline = "2px dashed #8b5cf6";
-        element.style.outlineOffset = "2px";
+      getSettings(element, container);
 
-        removeHandle(element);
-      });
+      element.style.outline = "2px dashed #8b5cf6";
+      element.style.outlineOffset = "2px";
+
+      removeHandle(element);
     });
+  });
 
-    console.log("وضع تخصيص عناصر فاتورة المشتريات يعمل.");
-  }
+  console.log("وضع تخصيص عناصر فاتورة المشتريات يعمل.");
+}
 
   function pointerDown(event, container) {
     if (!editMode || event.button > 0) return;
