@@ -24673,31 +24673,24 @@ function apply(element, item) {
 
   const placeholder = original.placeholder;
 
-  // تثبيت مكان العنصر الأصلي قبل إخراجه من تدفق الصفحة
+  // تثبيت مكان العنصر الأصلي
   if (placeholder && !placeholder.isConnected) {
     element.parentElement.insertBefore(placeholder, element);
   }
 
   container.style.position = "relative";
 
-  const containerRect = container.getBoundingClientRect();
-
   const dx = Number(item.dx) || 0;
   const dy = Number(item.dy) || 0;
 
-  const left = original.x + dx;
-  const top = original.y + dy;
+  const width = Number(item.width) || original.widthPx;
+  const height = Number(item.height) || original.heightPx;
 
   element.style.setProperty("position", "absolute", "important");
-  element.style.setProperty("left", left + "px", "important");
-  element.style.setProperty("top", top + "px", "important");
   element.style.setProperty("right", "auto", "important");
   element.style.setProperty("bottom", "auto", "important");
   element.style.setProperty("transform", "none", "important");
   element.style.setProperty("box-sizing", "border-box", "important");
-
-  const width = Number(item.width) || original.widthPx;
-  const height = Number(item.height) || original.heightPx;
 
   element.style.setProperty(
     "width",
@@ -24710,8 +24703,39 @@ function apply(element, item) {
     Math.max(35, height) + "px",
     "important"
   );
+
+  // تحديد مرجع التموضع الفعلي
+  const offsetParent = element.offsetParent || container;
+
+  const containerRect = container.getBoundingClientRect();
+  const parentRect = offsetParent.getBoundingClientRect();
+
+  // الموضع المطلوب بالنسبة إلى الشاشة
+  const targetLeft = containerRect.left + original.x + dx;
+  const targetTop = containerRect.top + original.y + dy;
+
+  // تحويل الإحداثيات إلى مرجع التموضع الفعلي
+  const left =
+    targetLeft - parentRect.left -
+    offsetParent.clientLeft + offsetParent.scrollLeft;
+
+  const top =
+    targetTop - parentRect.top -
+    offsetParent.clientTop + offsetParent.scrollTop;
+
+  element.style.setProperty(
+    "left",
+    left + "px",
+    "important"
+  );
+
+  element.style.setProperty(
+    "top",
+    top + "px",
+    "important"
+  );
 }
-  
+
   function readStorage() {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
