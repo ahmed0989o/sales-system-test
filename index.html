@@ -24963,22 +24963,15 @@ function pointerMove(event) {
   const maxWidth = bounds.width;
   const maxHeight = bounds.height;
 
-  // تغيير الحجم
-  if (op.resize === "sw") {
-    const fixedRight = Math.min(
-      maxWidth,
-      op.startLeft + op.startWidth
-    );
-
-    const newLeft = Math.max(
-      0,
+  // تغيير الحجم من أسفل اليمين
+  if (op.resize === "se") {
+    const newWidth = Math.max(
+      minWidth,
       Math.min(
-        fixedRight - minWidth,
-        op.startLeft + dx
+        maxWidth - op.startLeft,
+        op.startWidth + dx
       )
     );
-
-    const newWidth = fixedRight - newLeft;
 
     const newHeight = Math.max(
       minHeight,
@@ -24988,7 +24981,7 @@ function pointerMove(event) {
       )
     );
 
-    op.item.dx = newLeft - originalStyles.get(op.element).x;
+    op.item.dx = op.startDx;
     op.item.dy = op.startDy;
     op.item.width = Math.round(newWidth);
     op.item.height = Math.round(newHeight);
@@ -25032,7 +25025,7 @@ function pointerMove(event) {
 
   apply(op.element, op.item);
 }
-  
+
   function pointerUp(event) {
   const op = activeOperation;
 
