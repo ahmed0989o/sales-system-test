@@ -23918,62 +23918,56 @@ function processPointerMove(event) {
   const settings = operation.settings;
   if (!settings) return;
 
-  const original = originalStyles.get(operation.element);
-  if (!original) return;
+  const element = operation.element;
+  const container = operation.container;
+  const original = originalStyles.get(element);
 
-  const parent = operation.element.parentElement;
-  if (!parent) return;
+  if (!original || !container) return;
 
-  const parentRect = parent.getBoundingClientRect();
+  const containerRect = container.getBoundingClientRect();
 
-  const parentLeft =
-    parentRect.left + parent.clientLeft - parent.scrollLeft;
+  const containerLeft =
+    containerRect.left + container.clientLeft;
 
-  const parentTop =
-    parentRect.top + parent.clientTop - parent.scrollTop;
+  const containerTop =
+    containerRect.top + container.clientTop;
+
+  const containerRight =
+    containerLeft + container.clientWidth;
+
+  const containerBottom =
+    containerTop + container.clientHeight;
 
   if (operation.type === "move") {
     const rect = operation.startRect;
 
-    const maxLeft = Math.max(
-      parentLeft,
-      parentRect.right - rect.width
-    );
-
-    const maxTop = Math.max(
-      parentTop,
-      parentRect.bottom - rect.height
-    );
-
     const nextLeft = Math.min(
-      maxLeft,
-      Math.max(parentLeft, rect.left + dx)
+      containerRight - rect.width,
+      Math.max(containerLeft, rect.left + dx)
     );
 
     const nextTop = Math.min(
-      maxTop,
-      Math.max(parentTop, rect.top + dy)
+      containerBottom - rect.height,
+      Math.max(containerTop, rect.top + dy)
     );
 
     settings.dx =
-      original.originalLeft +
-      (nextLeft - parentLeft) -
-      original.originalLeft;
+      operation.startDx + (nextLeft - rect.left);
 
     settings.dy =
-      original.originalTop +
-      (nextTop - parentTop) -
-      original.originalTop;
+      operation.startDy + (nextTop - rect.top);
 
   } else if (operation.type === "resize") {
+    const rect = operation.startRect;
+
     const availableWidth = Math.max(
-      0,
-      parentRect.right - operation.startRect.left
+      40,
+      containerRight - rect.left
     );
 
     const availableHeight = Math.max(
-      0,
-      parentRect.bottom - operation.startRect.top
+      25,
+      containerBottom - rect.top
     );
 
     settings.width = Math.min(
@@ -23989,7 +23983,7 @@ function processPointerMove(event) {
     settings.boxSizing = "border-box";
   }
 
-  applySettings(operation.element, settings);
+  applySettings(element, settings);
   updateOverlay();
 }
   
