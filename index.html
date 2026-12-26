@@ -24573,6 +24573,9 @@ function remember(element) {
     pointerEvents: "none"
   });
 
+  // لا نضيف العنصر البديل الآن.
+  // تتم إضافته فقط عندما يتحرك العنصر فعلياً.
+
   originalStyles.set(element, {
     x: rect.left - containerRect.left,
     y: rect.top - containerRect.top,
