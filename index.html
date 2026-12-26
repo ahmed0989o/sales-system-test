@@ -24789,6 +24789,12 @@ function createResizeHandle(element) {
     element.id = "purchase-editor-" + Math.random().toString(36).slice(2, 10);
   }
 
+  const container = element.closest(
+    "#purchaseLayoutContainer1, #purchaseLayoutContainer3"
+  );
+
+  if (!container) return;
+
   const rect = element.getBoundingClientRect();
 
   const handle = document.createElement("div");
@@ -24811,6 +24817,10 @@ function createResizeHandle(element) {
     cursor: "se-resize",
     boxSizing: "border-box",
     pointerEvents: "auto"
+  });
+
+  handle.addEventListener("pointerdown", event => {
+    pointerDown(event, container);
   });
 
   document.body.appendChild(handle);
