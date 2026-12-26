@@ -24803,7 +24803,7 @@ function restoreSettings() {
   element.appendChild(handle);
   }
   
-  function startEditing() {
+function startEditing() {
   editMode = true;
 
   if (editorButton) {
@@ -24821,8 +24821,10 @@ function restoreSettings() {
       remember(element);
       getSettings(element, container);
 
-      element.style.outline = "2px dashed #8b5cf6";
-      element.style.outlineOffset = "2px";
+      // منع ظهور الخطوط والإطارات التي تقسم الحاوية
+      element.style.outline = "none";
+      element.style.outlineOffset = "0";
+
       element.style.touchAction = "none";
       element.style.userSelect = "none";
       element.style.webkitUserSelect = "none";
@@ -24832,7 +24834,7 @@ function restoreSettings() {
 
   console.log("تم تفعيل تخصيص عناصر فاتورة المشتريات.");
 }
-  
+
 function stopEditing() {
   saveSettings();
 
