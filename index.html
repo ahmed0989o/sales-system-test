@@ -24899,6 +24899,14 @@ function stopEditing() {
   if (!original) return;
 
   const rect = element.getBoundingClientRect();
+  const containerRect = container.getBoundingClientRect();
+
+  // قراءة الموقع الفعلي لحظة لمس العنصر
+  const currentLeft = rect.left - containerRect.left;
+  const currentTop = rect.top - containerRect.top;
+
+  const currentDx = currentLeft - original.x;
+  const currentDy = currentTop - original.y;
 
   if (selectedElement && selectedElement !== element) {
     removeHandle(selectedElement);
@@ -24915,12 +24923,12 @@ function stopEditing() {
     item,
     startX: event.clientX,
     startY: event.clientY,
-    startLeft: original.x + (Number(item.dx) || 0),
-    startTop: original.y + (Number(item.dy) || 0),
+    startLeft: currentLeft,
+    startTop: currentTop,
     startWidth: rect.width,
     startHeight: rect.height,
-    startDx: Number(item.dx) || 0,
-    startDy: Number(item.dy) || 0,
+    startDx: currentDx,
+    startDy: currentDy,
     resize: handle ? "sw" : "",
     dragged: false
   };
