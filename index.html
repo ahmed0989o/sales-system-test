@@ -24569,8 +24569,6 @@ function remember(element) {
     pointerEvents: "none"
   });
 
-  element.parentElement.insertBefore(placeholder, element);
-
   originalStyles.set(element, {
     x: rect.left - containerRect.left,
     y: rect.top - containerRect.top,
@@ -24579,7 +24577,7 @@ function remember(element) {
     placeholder
   });
 }
-
+  
   function getSettings(element, container) {
     remember(element);
 
