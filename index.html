@@ -24992,14 +24992,12 @@ function pointerDown(event, container) {
   const supplierGroup = target.closest(".purchase-supplier-group");
 
   const element = handle
-    ? document.getElementById(handle.dataset.targetId)
-    : supplierGroup
-      ? supplierGroup
-      : (dateGroup && target.closest("label"))
-        ? dateGroup
-        : target.closest(SELECTABLE);
+  ? document.getElementById(handle.dataset.targetId)
+  : (dateGroup && target.closest("label"))
+    ? dateGroup
+    : target.closest(SELECTABLE);
 
-  if (!element || !isAllowed(element, container)) return;
+if (!element || !isAllowed(element, container)) return;
 
   remember(element);
 
