@@ -24207,75 +24207,108 @@ function initializeElementEditor(attempt = 0) {
     return;
   }
 
-  if (window.salesElementsEditor) {
+  // إنشاء زر التخصيص إذا لم يكن موجوداً
   if (!document.getElementById("salesElementsEditButton")) {
     createEditorButton();
   }
-  return;
-}
 
-  createEditorButton();
-  createOverlay();
+  // إنشاء واجهة التحديد إذا لم تكن موجودة
+  if (!document.getElementById("salesElementsSelectionOverlay")) {
+    createOverlay();
+  }
+
+  // استعادة الإعدادات المحفوظة
   restoreSavedElements();
 
-  containers.forEach(container => {
-    container.addEventListener(
-      "pointerdown",
-      event => handleElementPointerDown(event, container),
+  // تسجيل الأحداث مرة واحدة فقط
+  if (!window.salesElementsEditorInitialized) {
+
+    containers.forEach(container => {
+      container.addEventListener(
+        "pointerdown",
+        event => handleElementPointerDown(event, container),
+        true
+      );
+    });
+
+    document.addEventListener(
+      "pointermove",
+      handleDocumentPointerMove,
+      {
+        capture: true,
+        passive: false
+      }
+    );
+
+    document.addEventListener(
+      "pointerup",
+      finishOperation,
       true
     );
-  });
 
-  document.addEventListener(
-    "pointermove",
-    handleDocumentPointerMove,
-    {
-      capture: true,
-      passive: false
-    }
-  );
-
-  document.addEventListener("pointerup", finishOperation, true);
-  document.addEventListener("pointercancel", finishOperation, true);
-
-  window.addEventListener("scroll", updateOverlay, true);
-  window.addEventListener("resize", updateOverlay);
-
-  const handleOrientationChange = () => {
-    const next = orientationQuery.matches
-      ? "portrait"
-      : "landscape";
-
-    if (next === currentOrientation) return;
-
-    if (editMode) {
-    saveSettings();
-    }
-
-    activeOperation = null;
-    pendingPointerEvent = null;
-    currentOrientation = next;
-    selectedElement = null;
-
-    overlay.style.display = "none";
-    resizeHandle.style.display = "none";
-
-    restoreSavedElements();
-
-    console.log("تم تحميل تخطيط الاتجاه:", currentOrientation);
-  };
-
-  if (orientationQuery.addEventListener) {
-    orientationQuery.addEventListener(
-      "change",
-      handleOrientationChange
+    document.addEventListener(
+      "pointercancel",
+      finishOperation,
+      true
     );
-  } else {
-    orientationQuery.addListener(handleOrientationChange);
+
+    window.addEventListener(
+      "scroll",
+      updateOverlay,
+      true
+    );
+
+    window.addEventListener(
+      "resize",
+      updateOverlay
+    );
+
+    const handleOrientationChange = () => {
+      const next = orientationQuery.matches
+        ? "portrait"
+        : "landscape";
+
+      if (next === currentOrientation) return;
+
+      if (editMode) {
+        saveSettings();
+      }
+
+      activeOperation = null;
+      pendingPointerEvent = null;
+      currentOrientation = next;
+      selectedElement = null;
+
+      overlay.style.display = "none";
+      resizeHandle.style.display = "none";
+
+      restoreSavedElements();
+
+      console.log(
+        "تم تحميل تخطيط الاتجاه:",
+        currentOrientation
+      );
+    };
+
+    if (orientationQuery.addEventListener) {
+      orientationQuery.addEventListener(
+        "change",
+        handleOrientationChange
+      );
+    } else {
+      orientationQuery.addListener(
+        handleOrientationChange
+      );
+    }
+
+    window.addEventListener("pagehide", () => {
+      saveSettings();
+    });
+
+    window.salesElementsEditorInitialized = true;
   }
-window.addEventListener("pagehide", () => {
-  saveSettings();
-});
+
+  // تحديث الواجهة العامة للمحرر
   window.salesElementsEditor = {
     save: saveSettings,
     restore: restoreSavedElements,
@@ -24283,17 +24316,9 @@ window.addEventListener("pagehide", () => {
     stop: stopEditing
   };
 
-  console.log("تم تشغيل محرر عناصر فاتورة المبيعات.");
-}
-
- if (document.readyState === "loading") {
-  document.addEventListener(
-    "DOMContentLoaded",
-    () => initializeElementEditor(),
-    { once: true }
+  console.log(
+    "تم تشغيل محرر عناصر فاتورة المبيعات."
   );
-} else {
-  initializeElementEditor();
 }
   
 function initializeManagedProductsEditor(attempt = 0) {
