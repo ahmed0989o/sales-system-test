@@ -24877,12 +24877,15 @@ function stopEditing() {
 
   const handle = target.closest(".purchase-resize-handle");
   const dateGroup = target.closest(".purchase-invoice-date-group");
+  const supplierGroup = target.closest(".purchase-supplier-group");
 
   const element = handle
     ? handle.parentElement
-    : (dateGroup && target.closest("label"))
-      ? dateGroup
-      : target.closest(SELECTABLE);
+    : supplierGroup
+      ? supplierGroup
+      : (dateGroup && target.closest("label"))
+        ? dateGroup
+        : target.closest(SELECTABLE);
 
   if (!element || !isAllowed(element, container)) return;
 
@@ -24896,7 +24899,6 @@ function stopEditing() {
   const rect = element.getBoundingClientRect();
   const containerRect = container.getBoundingClientRect();
 
-  // قراءة الموقع الفعلي لحظة لمس العنصر
   const currentLeft = rect.left - containerRect.left;
   const currentTop = rect.top - containerRect.top;
 
