@@ -23243,55 +23243,69 @@ function applyManagedProductsSettings(element, settings) {
 
 function createEditorButton() {
   const titleBar = document.getElementById("salesPanelTitle");
-  if (!titleBar) return;
+  if (!titleBar) {
+    console.warn("لم يتم العثور على عنوان فاتورة المبيعات.");
+    return;
+  }
 
-  document.getElementById("salesInvoiceToolbarButtons")?.remove();
+  let buttonsContainer = document.getElementById(
+    "salesInvoiceToolbarButtons"
+  );
 
-  const buttonsContainer = document.createElement("div");
-  buttonsContainer.id = "salesInvoiceToolbarButtons";
+  if (!buttonsContainer) {
+    buttonsContainer = document.createElement("div");
+    buttonsContainer.id = "salesInvoiceToolbarButtons";
 
-  Object.assign(buttonsContainer.style, {
-    display: "flex",
-    alignItems: "center",
-    gap: "6px",
-    margin: "0 8px 0 0",
-    flexShrink: "0"
-  });
+    Object.assign(buttonsContainer.style, {
+      display: "flex",
+      alignItems: "center",
+      gap: "6px",
+      margin: "0 8px 0 0",
+      flexShrink: "0"
+    });
 
-  editorButton = document.createElement("button");
-  editorButton.id = "salesElementsEditButton";
-  editorButton.type = "button";
-  editorButton.textContent = "🗂️";
-  editorButton.title = "تحريك وترتيب عناصر فاتورة البيع";
+    titleBar.insertAdjacentElement("afterend", buttonsContainer);
+  }
 
-  Object.assign(editorButton.style, {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    width: "28px",
-    height: "28px",
-    padding: "0",
-    margin: "0",
-    background: "#facc15",
-    color: "#000",
-    border: "0",
-    borderRadius: "6px",
-    fontSize: "17px",
-    cursor: "pointer",
-    flexShrink: "0"
-  });
+  let button = document.getElementById("salesElementsEditButton");
 
-  buttonsContainer.appendChild(editorButton);
-  titleBar.insertAdjacentElement("afterend", buttonsContainer);
+  if (!button) {
+    button = document.createElement("button");
+    button.id = "salesElementsEditButton";
+    button.type = "button";
+    button.textContent = "🗂️";
+    button.title = "تحريك وترتيب عناصر فاتورة البيع";
 
-  editorButton.addEventListener("click", () => {
-    if (!editMode) {
-      startEditing();
-    } else {
-      saveSettings();
-      stopEditing();
-    }
-  });
+    Object.assign(button.style, {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      width: "28px",
+      height: "28px",
+      padding: "0",
+      margin: "0",
+      background: "#facc15",
+      color: "#000",
+      border: "0",
+      borderRadius: "6px",
+      fontSize: "17px",
+      cursor: "pointer",
+      flexShrink: "0"
+    });
+
+    buttonsContainer.appendChild(button);
+
+    button.addEventListener("click", () => {
+      if (!editMode) {
+        startEditing();
+      } else {
+        saveSettings();
+        stopEditing();
+      }
+    });
+  }
+
+  editorButton = button;
 }
   
 const managedProductsOriginalStyles = new WeakMap();
