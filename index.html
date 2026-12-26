@@ -24779,6 +24779,11 @@ function restoreSettings() {
 function createResizeHandle(element) {
   removeHandle(element);
 
+  // توفير مرجع موضعي للمقبض إذا كان العنصر عادياً
+  if (getComputedStyle(element).position === "static") {
+    element.style.position = "relative";
+  }
+
   const handle = document.createElement("div");
 
   handle.className = "purchase-resize-handle";
