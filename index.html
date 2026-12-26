@@ -24871,7 +24871,7 @@ function stopEditing() {
   console.log("تم حفظ التخطيط والخروج من وضع التخصيص.");
 }
   
-  function pointerDown(event, container) {
+function pointerDown(event, container) {
   if (!editMode || event.button > 0) return;
 
   const target = event.target instanceof Element
@@ -24931,7 +24931,7 @@ function stopEditing() {
     startHeight: rect.height,
     startDx: currentDx,
     startDy: currentDy,
-    resize: handle ? "sw" : "",
+    resize: handle ? "se" : "",
     dragged: false
   };
 
@@ -24940,8 +24940,8 @@ function stopEditing() {
   }
 
   event.preventDefault();
-  }
-  
+}
+
 function pointerMove(event) {
   const op = activeOperation;
 
