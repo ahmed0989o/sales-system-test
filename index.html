@@ -24329,6 +24329,17 @@ function initializeElementEditor(attempt = 0) {
   );
 }
   
+ // تشغيل محرر عناصر فاتورة المبيعات
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    () => initializeElementEditor(),
+    { once: true }
+  );
+} else {
+  initializeElementEditor();
+} 
+  
 function initializeManagedProductsEditor(attempt = 0) {
   const containerMain = document.getElementById(
     "managedProductsMainContainer1"
