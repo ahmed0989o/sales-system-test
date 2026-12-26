@@ -24767,32 +24767,40 @@ function restoreSettings() {
 
   console.log("تم استعادة تخطيط فاتورة المشتريات.");
 }
+  
+function removeHandle(element) {
+  if (!element) return;
 
-  function removeHandle(element) {
-    if (!element) return;
-
-    element.querySelectorAll(".purchase-resize-handle").forEach(handle => {
+  // إزالة المقبض سواء كان داخل العنصر أو بجواره
+  document.querySelectorAll(".purchase-resize-handle").forEach(handle => {
+    if (
+      handle.dataset.targetId === element.id ||
+      element.contains(handle)
+    ) {
       handle.remove();
-    });
-  }
+    }
+  });
+}
 
 function createResizeHandle(element) {
   removeHandle(element);
 
-  // توفير مرجع موضعي للمقبض إذا كان العنصر عادياً
-  if (getComputedStyle(element).position === "static") {
-    element.style.position = "relative";
+  if (!element.id) {
+    element.id = "purchase-editor-" + Math.random().toString(36).slice(2, 10);
   }
+
+  const rect = element.getBoundingClientRect();
 
   const handle = document.createElement("div");
 
   handle.className = "purchase-resize-handle";
   handle.dataset.resize = "se";
+  handle.dataset.targetId = element.id;
 
   Object.assign(handle.style, {
-    position: "absolute",
-    right: "-12px",
-    bottom: "-12px",
+    position: "fixed",
+    left: (rect.right - 3) + "px",
+    top: (rect.bottom - 3) + "px",
     width: "30px",
     height: "30px",
     background: "#8b5cf6",
@@ -24805,7 +24813,7 @@ function createResizeHandle(element) {
     pointerEvents: "auto"
   });
 
-  element.appendChild(handle);
+  document.body.appendChild(handle);
 }
 
 function startEditing() {
