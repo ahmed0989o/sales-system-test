@@ -24955,16 +24955,14 @@ function pointerMove(event) {
 
   const bounds = op.container.getBoundingClientRect();
 
-  const minWidth = 70;
-  const minHeight = 35;
-
+  // إبقاء تغيير الحجم كما هو دون تعديل
   if (op.resize === "sw") {
     const fixedRight = op.startLeft + op.startWidth;
 
     const newLeft = Math.max(
       0,
       Math.min(
-        fixedRight - minWidth,
+        fixedRight - 70,
         op.startLeft + dx
       )
     );
@@ -24972,14 +24970,14 @@ function pointerMove(event) {
     const newWidth = fixedRight - newLeft;
 
     const newHeight = Math.max(
-      minHeight,
+      35,
       Math.min(
-        bounds.bottom - bounds.top - op.startTop,
+        bounds.height - op.startTop,
         op.startHeight + dy
       )
     );
 
-    op.item.dx = op.startDx + (newLeft - op.startLeft);
+    op.item.dx = op.startDx + newLeft - op.startLeft;
     op.item.dy = op.startDy;
     op.item.width = Math.round(newWidth);
     op.item.height = Math.round(newHeight);
@@ -24988,24 +24986,28 @@ function pointerMove(event) {
     return;
   }
 
-  const original = originalStyles.get(op.element);
-  if (!original) return;
-
+  // تحريك العنصر اعتماداً على موقعه الفعلي عند بداية السحب
   const width = Number(op.item.width) || op.startWidth;
   const height = Number(op.item.height) || op.startHeight;
 
-  const maxLeft = Math.max(0, bounds.width - width);
-  const maxTop = Math.max(0, bounds.height - height);
-
   const newLeft = Math.max(
     0,
-    Math.min(maxLeft, op.startLeft + dx)
+    Math.min(
+      bounds.width - width,
+      op.startLeft + dx
+    )
   );
 
   const newTop = Math.max(
     0,
-    Math.min(maxTop, op.startTop + dy)
+    Math.min(
+      bounds.height - height,
+      op.startTop + dy
+    )
   );
+
+  const original = originalStyles.get(op.element);
+  if (!original) return;
 
   op.item.dx = newLeft - original.x;
   op.item.dy = newTop - original.y;
