@@ -24596,8 +24596,6 @@ function remember(element) {
   }
 
 function apply(element, item) {
-  remember(element);
-
   const original = originalStyles.get(element);
   if (!original) return;
 
@@ -24607,29 +24605,24 @@ function apply(element, item) {
 
   if (!container) return;
 
+  const placeholder = original.placeholder;
+
+  // تثبيت مكان العنصر الأصلي قبل إخراجه من تدفق الصفحة
+  if (placeholder && !placeholder.isConnected) {
+    element.parentElement.insertBefore(placeholder, element);
+  }
+
   container.style.position = "relative";
 
-  element.style.setProperty("position", "absolute", "important");
-
-  const offsetParent = element.offsetParent || container;
-
   const containerRect = container.getBoundingClientRect();
-  const parentRect = offsetParent.getBoundingClientRect();
 
   const dx = Number(item.dx) || 0;
   const dy = Number(item.dy) || 0;
 
-  const targetLeft = containerRect.left + original.x + dx;
-  const targetTop = containerRect.top + original.y + dy;
+  const left = original.x + dx;
+  const top = original.y + dy;
 
-  const left =
-    targetLeft - parentRect.left -
-    offsetParent.clientLeft + offsetParent.scrollLeft;
-
-  const top =
-    targetTop - parentRect.top -
-    offsetParent.clientTop + offsetParent.scrollTop;
-
+  element.style.setProperty("position", "absolute", "important");
   element.style.setProperty("left", left + "px", "important");
   element.style.setProperty("top", top + "px", "important");
   element.style.setProperty("right", "auto", "important");
