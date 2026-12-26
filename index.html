@@ -25059,22 +25059,26 @@ function pointerMove(event) {
     handle.style.top = (rect.bottom - 3) + "px";
   }
 
-  // تغيير الحجم من أسفل اليمين
+  // تغيير الحجم من أسفل اليمين مع الالتزام بحدود الحاوية
   if (op.resize === "se") {
-    const newWidth = Math.max(
+    const availableWidth = Math.max(
       minWidth,
-      Math.min(
-        maxWidth - op.startLeft,
-        op.startWidth + dx
-      )
+      bounds.width - op.startLeft
     );
 
-    const newHeight = Math.max(
+    const availableHeight = Math.max(
       minHeight,
-      Math.min(
-        maxHeight - op.startTop,
-        op.startHeight + dy
-      )
+      bounds.height - op.startTop
+    );
+
+    const newWidth = Math.min(
+      availableWidth,
+      Math.max(minWidth, op.startWidth + dx)
+    );
+
+    const newHeight = Math.min(
+      availableHeight,
+      Math.max(minHeight, op.startHeight + dy)
     );
 
     op.item.dx = op.startDx;
