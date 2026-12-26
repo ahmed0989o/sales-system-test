@@ -24946,14 +24946,23 @@ function pointerMove(event) {
 
   const bounds = op.container.getBoundingClientRect();
 
-  // إبقاء تغيير الحجم كما هو دون تعديل
+  const minWidth = 70;
+  const minHeight = 35;
+
+  const maxWidth = bounds.width;
+  const maxHeight = bounds.height;
+
+  // تغيير الحجم
   if (op.resize === "sw") {
-    const fixedRight = op.startLeft + op.startWidth;
+    const fixedRight = Math.min(
+      maxWidth,
+      op.startLeft + op.startWidth
+    );
 
     const newLeft = Math.max(
       0,
       Math.min(
-        fixedRight - 70,
+        fixedRight - minWidth,
         op.startLeft + dx
       )
     );
@@ -24961,14 +24970,14 @@ function pointerMove(event) {
     const newWidth = fixedRight - newLeft;
 
     const newHeight = Math.max(
-      35,
+      minHeight,
       Math.min(
-        bounds.height - op.startTop,
+        maxHeight - op.startTop,
         op.startHeight + dy
       )
     );
 
-    op.item.dx = op.startDx + newLeft - op.startLeft;
+    op.item.dx = newLeft - originalStyles.get(op.element).x;
     op.item.dy = op.startDy;
     op.item.width = Math.round(newWidth);
     op.item.height = Math.round(newHeight);
@@ -24977,31 +24986,38 @@ function pointerMove(event) {
     return;
   }
 
-  // تحريك العنصر اعتماداً على موقعه الفعلي عند بداية السحب
-  const width = Number(op.item.width) || op.startWidth;
-  const height = Number(op.item.height) || op.startHeight;
+  // تحريك العناصر
+  const original = originalStyles.get(op.element);
+  if (!original) return;
+
+  const width = Math.min(
+    maxWidth,
+    Math.max(minWidth, Number(op.item.width) || op.startWidth)
+  );
+
+  const height = Math.min(
+    maxHeight,
+    Math.max(minHeight, Number(op.item.height) || op.startHeight)
+  );
+
+  const maxLeft = Math.max(0, bounds.width - width);
+  const maxTop = Math.max(0, bounds.height - height);
 
   const newLeft = Math.max(
     0,
-    Math.min(
-      bounds.width - width,
-      op.startLeft + dx
-    )
+    Math.min(maxLeft, op.startLeft + dx)
   );
 
   const newTop = Math.max(
     0,
-    Math.min(
-      bounds.height - height,
-      op.startTop + dy
-    )
+    Math.min(maxTop, op.startTop + dy)
   );
-
-  const original = originalStyles.get(op.element);
-  if (!original) return;
 
   op.item.dx = newLeft - original.x;
   op.item.dy = newTop - original.y;
+
+  op.item.width = Math.round(width);
+  op.item.height = Math.round(height);
 
   apply(op.element, op.item);
 }
