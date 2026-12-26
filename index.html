@@ -25135,9 +25135,9 @@ function pointerMove(event) {
 
   if (
     op.pointerType === "touch" &&
-    op.container.hasPointerCapture(event.pointerId)
+    document.body.hasPointerCapture(event.pointerId)
   ) {
-    op.container.releasePointerCapture(event.pointerId);
+    document.body.releasePointerCapture(event.pointerId);
   }
 
   saveSettings();
