@@ -22813,7 +22813,7 @@ function isIndividualManagedProductsElement(element) {
 }
 
 function getSettings(element, container) {
-  if (!isIndividualElement(element)) return null;
+  if (!isIndividualSalesElement(element)) return null;
 
   const path = getElementPath(container, element);
   if (!path) return null;
