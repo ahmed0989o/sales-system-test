@@ -24987,6 +24987,20 @@ function pointerMove(event) {
   const maxWidth = bounds.width;
   const maxHeight = bounds.height;
 
+  // تحديث موقع الدائرة البنفسجية
+  function updateHandlePosition() {
+    const handle = Array.from(
+      document.querySelectorAll(".purchase-resize-handle")
+    ).find(item => item.dataset.targetId === op.element.id);
+
+    if (!handle) return;
+
+    const rect = op.element.getBoundingClientRect();
+
+    handle.style.left = (rect.right - 3) + "px";
+    handle.style.top = (rect.bottom - 3) + "px";
+  }
+
   // تغيير الحجم من أسفل اليمين
   if (op.resize === "se") {
     const newWidth = Math.max(
@@ -25011,6 +25025,8 @@ function pointerMove(event) {
     op.item.height = Math.round(newHeight);
 
     apply(op.element, op.item);
+
+    updateHandlePosition();
     return;
   }
 
@@ -25048,6 +25064,8 @@ function pointerMove(event) {
   op.item.height = Math.round(height);
 
   apply(op.element, op.item);
+
+  updateHandlePosition();
 }
 
   function pointerUp(event) {
