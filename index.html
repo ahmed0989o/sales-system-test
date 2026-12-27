@@ -24566,9 +24566,7 @@ window.initializeManagedProductsEditor =
 
   if (!element.matches(SELECTABLE)) return false;
 
-  if (element.matches(
-    "#purchaseInvoiceDate, .purchase-invoice-date-group label"
-  )) return false;
+  if (element.matches(".purchase-invoice-date-group")) return false;
 
   return true;
 }
