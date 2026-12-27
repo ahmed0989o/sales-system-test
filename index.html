@@ -25210,14 +25210,16 @@ function pointerMove(event) {
     restoreSettings();
 
     window.addEventListener("orientationchange", () => {
-      if (editMode) {
-        saveSettings();
-        stopEditing();
-      }
+  if (editMode) {
+    saveSettings();
+    stopEditing();
+  }
 
-      currentOrientation = getOrientation();
-      restoreSettings();
-    });
+  setTimeout(() => {
+    currentOrientation = getOrientation();
+    restoreSettings();
+  }, 300);
+});
 
     window.purchaseInvoiceElementsEditor = {
       save: saveSettings,
