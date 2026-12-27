@@ -21275,6 +21275,52 @@ input[data-field="conversion_factor"] {
   box-sizing: border-box;
   max-width: 100%;
 }
+  
+/* زر إضافة مادة - تصميم حديث */
+#purchasePanel #addPurchaseInvoiceItemButton.purchase-add-item-modern {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 145px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #1685f8, #0754d6);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(13, 100, 220, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+              background 0.18s ease;
+}
+
+#purchasePanel #addPurchaseInvoiceItemButton .purchase-add-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 500;
+}
+
+#purchasePanel #addPurchaseInvoiceItemButton.purchase-add-item-modern:hover {
+  background: linear-gradient(135deg, #0875ed, #0647bd);
+  box-shadow: 0 6px 14px rgba(13, 100, 220, 0.3);
+  transform: translateY(-2px);
+}
+
+#purchasePanel #addPurchaseInvoiceItemButton.purchase-add-item-modern:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 5px rgba(13, 100, 220, 0.2);
+}
 </style>
 
 <div id="appCustomizeMenu">
