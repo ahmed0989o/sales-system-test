@@ -24990,8 +24990,7 @@ function pointerDown(event, container) {
 
   const element = handle
   ? document.getElementById(handle.dataset.targetId)
-  : target.closest(SELECTABLE)
-    : target.closest(SELECTABLE);
+  : target.closest(SELECTABLE);
 
 if (!element || !isAllowed(element, container)) return;
 
