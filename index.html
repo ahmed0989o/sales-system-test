@@ -21322,6 +21322,49 @@ input[data-field="conversion_factor"] {
   transform: scale(0.97);
   box-shadow: 0 2px 5px rgba(13, 100, 220, 0.2);
 }
+  
+/* زر الإدخال السريع - تصميم حديث */
+#purchasePanel #quickPurchaseEntryButton.purchase-quick-entry-modern {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 125px;
+  min-height: 42px;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #20b875, #087b4b);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(8, 123, 75, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+              background 0.18s ease;
+}
+
+#purchasePanel #quickPurchaseEntryButton .purchase-quick-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 17px;
+}
+
+#purchasePanel #quickPurchaseEntryButton.purchase-quick-entry-modern:hover {
+  background: linear-gradient(135deg, #159e63, #06643d);
+  box-shadow: 0 6px 14px rgba(8, 123, 75, 0.3);
+  transform: translateY(-2px);
+}
+
+#purchasePanel #quickPurchaseEntryButton.purchase-quick-entry-modern:active {
+  transform: scale(0.97);
+}
 </style>
 
 <div id="appCustomizeMenu">
