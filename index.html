@@ -24571,9 +24571,11 @@ window.initializeManagedProductsEditor =
   return true;
 }
 
-  function getKey(element, container) {
+function getKey(element, container) {
+  const orientation = getOrientation();
+
   if (element.id) {
-    return container.id + "#" + element.id;
+    return orientation + "#" + container.id + "#" + element.id;
   }
 
   const all = [...container.querySelectorAll(SELECTABLE)]
@@ -24582,9 +24584,9 @@ window.initializeManagedProductsEditor =
       !el.classList.contains("purchase-resize-handle")
     );
 
-  return container.id + "#item-" + all.indexOf(element);
+  return orientation + "#" + container.id + "#item-" + all.indexOf(element);
 }
-
+  
 function remember(element) {
   if (originalStyles.has(element)) return;
 
