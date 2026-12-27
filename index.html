@@ -19213,7 +19213,47 @@ select {
   flex-wrap: wrap;
 }
 </style>
+/* زر البحث في فواتير المبيعات */
+#salesPanel #viewSalesInvoicesButton.sales-search-modern {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 13px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2696d8, #1265b5);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(18, 101, 181, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
 
+#salesPanel #viewSalesInvoicesButton .sales-search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 17px;
+}
+
+#salesPanel #viewSalesInvoicesButton.sales-search-modern:hover {
+  background: linear-gradient(135deg, #1685c8, #0d549b);
+  box-shadow: 0 6px 14px rgba(18, 101, 181, 0.3);
+  transform: translateY(-2px);
+}
+
+#salesPanel #viewSalesInvoicesButton.sales-search-modern:active {
+  transform: scale(0.97);
+}
 <style>
 #appCustomizeMenu {
   display: none;
