@@ -19254,6 +19254,75 @@ select {
 #salesPanel #viewSalesInvoicesButton.sales-search-modern:active {
   transform: scale(0.97);
 }
+  
+/* ========== BEGIN MODERN SALES FOOTER BUTTONS ========== */
+
+/* التنسيق الأساسي لأزرار أسفل فاتورة المبيعات */
+#salesPanel .invoice-actions-box button {
+  min-height: 46px !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 10px rgba(30, 50, 80, 0.14);
+  cursor: pointer;
+  transition: all 0.22s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* نقدي */
+#salesPanel .invoice-actions-box button:nth-of-type(1) {
+  background: linear-gradient(135deg, #0f766e, #14b8a6) !important;
+  border-color: #0f766e !important;
+}
+
+/* حفظ */
+#salesPanel .invoice-actions-box button:nth-of-type(2) {
+  background: linear-gradient(135deg, #15803d, #22c55e) !important;
+  border-color: #15803d !important;
+}
+
+/* حذف */
+#salesPanel .invoice-actions-box button:nth-of-type(3) {
+  background: linear-gradient(135deg, #be123c, #f43f5e) !important;
+  border-color: #be123c !important;
+}
+
+/* حفظ وطباعة */
+#salesPanel .invoice-actions-box button:nth-of-type(4) {
+  background: linear-gradient(135deg, #1d4ed8, #3b82f6) !important;
+  border-color: #1d4ed8 !important;
+}
+
+/* بحث الفواتير */
+#salesPanel .invoice-actions-box button:nth-of-type(5) {
+  background: linear-gradient(135deg, #6d28d9, #9333ea) !important;
+  border-color: #6d28d9 !important;
+}
+
+/* تأثير المرور */
+#salesPanel .invoice-actions-box button:hover {
+  transform: translateY(-3px) !important;
+  filter: brightness(1.08);
+  box-shadow: 0 8px 17px rgba(30, 50, 80, 0.22);
+}
+
+/* تأثير الضغط */
+#salesPanel .invoice-actions-box button:active {
+  transform: scale(0.95) !important;
+  box-shadow: 0 2px 5px rgba(30, 50, 80, 0.16);
+}
+
+/* إظهار إطار التركيز */
+#salesPanel .invoice-actions-box button:focus-visible {
+  outline: 3px solid #93c5fd !important;
+  outline-offset: 3px;
+}
+
+/* ========== END MODERN SALES FOOTER BUTTONS ========== */
+
 <style>
 /* قائمة التخصيص - تصميم عصري فاتح */
 #appCustomizeMenu {
