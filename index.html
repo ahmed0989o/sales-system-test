@@ -19568,9 +19568,9 @@ button.modern-purchase-new {
   z-index: 999990;
   pointer-events: none;
   direction: rtl;
-}
-
-
+  }
+  
+/* نافذة الأدوات - تصميم حديث */
 .appCustomizeToolWindow {
   position: fixed;
   width: 280px;
@@ -19578,14 +19578,20 @@ button.modern-purchase-new {
   min-width: 180px;
   min-height: 120px;
   box-sizing: border-box;
-  background: white;
-  border: 1px solid #999;
-  border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(0,0,0,.15);
+  background: linear-gradient(145deg, #ffffff, #f1f6ff);
+  color: #263653;
+  border: 1px solid #c9def7;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(40, 100, 170, 0.16);
   overflow: visible;
   pointer-events: auto;
   direction: rtl;
   resize: none;
+  transition: box-shadow 0.2s ease;
+}
+
+.appCustomizeToolWindow:hover {
+  box-shadow: 0 12px 28px rgba(40, 100, 170, 0.22);
 }
 
 .appCustomizeToolHeader {
