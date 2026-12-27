@@ -24992,8 +24992,7 @@ function pointerDown(event, container) {
 
   const element = handle
   ? document.getElementById(handle.dataset.targetId)
-  : (dateGroup && target.closest("label"))
-    ? dateGroup
+  : target.closest(SELECTABLE)
     : target.closest(SELECTABLE);
 
 if (!element || !isAllowed(element, container)) return;
