@@ -1876,7 +1876,8 @@ font-size:16px;
     تأكيد المرتجع
   </button>
 </section>
-<section id="customerPaymentsPanel" class="hidden">
+<section id="customerPaymentsPanel" class="hidden customer-payments-modern">
+
   <div class="section-window-controls">
 
     <button type="button"
@@ -1899,15 +1900,44 @@ font-size:16px;
     <h2 class="unified-window-title">💰 تسديد ديون الزبائن</h2>
 
   </div>
-  <hr>
-<label for="paymentCustomer">اختر الزبون</label>
-<select id="paymentCustomer">
-<option value="">اختر الزبون</option>
-</select>
-<label for="paymentAmount">مبلغ الدفعة</label>
-<input id="paymentAmount" type="number" min="0.01" step="0.01">
-<button id="savePaymentButton" type="button" onclick="saveCustomerPayment()">تسجيل الدفعة</button>
-<div id="paymentStatus" class="status"></div>
+
+  <div class="customer-payment-content">
+
+    <div class="customer-payment-heading">
+      <span>💳</span>
+      <div>
+        <strong>تسجيل دفعة جديدة</strong>
+        <small>أدخل بيانات التسديد أدناه</small>
+      </div>
+    </div>
+
+    <div class="customer-payment-field">
+      <label for="paymentCustomer">👤 اختر الزبون</label>
+      <select id="paymentCustomer">
+        <option value="">اختر الزبون</option>
+      </select>
+    </div>
+
+    <div class="customer-payment-field">
+      <label for="paymentAmount">💰 مبلغ الدفعة</label>
+      <input
+        id="paymentAmount"
+        type="number"
+        min="0.01"
+        step="0.01"
+        placeholder=" مبلغ التسديد">
+    </div>
+
+    <button id="savePaymentButton"
+      type="button"
+      onclick="saveCustomerPayment()">
+      ✓ تسجيل الدفعة
+    </button>
+
+    <div id="paymentStatus" class="status"></div>
+
+  </div>
+
 </section>
 <section id="purchasePanel" class="hidden">
   <div class="section-window-controls">
