@@ -21623,6 +21623,61 @@ input[data-field="conversion_factor"] {
 #salesPanel #cameraBarcodeButton.sales-camera-modern:active {
   transform: scale(0.97);
 }
+  /* ========== أزرار تعليق وعرض الفواتير المعلقة ========== */
+
+#holdCurrentInvoiceButton,
+#showHeldInvoicesButton {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  height: 42px !important;
+  padding: 5px 2px !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 4px 10px rgba(30, 50, 80, 0.18) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+              filter 0.2s ease !important;
+}
+
+/* زر تعليق */
+#holdCurrentInvoiceButton {
+  background: linear-gradient(135deg, #d97706, #f59e0b) !important;
+  border-color: #b45309 !important;
+}
+
+/* زر عرض */
+#showHeldInvoicesButton {
+  background: linear-gradient(135deg, #4f46e5, #818cf8) !important;
+  border-color: #4338ca !important;
+}
+
+/* عند تمرير المؤشر */
+#holdCurrentInvoiceButton:hover,
+#showHeldInvoicesButton:hover {
+  filter: brightness(1.12);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 15px rgba(30, 50, 80, 0.25) !important;
+}
+
+/* عند الضغط */
+#holdCurrentInvoiceButton:active,
+#showHeldInvoicesButton:active {
+  transform: scale(0.94);
+}
+
+/* عند التركيز */
+#holdCurrentInvoiceButton:focus-visible,
+#showHeldInvoicesButton:focus-visible {
+  outline: 3px solid #93c5fd !important;
+  outline-offset: 2px;
+}
+
+/* ========== END أزرار تعليق وعرض الفواتير المعلقة ========== */
 </style>
 
 <div id="appCustomizeMenu">
