@@ -1193,13 +1193,14 @@ hr{margin-top:28px}
 </select>
 
   <button
-    id="showCustomerDetailsButton"
-    type="button"
-    onclick="toggleCreditCustomerDetails()"
-    title="ملف الزبون"
-    style="width:34px;height:30px;padding:3px;margin-top:5px;font-size:18px;">
-       👤
-  </button>
+  id="showCustomerDetailsButton"
+  type="button"
+  onclick="toggleCreditCustomerDetails()"
+  title="ملف الزبون"
+  aria-label="ملف الزبون">
+  <span class="customer-profile-icon">👤</span>
+  <span class="customer-profile-text">ملف الزبون</span>
+</button>
 <div id="creditCustomerDetails" class="hidden"
      style="
        position:fixed;
