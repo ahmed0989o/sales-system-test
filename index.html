@@ -22009,6 +22009,157 @@ input[data-field="conversion_factor"] {
     font-size: 14px;
   }
 }
+  /* ===== نافذة تسديد ديون الزبائن الحديثة ===== */
+
+#customerPaymentsPanel.customer-payments-modern {
+  direction: rtl;
+  text-align: right;
+  background: linear-gradient(145deg, #ffffff, #eff6ff) !important;
+  color: #1e3a8a !important;
+  border: 1px solid #bfdbfe !important;
+  border-radius: 20px !important;
+  box-shadow: 0 15px 40px rgba(37, 99, 235, 0.16) !important;
+  overflow: hidden;
+}
+
+/* شريط العنوان */
+#customerPaymentsPanel .section-window-controls {
+  background: linear-gradient(135deg, #2563eb, #4f46e5) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 16px 16px 0 0;
+}
+
+#customerPaymentsPanel .unified-window-title {
+  color: #ffffff !important;
+  font-weight: 900 !important;
+}
+
+/* محتوى النافذة */
+#customerPaymentsPanel .customer-payment-content {
+  padding: 18px;
+  background: transparent;
+}
+
+/* عنوان تسجيل الدفعة */
+#customerPaymentsPanel .customer-payment-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 18px;
+  background: #dbeafe;
+  border: 1px solid #bfdbfe;
+  border-radius: 15px;
+}
+
+#customerPaymentsPanel .customer-payment-heading > span {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 13px;
+  font-size: 23px;
+}
+
+#customerPaymentsPanel .customer-payment-heading strong {
+  display: block;
+  color: #1d4ed8;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+#customerPaymentsPanel .customer-payment-heading small {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* الحقول */
+#customerPaymentsPanel .customer-payment-field {
+  margin-bottom: 16px;
+}
+
+#customerPaymentsPanel .customer-payment-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #1e40af !important;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+#customerPaymentsPanel #paymentCustomer,
+#customerPaymentsPanel #paymentAmount {
+  display: block;
+  width: 100%;
+  min-height: 47px;
+  box-sizing: border-box;
+  padding: 10px 13px;
+
+  color: #1e3a8a !important;
+  background: #ffffff !important;
+  border: 1.5px solid #bfdbfe !important;
+  border-radius: 12px !important;
+
+  font-size: 15px;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#customerPaymentsPanel #paymentCustomer:focus,
+#customerPaymentsPanel #paymentAmount:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.13);
+}
+
+/* زر تسجيل الدفعة */
+#customerPaymentsPanel #savePaymentButton {
+  width: 100%;
+  min-height: 49px;
+  margin-top: 5px;
+  padding: 12px;
+
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #059669, #10b981) !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+
+  box-shadow: 0 5px 13px rgba(5, 150, 105, 0.2);
+  transition: transform 0.2s, filter 0.2s;
+}
+
+#customerPaymentsPanel #savePaymentButton:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+#customerPaymentsPanel #savePaymentButton:active {
+  transform: scale(0.98);
+}
+
+/* رسائل الحالة */
+#customerPaymentsPanel #paymentStatus {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  color: #1e40af;
+  background: #eff6ff;
+}
+
+/* الشاشات الصغيرة */
+@media (max-width: 480px) {
+  #customerPaymentsPanel .customer-payment-content {
+    padding: 13px;
+  }
+}
 </style>
 
 <div id="appCustomizeMenu">
