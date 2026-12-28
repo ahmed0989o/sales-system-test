@@ -19255,73 +19255,90 @@ select {
   transform: scale(0.97);
 }
   
-/* ========== BEGIN MODERN SALES FOOTER BUTTONS ========== */
+/* ========== BEGIN MODERN SALES BUTTONS ========== */
 
-/* التنسيق الأساسي لأزرار أسفل فاتورة المبيعات */
-#salesPanel .invoice-actions-box button {
-  min-height: 46px !important;
+/* التنسيق الأساسي للأزرار الخمسة */
+#paymentMethodTrigger,
+#saveSaleButton,
+#cancelCurrentInvoiceButton,
+#saveAndPrintSaleButton,
+#viewSalesInvoicesButton {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 48px !important;
+  padding: 9px 5px !important;
+  box-sizing: border-box !important;
   border: 1px solid transparent !important;
   border-radius: 12px !important;
   color: #ffffff !important;
   font-size: 14px !important;
   font-weight: 800 !important;
-  box-shadow: 0 4px 10px rgba(30, 50, 80, 0.14);
-  cursor: pointer;
+  cursor: pointer !important;
+  box-shadow: 0 4px 12px rgba(30, 50, 80, 0.15) !important;
   transition: all 0.22s ease !important;
-  position: relative;
-  overflow: hidden;
 }
 
-/* نقدي */
-#salesPanel .invoice-actions-box button:nth-of-type(1) {
+/* زر النقدي */
+#paymentMethodTrigger {
   background: linear-gradient(135deg, #0f766e, #14b8a6) !important;
   border-color: #0f766e !important;
 }
 
-/* حفظ */
-#salesPanel .invoice-actions-box button:nth-of-type(2) {
+/* زر الحفظ */
+#saveSaleButton {
   background: linear-gradient(135deg, #15803d, #22c55e) !important;
   border-color: #15803d !important;
 }
 
-/* حذف */
-#salesPanel .invoice-actions-box button:nth-of-type(3) {
+/* زر الحذف */
+#cancelCurrentInvoiceButton {
   background: linear-gradient(135deg, #be123c, #f43f5e) !important;
   border-color: #be123c !important;
 }
 
-/* حفظ وطباعة */
-#salesPanel .invoice-actions-box button:nth-of-type(4) {
+/* زر الحفظ والطباعة */
+#saveAndPrintSaleButton {
   background: linear-gradient(135deg, #1d4ed8, #3b82f6) !important;
   border-color: #1d4ed8 !important;
 }
 
-/* بحث الفواتير */
-#salesPanel .invoice-actions-box button:nth-of-type(5) {
+/* زر بحث الفواتير */
+#viewSalesInvoicesButton {
   background: linear-gradient(135deg, #6d28d9, #9333ea) !important;
   border-color: #6d28d9 !important;
 }
 
-/* تأثير المرور */
-#salesPanel .invoice-actions-box button:hover {
-  transform: translateY(-3px) !important;
-  filter: brightness(1.08);
-  box-shadow: 0 8px 17px rgba(30, 50, 80, 0.22);
+/* حركة المرور */
+#paymentMethodTrigger:hover,
+#saveSaleButton:hover,
+#cancelCurrentInvoiceButton:hover,
+#saveAndPrintSaleButton:hover,
+#viewSalesInvoicesButton:hover {
+  filter: brightness(1.1);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(30, 50, 80, 0.23) !important;
 }
 
-/* تأثير الضغط */
-#salesPanel .invoice-actions-box button:active {
-  transform: scale(0.95) !important;
-  box-shadow: 0 2px 5px rgba(30, 50, 80, 0.16);
+/* حركة الضغط */
+#paymentMethodTrigger:active,
+#saveSaleButton:active,
+#cancelCurrentInvoiceButton:active,
+#saveAndPrintSaleButton:active,
+#viewSalesInvoicesButton:active {
+  transform: scale(0.95);
 }
 
-/* إظهار إطار التركيز */
-#salesPanel .invoice-actions-box button:focus-visible {
+/* التركيز */
+#paymentMethodTrigger:focus-visible,
+#saveSaleButton:focus-visible,
+#cancelCurrentInvoiceButton:focus-visible,
+#saveAndPrintSaleButton:focus-visible,
+#viewSalesInvoicesButton:focus-visible {
   outline: 3px solid #93c5fd !important;
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
-/* ========== END MODERN SALES FOOTER BUTTONS ========== */
+/* ========== END MODERN SALES BUTTONS ========== */
 
 <style>
 /* قائمة التخصيص - تصميم عصري فاتح */
