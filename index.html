@@ -21283,10 +21283,12 @@ body {
   background: transparent !important;
   padding: 0 !important;
 }
-
+/* إلغاء المربع الداخلي والإبقاء على الإطار الخارجي */
 #invoiceItems .sales-product-search-box input {
+  border: none !important;
+  outline: none !important;
   box-shadow: none !important;
-  outline-offset: 0;
+  background: transparent !important;
 }
 #invoiceItems .sales-row-search-results.hidden {
   display: none;
