@@ -21276,7 +21276,18 @@ body {
   max-height: 240px;
   overflow-y: auto;
 }
+/* إزالة تأثير المربع داخل المربع في حقول فاتورة المبيعات */
+#invoiceItems .sales-product-search-box {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
 
+#invoiceItems .sales-product-search-box input {
+  box-shadow: none !important;
+  outline-offset: 0;
+}
 #invoiceItems .sales-row-search-results.hidden {
   display: none;
 }
