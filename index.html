@@ -21447,7 +21447,16 @@ body {
   box-shadow: 0 4px 12px rgba(202, 138, 4, 0.24) !important;
   transform: translateY(-1px);
 }
-
+/* إزالة الإطار الداخلي لحقول جدول المشتريات */
+#purchaseInvoiceItemsTable tbody input,
+#purchaseInvoiceItemsTable tbody select,
+#purchaseInvoiceItemsTable tbody textarea {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  box-sizing: border-box !important;
+}
 .modern-multi-barcode:active {
   transform: scale(0.94);
 }
