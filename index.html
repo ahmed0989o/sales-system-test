@@ -21713,54 +21713,69 @@ input[data-field="conversion_factor"] {
   /* ===== تصميم زر ملف الزبون الحديث ===== */
 #showCustomerDetailsButton {
   width: 100%;
-  min-height: 40px;
-  padding: 6px 10px;
-  margin-top: 5px;
-
+  min-height: 52px;
+  padding: 6px 12px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
+  justify-content: space-between;
+  gap: 10px;
 
   color: #ffffff;
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
-  border: 1px solid rgba(255,255,255,0.25);
-  border-radius: 11px;
+  background: linear-gradient(135deg, #1d4ed8, #6366f1, #7c3aed);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 15px;
 
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
   cursor: pointer;
 
-  box-shadow: 0 3px 9px rgba(79,70,229,0.25);
-  transition: transform 0.2s ease,
-              box-shadow 0.2s ease,
-              filter 0.2s ease;
+  box-shadow: 0 5px 15px rgba(59,130,246,.25);
+  transition: all .25s ease;
 }
 
-#showCustomerDetailsButton .customer-profile-icon {
-  font-size: 19px;
-  line-height: 1;
+.customer-button-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  padding: 2px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
 }
 
-#showCustomerDetailsButton .customer-profile-text {
+.customer-button-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.customer-profile-text {
+  flex: 1;
+  text-align: center;
   white-space: nowrap;
+}
+
+.customer-button-arrow {
+  font-size: 25px;
+  line-height: 1;
+  opacity: .85;
 }
 
 #showCustomerDetailsButton:hover {
   transform: translateY(-2px);
-  filter: brightness(1.08);
-  box-shadow: 0 6px 14px rgba(79,70,229,0.35);
+  filter: brightness(1.1);
+  box-shadow: 0 8px 20px rgba(59,130,246,.35);
 }
 
 #showCustomerDetailsButton:active {
-  transform: scale(0.96);
-  box-shadow: 0 2px 5px rgba(79,70,229,0.2);
+  transform: scale(.97);
 }
-
-#showCustomerDetailsButton:focus-visible {
-  outline: 3px solid rgba(96,165,250,0.55);
+  #showCustomerDetailsButton:focus-visible {
+  outline: 3px solid #93c5fd;
   outline-offset: 3px;
-}
+  }
   /* ===== تصميم المجموع الكلي العصري ===== */
 .sales-grand-total {
   display: flex;
