@@ -1201,73 +1201,64 @@ hr{margin-top:28px}
   <span class="customer-profile-icon">👤</span>
   <span class="customer-profile-text">ملف الزبون</span>
 </button>
-<div id="creditCustomerDetails" class="hidden"
-     style="
-       position:fixed;
-       top:50%;
-       left:50%;
-       transform:translate(-50%,-50%);
-       width:min(420px,90vw);
-       max-height:75vh;
-       overflow-y:auto;
-       background:#fff;
-       padding:18px;
-       border:1px solid #aaa;
-       border-radius:12px;
-       box-shadow:0 8px 30px rgba(0,0,0,.3);
-       z-index:3000;
-       text-align:right;
-     ">
+<div id="creditCustomerDetails" class="hidden customer-profile-modal">
 
-    <div style="display:flex;align-items:center;justify-content:center;position:relative;min-height:35px;">
-    <h3 style="margin:0;">👤 ملف الزبون</h3>
+  <div class="customer-profile-header">
+    <h3>👤 ملف الزبون</h3>
 
     <button type="button"
-      onclick="$('creditCustomerDetails').classList.add('hidden')"
-      style="
-        position:absolute;
-        right:-5px;
-        top:-8px;
-        transform:translateY(-50%);
-        width:27px;
-        height:27px;
-        padding:0;
-        border:0;
-        border-radius:50%;
-        background:#dc2626;
-        color:white;
-        font-size:16px;
-        font-weight:bold;
-        cursor:pointer;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-      ">✕</button>
+      class="customer-profile-close"
+      onclick="$('creditCustomerDetails').classList.add('hidden')">
+      ✕
+    </button>
   </div>
 
-  <hr>
+  <div class="customer-profile-info">
+    <div class="customer-info-card">
+      <span>الاسم</span>
+      <strong id="creditCustomerName">—</strong>
+    </div>
 
-  <p>الاسم: <strong id="creditCustomerName">—</strong></p>
-  <p>الهاتف: <strong id="creditCustomerPhone">—</strong></p>
-  <p>إجمالي المبيعات: <strong id="creditCustomerSales">—</strong> د.ع</p>
- <p>إجمالي التسديدات: <strong id="creditCustomerPayments">—</strong> د.ع</p>
-<p>الدين المتبقي: <strong id="creditCustomerDebt">—</strong> د.ع</p>
+    <div class="customer-info-card">
+      <span>الهاتف</span>
+      <strong id="creditCustomerPhone">—</strong>
+    </div>
+  </div>
 
-<button type="button"
-        onclick="openCustomerFullAccount()"
-        style="width:100%;margin:10px 0;padding:12px;">
-  📋 عرض الحساب الكامل
-</button>
+  <div class="customer-profile-financials">
 
-<hr>
+    <div class="customer-finance-card sales">
+      <span>مجموع المبيعات</span>
+      <strong><span id="creditCustomerSales">—</span> د.ع</strong>
+    </div>
 
- 
-  
-  <button type="button" onclick="openCustomerDebtPayment()">
+    <div class="customer-finance-card payments">
+      <span>مجموع التسديدات</span>
+      <strong><span id="creditCustomerPayments">—</span> د.ع</strong>
+    </div>
+
+    <div class="customer-finance-card debt">
+      <span>الدين المتبقي</span>
+      <strong><span id="creditCustomerDebt">—</span> د.ع</strong>
+    </div>
+
+  </div>
+
+  <button type="button"
+    class="customer-full-account-button"
+    onclick="openCustomerFullAccount()">
+    📋 عرض الحساب الكامل
+  </button>
+
+  <button type="button"
+    class="customer-new-payment-button"
+    onclick="openCustomerDebtPayment()">
     💰 تسديد جديد
   </button>
 
-</div>    <button
+</div>
+
+      <button
       id="cashCustomerButton"
       type="button"
       class="secondary"
