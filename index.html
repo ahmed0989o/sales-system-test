@@ -22147,6 +22147,115 @@ input[data-field="conversion_factor"] {
   transform: scale(1.1);
   box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
 }
+  /* ===== قائمة البحث المتطورة في فاتورة المبيعات ===== */
+
+#invoiceItems .sales-row-search-results {
+  position: absolute !important;
+  top: calc(100% + 3px) !important;
+  right: 0 !important;
+  left: auto !important;
+
+  width: 560px !important;
+  max-width: min(560px, 90vw) !important;
+  max-height: 340px !important;
+
+  display: block !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  background: #fff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 9px !important;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,.18) !important;
+  z-index: 2147483647 !important;
+
+  direction: rtl !important;
+}
+
+#invoiceItems .sales-row-search-results.hidden {
+  display: none !important;
+}
+
+/* عناوين الأعمدة */
+#invoiceItems .sales-search-list-header {
+  display: grid !important;
+  grid-template-columns: 2fr 1fr 1fr 1fr !important;
+
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2 !important;
+
+  background: #e8eef7 !important;
+  color: #1e293b !important;
+
+  font-weight: 800 !important;
+  border-bottom: 2px solid #94a3b8 !important;
+}
+
+/* خلايا العناوين */
+#invoiceItems .sales-search-list-header span {
+  padding: 11px 8px !important;
+  text-align: center !important;
+  border-left: 1px solid #cbd5e1 !important;
+}
+
+/* صفوف المواد */
+#invoiceItems .sales-row-search-option {
+  display: grid !important;
+  grid-template-columns: 2fr 1fr 1fr 1fr !important;
+
+  width: 100% !important;
+  min-height: 43px !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: #fff !important;
+  color: #1e293b !important;
+
+  border: 0 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  border-radius: 0 !important;
+
+  text-align: center !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+
+  cursor: pointer !important;
+}
+
+/* خلايا صف المادة */
+#invoiceItems .sales-row-search-option span {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 9px 7px !important;
+  border-left: 1px solid #edf0f4 !important;
+
+  white-space: normal !important;
+}
+
+/* اسم المادة */
+#invoiceItems .sales-row-search-option span:first-child {
+  justify-content: flex-start !important;
+  text-align: right !important;
+  font-weight: 700 !important;
+}
+
+/* عند تمرير المؤشر */
+#invoiceItems .sales-row-search-option:hover {
+  background: #eaf3ff !important;
+  color: #1d4ed8 !important;
+}
+
+/* عدم وجود نتائج */
+#invoiceItems .sales-search-empty {
+  padding: 16px !important;
+  text-align: center !important;
+  color: #64748b !important;
+}
 </style>
 
 <div id="appCustomizeMenu">
