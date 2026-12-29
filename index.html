@@ -8398,243 +8398,155 @@ function renderInvoiceItems() {
   }
 
   function renderEmptySearchRow() {
-    const row = document.createElement("tr");
-    row.className = "sales-invoice-search-row";
+  const row = document.createElement("tr");
+  row.className = "sales-invoice-search-row";
 
-    const numberCell = createCell(row);
-    numberCell.textContent = invoiceCart.length + 1;
+  const numberCell = createCell(row);
+  numberCell.textContent = invoiceCart.length + 1;
 
-    const searchCell = createCell(row);
-    const searchBox = document.createElement("div");
-    searchBox.className = "sales-product-search-box";
+  const searchCell = createCell(row);
+  const searchBox = document.createElement("div");
+  searchBox.className = "sales-product-search-box";
 
-    const searchInput = document.createElement("input");
-    searchInput.type = "text";
-    searchInput.placeholder = "ابحث عن المنتج...";
-    searchInput.autocomplete = "off";
-    searchInput.className = "sales-row-product-search";
+  const searchInput = document.createElement("input");
+  searchInput.type = "text";
+  searchInput.placeholder = "ابحث عن المنتج...";
+  searchInput.autocomplete = "off";
+  searchInput.className = "sales-row-product-search";
 
-    const results = document.createElement("div");
-    results.className = "sales-row-search-results hidden";
+  const results = document.createElement("div");
+  results.className = "sales-row-search-results hidden";
 
-    searchBox.append(searchInput, results);
-    searchCell.appendChild(searchBox);
+  searchBox.append(searchInput, results);
+  searchCell.appendChild(searchBox);
 
-    ["العدد", "النوع", "السعر", "المجموع", "الملاحظات"].forEach(() => {
-      const cell = createCell(row);
-      cell.textContent = "—";
-    });
-
-    createCell(row);
-
-    searchInput.addEventListener("input", function () {
-      const query = this.value.trim().toLowerCase();
-
-      results.replaceChildren();
-
-      if (!query) {
-        results.classList.add("hidden");
-        return;
-      }
-
-      const matches = products.filter(product =>
-        product &&
-        product.name &&
-        String(product.name).toLowerCase().includes(query)
-      );
-
-      if (!matches.length) {
-        const empty = document.createElement("div");
-        empty.textContent = "لا توجد منتجات مطابقة";
-        results.appendChild(empty);
-        results.classList.remove("hidden");
-        return;
-      }
-
-      matches.forEach(product => {
-        const option = document.createElement("button");
-        option.type = "button";
-        option.className = "sales-row-search-option";
-        option.textContent = product.name;
-
-        option.addEventListener("click", function () {
-          const units = getProductUnits(product);
-
-          if (!units.length) {
-            alert("هذا المنتج لا يحتوي على وحدات صالحة للبيع.");
-            return;
-          }
-
-          const defaultUnit =
-            units.find(unit =>
-              String(unit.unit_name).trim() === "قطعة"
-            ) || units[0];
-
-          invoiceCart.push({
-            productId: product.id,
-            name: product.name,
-            price: getUnitPrice(product, defaultUnit),
-            priceType,
-            quantity: 1,
-            unitName: defaultUnit.unit_name,
-            conversionFactor: Number(defaultUnit.conversion_factor),
-            notes: ""
-          });
-
-          renderInvoiceItems();
-        });
-
-        results.appendChild(option);
-      });
-
-      results.classList.remove("hidden");
-    });
-
-    searchInput.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        results.classList.add("hidden");
-      }
-    });
-
-    tbody.appendChild(row);
-  }
-
-  invoiceCart.forEach((item, index) => {
-    const row = document.createElement("tr");
-    row.dataset.cartIndex = index;
-
-    const numberCell = createCell(row);
-    numberCell.textContent = index + 1;
-
-    const productCell = createCell(row);
-    productCell.textContent = item.name || "منتج غير محدد";
-
-    const quantityCell = createCell(row);
-    const quantityInput = document.createElement("input");
-
-    quantityInput.type = "number";
-    quantityInput.min = "0.001";
-    quantityInput.step = "any";
-    quantityInput.value = item.quantity ?? 1;
-    quantityInput.className = "sales-item-quantity";
-
-    quantityInput.addEventListener("input", function () {
-      const value = Number(this.value);
-
-      if (
-        this.value.trim() === "" ||
-        !Number.isFinite(value) ||
-        value <= 0
-      ) return;
-
-      item.quantity = value;
-      refreshTotals();
-    });
-
-    quantityCell.appendChild(quantityInput);
-
-    const unitCell = createCell(row);
-    const unitSelect = document.createElement("select");
-    unitSelect.className = "sales-item-unit";
-
-    const product = products.find(
-      p => String(p.id) === String(item.productId)
-    );
-
-    const units = getProductUnits(product);
-
-    units.forEach(unit => {
-      const option = document.createElement("option");
-      option.value = unit.unit_name;
-      option.textContent = unit.unit_name;
-      unitSelect.appendChild(option);
-    });
-
-    unitSelect.value = item.unitName || "";
-
-    unitSelect.addEventListener("change", function () {
-      const selectedUnit = units.find(
-        unit => unit.unit_name === this.value
-      );
-
-      if (!selectedUnit) {
-        item.unitName = null;
-        item.conversionFactor = null;
-        item.price = 0;
-        renderInvoiceItems();
-        return;
-      }
-
-      item.unitName = selectedUnit.unit_name;
-      item.conversionFactor = Number(selectedUnit.conversion_factor);
-      item.price = getUnitPrice(product, selectedUnit);
-      item.priceType = priceType;
-
-      renderInvoiceItems();
-    });
-
-    unitCell.appendChild(unitSelect);
-
-    const priceCell = createCell(row);
-    const priceInput = document.createElement("input");
-
-    priceInput.type = "number";
-    priceInput.min = "0";
-    priceInput.step = "any";
-    priceInput.value = item.price ?? 0;
-    priceInput.className = "sales-item-price";
-
-    priceInput.addEventListener("input", function () {
-      const value = Number(this.value);
-
-      if (
-        this.value.trim() === "" ||
-        !Number.isFinite(value) ||
-        value < 0
-      ) return;
-
-      item.price = value;
-      refreshTotals();
-    });
-
-    priceCell.appendChild(priceInput);
-
-    const subtotalCell = createCell(row, "sales-item-subtotal");
-
-    const subtotal =
-      Number(item.quantity || 0) *
-      Number(item.price || 0);
-
-    subtotalCell.textContent = subtotal.toLocaleString();
-
-    const notesCell = createCell(row);
-    const notesInput = document.createElement("input");
-
-    notesInput.type = "text";
-    notesInput.placeholder = "ملاحظات...";
-    notesInput.value = item.notes || "";
-    notesInput.className = "sales-item-notes";
-
-    notesInput.addEventListener("input", function () {
-      item.notes = this.value;
-    });
-
-    notesCell.appendChild(notesInput);
-
-    const deleteCell = createCell(row);
-    deleteCell.appendChild(createRemoveButton(index));
-
-    tbody.appendChild(row);
+  ["العدد", "النوع", "السعر", "المجموع", "الملاحظات"].forEach(() => {
+    const cell = createCell(row);
+    cell.textContent = "—";
   });
 
-  renderEmptySearchRow();
+  createCell(row);
 
-  table.appendChild(tbody);
-  container.appendChild(table);
+  searchInput.addEventListener("input", function () {
+    const query = this.value.trim().toLowerCase();
 
-  refreshTotals();
+    results.replaceChildren();
+
+    if (!query) {
+      results.classList.add("hidden");
+      return;
+    }
+
+    const matches = products.filter(product =>
+      product &&
+      product.name &&
+      (
+        String(product.name).toLowerCase().includes(query) ||
+        String(product.barcode || "").toLowerCase().includes(query)
+      )
+    ).slice(0, 50);
+
+    if (!matches.length) {
+      const empty = document.createElement("div");
+      empty.className = "sales-search-empty";
+      empty.textContent = "لا توجد منتجات مطابقة";
+
+      results.appendChild(empty);
+      results.classList.remove("hidden");
+      return;
+    }
+
+    // عنوان أعمدة قائمة المنتجات
+    const header = document.createElement("div");
+    header.className = "sales-search-list-header";
+
+    [
+      "اسم المادة",
+      "الرصيد",
+      "التعبئة",
+      "السعر"
+    ].forEach(title => {
+      const cell = document.createElement("span");
+      cell.textContent = title;
+      header.appendChild(cell);
+    });
+
+    results.appendChild(header);
+
+    // عرض المنتجات
+    matches.forEach(product => {
+      const units = getProductUnits(product);
+
+      const defaultUnit =
+        units.find(unit =>
+          String(unit.unit_name).trim() === "قطعة"
+        ) || units[0];
+
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "sales-row-search-option";
+
+      const nameCell = document.createElement("span");
+      nameCell.textContent = product.name || "—";
+
+      const quantityCell = document.createElement("span");
+      quantityCell.textContent =
+        Number(product.quantity || 0).toLocaleString();
+
+      const unitCell = document.createElement("span");
+      unitCell.textContent =
+        defaultUnit?.unit_name || "—";
+
+      const priceCell = document.createElement("span");
+      priceCell.textContent = defaultUnit
+        ? Number(
+            getUnitPrice(product, defaultUnit)
+          ).toLocaleString()
+        : "—";
+
+      option.append(
+        nameCell,
+        quantityCell,
+        unitCell,
+        priceCell
+      );
+
+      // اختيار المادة وإضافتها للفاتورة
+      option.addEventListener("click", function () {
+        if (!units.length) {
+          alert("هذا المنتج لا يحتوي على وحدات صالحة للبيع.");
+          return;
+        }
+
+        invoiceCart.push({
+          productId: product.id,
+          name: product.name,
+          price: getUnitPrice(product, defaultUnit),
+          priceType,
+          quantity: 1,
+          unitName: defaultUnit.unit_name,
+          conversionFactor: Number(defaultUnit.conversion_factor),
+          notes: ""
+        });
+
+        renderInvoiceItems();
+      });
+
+      results.appendChild(option);
+    });
+
+    results.classList.remove("hidden");
+  });
+
+  searchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      results.classList.add("hidden");
+    }
+  });
+
+  tbody.appendChild(row);
 }
-
+  
   async function saveSale() {
     // إذا كانت هناك فاتورة محفوظة قيد التعديل، لا تنشئ فاتورة جديدة
   if (currentInvoiceEditId) {
