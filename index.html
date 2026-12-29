@@ -8544,9 +8544,11 @@ function renderInvoiceItems() {
     }
   });
 
-  tbody.appendChild(row);
+    tbody.appendChild(row);
 }
-  
+
+} // نهاية renderInvoiceItems
+
   async function saveSale() {
     // إذا كانت هناك فاتورة محفوظة قيد التعديل، لا تنشئ فاتورة جديدة
   if (currentInvoiceEditId) {
