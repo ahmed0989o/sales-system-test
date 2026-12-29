@@ -8373,11 +8373,15 @@ function renderInvoiceItems() {
       verticalAlign: "middle"
     });
 
-    if (content) cell.appendChild(content);
+    if (content instanceof Node) {
+      cell.appendChild(content);
+    } else if (content !== null && content !== undefined) {
+      cell.textContent = String(content);
+    }
 
     row.appendChild(cell);
     return cell;
-  }
+}
 
   function refreshTotals() {
     let total = 0;
