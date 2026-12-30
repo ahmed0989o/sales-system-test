@@ -23556,14 +23556,12 @@ Object.assign(container2.style, {
         repeat(auto-fit, minmax(min(100%, 190px), 1fr)) !important;
     }
 
-    #salesInvoiceForm #salesLayoutContainer2 {
+   #salesInvoiceForm #salesLayoutContainer2 {
   order: 2 !important;
-
-  height: clamp(420px, 65vh, 700px) !important;
-  max-height: calc(100vh - 180px) !important;
-
-  min-height: 260px !important;
-
+  flex: 1 1 0 !important;
+  height: auto !important;
+  min-height: 200px !important;
+  max-height: none !important;
   box-sizing: border-box !important;
   overflow-y: auto !important;
   overflow-x: auto !important;
