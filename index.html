@@ -24279,14 +24279,24 @@ function restoreSavedElements() {
     const key = settingsKey(container, element, saved.path);
 
     const settings = {
-      ...saved,
-      elementId: element.id || null,
-      path: getElementPath(container, element),
-      orientation: currentOrientation
-    };
+  ...saved,
+  elementId: element.id || null,
+  path: getElementPath(container, element),
+  orientation: currentOrientation
+};
 
-    elementSettings.set(key, settings);
-    applySettings(element, settings);
+// تصفير الإحداثيات القديمة للأزرار الثلاثة فقط
+if (
+  element.id === "cameraBarcodeButton" ||
+  element.id === "holdCurrentInvoiceButton" ||
+  element.id === "showHeldInvoicesButton"
+) {
+  settings.dx = 0;
+  settings.dy = 0;
+}
+
+elementSettings.set(key, settings);
+applySettings(element, settings);
 
     const bounds = container.getBoundingClientRect();
     const rect = element.getBoundingClientRect();
