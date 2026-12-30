@@ -22493,6 +22493,31 @@ input[data-field="conversion_factor"] {
   max-height: calc(100vh - 190px) !important;
   overflow-y: auto !important;
 }
+  /* BEGIN SALES INVOICE FLEXIBLE WORKSPACE */
+
+#salesPanel #salesInvoiceWorkspace {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: calc(100% - 45px);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+#salesPanel #salesInvoiceForm {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* END SALES INVOICE FLEXIBLE WORKSPACE */
 </style>
 
 <div id="appCustomizeMenu">
