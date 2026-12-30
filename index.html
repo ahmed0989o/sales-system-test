@@ -23504,6 +23504,15 @@ if ("serviceWorker" in navigator) {
       "repeat(auto-fit, minmax(min(100%, 190px), 1fr))";
 
     container2.style.gridTemplateColumns = "minmax(0, 1fr)";
+
+Object.assign(container2.style, {
+  flex: "1 1 0",
+  minHeight: "200px",
+  height: "auto",
+  maxHeight: "none",
+  overflowY: "auto",
+  overflowX: "auto"
+});
     container3.style.gridTemplateColumns = "minmax(0, 1fr)";
 
     // ضبط عناصر الحاويتين الأولى والثالثة
