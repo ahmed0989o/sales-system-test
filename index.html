@@ -23541,14 +23541,22 @@ Object.assign(container2.style, {
   @media (hover: none) and (pointer: coarse) {
 
     #salesInvoiceForm .sales-layout-container {
-      width: 100% !important;
-      min-width: 0 !important;
-      max-width: 100% !important;
-      flex: 0 0 auto !important;
-      flex-shrink: 0 !important;
-      box-sizing: border-box !important;
-      transform: none !important;
-    }
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+}
+
+#salesInvoiceForm #salesLayoutContainer1,
+#salesInvoiceForm #salesLayoutContainer3 {
+  flex: 0 0 auto !important;
+}
+
+#salesInvoiceForm #salesLayoutContainer2 {
+  flex: 1 1 0 !important;
+  min-height: 200px !important;
+}
 
     #salesInvoiceForm #salesLayoutContainer1 {
       order: 1 !important;
