@@ -23645,7 +23645,9 @@ function enableSalesContainersCustomization() {
   container2.style.minHeight = "clamp(320px, 48vh, 620px)";
 
   // الحاوية الثالثة: المجموع والدفع
-  container3.style.gridTemplateColumns = "minmax(0, 1fr)";
+container3.style.gridTemplateColumns = "minmax(0, 1fr)";
+container3.style.gap = "6px";
+container3.style.padding = "7px";
 
   // منع الجدول من تجاوز عرض الحاوية
   const table = container2.querySelector("#invoiceItems");
