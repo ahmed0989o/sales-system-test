@@ -8591,7 +8591,30 @@ function renderInvoiceItems() {
     styleInput(searchInput);
 
     const results = document.createElement("div");
-    results.className = "sales-row-search-results hidden";
+results.className = "sales-row-search-results hidden";
+
+const resultsHeader = document.createElement("div");
+
+Object.assign(resultsHeader.style, {
+  display: "grid",
+  gridTemplateColumns: "2fr 1fr 1fr 1fr",
+  padding: "10px 5px",
+  background: "#e8eef5",
+  borderBottom: "2px solid #cbd5e1",
+  fontWeight: "bold",
+  textAlign: "center",
+  position: "sticky",
+  top: "0",
+  zIndex: "1"
+});
+
+["اسم المادة", "الرصيد", "التعبئة / الوحدة", "السعر"].forEach(title => {
+  const cell = document.createElement("span");
+  cell.textContent = title;
+  resultsHeader.appendChild(cell);
+});
+
+results.appendChild(resultsHeader);
 
     Object.assign(results.style, {
       position: "absolute",
