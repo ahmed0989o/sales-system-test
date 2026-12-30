@@ -23485,19 +23485,20 @@ if ("serviceWorker" in navigator) {
 
     // تنسيق الحاويات الثلاث
     [container1, container2, container3].forEach(container => {
-      Object.assign(container.style, {
-        display: "grid",
-        width: "100%",
-        minWidth: "0",
-        boxSizing: "border-box",
-        gap: "10px",
-        padding: "10px",
-        border: "1px solid #cbd5e1",
-        borderRadius: "8px",
-        background: "#ffffff",
-        alignItems: "start"
-      });
-    });
+  Object.assign(container.style, {
+    display: "grid",
+    width: "100%",
+    minWidth: "0",
+    boxSizing: "border-box",
+    gap: "10px",
+    padding: "10px",
+    border: "1px solid #cbd5e1",
+    borderRadius: "8px",
+    background: "#ffffff",
+    alignItems: "start",
+    flex: "0 0 auto"
+  });
+});
 
     container1.style.gridTemplateColumns =
       "repeat(auto-fit, minmax(min(100%, 190px), 1fr))";
