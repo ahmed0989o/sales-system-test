@@ -23537,9 +23537,17 @@ if ("serviceWorker" in navigator) {
     }
 
     #salesInvoiceForm #salesLayoutContainer2 {
-      order: 2 !important;
-      min-height: clamp(260px, 42vh, 520px) !important;
-    }
+  order: 2 !important;
+
+  height: clamp(420px, 65vh, 700px) !important;
+  max-height: calc(100vh - 180px) !important;
+
+  min-height: 260px !important;
+
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+}
 
     #salesInvoiceForm #salesLayoutContainer3 {
       order: 3 !important;
