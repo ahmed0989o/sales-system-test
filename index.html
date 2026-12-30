@@ -23573,14 +23573,28 @@ Object.assign(container2.style, {
     });
 
     Object.assign(actionsBox.style, {
-  gridColumn: "auto",
+  gridColumn: "1 / -1",
   gridRow: "auto",
   display: "grid",
   gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+  gap: "3px",
   width: "100%",
   minWidth: "0",
   maxWidth: "100%",
+  height: "auto",
+  minHeight: "29px",
+  visibility: "visible",
+  opacity: "1",
+  overflow: "visible",
   boxSizing: "border-box"
+});
+
+actionsBox.querySelectorAll("button").forEach(button => {
+  button.style.display = "block";
+  button.style.visibility = "visible";
+  button.style.opacity = "1";
+  button.style.width = "100%";
+  button.style.minWidth = "0";
 });
 
 itemsTable.style.width = "100%";
