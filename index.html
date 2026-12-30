@@ -8563,10 +8563,28 @@ function renderInvoiceItems() {
       item.notes = this.value;
     });
 
-    removeButton.addEventListener("click", function () {
+        removeButton.addEventListener("click", function () {
       invoiceCart.splice(index, 1);
       renderInvoiceItems();
     });
+
+    // فحص تكرار المنتج داخل الفاتورة
+    const duplicateCount = invoiceCart.filter(
+      cartItem =>
+        String(cartItem.productId) === String(item.productId)
+    ).length;
+
+    // تلوين جميع الصفوف المكررة بالأحمر
+    if (duplicateCount > 1) {
+      row.classList.add("sales-duplicate-product-row");
+
+      Array.from(row.cells).forEach(cell => {
+        Object.assign(cell.style, {
+          backgroundColor: "#FF0000",
+          color: "#FFFFFF"
+        });
+      });
+    }
 
     tbody.appendChild(row);
   }
