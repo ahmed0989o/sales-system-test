@@ -22498,7 +22498,21 @@ input[data-field="conversion_factor"] {
   margin-top: auto !important;
 }
   /* BEGIN SALES INVOICE FLEXIBLE WORKSPACE */
+/* BEGIN SALES PANEL FLEX LAYOUT */
 
+#salesPanel {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 250px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+#salesPanel .section-window-controls {
+  flex: 0 0 auto !important;
+}
+
+/* END SALES PANEL FLEX LAYOUT */
 #salesPanel #salesInvoiceWorkspace {
   display: flex !important;
   flex-direction: column !important;
