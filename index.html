@@ -23536,11 +23536,12 @@ if ("serviceWorker" in navigator) {
 
 Object.assign(container2.style, {
   flex: "1 1 0",
-  minHeight: "200px",
-  height: "auto",
+  minHeight: "0",
+  height: "0",
   maxHeight: "none",
   overflowY: "auto",
-  overflowX: "auto"
+  overflowX: "auto",
+  boxSizing: "border-box"
 });
     container3.style.gridTemplateColumns = "minmax(0, 1fr)";
 
