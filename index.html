@@ -8715,27 +8715,16 @@ results.appendChild(resultsHeader);
             return;
           }
 
-          const existing = invoiceCart.find(item =>
-            String(item.productId) === String(product.id) &&
-            item.priceType === priceType &&
-            String(item.unitName || defaultUnit.unit_name) ===
-              String(defaultUnit.unit_name)
-          );
-
-          if (existing) {
-            existing.quantity = (Number(existing.quantity) || 0) + 1;
-          } else {
-            invoiceCart.push({
-              productId: product.id,
-              name: product.name,
-              price: getUnitPrice(product, defaultUnit),
-              priceType,
-              quantity: 1,
-              unitName: defaultUnit.unit_name,
-              conversionFactor: Number(defaultUnit.conversion_factor),
-              notes: ""
-            });
-          }
+          invoiceCart.push({
+  productId: product.id,
+  name: product.name,
+  price: getUnitPrice(product, defaultUnit),
+  priceType,
+  quantity: 1,
+  unitName: defaultUnit.unit_name,
+  conversionFactor: Number(defaultUnit.conversion_factor),
+  notes: ""
+});
 
           renderInvoiceItems();
         });
