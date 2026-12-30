@@ -24285,16 +24285,6 @@ function restoreSavedElements() {
   orientation: currentOrientation
 };
 
-// تصفير الإحداثيات القديمة للأزرار الثلاثة فقط
-if (
-  element.id === "cameraBarcodeButton" ||
-  element.id === "holdCurrentInvoiceButton" ||
-  element.id === "showHeldInvoicesButton"
-) {
-  settings.dx = 0;
-  settings.dy = 0;
-}
-
 elementSettings.set(key, settings);
 applySettings(element, settings);
 
