@@ -25481,9 +25481,10 @@ function finishOperation(event) {
     pendingPointerEvent = null;
   }
 
-  activeOperation = null;
+    activeOperation = null;
 
   if (operation.dragged) {
+    saveSettings();
     const suppressClick = clickEvent => {
       const target = clickEvent.target;
 
