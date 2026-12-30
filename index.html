@@ -23572,11 +23572,22 @@ Object.assign(container2.style, {
       element.style.boxSizing = "border-box";
     });
 
-    itemsTable.style.width = "100%";
-    itemsTable.style.minWidth = "0";
+    Object.assign(actionsBox.style, {
+  gridColumn: "auto",
+  gridRow: "auto",
+  display: "grid",
+  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+  width: "100%",
+  minWidth: "0",
+  maxWidth: "100%",
+  boxSizing: "border-box"
+});
+
+itemsTable.style.width = "100%";
+itemsTable.style.minWidth = "0";
 
     paymentGrid.style.width = "100%";
-    paymentGrid.style.minWidth = "0";
+    paymentGrid.style.minWidth = "0"; 
     paymentGrid.style.gridTemplateColumns =
       "repeat(auto-fit, minmax(110px, 1fr))";
 
