@@ -8642,14 +8642,15 @@ results.appendChild(resultsHeader);
     createCell(row);
 
     searchInput.addEventListener("input", function () {
-      const query = this.value.trim().toLowerCase();
+  const query = this.value.trim().toLowerCase();
 
-      results.replaceChildren();
+  results.replaceChildren();
+  results.appendChild(resultsHeader);
 
-      if (!query) {
-        results.classList.add("hidden");
-        return;
-      }
+  if (!query) {
+    results.classList.add("hidden");
+    return;
+  }
 
       const matches = products.filter(product =>
         product &&
