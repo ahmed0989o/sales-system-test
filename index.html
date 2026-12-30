@@ -24071,10 +24071,14 @@ function isIndividualSalesElement(element) {
     return true;
   }
 
-  // السماح بتحريك زر الكاميرا بشكل مستقل
-  if (element.id === "cameraBarcodeButton") {
-    return true;
-  }
+  // منع تحريك أزرار مجموعة الكاميرا والتعليق والعرض بشكل مستقل
+if (
+  element.id === "cameraBarcodeButton" ||
+  element.id === "holdCurrentInvoiceButton" ||
+  element.id === "showHeldInvoicesButton"
+) {
+  return false;
+}
 
   // السماح بتحريك الحقول والأزرار
   if (
