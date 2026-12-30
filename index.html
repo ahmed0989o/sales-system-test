@@ -23657,6 +23657,13 @@ box-sizing: border-box !important;
     document.head.appendChild(tabletLayoutStyle);
 
     console.log("تم إعداد تخطيط حاويات فاتورة البيع للتابلت.");
+    console.log("فحص أزرار فاتورة البيع:", {
+  actionsBox: actionsBox,
+  camera: document.getElementById("cameraBarcodeButton"),
+  hold: document.getElementById("holdCurrentInvoiceButton"),
+  held: document.getElementById("showHeldInvoicesButton"),
+  actionsHTML: actionsBox?.outerHTML
+});
     enableSalesContainersCustomization();
   }
 
