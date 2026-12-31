@@ -23733,9 +23733,15 @@ function enableSalesContainersCustomization() {
     });
   });
 
-  // الحاوية الأولى: معلومات الفاتورة
+    // الحاوية الأولى: معلومات الفاتورة
   container1.style.gridTemplateColumns =
     "repeat(auto-fit, minmax(min(100%, 190px), 1fr))";
+
+  container1.style.flex = "0 0 auto";
+  container1.style.height = "auto";
+  container1.style.minHeight = "0";
+  container1.style.marginTop = "0";
+  container1.style.marginBottom = "0";
 
     // الحاوية الثانية: جدول المواد يأخذ المساحة المتبقية
   container2.style.gridTemplateColumns = "minmax(0, 1fr)";
