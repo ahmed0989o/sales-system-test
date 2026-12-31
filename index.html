@@ -23419,7 +23419,16 @@ if ("serviceWorker" in navigator) {
     }
 
     const parent = form.querySelector(".invoice-number-box")?.parentElement;
-
+console.log("أنماط الأب الداخلي:", {
+  display: getComputedStyle(parent).display,
+  height: getComputedStyle(parent).height,
+  flex: getComputedStyle(parent).flex,
+  gridTemplateRows: getComputedStyle(parent).gridTemplateRows,
+  alignContent: getComputedStyle(parent).alignContent,
+  position: getComputedStyle(parent).position,
+  inlineHeight: parent.style.height,
+  inlineFlex: parent.style.flex
+});
 if (parent) {
   console.log("فحص آباء حاويات فاتورة البيع:", {
     salesPanel: document.getElementById("salesPanel")?.getBoundingClientRect().height,
