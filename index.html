@@ -24263,6 +24263,7 @@ function restoreSavedElements() {
       ? document.getElementById(saved.elementId)
       : null;
 
+    // دعم التخطيطات القديمة المحفوظة بالمسار
     if (!element && Array.isArray(saved.path)) {
       element = findElementByPath(container, saved.path);
     }
@@ -24287,80 +24288,40 @@ function restoreSavedElements() {
     };
 
     elementSettings.set(key, settings);
+    applySettings(element, settings);
 
     const bounds = container.getBoundingClientRect();
-
-    const containerLeft = bounds.left + container.clientLeft;
-    const containerTop = bounds.top + container.clientTop;
-    const containerRight = containerLeft + container.clientWidth;
-    const containerBottom = containerTop + container.clientHeight;
-
-    const availableWidth = Math.max(
-      1,
-      container.clientWidth
-    );
-
-    const availableHeight = Math.max(
-      1,
-      container.clientHeight
-    );
-
-    settings.boxSizing = "border-box";
-
-    const original = originalStyles.get(element);
-
-    const minWidth = Math.min(
-      40,
-      availableWidth
-    );
-
-    const minHeight = Math.min(
-      25,
-      availableHeight
-    );
-
-    const savedWidth = parseFloat(settings.width);
-    const savedHeight = parseFloat(settings.height);
-
-    if (Number.isFinite(savedWidth) && savedWidth > 0) {
-      settings.width = Math.min(
-        availableWidth,
-        Math.max(minWidth, savedWidth)
-      ) + "px";
-    } else if (original && original.widthPx > availableWidth) {
-      settings.width = availableWidth + "px";
-    }
-
-    if (Number.isFinite(savedHeight) && savedHeight > 0) {
-      settings.height = Math.min(
-        availableHeight,
-        Math.max(minHeight, savedHeight)
-      ) + "px";
-    } else if (original && original.heightPx > availableHeight) {
-      settings.height = availableHeight + "px";
-    }
-
-    applySettings(element, settings);
-
     const rect = element.getBoundingClientRect();
 
-    const nextLeft = Math.min(
-      containerRight - rect.width,
-      Math.max(containerLeft, rect.left)
-    );
+    let correctionX = 0;
+    let correctionY = 0;
 
-    const nextTop = Math.min(
-      containerBottom - rect.height,
-      Math.max(containerTop, rect.top)
-    );
+    if (rect.width <= bounds.width) {
+      if (rect.left < bounds.left) {
+        correctionX = bounds.left - rect.left;
+      } else if (rect.right > bounds.right) {
+        correctionX = bounds.right - rect.right;
+      }
+    } else {
+      correctionX = bounds.left - rect.left;
+    }
 
-    settings.dx =
-      (Number(settings.dx) || 0) + nextLeft - rect.left;
+    if (rect.height <= bounds.height) {
+      if (rect.top < bounds.top) {
+        correctionY = bounds.top - rect.top;
+      } else if (rect.bottom > bounds.bottom) {
+        correctionY = bounds.bottom - rect.bottom;
+      }
+    } else {
+      correctionY = bounds.top - rect.top;
+    }
 
-    settings.dy =
-      (Number(settings.dy) || 0) + nextTop - rect.top;
+    if (correctionX || correctionY) {
+      settings.dx = (Number(settings.dx) || 0) + correctionX;
+      settings.dy = (Number(settings.dy) || 0) + correctionY;
 
-    applySettings(element, settings);
+      applySettings(element, settings);
+    }
   });
 
   updateOverlay();
