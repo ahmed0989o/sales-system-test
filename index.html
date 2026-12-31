@@ -23566,14 +23566,16 @@ Object.assign(container2.style, {
     container3.style.flex = "0 0 auto";
     // ضبط عناصر الحاويتين الأولى والثالثة
     [invoiceNumberBox, actionsBox, priceTypeBox].forEach(element => {
-      element.style.gridColumn = "auto";
-      element.style.gridRow = "auto";
-      element.style.width = "100%";
-      element.style.maxWidth = "100%";
-      element.style.minWidth = "0";
-      element.style.boxSizing = "border-box";
-    });
-
+  element.style.gridColumn = "auto";
+  element.style.gridRow = "auto";
+  element.style.width = "100%";
+  element.style.maxWidth = "100%";
+  element.style.minWidth = "0";
+  element.style.marginLeft = "0";
+  element.style.marginRight = "0";
+  element.style.transform = "none";
+  element.style.boxSizing = "border-box";
+});
     Object.assign(actionsBox.style, {
   gridColumn: "1 / -1",
   gridRow: "auto",
