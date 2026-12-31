@@ -23737,9 +23737,14 @@ function enableSalesContainersCustomization() {
   container1.style.gridTemplateColumns =
     "repeat(auto-fit, minmax(min(100%, 190px), 1fr))";
 
-  // الحاوية الثانية: جدول المواد، وهي الأكبر
+    // الحاوية الثانية: جدول المواد يأخذ المساحة المتبقية
   container2.style.gridTemplateColumns = "minmax(0, 1fr)";
-  container2.style.minHeight = "clamp(320px, 48vh, 620px)";
+  container2.style.flex = "1 1 0";
+  container2.style.height = "0";
+  container2.style.minHeight = "0";
+  container2.style.maxHeight = "none";
+  container2.style.overflowY = "auto";
+  container2.style.overflowX = "auto";
 
   // الحاوية الثالثة: المجموع والدفع
 container3.style.gridTemplateColumns = "minmax(0, 1fr)";
