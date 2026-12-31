@@ -23420,6 +23420,16 @@ if ("serviceWorker" in navigator) {
 
     const parent = form.querySelector(".invoice-number-box")?.parentElement;
 
+if (parent) {
+  console.log("فحص آباء حاويات فاتورة البيع:", {
+    salesPanel: document.getElementById("salesPanel")?.getBoundingClientRect().height,
+    workspace: document.getElementById("salesInvoiceWorkspace")?.getBoundingClientRect().height,
+    form: form.getBoundingClientRect().height,
+    parent: parent.getBoundingClientRect().height,
+    parentTag: parent.tagName,
+    parentClass: parent.className
+  });
+}
     if (!parent || parent.dataset.layoutInitialized === "true") {
       return;
     }
