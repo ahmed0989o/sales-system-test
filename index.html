@@ -23933,6 +23933,22 @@ function resetElement(element) {
   element.style.height = original.height;
   element.style.boxSizing = original.boxSizing;
   element.style.willChange = original.willChange;
+
+  element.style.position = original.position;
+  element.style.left = original.left;
+  element.style.top = original.top;
+  element.style.right = original.right;
+  element.style.bottom = original.bottom;
+
+  element.style.flex = original.flex;
+  element.style.flexGrow = original.flexGrow;
+  element.style.flexShrink = original.flexShrink;
+  element.style.flexBasis = original.flexBasis;
+
+  element.style.alignSelf = original.alignSelf;
+  element.style.gridColumn = original.gridColumn;
+  element.style.gridRow = original.gridRow;
+  element.style.margin = original.margin;
 }
 
   function resetManagedProductsElement(element) {
