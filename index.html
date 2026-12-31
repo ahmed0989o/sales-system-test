@@ -24238,44 +24238,108 @@ function applySettings(element, settings) {
 
   if (!container) return;
 
-  const base = settings.baseTransform || "";
+  const original = originalStyles.get(element);
+  if (!original) return;
 
-  const width = settings.width || "";
-  const height = settings.height || "";
-  const boxSizing = settings.boxSizing || "";
+  // إعادة الأبعاد الأساسية قبل تطبيق التخطيط
+  const width = settings.width || original.width || "";
+  const height = settings.height || original.height || "";
+  const boxSizing = settings.boxSizing || original.boxSizing || "";
 
   if (width) {
     element.style.setProperty("width", width, "important");
+  } else {
+    element.style.removeProperty("width");
   }
 
   if (height) {
     element.style.setProperty("height", height, "important");
+  } else {
+    element.style.removeProperty("height");
   }
 
   if (boxSizing) {
     element.style.setProperty("box-sizing", boxSizing, "important");
+  } else {
+    element.style.removeProperty("box-sizing");
   }
 
+  const base = settings.baseTransform || "";
   element.style.transform = base;
 
-  const bounds = container.getBoundingClientRect();
-  const rect = element.getBoundingClientRect();
+  // حدود المساحة الداخلية للحاوية
+  const containerRect = container.getBoundingClientRect();
+
+  const containerLeft = containerRect.left + container.clientLeft;
+  const containerTop = containerRect.top + container.clientTop;
+
+  const containerRight = containerLeft + container.clientWidth;
+  const containerBottom = containerTop + container.clientHeight;
+
+  // حدود الشاشة
+  const screenLeft = 0;
+  const screenTop = 0;
+  const screenRight = document.documentElement.clientWidth;
+  const screenBottom = document.documentElement.clientHeight;
+
+  // المساحة المشتركة بين الحاوية والشاشة
+  const left = Math.max(containerLeft, screenLeft);
+  const top = Math.max(containerTop, screenTop);
+  const right = Math.min(containerRight, screenRight);
+  const bottom = Math.min(containerBottom, screenBottom);
+
+  if (right <= left || bottom <= top) return;
+
+  const availableWidth = right - left;
+  const availableHeight = bottom - top;
+
+  let rect = element.getBoundingClientRect();
+
+  // منع تجاوز العرض
+  if (rect.width > availableWidth) {
+    element.style.setProperty(
+      "width",
+      availableWidth + "px",
+      "important"
+    );
+
+    element.style.setProperty(
+      "box-sizing",
+      "border-box",
+      "important"
+    );
+
+    rect = element.getBoundingClientRect();
+  }
+
+  // منع تجاوز الارتفاع
+  if (rect.height > availableHeight) {
+    element.style.setProperty(
+      "height",
+      availableHeight + "px",
+      "important"
+    );
+
+    element.style.setProperty(
+      "box-sizing",
+      "border-box",
+      "important"
+    );
+
+    rect = element.getBoundingClientRect();
+  }
 
   let dx = Number(settings.dx) || 0;
   let dy = Number(settings.dy) || 0;
 
-  const minX = bounds.left - rect.left;
-  const maxX = bounds.right - rect.right;
-  const minY = bounds.top - rect.top;
-  const maxY = bounds.bottom - rect.bottom;
+  const minX = left - rect.left;
+  const maxX = right - rect.right;
 
-  dx = rect.width > bounds.width
-    ? minX
-    : Math.max(minX, Math.min(dx, maxX));
+  const minY = top - rect.top;
+  const maxY = bottom - rect.bottom;
 
-  dy = rect.height > bounds.height
-    ? minY
-    : Math.max(minY, Math.min(dy, maxY));
+  dx = Math.max(minX, Math.min(dx, maxX));
+  dy = Math.max(minY, Math.min(dy, maxY));
 
   element.style.willChange = "transform";
 
@@ -24284,6 +24348,7 @@ function applySettings(element, settings) {
       ? `translate3d(${dx}px, ${dy}px, 0px) ${base}`.trim()
       : base;
 
+  // تحديث الإحداثيات بعد الحصر
   settings.dx = dx;
   settings.dy = dy;
 }
