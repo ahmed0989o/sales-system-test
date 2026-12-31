@@ -25403,17 +25403,35 @@ function processPointerMove(event) {
   const containerBottom =
     containerTop + container.clientHeight;
 
-  if (operation.type === "move") {
-    const rect = operation.startRect;
+  // حدود الشاشة المرئية
+  const screenLeft = 0;
+  const screenTop = 0;
+  const screenRight = document.documentElement.clientWidth;
+  const screenBottom = document.documentElement.clientHeight;
 
-    const nextLeft = Math.min(
-      containerRight - rect.width,
-      Math.max(containerLeft, rect.left + dx)
+  // المساحة المشتركة بين الحاوية والشاشة
+  const left = Math.max(containerLeft, screenLeft);
+  const top = Math.max(containerTop, screenTop);
+  const right = Math.min(containerRight, screenRight);
+  const bottom = Math.min(containerBottom, screenBottom);
+
+  if (right <= left || bottom <= top) return;
+
+  const rect = operation.startRect;
+
+  if (operation.type === "move") {
+
+    const maxLeft = Math.max(left, right - rect.width);
+    const maxTop = Math.max(top, bottom - rect.height);
+
+    const nextLeft = Math.max(
+      left,
+      Math.min(rect.left + dx, maxLeft)
     );
 
-    const nextTop = Math.min(
-      containerBottom - rect.height,
-      Math.max(containerTop, rect.top + dy)
+    const nextTop = Math.max(
+      top,
+      Math.min(rect.top + dy, maxTop)
     );
 
     settings.dx =
@@ -25423,16 +25441,15 @@ function processPointerMove(event) {
       operation.startDy + (nextTop - rect.top);
 
   } else if (operation.type === "resize") {
-    const rect = operation.startRect;
 
     const availableWidth = Math.max(
       40,
-      containerRight - rect.left
+      right - rect.left
     );
 
     const availableHeight = Math.max(
       25,
-      containerBottom - rect.top
+      bottom - rect.top
     );
 
     settings.width = Math.min(
