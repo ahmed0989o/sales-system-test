@@ -24232,15 +24232,13 @@ function getSettings(element, container) {
 function applySettings(element, settings) {
   rememberOriginal(element);
 
-  const dx = Number(settings.dx) || 0;
-  const dy = Number(settings.dy) || 0;
+  const container = element.closest(
+    "#salesLayoutContainer1, #salesLayoutContainer3"
+  );
+
+  if (!container) return;
+
   const base = settings.baseTransform || "";
-
-  element.style.willChange = "transform";
-
-  element.style.transform = dx || dy
-    ? `translate3d(${dx}px, ${dy}px, 0) ${base}`.trim()
-    : base;
 
   const width = settings.width || "";
   const height = settings.height || "";
@@ -24257,6 +24255,37 @@ function applySettings(element, settings) {
   if (boxSizing) {
     element.style.setProperty("box-sizing", boxSizing, "important");
   }
+
+  element.style.transform = base;
+
+  const bounds = container.getBoundingClientRect();
+  const rect = element.getBoundingClientRect();
+
+  let dx = Number(settings.dx) || 0;
+  let dy = Number(settings.dy) || 0;
+
+  const minX = bounds.left - rect.left;
+  const maxX = bounds.right - rect.right;
+  const minY = bounds.top - rect.top;
+  const maxY = bounds.bottom - rect.bottom;
+
+  dx = rect.width > bounds.width
+    ? minX
+    : Math.max(minX, Math.min(dx, maxX));
+
+  dy = rect.height > bounds.height
+    ? minY
+    : Math.max(minY, Math.min(dy, maxY));
+
+  element.style.willChange = "transform";
+
+  element.style.transform =
+    dx || dy
+      ? `translate3d(${dx}px, ${dy}px, 0px) ${base}`.trim()
+      : base;
+
+  settings.dx = dx;
+  settings.dy = dy;
 }
 
 function restoreSavedElements() {
