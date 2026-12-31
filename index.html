@@ -23752,10 +23752,15 @@ function enableSalesContainersCustomization() {
   container2.style.overflowY = "auto";
   container2.style.overflowX = "auto";
 
-  // الحاوية الثالثة: المجموع والدفع
-container3.style.gridTemplateColumns = "minmax(0, 1fr)";
-container3.style.gap = "6px";
-container3.style.padding = "7px";
+    // الحاوية الثالثة: المجموع والدفع
+  container3.style.gridTemplateColumns = "minmax(0, 1fr)";
+  container3.style.gap = "6px";
+  container3.style.padding = "7px";
+  container3.style.flex = "0 0 auto";
+  container3.style.height = "auto";
+  container3.style.minHeight = "0";
+  container3.style.marginTop = "0";
+  container3.style.marginBottom = "0";
 
   // منع الجدول من تجاوز عرض الحاوية
   const table = container2.querySelector("#invoiceItems");
