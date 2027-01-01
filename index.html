@@ -26016,6 +26016,17 @@ const element = actionButton || priceGroup || baseUnitLabel || target.closest(`
   applyManagedProductsSettings(operation.element, operation.settings);
   updateManagedProductsOverlay();
   }
+
+  function handleManagedProductsDocumentPointerMove(event) {
+  if (
+    !managedProductsActiveOperation ||
+    event.pointerId !== managedProductsActiveOperation.pointerId
+  ) {
+    return;
+  }
+
+  processManagedProductsPointerMove(event);
+  }
 })();
 </script>
 <!-- نهاية سكربت محرر إدارة المواد --> 
