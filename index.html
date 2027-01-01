@@ -26023,7 +26023,7 @@ if (!element) {
     "managedProductFixedContainer2"
   );
 
-  if (!containerMain && (!container1 || !container2)) {
+  if (!containerMain || !container1 || !container2) {
     if (attempt < 40) {
       setTimeout(
         () => initializeManagedProductsEditor(attempt + 1),
