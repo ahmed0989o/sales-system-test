@@ -23615,9 +23615,28 @@ Object.assign(container2.style, {
   element.style.boxSizing = "border-box";
 });
 
+// ضبط عناصر الحاويتين الأولى والثالثة
+[invoiceNumberBox, actionsBox, priceTypeBox].forEach(element => {
+  element.style.gridColumn = "auto";
+  element.style.gridRow = "auto";
+  element.style.width = "100%";
+  element.style.maxWidth = "100%";
+  element.style.minWidth = "0";
+  element.style.marginLeft = "0";
+  element.style.marginRight = "0";
+  element.style.transform = "none";
+  element.style.boxSizing = "border-box";
+});
+
 // جعل رقم الفاتورة يمتد على عمودي الحاوية
-invoiceNumberBox.style.gridColumn = "1 / -1";
-    Object.assign(actionsBox.style, {
+const invoiceNumberWrapper = document.getElementById("invoiceNumberWrapper");
+
+if (invoiceNumberWrapper) {
+  invoiceNumberWrapper.style.gridColumn = "1 / -1";
+  invoiceNumberWrapper.style.gridRow = "auto";
+}
+
+Object.assign(actionsBox.style, {
   gridColumn: "1 / -1",
   gridRow: "auto",
   display: "grid",
