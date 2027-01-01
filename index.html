@@ -25846,9 +25846,11 @@ if (!element) {
 ).getBoundingClientRect();
 
   if (operation.type === "move") {
-    const maxLeft = Math.max(bounds.left, bounds.right - rect.width);
-    const maxTop = Math.max(bounds.top, bounds.bottom - rect.height);
+    const maxLeft = bounds.right - rect.width;
+const maxTop = bounds.bottom - rect.height;
 
+const minLeft = Math.min(bounds.left, maxLeft);
+const minTop = Math.min(bounds.top, maxTop);
     const nextLeft = Math.min(
       maxLeft,
       Math.max(bounds.left, rect.left + dx)
