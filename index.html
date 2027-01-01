@@ -14925,20 +14925,13 @@ function addMultiProductBarcode() {
 
     if (unitsError) throw unitsError;
 
-    const savedReorderLevel = getValue("newProductReorderLevel");
-
-window.currentManagedProduct = null;
+    window.currentManagedProduct = null;
 window.currentEditingProductId = null;
 window.currentManagedProductUnits = [];
 
 editor.classList.add("hidden");
 
 await openProductsManagement();
-
-const reorderInput = document.getElementById("newProductReorderLevel");
-if (reorderInput) {
-  reorderInput.value = savedReorderLevel;
-}
 
   } catch (error) {
     console.error("تعذر حفظ المادة:", error);
