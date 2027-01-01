@@ -24851,17 +24851,6 @@ function handleDocumentPointerMove(event) {
     });
   }
 }
-
-  function handleManagedProductsDocumentPointerMove(event) {
-  if (
-    !managedProductsActiveOperation ||
-    event.pointerId !== managedProductsActiveOperation.pointerId
-  ) {
-    return;
-  }
-
-  processManagedProductsPointerMove(event);
-  }
   
 function finishOperation(event) {
   const operation = activeOperation;
