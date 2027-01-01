@@ -25585,25 +25585,27 @@ window.createManagedProductsEditorButton =
       "#newFirstUnitPanel, #newSecondUnitPanel"
     ) || container;
 
-    managedProductsActiveOperation = {
-      type: "resize",
-      pointerId: event.pointerId,
-      element: managedProductsSelectedElement,
-      container,
-      boundary,
-      startX: event.clientX,
-      startY: event.clientY,
-      startWidth: rect.width,
-      startHeight: rect.height,
-      startRect: rect,
-      settings: getManagedProductsSettings(
-        managedProductsSelectedElement,
-        container
-      ),
-      dragged: false
-    };
-  });
-}
+    const settings = getManagedProductsSettings(
+  managedProductsSelectedElement,
+  container
+);
+
+if (!settings) return;
+
+managedProductsActiveOperation = {
+  type: "resize",
+  pointerId: event.pointerId,
+  element: managedProductsSelectedElement,
+  container,
+  boundary,
+  startX: event.clientX,
+  startY: event.clientY,
+  startWidth: rect.width,
+  startHeight: rect.height,
+  startRect: rect,
+  settings,
+  dragged: false
+};
   
   function getManagedProductsSettings(element, container) {
   if (!isIndividualManagedProductsElement(element)) return null;
