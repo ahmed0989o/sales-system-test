@@ -25995,6 +25995,38 @@ try {
     };
   });
   }
+  
+  function getManagedProductsSettings(element, container) {
+  if (!isIndividualManagedProductsElement(element)) return null;
+
+  const path = getManagedProductsElementPath(container, element);
+  if (!path) return null;
+
+  rememberManagedProductsOriginal(element);
+
+  const key = managedProductsSettingsKey(container, element, path);
+
+  if (!managedProductsElementSettings.has(key)) {
+    const original = managedProductsOriginalStyles.get(element);
+
+    managedProductsElementSettings.set(key, {
+      orientation: window.matchMedia("(orientation: portrait)").matches
+        ? "portrait"
+        : "landscape",
+      containerId: container.id,
+      elementId: element.id || null,
+      path,
+      dx: 0,
+      dy: 0,
+      width: original.width,
+      height: original.height,
+      boxSizing: original.boxSizing,
+      baseTransform: original.transform
+    });
+  }
+
+  return managedProductsElementSettings.get(key);
+  }
 })();
 </script>
 <!-- نهاية سكربت محرر إدارة المواد --> 
