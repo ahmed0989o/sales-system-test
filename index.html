@@ -25341,17 +25341,19 @@ if (!element || !container.contains(element)) return;
     if (!container) return;
 
     let element = saved.elementId
-      ? document.getElementById(saved.elementId)
-      : null;
+  ? document.getElementById(saved.elementId)
+  : null;
 
-    if (!element && Array.isArray(saved.path)) {
-      element = findManagedProductsElementByPath(
+if (!element || !container.contains(element)) {
+  element = Array.isArray(saved.path)
+    ? findManagedProductsElementByPath(
         container,
         saved.path
-      );
-    }
+      )
+    : null;
+}
 
-    if (!element || !container.contains(element)) return;
+if (!element || !container.contains(element)) return;
 
     rememberManagedProductsOriginal(element);
 
