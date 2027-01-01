@@ -24650,50 +24650,6 @@ function updateOverlay() {
     zIndex: "2147483647"
   });
 }
-
-function updateManagedProductsOverlay() {
-  if (!managedProductsEditMode) return;
-  if (!managedProductsOverlay || !managedProductsResizeHandle) return;
-
-  if (!managedProductsSelectedElement) {
-    managedProductsOverlay.style.display = "none";
-    managedProductsResizeHandle.style.display = "none";
-    return;
-  }
-
-  const rect = managedProductsSelectedElement.getBoundingClientRect();
-
-  Object.assign(managedProductsOverlay.style, {
-    display: "block",
-    position: "fixed",
-    left: rect.left + "px",
-    top: rect.top + "px",
-    width: rect.width + "px",
-    height: rect.height + "px",
-    border: "2px dashed #a855f7",
-    boxSizing: "border-box",
-    transform: "none",
-    pointerEvents: "none",
-    zIndex: "2147483646"
-  });
-
-    Object.assign(managedProductsResizeHandle.style, {
-    display: "block",
-    position: "fixed",
-    left: (rect.right - 22) + "px",
-    top: (rect.bottom - 22) + "px",
-    width: "44px",
-    height: "44px",
-    transform: "none",
-    background: "#facc15",
-    border: "2px solid white",
-    borderRadius: "8px",
-    pointerEvents: "auto",
-    zIndex: "2147483647",
-    touchAction: "none",
-    boxShadow: "0 2px 8px rgba(0,0,0,.3)"
-  });
-}
   
 function handleElementPointerDown(event, container) {
   if (!editMode) return;
