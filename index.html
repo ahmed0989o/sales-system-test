@@ -25473,18 +25473,31 @@ function createManagedProductsEditorButton() {
     "managedProductsToolbarButtons"
   )?.remove();
 
+  let titleGroup = document.getElementById(
+    "managedProductsTitleGroup"
+  );
+
+  if (!titleGroup) {
+    titleGroup = document.createElement("div");
+    titleGroup.id = "managedProductsTitleGroup";
+  }
+
+  Object.assign(controls.style, {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center"
+  });
+
+  Object.assign(titleGroup.style, {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flexShrink: "0",
+    direction: "rtl"
+  });
+
   const toolbar = document.createElement("div");
   toolbar.id = "managedProductsToolbarButtons";
-
-  Object.assign(toolbar.style, {
-  display: "flex",
-  alignItems: "center",
-  gap: "8px",
-  marginRight: "auto",
-  padding: "0",
-  flexShrink: "0",
-  direction: "rtl"
-});
 
   const button = document.createElement("button");
 
@@ -25512,7 +25525,10 @@ function createManagedProductsEditorButton() {
 
   toolbar.appendChild(button);
 
-  title.insertAdjacentElement("beforebegin", toolbar);
+  titleGroup.appendChild(toolbar);
+  titleGroup.appendChild(title);
+
+  controls.appendChild(titleGroup);
 
   button.addEventListener("click", () => {
     if (!window.managedProductsElementsEditor) {
