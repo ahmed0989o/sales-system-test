@@ -25606,6 +25606,7 @@ try {
   style.id = styleId;
 
   style.textContent = `
+    #managedProductsMainContainer1,
     #managedProductFixedContainer1,
     #managedProductFixedContainer2 {
       touch-action: pan-y !important;
@@ -25629,13 +25630,13 @@ try {
   document.head.appendChild(style);
 
   document.querySelectorAll(
-    "#managedProductFixedContainer1, #managedProductFixedContainer2"
+    "#managedProductsMainContainer1, #managedProductFixedContainer1, #managedProductFixedContainer2"
   ).forEach(container => {
     container.style.outline = "2px dashed #eab308";
   });
 
   console.log("تم تفعيل تخصيص عناصر إدارة المواد.");
-  }
+}
 
   function stopManagedProductsEditing() {
   managedProductsEditMode = false;
