@@ -25722,7 +25722,11 @@ window.createManagedProductsEditorButton =
   if (!managedProductsEditMode) return;
   if (!managedProductsOverlay || !managedProductsResizeHandle) return;
 
-  if (!managedProductsSelectedElement) {
+  if (
+    !managedProductsSelectedElement ||
+    !managedProductsSelectedElement.isConnected
+  ) {
+    managedProductsSelectedElement = null;
     managedProductsOverlay.style.display = "none";
     managedProductsResizeHandle.style.display = "none";
     return;
@@ -25744,7 +25748,7 @@ window.createManagedProductsEditorButton =
     zIndex: "2147483646"
   });
 
-    Object.assign(managedProductsResizeHandle.style, {
+  Object.assign(managedProductsResizeHandle.style, {
     display: "block",
     position: "fixed",
     left: (rect.right - 22) + "px",
@@ -25761,7 +25765,7 @@ window.createManagedProductsEditorButton =
     boxShadow: "0 2px 8px rgba(0,0,0,.3)"
   });
 }
-
+  
   function handleManagedProductsPointerDown(event, container) {
   if (!managedProductsEditMode) return;
 
