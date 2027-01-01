@@ -25157,10 +25157,21 @@ function resetManagedProductsElement(element) {
 }
   
   function findManagedProductsElementByPath(container, path) {
+  if (
+    !(container instanceof Element) ||
+    !Array.isArray(path) ||
+    path.some(index =>
+      !Number.isInteger(index) || index < 0
+    )
+  ) {
+    return null;
+  }
+
   let current = container;
 
   for (const index of path) {
     current = current.children[index];
+
     if (!current) return null;
   }
 
