@@ -25084,6 +25084,10 @@ function resetManagedProductsElement(element) {
   const original = managedProductsOriginalStyles.get(element);
   if (!original) return;
 
+  element.style.removeProperty("width");
+  element.style.removeProperty("height");
+  element.style.removeProperty("box-sizing");
+
   element.style.transform = original.transform;
   element.style.width = original.width;
   element.style.height = original.height;
