@@ -25852,14 +25852,14 @@ const maxTop = bounds.bottom - rect.height;
 const minLeft = Math.min(bounds.left, maxLeft);
 const minTop = Math.min(bounds.top, maxTop);
     const nextLeft = Math.min(
-      maxLeft,
-      Math.max(bounds.left, rect.left + dx)
-    );
+  maxLeft,
+  Math.max(minLeft, rect.left + dx)
+);
 
-    const nextTop = Math.min(
-      maxTop,
-      Math.max(bounds.top, rect.top + dy)
-    );
+const nextTop = Math.min(
+  maxTop,
+  Math.max(minTop, rect.top + dy)
+);
 
     operation.settings.dx =
       operation.startDx + nextLeft - rect.left;
