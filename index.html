@@ -25069,8 +25069,11 @@ function rememberManagedProductsOriginal(element) {
   managedProductsOriginalStyles.set(element, {
     transform: element.style.transform,
     width: element.style.width,
+    widthPriority: element.style.getPropertyPriority("width"),
     height: element.style.height,
+    heightPriority: element.style.getPropertyPriority("height"),
     boxSizing: element.style.boxSizing,
+    boxSizingPriority: element.style.getPropertyPriority("box-sizing"),
     willChange: element.style.willChange,
     touchAction: element.style.touchAction,
     userSelect: element.style.userSelect,
