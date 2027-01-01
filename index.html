@@ -25469,10 +25469,35 @@ function createManagedProductsEditorButton() {
 
   if (!controls || !title) return;
 
-  document.getElementById(
-    "managedProductsToolbarButtons"
-  )?.remove();
+  // إنشاء مجموعة أزرار النافذة
+  let windowButtons = document.getElementById(
+    "managedProductsWindowButtons"
+  );
 
+  if (!windowButtons) {
+    windowButtons = document.createElement("div");
+    windowButtons.id = "managedProductsWindowButtons";
+  }
+
+  // نقل أزرار الإغلاق والتكبير والتصغير إلى المجموعة
+  Array.from(controls.children).forEach(element => {
+    if (
+      element.tagName === "BUTTON" &&
+      element.id !== "managedProductsElementsEditButton"
+    ) {
+      windowButtons.appendChild(element);
+    }
+  });
+
+  Object.assign(windowButtons.style, {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flexShrink: "0",
+    direction: "rtl"
+  });
+
+  // إنشاء مجموعة العنوان وزر التخصيص
   let titleGroup = document.getElementById(
     "managedProductsTitleGroup"
   );
@@ -25482,12 +25507,6 @@ function createManagedProductsEditorButton() {
     titleGroup.id = "managedProductsTitleGroup";
   }
 
-  Object.assign(controls.style, {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center"
-  });
-
   Object.assign(titleGroup.style, {
     display: "flex",
     alignItems: "center",
@@ -25495,6 +25514,11 @@ function createManagedProductsEditorButton() {
     flexShrink: "0",
     direction: "rtl"
   });
+
+  // إنشاء شريط التخصيص
+  document.getElementById(
+    "managedProductsToolbarButtons"
+  )?.remove();
 
   const toolbar = document.createElement("div");
   toolbar.id = "managedProductsToolbarButtons";
@@ -25525,10 +25549,21 @@ function createManagedProductsEditorButton() {
 
   toolbar.appendChild(button);
 
+  // ترتيب العنوان والزر
   titleGroup.appendChild(toolbar);
   titleGroup.appendChild(title);
 
+  // ترتيب مجموعتي شريط النافذة
+  controls.appendChild(windowButtons);
   controls.appendChild(titleGroup);
+
+  Object.assign(controls.style, {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    direction: "rtl",
+    width: "100%"
+  });
 
   button.addEventListener("click", () => {
     if (!window.managedProductsElementsEditor) {
