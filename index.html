@@ -23632,8 +23632,17 @@ Object.assign(container2.style, {
 const invoiceNumberWrapper = document.getElementById("invoiceNumberWrapper");
 
 if (invoiceNumberWrapper) {
-  invoiceNumberWrapper.style.gridColumn = "1 / -1";
-  invoiceNumberWrapper.style.gridRow = "auto";
+  invoiceNumberWrapper.style.setProperty(
+    "grid-column",
+    "1 / -1",
+    "important"
+  );
+
+  invoiceNumberWrapper.style.setProperty(
+    "grid-row",
+    "auto",
+    "important"
+  );
 }
 
 Object.assign(actionsBox.style, {
