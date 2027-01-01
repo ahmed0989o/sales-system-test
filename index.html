@@ -26022,6 +26022,18 @@ function resetManagedProductsElement(element) {
   element.style.boxSizing = original.boxSizing;
   element.style.willChange = original.willChange;
 }
+  
+  function getManagedProductsContainer(element) {
+  const containerIds = [
+    "managedProductsMainContainer1",
+    "managedProductFixedContainer1",
+    "managedProductFixedContainer2"
+  ];
+
+  return containerIds
+    .map(id => document.getElementById(id))
+    .find(container => container && container.contains(element)) || null;
+}
 })();
 </script>
 <!-- نهاية سكربت محرر إدارة المواد --> 
