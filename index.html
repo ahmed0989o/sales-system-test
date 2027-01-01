@@ -23601,8 +23601,9 @@ Object.assign(container2.style, {
 });
     container3.style.gridTemplateColumns = "minmax(0, 1fr)";
     container3.style.flex = "0 0 auto";
+    
     // ضبط عناصر الحاويتين الأولى والثالثة
-    [invoiceNumberBox, actionsBox, priceTypeBox].forEach(element => {
+[invoiceNumberBox, actionsBox, priceTypeBox].forEach(element => {
   element.style.gridColumn = "auto";
   element.style.gridRow = "auto";
   element.style.width = "100%";
@@ -23613,6 +23614,9 @@ Object.assign(container2.style, {
   element.style.transform = "none";
   element.style.boxSizing = "border-box";
 });
+
+// جعل رقم الفاتورة يمتد على عمودي الحاوية
+invoiceNumberBox.style.gridColumn = "1 / -1";
     Object.assign(actionsBox.style, {
   gridColumn: "1 / -1",
   gridRow: "auto",
