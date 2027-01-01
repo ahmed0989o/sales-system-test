@@ -26012,6 +26012,28 @@ function resetManagedProductsElement(element) {
     .map(id => document.getElementById(id))
     .find(container => container && container.contains(element)) || null;
 }
+  
+  function getManagedProductsElementPath(container, element) {
+  const path = [];
+  let current = element;
+
+  while (current && current !== container) {
+    const parent = current.parentElement;
+    if (!parent) return null;
+
+    const index = Array.prototype.indexOf.call(
+      parent.children,
+      current
+    );
+
+    if (index < 0) return null;
+
+    path.unshift(index);
+    current = parent;
+  }
+
+  return current === container ? path : null;
+}
 })();
 </script>
 <!-- نهاية سكربت محرر إدارة المواد --> 
