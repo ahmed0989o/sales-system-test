@@ -25594,27 +25594,27 @@ window.createManagedProductsEditorButton =
 
     if (!container) return;
 
-    event.preventDefault();
-    event.stopPropagation();
-
-    try {
-      document.documentElement.setPointerCapture(event.pointerId);
-    } catch (error) {
-      console.warn("تعذر تثبيت حركة تغيير الحجم:", error);
-    }
-
-    const rect = managedProductsSelectedElement.getBoundingClientRect();
-
-    const boundary = managedProductsSelectedElement.closest(
-      "#newFirstUnitPanel, #newSecondUnitPanel"
-    ) || container;
-
     const settings = getManagedProductsSettings(
   managedProductsSelectedElement,
   container
 );
 
 if (!settings) return;
+
+event.preventDefault();
+event.stopPropagation();
+
+try {
+  document.documentElement.setPointerCapture(event.pointerId);
+} catch (error) {
+  console.warn("تعذر تثبيت حركة تغيير الحجم:", error);
+}
+
+const rect = managedProductsSelectedElement.getBoundingClientRect();
+
+const boundary = managedProductsSelectedElement.closest(
+  "#newFirstUnitPanel, #newSecondUnitPanel"
+) || container;
 
 managedProductsActiveOperation = {
   type: "resize",
