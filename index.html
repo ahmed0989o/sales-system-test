@@ -25497,28 +25497,33 @@ window.createManagedProductsEditorButton =
     pointerEvents: "none",
     zIndex: "2147483646"
   });
+
   managedProductsOverlay.style.willChange = "left, top, width, height";
+
   managedProductsResizeHandle = document.createElement("div");
   managedProductsResizeHandle.id = "managedProductsResizeHandle";
   managedProductsResizeHandle.style.touchAction = "none";
   managedProductsResizeHandle.style.userSelect = "none";
   managedProductsResizeHandle.style.webkitUserSelect = "none";
+
   Object.assign(managedProductsResizeHandle.style, {
-  position: "fixed",
-  display: "none",
-  width: "44px",
-  height: "44px",
-  background: "#facc15",
-  border: "2px solid white",
-  borderRadius: "8px",
-  boxSizing: "border-box",
-  cursor: "nwse-resize",
-  touchAction: "none",
-  pointerEvents: "auto",
-  zIndex: "2147483647",
-  boxShadow: "0 2px 8px rgba(0,0,0,.3)"
-});
+    position: "fixed",
+    display: "none",
+    width: "44px",
+    height: "44px",
+    background: "#facc15",
+    border: "2px solid white",
+    borderRadius: "8px",
+    boxSizing: "border-box",
+    cursor: "nwse-resize",
+    touchAction: "none",
+    pointerEvents: "auto",
+    zIndex: "2147483647",
+    boxShadow: "0 2px 8px rgba(0,0,0,.3)"
+  });
+
   managedProductsResizeHandle.style.willChange = "left, top";
+
   document.body.append(
     managedProductsOverlay,
     managedProductsResizeHandle
@@ -25538,18 +25543,25 @@ window.createManagedProductsEditorButton =
 
     event.preventDefault();
     event.stopPropagation();
-try {
-  document.documentElement.setPointerCapture(event.pointerId);
-} catch (error) {
-  console.warn("تعذر تثبيت حركة تغيير الحجم:", error);
-}
+
+    try {
+      document.documentElement.setPointerCapture(event.pointerId);
+    } catch (error) {
+      console.warn("تعذر تثبيت حركة تغيير الحجم:", error);
+    }
+
     const rect = managedProductsSelectedElement.getBoundingClientRect();
+
+    const boundary = managedProductsSelectedElement.closest(
+      "#newFirstUnitPanel, #newSecondUnitPanel"
+    ) || container;
 
     managedProductsActiveOperation = {
       type: "resize",
       pointerId: event.pointerId,
       element: managedProductsSelectedElement,
       container,
+      boundary,
       startX: event.clientX,
       startY: event.clientY,
       startWidth: rect.width,
@@ -25562,7 +25574,7 @@ try {
       dragged: false
     };
   });
-  }
+}
   
   function getManagedProductsSettings(element, container) {
   if (!isIndividualManagedProductsElement(element)) return null;
