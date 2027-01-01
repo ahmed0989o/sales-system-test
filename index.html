@@ -25999,6 +25999,34 @@ try {
 
   console.log("تم تفعيل تخصيص عناصر إدارة المواد.");
   }
+
+  function stopManagedProductsEditing() {
+  managedProductsEditMode = false;
+  managedProductsActiveOperation = null;
+
+  const style = document.getElementById(
+    "managedProductsTouchEditingStyle"
+  );
+  style?.remove();
+
+  document.querySelectorAll(
+    "#managedProductFixedContainer1, #managedProductFixedContainer2"
+  ).forEach(container => {
+    container.style.outline = "";
+  });
+
+  managedProductsSelectedElement = null;
+
+  if (managedProductsOverlay) {
+    managedProductsOverlay.style.display = "none";
+  }
+
+  if (managedProductsResizeHandle) {
+    managedProductsResizeHandle.style.display = "none";
+  }
+
+  console.log("تم إيقاف تخصيص عناصر إدارة المواد.");
+}
 })();
 </script>
 <!-- نهاية سكربت محرر إدارة المواد --> 
