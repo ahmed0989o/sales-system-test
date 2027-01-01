@@ -25984,6 +25984,49 @@ function resetManagedProductsElement(element) {
 
   return orientation + ":" + container.id + ":" + identity;
 }
+  
+  function isIndividualManagedProductsElement(element) {
+  if (!(element instanceof Element)) return false;
+
+  // منع تحريك الحاويات الثابتة
+  if (
+    element.id === "managedProductFixedContainer1" ||
+    element.id === "managedProductFixedContainer2" ||
+    element.id === "managedProductsMainContainer1" ||
+    element.id === "managedProductUnitsList" ||
+    element.id === "newProductActionButtons"
+  ) {
+    return false;
+  }
+
+  // صناديق الأسعار في الوحدة الأولى والثانية
+  const priceGroups = [
+    "retailPriceWithProfit",
+    "wholesalePriceWithProfit",
+    "agentPriceWithProfit",
+    "listPriceWithProfit",
+    "secondRetailPriceWithProfit",
+    "secondWholesalePriceWithProfit",
+    "secondAgentPriceWithProfit",
+    "secondListPriceWithProfit"
+  ];
+
+  if (priceGroups.includes(element.id)) {
+    return true;
+  }
+
+  if (element.matches("input, select, textarea, button, label")) {
+    return true;
+  }
+
+  if (element.matches("img, span, p, a, strong, small, h3, h4")) {
+    return !element.closest(
+      "input, select, textarea, button, label"
+    );
+  }
+
+  return false;
+}
 })();
 </script>
 <!-- نهاية سكربت محرر إدارة المواد --> 
