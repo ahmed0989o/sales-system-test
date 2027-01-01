@@ -25952,8 +25952,11 @@ if (!element) {
       const target = clickEvent.target;
 
       if (
-        target === operation.element ||
-        operation.element.contains(target)
+        target instanceof Node &&
+        (
+          target === operation.element ||
+          operation.element.contains(target)
+        )
       ) {
         clickEvent.preventDefault();
         clickEvent.stopImmediatePropagation();
@@ -25970,7 +25973,7 @@ if (!element) {
   }
 
   updateManagedProductsOverlay();
-  }
+}
 
   function initializeManagedProductsEditor(attempt = 0) {
   const containerMain = document.getElementById(
