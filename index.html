@@ -14880,11 +14880,12 @@ function addMultiProductBarcode() {
         p_agent_price: agentPrice,
         p_list_price: listPrice,
         p_barcode: barcode || null,
+        p_list_price: listPrice,
         p_group_name: groupName || null,
         p_reorder_level: Math.max(
-          0,
-          parseInt(getValue("newProductReorderLevel"), 10) || 0
-        )
+        0,
+        parseInt(getValue("newProductReorderLevel"), 10) || 0
+       )
       });
 
       if (error) throw error;
