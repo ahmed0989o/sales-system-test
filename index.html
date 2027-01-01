@@ -25307,10 +25307,10 @@ function resetManagedProductsElement(element) {
   const data = readManagedProductsStorage();
 
   const containerIds = [
-  "managedProductsMainContainer1",
-  "managedProductFixedContainer1",
-  "managedProductFixedContainer2"
-];
+    "managedProductsMainContainer1",
+    "managedProductFixedContainer1",
+    "managedProductFixedContainer2"
+  ];
 
   const containers = containerIds
     .map(id => document.getElementById(id))
@@ -25332,7 +25332,10 @@ function resetManagedProductsElement(element) {
       : null;
 
     if (!element && Array.isArray(saved.path)) {
-      element = findManagedProductsElementByPath(container, saved.path);
+      element = findManagedProductsElementByPath(
+        container,
+        saved.path
+      );
     }
 
     if (!element || !container.contains(element)) return;
@@ -25353,9 +25356,15 @@ function resetManagedProductsElement(element) {
     };
 
     managedProductsElementSettings.set(key, settings);
+
     applyManagedProductsSettings(element, settings);
 
-    const bounds = container.getBoundingClientRect();
+    // استخدام حدود صندوق الوحدة عند وجود العنصر داخله
+    const boundary = element.closest(
+      "#newFirstUnitPanel, #newSecondUnitPanel"
+    ) || container;
+
+    const bounds = boundary.getBoundingClientRect();
     const rect = element.getBoundingClientRect();
 
     let correctionX = 0;
@@ -25382,15 +25391,18 @@ function resetManagedProductsElement(element) {
     }
 
     if (correctionX || correctionY) {
-      settings.dx = (Number(settings.dx) || 0) + correctionX;
-      settings.dy = (Number(settings.dy) || 0) + correctionY;
+      settings.dx =
+        (Number(settings.dx) || 0) + correctionX;
+
+      settings.dy =
+        (Number(settings.dy) || 0) + correctionY;
 
       applyManagedProductsSettings(element, settings);
     }
   });
 
   updateManagedProductsOverlay();
-  }
+}
 
   function applyManagedProductsSettings(element, settings) {
   rememberManagedProductsOriginal(element);
