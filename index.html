@@ -25709,6 +25709,7 @@ managedProductsActiveOperation = {
 
   function stopManagedProductsEditing() {
   managedProductsEditMode = false;
+  saveManagedProductsSettings();
   managedProductsActiveOperation = null;
 
   const style = document.getElementById(
