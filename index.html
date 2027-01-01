@@ -24030,18 +24030,6 @@ function getContainer(element) {
     .map(id => document.getElementById(id))
     .find(container => container && container.contains(element)) || null;
 }
-
-  function getManagedProductsContainer(element) {
-  const containerIds = [
-    "managedProductsMainContainer1",
-    "managedProductFixedContainer1",
-    "managedProductFixedContainer2"
-  ];
-
-  return containerIds
-    .map(id => document.getElementById(id))
-    .find(container => container && container.contains(element)) || null;
-}
   
 function getElementPath(container, element) {
   const path = [];
