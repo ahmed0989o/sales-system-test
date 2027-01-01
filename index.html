@@ -25200,7 +25200,7 @@ function resetManagedProductsElement(element) {
     ? "portrait"
     : "landscape";
 
-  const data = JSON.parse(localStorage.getItem(storageKey) || "{}");
+  const data = readManagedProductsStorage();
   const updated = [];
 
   managedProductsElementSettings.forEach(settings => {
