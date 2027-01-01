@@ -26023,6 +26023,17 @@ function resetManagedProductsElement(element) {
 
   return current === container ? path : null;
 }
+  
+  function findManagedProductsElementByPath(container, path) {
+  let current = container;
+
+  for (const index of path) {
+    current = current.children[index];
+    if (!current) return null;
+  }
+
+  return current;
+}
 })();
 </script>
 <!-- نهاية سكربت محرر إدارة المواد --> 
