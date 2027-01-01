@@ -25913,7 +25913,12 @@ managedProductsActiveOperation = {
   function processManagedProductsPointerMove(event) {
   const operation = managedProductsActiveOperation;
 
-  if (!operation || event.pointerId !== operation.pointerId) {
+  if (
+    !operation ||
+    event.pointerId !== operation.pointerId ||
+    !operation.element ||
+    !operation.element.isConnected
+  ) {
     return;
   }
 
@@ -25925,15 +25930,19 @@ managedProductsActiveOperation = {
     operation.dragged = true;
   }
 
-  event.preventDefault();
+  const settings = operation.settings;
+
+  if (!settings) return;
 
   const rect = operation.startRect;
-  const bounds = (
-    operation.boundary || operation.container
-  ).getBoundingClientRect();
 
-  const settings = operation.settings;
-  if (!settings) return;
+  const boundary = operation.boundary || operation.container;
+
+  if (!boundary || !boundary.isConnected) return;
+
+  const bounds = boundary.getBoundingClientRect();
+
+  event.preventDefault();
 
   if (operation.type === "move") {
     const maxLeft = bounds.right - rect.width;
@@ -26001,7 +26010,7 @@ managedProductsActiveOperation = {
 
   updateManagedProductsOverlay();
 }
-
+  
   function handleManagedProductsDocumentPointerMove(event) {
   if (
     !managedProductsActiveOperation ||
