@@ -26025,7 +26025,15 @@ window.initializeManagedProductsEditor =
 (() => {
   "use strict";
 
-  // سيتم نقل دوال ومتغيرات إدارة المواد إلى هذا النطاق.
+ const managedProductsOriginalStyles = new WeakMap();
+const managedProductsTouchedElements = new Set();
+const managedProductsElementSettings = new Map();
+
+let managedProductsSelectedElement = null;
+let managedProductsEditMode = false;
+let managedProductsOverlay = null;
+let managedProductsResizeHandle = null;
+let managedProductsActiveOperation = null;
 
 })();
 </script>
