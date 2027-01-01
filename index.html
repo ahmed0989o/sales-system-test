@@ -25437,14 +25437,20 @@ function resetManagedProductsElement(element) {
 
   if (width) {
     element.style.setProperty("width", width, "important");
+  } else {
+    element.style.removeProperty("width");
   }
 
   if (height) {
     element.style.setProperty("height", height, "important");
+  } else {
+    element.style.removeProperty("height");
   }
 
   if (boxSizing) {
     element.style.setProperty("box-sizing", boxSizing, "important");
+  } else {
+    element.style.removeProperty("box-sizing");
   }
 }
   
