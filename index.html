@@ -26021,6 +26021,19 @@ let managedProductsOverlay = null;
 let managedProductsResizeHandle = null;
 let managedProductsActiveOperation = null;
 
+function rememberManagedProductsOriginal(element) {
+  if (managedProductsOriginalStyles.has(element)) return;
+
+  managedProductsOriginalStyles.set(element, {
+    transform: element.style.transform,
+    width: element.style.width,
+    height: element.style.height,
+    boxSizing: element.style.boxSizing,
+    willChange: element.style.willChange
+  });
+
+  managedProductsTouchedElements.add(element);
+}
 })();
 </script>
 <!-- نهاية سكربت محرر إدارة المواد --> 
