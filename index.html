@@ -25249,14 +25249,16 @@ function resetManagedProductsElement(element) {
     if (!container) return;
 
     let element = settings.elementId
-      ? document.getElementById(settings.elementId)
-      : null;
+  ? document.getElementById(settings.elementId)
+  : null;
 
-    if (!element && Array.isArray(settings.path)) {
-      element = findManagedProductsElementByPath(container, settings.path);
-    }
+if (!element || !container.contains(element)) {
+  element = Array.isArray(settings.path)
+    ? findManagedProductsElementByPath(container, settings.path)
+    : null;
+}
 
-    if (!element || !container.contains(element)) return;
+if (!element || !container.contains(element)) return;
 
     updated.push({
       ...settings,
