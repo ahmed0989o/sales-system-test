@@ -25071,7 +25071,10 @@ function rememberManagedProductsOriginal(element) {
     width: element.style.width,
     height: element.style.height,
     boxSizing: element.style.boxSizing,
-    willChange: element.style.willChange
+    willChange: element.style.willChange,
+    touchAction: element.style.touchAction,
+    userSelect: element.style.userSelect,
+    webkitUserSelect: element.style.webkitUserSelect
   });
 
   managedProductsTouchedElements.add(element);
