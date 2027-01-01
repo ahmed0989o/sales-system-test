@@ -25458,6 +25458,7 @@ function createManagedProductsEditorButton() {
   const title = document.querySelector(
     "#productsPanel .section-window-controls h2.unified-window-title"
   );
+
   if (!title) return;
 
   document.getElementById(
@@ -25503,10 +25504,29 @@ function createManagedProductsEditorButton() {
   title.insertAdjacentElement("afterend", buttonsContainer);
 
   button.addEventListener("click", () => {
-    if (window.managedProductsElementsEditor?.active) {
-      window.managedProductsElementsEditor.stop();
+    if (!window.managedProductsElementsEditor) {
+      if (window.initializeManagedProductsEditor) {
+        window.initializeManagedProductsEditor();
+      }
+    }
+
+    const editor = window.managedProductsElementsEditor;
+
+    if (!editor) {
+      console.warn(
+        "محرر إدارة المواد لم يكتمل تهيئته بعد."
+      );
+      return;
+    }
+
+    if (editor.active) {
+      editor.stop();
+      button.textContent = "🗂️";
+      button.title = "تحريك وتغيير أحجام عناصر إدارة المواد";
     } else {
-      window.managedProductsElementsEditor?.start();
+      editor.start();
+      button.textContent = "💾";
+      button.title = "حفظ وإيقاف تخصيص عناصر إدارة المواد";
     }
   });
 }
