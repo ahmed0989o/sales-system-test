@@ -13449,7 +13449,7 @@ async function openProductsManagement() {
     const { data, error } = await db
       .from("products")
       .select(
-        "id,name,barcode,group_name,base_unit,quantity,purchase_price,price,retail_price,wholesale_price,agent_price,list_price,is_active,deleted_at"
+        "id,name,barcode,group_name,base_unit,quantity,reorder_level,purchase_price,price,retail_price,wholesale_price,agent_price,list_price,is_active,deleted_at"
       )
       .order("id", { ascending: false });
 
