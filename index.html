@@ -26022,6 +26022,18 @@ function resetManagedProductsElement(element) {
 
   return current;
 }
+  
+  function managedProductsSettingsKey(container, element, path) {
+  const orientation = window.matchMedia("(orientation: portrait)").matches
+    ? "portrait"
+    : "landscape";
+
+  const identity = element && element.id
+    ? "id:" + element.id
+    : "path:" + (Array.isArray(path) ? path.join(".") : "");
+
+  return orientation + ":" + container.id + ":" + identity;
+}
 })();
 </script>
 <!-- نهاية سكربت محرر إدارة المواد --> 
