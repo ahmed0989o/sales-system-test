@@ -25765,23 +25765,20 @@ const actionButton = target.closest(`
   #newProductSaveTopButton
 `);
 
-const element = actionButton || priceGroup || baseUnitLabel || target.closest(`
-    input,
-    select,
-    textarea,
-    button,
-    label,
-    img,
-    span,
-    p,
-    a,
-    strong,
-    small,
-    h3,
-    h4,
-    div,
-    section
-  `);
+let element = actionButton || priceGroup || baseUnitLabel;
+
+if (!element) {
+  let current = target;
+
+  while (current && current !== container) {
+    if (isIndividualManagedProductsElement(current)) {
+      element = current;
+      break;
+    }
+
+    current = current.parentElement;
+  }
+}
   if (
     !element ||
     !container.contains(element) ||
