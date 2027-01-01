@@ -23492,37 +23492,50 @@ if (parent) {
     container3.className = "sales-layout-container sales-layout-three";
 
     // الحاوية الأولى: معلومات الزبون والفاتورة
-    [
-      customerBox,
-      phoneBox,
-      invoiceNumberBox,
-      actionsBox,
-      priceTypeBox
-    ].forEach(element => container1.appendChild(element));
+[
+  customerBox,
+  phoneBox,
+  invoiceNumberBox,
+  actionsBox,
+  priceTypeBox
+].forEach(element => container1.appendChild(element));
 
-    // الحاوية الثانية: جدول المواد فقط
-    container2.appendChild(itemsTable);
+// ترتيب الهاتف والباركود بجانب بعضهما
+Object.assign(phoneBox.style, {
+  display: "flex",
+  flexDirection: "row",
+  flexWrap: "nowrap",
+  alignItems: "center",
+  justifyContent: "flex-start",
+  gap: "10px",
+  width: "100%",
+  minWidth: "0",
+  boxSizing: "border-box"
+});
 
-    // الحاوية الثالثة: المجموع والدفع والأزرار
-    [
-      totalBox,
-      paymentGrid,
-      partialPaymentBox
-    ].forEach(element => container3.appendChild(element));
+// الحاوية الثانية: جدول المواد فقط
+container2.appendChild(itemsTable);
 
-    // الاحتفاظ بأي عناصر أخرى دون حذفها
-    const usedElements = new Set([
-      customerBox,
-      phoneBox,
-      invoiceNumberBox,
-      actionsBox,
-      priceTypeBox,
-      itemsTable,
-      totalBox,
-      paymentGrid,
-      partialPaymentBox
-    ]);
+// الحاوية الثالثة: المجموع والدفع والأزرار
+[
+  totalBox,
+  paymentGrid,
+  partialPaymentBox
+].forEach(element => container3.appendChild(element));
 
+// الاحتفاظ بأي عناصر أخرى دون حذفها
+const usedElements = new Set([
+  customerBox,
+  phoneBox,
+  invoiceNumberBox,
+  actionsBox,
+  priceTypeBox,
+  itemsTable,
+  totalBox,
+  paymentGrid,
+  partialPaymentBox
+]);
+    
     const remainingElements = Array.from(parent.children).filter(
       element => !usedElements.has(element)
     );
