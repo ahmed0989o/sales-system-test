@@ -5964,7 +5964,46 @@ async function login() {
   }
 }
 window.login = login;
+  
+// ========== BEGIN LOW STOCK NOTIFICATIONS ==========
 
+window.loadLowStockNotifications = async function () {
+  const countElement = $("lowStockNotificationCount");
+
+  if (!countElement || !currentUser) return;
+
+  try {
+    const { data, error } = await db
+      .from("products")
+      .select("id,name,barcode,quantity,reorder_level")
+      .eq("is_active", true)
+      .is("deleted_at", null);
+
+    if (error) throw error;
+
+    const lowStockProducts = (data || []).filter(product => {
+      const quantity = Number(product.quantity || 0);
+      const reorderLevel = Number(product.reorder_level || 0);
+
+      return reorderLevel > 0 && quantity <= reorderLevel;
+    });
+
+    window.lowStockProducts = lowStockProducts;
+
+    countElement.textContent = lowStockProducts.length;
+
+    countElement.style.display =
+      lowStockProducts.length > 0 ? "flex" : "none";
+
+  } catch (error) {
+    console.error("تعذر تحميل إشعارات انخفاض المخزون:", error);
+    countElement.textContent = "!";
+    countElement.style.display = "flex";
+  }
+};
+
+// ========== END LOW STOCK NOTIFICATIONS ==========
+  
 async function logout() {
   try {
     if (window.salesElementsEditor) {
