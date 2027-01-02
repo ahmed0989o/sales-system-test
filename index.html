@@ -22566,6 +22566,57 @@ input[data-field="conversion_factor"] {
 }
 
 /* END SALES INVOICE FLEXIBLE WORKSPACE */
+  /* جرس إشعارات المواد منخفضة المخزون */
+#lowStockNotificationButton {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 14px;
+  background: rgba(255,255,255,.32);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 4px 16px rgba(15,23,42,.12),
+    inset 0 1px 1px rgba(255,255,255,.8);
+  color: #334155;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+#lowStockNotificationButton .low-stock-bell {
+  font-size: 23px;
+  line-height: 1;
+}
+
+#lowStockNotificationCount {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+  border-radius: 20px;
+  background: #ef4444;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  box-sizing: content-box;
+}
+
+#lowStockNotificationButton:active {
+  transform: scale(.94);
+}
 </style>
 
 <div id="appCustomizeMenu">
