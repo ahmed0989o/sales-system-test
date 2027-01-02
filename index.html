@@ -22879,6 +22879,64 @@ input[data-field="conversion_factor"] {
   line-height: 1 !important;
   transform: none !important;
 }
+ /* ========== BEGIN MAIN MENU GLASS FOOTER ========== */
+
+#mainMenu {
+  position: relative;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: 85px;
+}
+
+#mainMenuModernFooter {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 11px 18px;
+  min-height: 48px;
+  direction: rtl;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 16px;
+  background: rgba(255,255,255,.38);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 5px 22px rgba(15,23,42,.10),
+    inset 0 1px 1px rgba(255,255,255,.8);
+  color: #334155;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+#mainMenuUserInfo {
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  white-space: nowrap;
+}
+
+#mainMenuDateTime {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.main-menu-footer-separator {
+  width: 1px;
+  height: 19px;
+  background: rgba(100,116,139,.35);
+}
+
+/* ========== END MAIN MENU GLASS FOOTER ========== */
 </style>
 
 <div id="appCustomizeMenu">
