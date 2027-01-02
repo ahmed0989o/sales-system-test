@@ -1077,11 +1077,22 @@ hr{margin-top:28px}
     🖥️ مراقبة الأجهزة والفحص
   </button>
 
-  <button type="button" id="mainMenuLogoutButton"
+    <button type="button" id="mainMenuLogoutButton"
           onclick="logout()">
     🚪 تسجيل الخروج
   </button>
 </div>
+
+<!-- شريط معلومات المستخدم والوقت -->
+<div id="mainMenuModernFooter">
+  <div id="mainMenuUserInfo"></div>
+  <div id="mainMenuDateTime">
+    <span id="mainMenuDate">--/--/----</span>
+    <span class="main-menu-footer-separator"></span>
+    <span id="mainMenuClock">--:--:--</span>
+  </div>
+</div>
+
 </div>
 
 <div id="minimizedSections" class="minimized-sections"></div>
