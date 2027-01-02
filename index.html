@@ -1031,23 +1031,38 @@ hr{margin-top:28px}
 <section id="appPanel" class="hidden">
   <div id="status" class="status" aria-live="polite"></div>
 
-  <!-- القائمة الرئيسية -->
-<div id="mainMenu" class="hidden">
+    <!-- القائمة الرئيسية -->
+  <div id="mainMenu" class="hidden">
 
-  <!-- جرس إشعارات حد الطلب -->
-  <button type="button"
-    id="lowStockNotificationButton"
-    onclick="openLowStockNotifications()"
-    title="إشعارات المواد منخفضة المخزون">
+    <!-- جرس إشعارات حد الطلب -->
+    <button type="button"
+      id="lowStockNotificationButton"
+      onclick="openLowStockNotifications()"
+      title="إشعارات المواد منخفضة المخزون"
+      style="
+        position:absolute !important;
+        top:12px !important;
+        right:14px !important;
+        width:46px !important;
+        height:46px !important;
+        min-width:46px !important;
+        max-width:46px !important;
+        min-height:46px !important;
+        max-height:46px !important;
+        box-sizing:border-box !important;
+        flex:none !important;
+        padding:0 !important;
+      ">
 
-    <span class="low-stock-bell">🔔</span>
-    <span id="lowStockNotificationCount">0</span>
+      <span class="low-stock-bell">🔔</span>
+      <span id="lowStockNotificationCount">0</span>
 
-  </button>
+    </button>
 
-  <div id="sectionWindows">
+    <div id="sectionWindows">
     </div>
-  <h2>القائمة الرئيسية</h2>
+
+    <h2>القائمة الرئيسية</h2>
   <div id="mainMenuUserInfo" style="margin-bottom:15px;font-size:16px;font-weight:600;color:#334155;"></div>
   <button type="button" onclick="openSalesMenu()">🧾 المبيعات</button>
   <button type="button" onclick="openPurchases()">🛒 المشتريات</button>
