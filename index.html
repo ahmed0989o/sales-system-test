@@ -6755,11 +6755,30 @@ const accountLabel =
   "الحساب: " + (currentUser.email || "مستخدم") +
   (isOwner(currentUser) ? " — مسؤول" : "");
 
-const userName =
+let userName =
   currentUser.user_metadata?.full_name ||
   currentUser.user_metadata?.name ||
   currentUser.email?.split("@")[0] ||
   "مستخدم";
+
+try {
+  const { data: users, error } = await db.rpc(
+    "get_financial_statement_users"
+  );
+
+  if (error) throw error;
+
+  const currentUserData = (users || []).find(
+    user => String(user.user_id) === String(currentUser.id)
+  );
+
+  if (currentUserData?.display_name) {
+    userName = currentUserData.display_name;
+  }
+
+} catch (error) {
+  console.error("تعذر جلب الاسم الصريح للمستخدم:", error);
+}
 
 const userInfo = $("userInfo");
 
