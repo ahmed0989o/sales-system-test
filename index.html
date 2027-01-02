@@ -6750,15 +6750,67 @@ async function showApp() {
       el.classList.add("hidden");
     });
 
-    const accountLabel =
-      "الحساب: " + (currentUser.email || "مستخدم") +
-      (isOwner(currentUser) ? " — مسؤول" : "");
+    // معلومات المستخدم والحساب في القائمة الرئيسية
+const accountLabel =
+  "الحساب: " + (currentUser.email || "مستخدم") +
+  (isOwner(currentUser) ? " — مسؤول" : "");
 
-    const userInfo = $("userInfo");
+const userName =
+  currentUser.user_metadata?.full_name ||
+  currentUser.user_metadata?.name ||
+  currentUser.email?.split("@")[0] ||
+  "مستخدم";
 
-    if (userInfo) {
-      userInfo.textContent = accountLabel;
-    }
+const userInfo = $("userInfo");
+
+if (userInfo) {
+  userInfo.textContent = accountLabel;
+}
+
+const mainMenuUserInfo = $("mainMenuUserInfo");
+
+if (mainMenuUserInfo) {
+  mainMenuUserInfo.textContent =
+    "👤 " + userName + "  |  " + accountLabel;
+}
+
+// تحديث التاريخ والساعة
+function updateMainMenuDateTime() {
+  const now = new Date();
+
+  const dateElement = $("mainMenuDate");
+  const clockElement = $("mainMenuClock");
+
+  if (dateElement) {
+    dateElement.textContent = new Intl.DateTimeFormat("ar-IQ", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      timeZone: "Asia/Baghdad"
+    }).format(now);
+  }
+
+  if (clockElement) {
+    clockElement.textContent = new Intl.DateTimeFormat("ar-IQ", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+      timeZone: "Asia/Baghdad"
+    }).format(now);
+  }
+}
+
+if (window.mainMenuClockTimer) {
+  clearInterval(window.mainMenuClockTimer);
+}
+
+updateMainMenuDateTime();
+
+window.mainMenuClockTimer = setInterval(
+  updateMainMenuDateTime,
+  1000
+);
 
     const mainMenuUserInfo = $("mainMenuUserInfo");
 
