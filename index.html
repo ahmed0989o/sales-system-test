@@ -1033,6 +1033,18 @@ hr{margin-top:28px}
 
   <!-- القائمة الرئيسية -->
 <div id="mainMenu" class="hidden">
+
+  <!-- جرس إشعارات حد الطلب -->
+  <button type="button"
+    id="lowStockNotificationButton"
+    onclick="openLowStockNotifications()"
+    title="إشعارات المواد منخفضة المخزون">
+
+    <span class="low-stock-bell">♧</span>
+    <span id="lowStockNotificationCount">0</span>
+
+  </button>
+
   <div id="sectionWindows">
     </div>
   <h2>القائمة الرئيسية</h2>
