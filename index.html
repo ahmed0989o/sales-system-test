@@ -6699,9 +6699,14 @@ async function showApp() {
     const dataLoadStart = performance.now();
 
     await Promise.all([
-      loadProducts(),
-      loadCustomers()
-    ]);
+  loadProducts(),
+  loadCustomers()
+]);
+
+// تحديث إشعارات المواد منخفضة المخزون
+if (window.loadLowStockNotifications) {
+  await window.loadLowStockNotifications();
+}
 
     console.log(
       "زمن تحميل المنتجات والعملاء:",
